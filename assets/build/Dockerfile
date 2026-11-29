@@ -1,108 +1,47 @@
 # =============================================================
-# Unified Dockerfile for gabriel-navarro-bio
+# Unified Dockerfile for gabriel-navarro-bio (SvelteKit 3.0)
 #
 # Build a target with:
-#   docker build --target dev  -t app:dev  -f assets/build/Dockerfile .
-#   docker build --target prod -t app:prod -f assets/build/Dockerfile .
-#
-# Packages are installed via `pip install --prefix=/install` in a
-# builder stage and then COPY'd into /usr/local in the runtime
-# stages. This puts them in Python's default search path
-# (/usr/local/lib/python3.13/site-packages), so no venv or PATH
-# manipulation is needed for site-packages.
-#
-# Source of truth for dependencies: pyproject.toml (no requirements
-# files; legacy requirements.{prod,dev}.txt were removed in Epic D's
-# pyproject migration).
+#   docker build --target dev  -t gnbio:dev  -f assets/build/Dockerfile .
+#   docker build --target prod -t gnbio:prod -f assets/build/Dockerfile .
 # =============================================================
 
-
 # -------------------------------------------------------------
-# STAGE 1: prod-builder — compile production deps into /install
+# STAGE 1: dev — Node 24 development environment
 # -------------------------------------------------------------
-FROM python:3.13-alpine AS prod-builder
+FROM node:24-alpine AS dev
 
 WORKDIR /app
 
-RUN apk add --no-cache --virtual .build-deps \
-        gcc \
-        musl-dev \
-        python3-dev
+RUN apk add --no-cache bash git curl github-cli
 
-# Copy only the metadata needed to resolve runtime deps. The src/
-# tree is copied so the editable install can find the package layout.
-COPY pyproject.toml README.md ./
+COPY package.json package-lock.json ./
+RUN npm ci
+
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+# -------------------------------------------------------------
+# STAGE 2: builder — Build static SvelteKit output
+# -------------------------------------------------------------
+FROM dev AS builder
+
+COPY vite.config.ts tsconfig.json ./
 COPY src ./src
+COPY static ./static
+COPY assets/blogs ./assets/blogs
 
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir --prefix=/install . && \
-    find /install -type d -name __pycache__ -exec rm -rf {} + && \
-    find /install -name "*.py[co]" -delete && \
-    apk del .build-deps
-
+RUN npm run build
 
 # -------------------------------------------------------------
-# STAGE 2: dev-builder — layer dev deps on top of prod deps
+# STAGE 3: prod — Minimal Nginx static runtime (default target)
 # -------------------------------------------------------------
-FROM prod-builder AS dev-builder
+FROM nginx:1.27-alpine AS prod
 
-RUN apk add --no-cache --virtual .build-deps \
-        gcc \
-        musl-dev \
-        python3-dev
+COPY assets/build/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=builder /app/build /usr/share/nginx/html
 
-# Re-install with [dev] extras to pull in pytest, ruff, mypy, etc.
-RUN pip install --no-cache-dir --prefix=/install ".[dev]" && \
-    apk del .build-deps
-
-
-# -------------------------------------------------------------
-# STAGE 3: dev — development runtime with tooling
-# -------------------------------------------------------------
-FROM python:3.13-alpine AS dev
-
-WORKDIR /app
-
-# Developer tooling: shell, VCS, network, GitHub CLI, Node (for
-# Claude Code), and the Google Cloud SDK for local auth against
-# GCP services.
-RUN apk add --no-cache \
-        bash \
-        git \
-        curl \
-        wget \
-        github-cli \
-        nodejs \
-        npm && \
-    npm install -g @anthropic-ai/claude-code && \
-    curl -sSL https://sdk.cloud.google.com | bash
-
-# Put gcloud on PATH so `gcloud`, `gsutil`, `bq`, etc. work without
-# the full `/root/google-cloud-sdk/bin/...` prefix in any shell.
-ENV PATH="/root/google-cloud-sdk/bin:${PATH}"
-
-# Pull in prod + dev Python packages staged by dev-builder.
-COPY --from=dev-builder /install /usr/local
-
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
-
-
-# -------------------------------------------------------------
-# STAGE 4: prod — minimal runtime image (default build target)
-# -------------------------------------------------------------
-FROM python:3.13-alpine AS prod
-
-WORKDIR /app
-
-COPY --from=prod-builder /install /usr/local
-COPY app.py /app/app.py
-COPY src /app/src
-COPY assets/ico/favicon.ico /app/assets/ico/favicon.ico
-
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+ENV PORT=80 \
+    NGINX_ENVSUBST_FILTER="^PORT$"
 
 EXPOSE 80
-
-CMD ["python", "/app/app.py"]

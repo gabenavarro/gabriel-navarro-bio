@@ -1,0 +1,15 @@
+node_modules
+.svelte-kit
+build
+dist
+.git
+.github
+.claude
+.devcontainer
+.playwright-mcp
+env
+assets/secrets
+tests
+docs
+*.log
+.DS_Store

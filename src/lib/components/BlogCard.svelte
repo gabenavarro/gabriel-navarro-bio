@@ -1,0 +1,24 @@
+<script lang="ts">
+	import Card from '#lib/components/Card.svelte';
+	import type { BlogSummary } from '#lib/server/blogs.js';
+
+	interface Props {
+		index: number;
+		post: BlogSummary;
+	}
+
+	let { index, post }: Props = $props();
+
+	const prefix = $derived(String(index + 1).padStart(2, '0'));
+	const tagsLabel = $derived(post.tags.join(' / ').toUpperCase());
+	const href = $derived(post.slug ? `/blogs/slug/${post.slug}` : `/blogs/${post.id}`);
+</script>
+
+<Card {href} interactive padding="md">
+	<div class="factory-label">{prefix} / {tagsLabel}</div>
+	{#if post.image}
+		<img src={post.image} alt={post.title} class="factory-card-image" loading="lazy" />
+	{/if}
+	<h3 class="factory-card-title">{post.title.toUpperCase()}</h3>
+	<p class="factory-card-description">{post.description}</p>
+</Card>

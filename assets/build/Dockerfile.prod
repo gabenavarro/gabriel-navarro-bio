@@ -1,56 +1,29 @@
-# ---------------------------------------------
-# STAGE 1: Build & install dependencies
-# ---------------------------------------------
-FROM python:3.13-alpine AS builder
-
-# 1) install only build-time deps
-RUN apk add --no-cache --virtual .build-deps \
-        gcc \
-        musl-dev \
-        python3-dev
+# -------------------------------------------------------------
+# STAGE 1: Build static SvelteKit 3.0 site
+# -------------------------------------------------------------
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# 2) copy project metadata + source so editable install can resolve packages
-COPY pyproject.toml README.md /app/
-COPY src /app/src
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# 3) install Python deps into a venv via editable install
-RUN python -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir --upgrade pip \
-    && /opt/venv/bin/pip install --no-cache-dir -e . \
-    \
-    # 4) purge build deps and clean pip cache
-    && apk del .build-deps \
-    && /opt/venv/bin/pip cache purge \
-    \
-    # 5) strip out bytecode & __pycache__ dirs
-    && find /opt/venv -type d -name "__pycache__" -exec rm -rf {} + \
-    && find /opt/venv -name "*.py[co]" -delete
+COPY vite.config.ts tsconfig.json ./
+COPY src ./src
+COPY static ./static
+COPY assets/blogs ./assets/blogs
 
-# ---------------------------------------------
-# STAGE 2: Final runtime image
-# ---------------------------------------------
-FROM python:3.13-alpine
+RUN npm run build
 
-# 2) bring in a clean venv
-COPY --from=builder /opt/venv /opt/venv
+# -------------------------------------------------------------
+# STAGE 2: Minimal Nginx static runtime (~20MB compressed)
+# -------------------------------------------------------------
+FROM nginx:1.27-alpine AS prod
 
-WORKDIR /app
+COPY assets/build/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=builder /app/build /usr/share/nginx/html
 
-# Copy only necessary files from builder and dev stages
-COPY --from=builder /opt/venv /opt/venv
-COPY app.py /app/app.py
-COPY /src /app/src
-COPY /assets/ico/favicon.ico /app/assets/ico/favicon.ico
+ENV PORT=80 \
+    NGINX_ENVSUBST_FILTER="^PORT$"
 
-# Set environment variables
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PATH="/opt/venv/bin:$PATH"
-
-# Expose port
 EXPOSE 80
-
-# Run the application
-CMD ["python", "/app/app.py"]

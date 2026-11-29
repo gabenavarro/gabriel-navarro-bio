@@ -126,8 +126,15 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Node / SvelteKit / Vite
+node_modules/
+/.svelte-kit/
+/build/
+/dist/
+.vercel/
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/

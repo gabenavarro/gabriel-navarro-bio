@@ -1,0 +1,103 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { parseBlogMarkdown, slugifyTitle } from '#lib/server/blog-frontmatter.js';
+import { getAllPosts } from '#lib/server/blogs.js';
+
+describe('blog-frontmatter', () => {
+	it('parses legacy @{...} frontmatter format', () => {
+		const raw = `@{id = "abc-123"
+  title = "Test Post"
+  date = "2025-04-26T00:00:00Z"
+  tags = ["bioinformatics", "genomics"]
+  views = 0
+  likes = 0
+  image = "https://example.com/img.svg"
+  description = "A sample description"
+  type = "note"
+  disabled = false
+}
+# Heading
+
+Body content here.
+`;
+		const parsed = parseBlogMarkdown(raw, 'sample.md');
+		expect(parsed.format).toBe('legacy');
+		expect(parsed.meta.id).toBe('abc-123');
+		expect(parsed.meta.title).toBe('Test Post');
+		expect(parsed.meta.tags).toEqual(['bioinformatics', 'genomics']);
+		expect(parsed.meta.disabled).toBe(false);
+		expect(parsed.body).toContain('# Heading');
+	});
+
+	it('parses standard YAML --- frontmatter format', () => {
+		const raw = `---
+id: yaml-456
+title: YAML Post
+date: 2026-01-10T00:00:00Z
+tags:
+  - ml
+  - genomics
+description: YAML frontmatter post
+image: https://example.com/yaml.svg
+type: article
+disabled: false
+views: 10
+likes: 2
+---
+# YAML Heading
+
+Some body text.
+`;
+		const parsed = parseBlogMarkdown(raw, 'yaml.md');
+		expect(parsed.format).toBe('yaml');
+		expect(parsed.meta.id).toBe('yaml-456');
+		expect(parsed.meta.type).toBe('article');
+		expect(parsed.meta.tags).toEqual(['ml', 'genomics']);
+		expect(parsed.meta.views).toBe(10);
+	});
+
+	it('throws on missing required fields or empty body', () => {
+		expect(() => parseBlogMarkdown('no frontmatter', 'bad.md')).toThrow();
+		expect(() =>
+			parseBlogMarkdown(
+				`@{id = "1"\n  title = "T"\n  date = "2025-01-01T00:00:00Z"\n  tags = ["a"]\n  description = "d"\n  image = "https://example.com/a.svg"\n  type = "note"\n  disabled = false\n}\n   \n`,
+				'empty.md'
+			)
+		).toThrow(/non-empty/);
+	});
+
+	it('parses all 24 real files in assets/blogs/*.md without error', async () => {
+		const dir = path.resolve(process.cwd(), 'assets/blogs');
+		const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.md')).sort();
+		expect(files.length).toBe(24);
+
+		for (const file of files) {
+			const text = await fs.readFile(path.join(dir, file), 'utf-8');
+			const parsed = parseBlogMarkdown(text, file);
+			expect(parsed.meta.id.length).toBeGreaterThan(0);
+			expect(parsed.meta.title.length).toBeGreaterThan(0);
+		}
+	});
+
+	it('computes expected live slugs and deduplicates colliding slugs', async () => {
+		expect(slugifyTitle('Speeding Up FASTQ Preprocessing with FastP')).toBe(
+			'speeding-up-fastq-preprocessing-with-fastp'
+		);
+		expect(
+			slugifyTitle('DINO-VITS: A Self-Supervised Sidecar for Noise-Robust Zero-Shot Voice Cloning')
+		).toBe('dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning');
+
+		const active = await getAllPosts({ includeDisabled: false });
+		expect(active.length).toBe(16);
+
+		const slugs = active.map((p) => p.slug);
+		expect(new Set(slugs).size).toBe(slugs.length);
+		expect(slugs).toContain(
+			'breaking-free-from-context-limits-recursive-language-models-explained'
+		);
+		expect(slugs).toContain(
+			'breaking-free-from-context-limits-recursive-language-models-explained-2'
+		);
+	});
+});
