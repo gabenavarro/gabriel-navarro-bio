@@ -1,4 +1,4 @@
-.PHONY: dev test lint docker-prod help
+.PHONY: dev build preview check lint format test docker-prod docker-run help
 
 PORT ?= 8080
 IMAGE ?= us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:prod
@@ -6,15 +6,29 @@ IMAGE ?= us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:pro
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
-dev:  ## Run the dev server on $(PORT) (default 8080)
-	python app.py --port $(PORT)
+dev:  ## Run the Vite dev server on port 5173
+	npm run dev
 
-test:  ## Run the test suite
-	pytest -v
+build:  ## Build the static SvelteKit site into build/
+	npm run build
 
-lint:  ## Run ruff check + format check
-	ruff check .
-	ruff format --check .
+preview:  ## Preview the built site locally
+	npm run preview
 
-docker-prod:  ## Build the production Docker image
+check:  ## Run svelte-kit sync + svelte-check
+	npm run check
+
+lint:  ## Run Prettier + ESLint checks
+	npm run lint
+
+format:  ## Format code with Prettier
+	npm run format
+
+test:  ## Run Vitest suite
+	npm test
+
+docker-prod:  ## Build the production Nginx Docker image
 	docker build -f assets/build/Dockerfile.prod -t $(IMAGE) .
+
+docker-run:  ## Run the production Nginx Docker image locally on $(PORT)
+	docker run --rm -p $(PORT):8080 -e PORT=8080 $(IMAGE)

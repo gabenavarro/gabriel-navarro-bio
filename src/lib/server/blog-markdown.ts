@@ -1,0 +1,367 @@
+import katex from 'katex';
+import { Marked, type Renderer, type Tokens } from 'marked';
+import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki';
+
+export interface LintFix {
+	kind: 'named-entity' | 'multi-line-svg-open' | 'blank-line-in-svg';
+	count: number;
+	detail: string;
+}
+
+export interface ValidationIssue {
+	kind: 'p-wraps-svg' | 'svg-tag-mismatch' | 'svg-missing-title' | 'svg-missing-role';
+	line: number | null;
+	snippet: string;
+}
+
+const ENTITY_MAP: Record<string, string> = {
+	mdash: '—',
+	ndash: '–',
+	middot: '·',
+	bull: '•',
+	times: '×',
+	divide: '÷',
+	plusmn: '±',
+	minus: '−',
+	rarr: '→',
+	larr: '←',
+	uarr: '↑',
+	darr: '↓',
+	harr: '↔',
+	hellip: '…',
+	asymp: '≈',
+	ne: '≠',
+	ge: '≥',
+	le: '≤',
+	deg: '°',
+	radic: '√',
+	infin: '∞',
+	alpha: 'α',
+	beta: 'β',
+	gamma: 'γ',
+	delta: 'δ',
+	epsilon: 'ε',
+	theta: 'θ',
+	lambda: 'λ',
+	mu: 'μ',
+	pi: 'π',
+	sigma: 'σ',
+	phi: 'φ',
+	omega: 'ω',
+	Sigma: 'Σ',
+	Delta: 'Δ',
+	Omega: 'Ω',
+	sum: '∑',
+	prod: '∏',
+	nbsp: ' ',
+	copy: '©',
+	reg: '®',
+	trade: '™'
+};
+
+const XML_SAFE_ENTITIES = new Set(['amp', 'lt', 'gt', 'apos', 'quot']);
+const ENTITY_PATTERN = /&([a-zA-Z][a-zA-Z0-9]*);/g;
+const SVG_OPEN_PATTERN = /<svg\b([^>]*)>/g;
+const SVG_BLOCK_PATTERN = /<svg\b[^>]*>[\s\S]*?<\/svg>/g;
+const FENCED_CODE_PATTERN = /(^|\n)([ \t]*```[^\n]*\n[\s\S]*?\n[ \t]*```)(?=\n|$)/g;
+
+function stashFencedCode(body: string): { text: string; stash: string[] } {
+	const stash: string[] = [];
+	const text = body.replace(FENCED_CODE_PATTERN, (_m, prefix: string, block: string) => {
+		const idx = stash.length;
+		stash.push(block);
+		return `${prefix}__BLOG_LINT_STASH_${idx}__`;
+	});
+	return { text, stash };
+}
+
+function restoreFencedCode(body: string, stash: string[]): string {
+	let out = body;
+	for (let i = 0; i < stash.length; i++) {
+		out = out.replace(`__BLOG_LINT_STASH_${i}__`, () => stash[i]);
+	}
+	return out;
+}
+
+/**
+ * Auto-fix known CommonMark HTML-block / SVG parsing foot-guns idempotently.
+ */
+export function lintBlogBody(body: string): { body: string; fixes: LintFix[] } {
+	const { text: stashed, stash } = stashFencedCode(body);
+	let current = stashed;
+	const fixes: LintFix[] = [];
+
+	// 1. Replace non-XML HTML named entities inside <svg> blocks (or prose)
+	let entityCount = 0;
+	current = current.replace(ENTITY_PATTERN, (full, name: string) => {
+		if (XML_SAFE_ENTITIES.has(name)) return full;
+		if (name in ENTITY_MAP) {
+			entityCount += 1;
+			return ENTITY_MAP[name];
+		}
+		return full;
+	});
+	if (entityCount > 0) {
+		fixes.push({
+			kind: 'named-entity',
+			count: entityCount,
+			detail: `replaced ${entityCount} HTML named entit${entityCount === 1 ? 'y' : 'ies'} with Unicode literals`
+		});
+	}
+
+	// 2. Collapse multi-line <svg ...> opening tags onto a single line
+	let collapseCount = 0;
+	current = current.replace(SVG_OPEN_PATTERN, (full, inner: string) => {
+		if (!inner.includes('\n')) return full;
+		collapseCount += 1;
+		const collapsed = inner.replace(/\s+/g, ' ').trim();
+		return collapsed ? `<svg ${collapsed}>` : '<svg>';
+	});
+	if (collapseCount > 0) {
+		fixes.push({
+			kind: 'multi-line-svg-open',
+			count: collapseCount,
+			detail: `collapsed ${collapseCount} multi-line <svg ...> opening tag(s) to single line`
+		});
+	}
+
+	// 3. Strip blank lines inside top-level <svg>...</svg> blocks
+	let blankLinesStripped = 0;
+	current = current.replace(SVG_BLOCK_PATTERN, (block) => {
+		const kept: string[] = [];
+		for (const line of block.split('\n')) {
+			if (line.trim() === '') {
+				blankLinesStripped += 1;
+				continue;
+			}
+			kept.push(line);
+		}
+		return kept.join('\n');
+	});
+	if (blankLinesStripped > 0) {
+		fixes.push({
+			kind: 'blank-line-in-svg',
+			count: blankLinesStripped,
+			detail: `stripped ${blankLinesStripped} blank line(s) inside <svg>...</svg> blocks`
+		});
+	}
+
+	return {
+		body: restoreFencedCode(current, stash),
+		fixes
+	};
+}
+
+function escapeHtml(str: string): string {
+	return str
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&#39;');
+}
+
+/**
+ * GitHub-style heading slug for TOC anchor compatibility.
+ */
+export function headingSlug(text: string): string {
+	return text
+		.toLowerCase()
+		.replace(/<[^>]+>/g, '')
+		.replace(/[^\w\s-]/g, '')
+		.trim()
+		.replace(/[\s-]+/g, '-');
+}
+
+const LANG_ALIASES: Record<string, string> = {
+	docker: 'dockerfile',
+	sh: 'bash',
+	shell: 'bash',
+	zsh: 'bash',
+	yml: 'yaml',
+	py: 'python',
+	ts: 'typescript',
+	js: 'javascript'
+};
+
+const PRELOADED_LANGS: BundledLanguage[] = [
+	'bash',
+	'dockerfile',
+	'python',
+	'yaml',
+	'typescript',
+	'javascript',
+	'json',
+	'html',
+	'css',
+	'sql',
+	'toml',
+	'diff',
+	'markdown'
+];
+
+let highlighterPromise: Promise<Highlighter> | null = null;
+
+async function getHighlighter(): Promise<Highlighter> {
+	if (!highlighterPromise) {
+		highlighterPromise = createHighlighter({
+			themes: ['github-dark-default'],
+			langs: PRELOADED_LANGS
+		});
+	}
+	return highlighterPromise;
+}
+
+function renderDisplayMathOutsideFences(markdown: string): string {
+	const { text: stashed, stash } = stashFencedCode(markdown);
+	const withMath = stashed.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr: string) => {
+		try {
+			return `<div class="math-display my-6 overflow-x-auto">${katex.renderToString(expr.trim(), {
+				displayMode: true,
+				throwOnError: false
+			})}</div>`;
+		} catch {
+			return `<pre><code>${escapeHtml(expr.trim())}</code></pre>`;
+		}
+	});
+	return restoreFencedCode(withMath, stash);
+}
+
+/**
+ * Render blog markdown into validated HTML with Shiki highlighting, KaTeX math,
+ * heading anchor IDs, and copyable code-block wrappers.
+ */
+export async function renderBlogMarkdown(rawBody: string): Promise<string> {
+	const { body: linted } = lintBlogBody(rawBody);
+	const withMath = renderDisplayMathOutsideFences(linted);
+	const highlighter = await getHighlighter();
+
+	const markedInstance = new Marked({
+		gfm: true,
+		breaks: false
+	});
+
+	const seenHeadingSlugs = new Map<string, number>();
+
+	// Ensure any dynamic fenced language not in PRELOADED_LANGS is loaded before render
+	const tokensToHighlight = new Set<string>();
+	const lexed = markedInstance.lexer(withMath);
+	void markedInstance.walkTokens(lexed, (token) => {
+		if (token.type === 'code') {
+			const codeToken = token as Tokens.Code;
+			const rawLang = (codeToken.lang ?? '').trim().split(/\s+/)[0].toLowerCase();
+			const resolved = LANG_ALIASES[rawLang] ?? rawLang;
+			if (resolved && resolved in bundledLanguages) {
+				tokensToHighlight.add(resolved);
+			}
+		}
+	});
+
+	for (const lang of tokensToHighlight) {
+		const loaded = highlighter.getLoadedLanguages();
+		if (!loaded.includes(lang)) {
+			await highlighter.loadLanguage(lang as BundledLanguage);
+		}
+	}
+
+	const renderer: Partial<Renderer> = {
+		heading(this: Renderer, { tokens, text, depth }: Tokens.Heading) {
+			const baseSlug = headingSlug(text) || `section-${depth}`;
+			const prev = seenHeadingSlugs.get(baseSlug) ?? 0;
+			seenHeadingSlugs.set(baseSlug, prev + 1);
+			const id = prev === 0 ? baseSlug : `${baseSlug}-${prev}`;
+			const innerHtml = this.parser.parseInline(tokens);
+			return `<h${depth} id="${id}">${innerHtml}</h${depth}>\n`;
+		},
+		code({ text, lang }: Tokens.Code) {
+			const rawLang = (lang ?? '').trim().split(/\s+/)[0].toLowerCase();
+			const resolved = LANG_ALIASES[rawLang] ?? rawLang;
+			const label = rawLang || 'text';
+
+			let codeHtml: string;
+			if (resolved && highlighter.getLoadedLanguages().includes(resolved)) {
+				codeHtml = highlighter.codeToHtml(text, {
+					lang: resolved,
+					theme: 'github-dark-default'
+				});
+			} else {
+				codeHtml = `<pre class="shiki"><code>${escapeHtml(text)}</code></pre>`;
+			}
+
+			return (
+				`<div class="code-block" data-lang="${escapeHtml(label)}">` +
+				`<div class="code-block-header">` +
+				`<span class="code-block-lang">${escapeHtml(label)}</span>` +
+				`<button type="button" class="code-copy-btn" aria-label="Copy code">COPY</button>` +
+				`</div>` +
+				`${codeHtml}` +
+				`</div>\n`
+			);
+		}
+	};
+
+	markedInstance.use({ renderer });
+	return markedInstance.parser(lexed);
+}
+
+const SVG_INTERNAL_TAGS = ['svg', 'text', 'rect', 'line', 'circle', 'path', 'g', 'defs', 'marker'];
+const P_WRAPS_SVG = new RegExp(`<p\\b[^>]*>\\s*<(?:${SVG_INTERNAL_TAGS.join('|')}|!--)\\b`, 'gi');
+const SVG_OPEN = /<svg\b[^>]*>/gi;
+const SVG_CLOSE = /<\/svg\s*>/gi;
+const SVG_BLOCK = /<svg\b[^>]*>[\s\S]*?<\/svg\s*>/gi;
+const HAS_ROLE_IMG = /role\s*=\s*"img"/i;
+const HAS_TITLE_CHILD = /<title\b[^>]*>/i;
+
+function lineOf(html: string, offset: number): number {
+	return html.slice(0, offset).split('\n').length;
+}
+
+/**
+ * Scan rendered HTML for SVG parsing / accessibility regressions.
+ */
+export function validateRenderedHtml(html: string): ValidationIssue[] {
+	const issues: ValidationIssue[] = [];
+
+	P_WRAPS_SVG.lastIndex = 0;
+	let match: RegExpExecArray | null;
+	while ((match = P_WRAPS_SVG.exec(html)) !== null) {
+		issues.push({
+			kind: 'p-wraps-svg',
+			line: lineOf(html, match.index),
+			snippet: html.slice(match.index, match.index + 120)
+		});
+	}
+
+	const nOpen = html.match(SVG_OPEN)?.length ?? 0;
+	const nClose = html.match(SVG_CLOSE)?.length ?? 0;
+	if (nOpen !== nClose) {
+		issues.push({
+			kind: 'svg-tag-mismatch',
+			line: null,
+			snippet: `<svg> opens=${nOpen}, </svg> closes=${nClose}`
+		});
+	}
+
+	SVG_BLOCK.lastIndex = 0;
+	while ((match = SVG_BLOCK.exec(html)) !== null) {
+		const block = match[0];
+		const line = lineOf(html, match.index);
+		if (!HAS_TITLE_CHILD.test(block)) {
+			issues.push({
+				kind: 'svg-missing-title',
+				line,
+				snippet: block.slice(0, 120)
+			});
+		}
+		const openTag = block.match(/<svg\b[^>]*>/i)?.[0];
+		if (openTag && !HAS_ROLE_IMG.test(openTag)) {
+			issues.push({
+				kind: 'svg-missing-role',
+				line,
+				snippet: openTag
+			});
+		}
+	}
+
+	return issues;
+}

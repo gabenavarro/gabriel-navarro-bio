@@ -1,156 +1,89 @@
 # gabriel-navarro-bio
-Bio webpage for a modern, Python-based portfolio website built with FastHTML and deployed on Google Cloud Run using Uvicorn.
 
+Personal biography, CV, and technical blog website for Gabriel Navarro, PhD — built with **SvelteKit 3.0** (`@sveltejs/adapter-static`), **Svelte 5**, **Tailwind CSS v4**, and **Vite 8**, served by a lightweight `nginx:1.27-alpine` container on Google Cloud Run.
 
-## 🚀 Overview
-This repository contains code for a personal portfolio website built with FastHTML - a Python library that provides a 1:1 mapping to HTML and HTTP, allowing for powerful web development using Python's full ecosystem. The application is designed to be deployed on Google Cloud Run for scalable, serverless hosting with minimal configuration.
+## Overview
 
+All pages and blog posts are prerendered at build time directly from [`assets/blogs/*.md`](assets/blogs/), eliminating runtime database queries and Python ASGI overhead so Cloud Run scales cleanly to zero on a minimal `128Mi` Gen 1 container.
 
-### ✨ Features
-* Python-First Development: Leverage the full power of Python for building a modern portfolio website
-* Simple Deployment: Optimized for Google Cloud Run's serverless architecture
-* High Performance: Uses Uvicorn ASGI server for fast, efficient request handling
-* Developer Friendly: Clean codebase with best practices for maintainability
-* Responsive Design: Mobile-first approach for a great experience on all devices
+### Tech Stack
 
+- **Framework**: SvelteKit 3.x (`@sveltejs/kit` + `@sveltejs/adapter-static`) & Svelte 5 (runes)
+- **Bundler & CSS**: Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`) + Factory design system tokens
+- **Blog Pipeline**: Build-time markdown compilation from `assets/blogs/*.md` using `marked`, `shiki` syntax highlighting, `katex` display math, and SVG safety linting/validation
+- **Runtime**: `nginx:1.27-alpine` with precompressed gzip static assets
+- **Hosting & CI/CD**: Google Cloud Run (`us-central1`) auto-deployed via GitHub Actions + Workload Identity Federation
 
-### 🛠️ Tech Stack
-* FastHTML: Python library that maps directly to HTML and HTTP
-* Uvicorn: Lightning-fast ASGI server implementation
-* Google Cloud Run: Fully managed serverless platform
-* Docker: Containerization for consistent deployment
-* GitHub Actions: CI/CD pipeline for automated deployment (optional)
+### Prerequisites
 
+- Node.js 22.17+ (Node 24 recommended) & npm
+- Docker (optional, for container builds & local production parity)
 
-### 📋 Prerequisites
-* Python 3.11+
-* Docker (for local testing and deployment)
-* Google Cloud account
-* Google Cloud CLI (for deployment)
+## Getting Started
 
-
-## 🚦 Getting Started
-### Installation
-1. Clone this repository:
 ```bash
 git clone https://github.com/gabenavarro/gabriel-navarro-bio.git
 cd gabriel-navarro-bio
+npm ci
+npm run dev
 ```
 
+The dev server starts at `http://localhost:5173`.
 
-### Local Development
-1. Setup local envrionment and install dependencies:
-```bash
-docker build -f ./assets/build/Dockerfile.dev -t gnbio:local .
-```
-
-2. Run docker environment
-Run the application locally using Uvicorn:
-```bash
-docker run -dt \
-  -p 8080:8080 \
-  --env GOOGLE_APPLICATION_CREDENTIALS="/app/assets/secrets/gcp_credentials.json" \
-  --env GOOGLE_CLOUD_CREDENTIALS="/app/assets/secrets/gcp_credentials.json" \
-  -v $(pwd)/:/app/ \
-  --name gnbio \
-  gnbio:local
-```
-
-3. Attach container to vscode or your favorite IDE.
-
-3. Run uvicorn in IDE container
-```bash
-python /app/app.py --port 8080
-```
-
-The site will be available at http://localhost:8080.
-
-
-### 🚢 Deployment to Google Cloud Run
-
-**Pushes to `main` automatically deploy to Cloud Run** via the [`Deploy to Cloud Run`](.github/workflows/deploy.yml) workflow:
-1. Run lint + tests (must pass)
-2. Build Docker image from `assets/build/Dockerfile.prod`
-3. Push to Artifact Registry tagged both `:prod` and `:sha-<short-sha>`
-4. Deploy to the `gnbio` Cloud Run service in `us-central1`
-
-The workflow authenticates to GCP via Workload Identity Federation (no long-lived JSON keys).
-
-#### Manual deploy (rollback or local testing)
+### Common Commands
 
 ```bash
-# Authenticate and configure Docker
-gcloud auth login
-gcloud auth configure-docker us-central1-docker.pkg.dev
-
-# Build and tag
-docker build -f ./assets/build/Dockerfile.prod \
-  -t us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:prod .
-
-# Push and deploy
-docker push us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:prod
-gcloud run deploy gnbio \
-  --image us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:prod \
-  --platform managed \
-  --region us-central1
+npm run check   # TypeScript + Svelte type check (svelte-check)
+npm run lint    # Prettier + ESLint
+npm test        # Vitest unit & blog pipeline tests
+npm run build   # Static prerender into build/
+npm run preview # Preview static build locally
 ```
 
-#### Rolling back
-
-Each automated deploy tags the image with the commit SHA. To roll back:
+### Local Docker Verification
 
 ```bash
-# Pick a known-good <short-sha> from `git log` or the GH Actions run history
-gcloud run deploy gnbio \
-  --image us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:sha-<short-sha> \
-  --region us-central1
+docker build -f assets/build/Dockerfile.prod -t gnbio:local .
+docker run --rm -p 8080:8080 -e PORT=8080 gnbio:local
 ```
 
-## CLI
+Visit `http://localhost:8080`.
 
-The `src.cli` module provides operations for managing blog posts.
+## Authoring Blog Posts
 
-```bash
-# Validate a markdown file's frontmatter
-python -m src.cli blog validate assets/blogs/0001-fastp.md
+Blog posts live as markdown files in `assets/blogs/NNNN-slug.md` (both legacy `@{...}` and standard YAML `---` frontmatter are supported). Posts with `disabled = true` are excluded from `/blogs`, `/feed.xml`, and prerendered routes.
 
-# Submit a new post to BigQuery (dry-run prints the payload)
-python -m src.cli blog submit assets/blogs/0001-fastp.md --dry-run
-python -m src.cli blog submit assets/blogs/0001-fastp.md
+## Deployment to Google Cloud Run
 
-# Upsert an existing post (delete-then-insert by id)
-python -m src.cli blog update assets/blogs/0001-fastp.md --dry-run
+Merging or pushing to `main` automatically runs CI checks and deploys to Cloud Run via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-# Mark a post as disabled (hides from /blogs)
-python -m src.cli blog disable <uuid>
+1. Runs `npm run check`, `npm run lint`, `npm test`, and `npm run build`
+2. Builds `assets/build/Dockerfile.prod` (multi-stage Node 24 -> `nginx:1.27-alpine`)
+3. Pushes `:prod` and `:sha-<short-sha>` to Artifact Registry
+4. Deploys to `gnbio` in `us-central1` (`gen1`, `128Mi`, `min-instances=0`, `concurrency=250`)
 
-# List posts
-python -m src.cli blog list           # active only
-python -m src.cli blog list --all     # include disabled
-```
-
-Requires `GOOGLE_APPLICATION_CREDENTIALS` env var pointing at a service-account JSON
-for any command that touches BigQuery (submit, update, disable, list).
-
-## 📁 Code Structure
-
-The project follows a feature-based architecture optimized for FastHTML and MonsterUI, designed to be highly maintainable and LLM-friendly.
+## Project Structure
 
 ```txt
 src/
-├── config/             # Centralized settings and constants
-├── core/               # App factory and route registration
-├── styles/             # Consolidated CSS and theme definitions
-├── components/         # Reusable UI components
-│   ├── base/           # Icons, buttons, chips
-│   ├── layout/         # High-level page structures and navigation
-│   ├── decorative/     # Backgrounds and parallax effects
-│   └── modals/         # Functional modal components
-├── features/           # Feature-specific page logic and components
-│   ├── hero/           # Landing page landing
-│   ├── projects/       # Portfolio and blog systems
-│   └── cv/             # Resume/CV page
-├── services/           # External integrations (GCP, JS interop)
-├── models/             # Shared data structures
-└── utils/              # General helper functions
+├── app.html                  # Root HTML shell, favicon, RSS link, Geist fonts
+├── app.d.ts                  # SvelteKit App types
+├── lib/
+│   ├── components/           # Svelte 5 UI primitives (Navbar, Footer, Card, Button, Blog*)
+│   ├── data/                 # Static site & CV data (site.ts, cv.ts)
+│   ├── server/               # Build-time blog parser, Shiki/KaTeX renderer, RSS builder
+│   └── styles/               # Factory design tokens & CSS layers
+└── routes/
+    ├── +layout.ts            # Global prerender = true
+    ├── +layout.svelte        # Shared shell + BFCache scroll reset
+    ├── +error.svelte         # Styled 404 / error boundary
+    ├── +page.svelte          # Hero landing page
+    ├── projects/+page.svelte # Projects landing page
+    ├── blogs/                # Masonry blog index, /blogs/slug/[slug], /blogs/[id]
+    ├── cv/+page.svelte       # Curriculum Vitae
+    └── feed.xml/+server.ts   # Prerendered RSS 2.0 feed
+assets/
+├── blogs/*.md                # Markdown blog sources
+├── build/                    # Dockerfiles & nginx.conf.template
+└── ico/favicon.ico           # Site favicon
 ```
