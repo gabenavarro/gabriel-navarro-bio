@@ -125,6 +125,26 @@ body {
 html {
 	overflow-x: hidden;
 	overflow-x: clip;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-base-800) var(--dark-base-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
+
+::selection {
+	background-color: rgba(239, 111, 46, 0.32);
+	color: var(--color-white);
 }
 
 /* Keyboard focus rings (visible only on keyboard nav, not on click) */

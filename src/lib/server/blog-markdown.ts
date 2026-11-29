@@ -1,3 +1,4 @@
+import type { TocEntry } from '#lib/server/blog-frontmatter.js';
 import katex from 'katex';
 import { Marked, type Renderer, type Tokens } from 'marked';
 import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki';
@@ -228,12 +229,58 @@ function renderDisplayMathOutsideFences(markdown: string): string {
 }
 
 /**
- * Render blog markdown into validated HTML with Shiki highlighting, KaTeX math,
- * heading anchor IDs, and copyable code-block wrappers.
+ * Estimate prose reading time in minutes (220 WPM), stripping SVG, style,
+ * HTML tags, and markdown URLs so diagram-heavy posts yield accurate times.
  */
-export async function renderBlogMarkdown(rawBody: string): Promise<string> {
+export function estimateReadingTime(markdownBody: string): number {
+	const cleaned = markdownBody
+		.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ')
+		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/```[\s\S]*?```/g, ' ')
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/[#>*_`|~-]/g, ' ');
+	const words = cleaned.trim().split(/\s+/).filter(Boolean).length;
+	return Math.max(1, Math.ceil(words / 220));
+}
+
+/**
+ * Remove a redundant inline "## Table of Contents" anchor list when the post
+ * has enough section headings for the floating TOC sidebar (issue #96).
+ */
+export function stripInlineToc(markdownBody: string): string {
+	const nonTocHeadings = (markdownBody.match(/^#{2,3}\s+(?!Table of Contents\b).+$/gm) ?? [])
+		.length;
+	if (nonTocHeadings < 2) return markdownBody;
+
+	return markdownBody.replace(
+		/^##\s+Table of Contents[ \t]*\r?\n+(?:[ \t]*(?:[-*]|\d+\.)\s+\[[^\]]+\]\(#[^)]+\)[^\n]*\r?\n+)+(?:\s*---\s*\r?\n+)?/m,
+		''
+	);
+}
+
+function stripInlineMarkdown(text: string): string {
+	return text
+		.replace(/<[^>]+>/g, '')
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/[`*_~]/g, '')
+		.trim();
+}
+
+export interface RenderedBlogDocument {
+	html: string;
+	toc: TocEntry[];
+	readingTimeMinutes: number;
+}
+
+/**
+ * Render blog markdown into validated HTML plus extracted TOC entries and
+ * estimated reading time.
+ */
+export async function renderBlogDocument(rawBody: string): Promise<RenderedBlogDocument> {
 	const { body: linted } = lintBlogBody(rawBody);
-	const withMath = renderDisplayMathOutsideFences(linted);
+	const withoutInlineToc = stripInlineToc(linted);
+	const withMath = renderDisplayMathOutsideFences(withoutInlineToc);
 	const highlighter = await getHighlighter();
 
 	const markedInstance = new Marked({
@@ -242,6 +289,7 @@ export async function renderBlogMarkdown(rawBody: string): Promise<string> {
 	});
 
 	const seenHeadingSlugs = new Map<string, number>();
+	const toc: TocEntry[] = [];
 
 	// Ensure any dynamic fenced language not in PRELOADED_LANGS is loaded before render
 	const tokensToHighlight = new Set<string>();
@@ -271,6 +319,12 @@ export async function renderBlogMarkdown(rawBody: string): Promise<string> {
 			seenHeadingSlugs.set(baseSlug, prev + 1);
 			const id = prev === 0 ? baseSlug : `${baseSlug}-${prev}`;
 			const innerHtml = this.parser.parseInline(tokens);
+			if (depth === 2 || depth === 3) {
+				const plain = stripInlineMarkdown(text);
+				if (plain && plain.toLowerCase() !== 'table of contents') {
+					toc.push({ id, text: plain, depth });
+				}
+			}
 			return `<h${depth} id="${id}">${innerHtml}</h${depth}>\n`;
 		},
 		code({ text, lang }: Tokens.Code) {
@@ -301,7 +355,22 @@ export async function renderBlogMarkdown(rawBody: string): Promise<string> {
 	};
 
 	markedInstance.use({ renderer });
-	return markedInstance.parser(lexed);
+	const html = markedInstance.parser(lexed);
+
+	return {
+		html,
+		toc,
+		readingTimeMinutes: estimateReadingTime(withoutInlineToc)
+	};
+}
+
+/**
+ * Render blog markdown into validated HTML with Shiki highlighting, KaTeX math,
+ * heading anchor IDs, and copyable code-block wrappers.
+ */
+export async function renderBlogMarkdown(rawBody: string): Promise<string> {
+	const { html } = await renderBlogDocument(rawBody);
+	return html;
 }
 
 const SVG_INTERNAL_TAGS = ['svg', 'text', 'rect', 'line', 'circle', 'path', 'g', 'defs', 'marker'];

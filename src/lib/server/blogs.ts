@@ -4,13 +4,15 @@ import {
 	parseBlogMarkdown,
 	slugifyTitle,
 	type BlogPost,
-	type BlogPostMeta
+	type BlogPostMeta,
+	type TocEntry
 } from '#lib/server/blog-frontmatter.js';
-import { renderBlogMarkdown, validateRenderedHtml } from '#lib/server/blog-markdown.js';
+import { renderBlogDocument, validateRenderedHtml } from '#lib/server/blog-markdown.js';
 
 export type BlogSummary = BlogPostMeta & {
 	slug: string;
 	filename: string;
+	readingTimeMinutes: number;
 };
 
 const BLOGS_DIR = path.resolve(process.cwd(), 'assets/blogs');
@@ -43,8 +45,13 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 		}
 
 		let bodyHtml = '';
+		let toc: TocEntry[] = [];
+		let readingTimeMinutes = 1;
 		if (!parsed.meta.disabled) {
-			bodyHtml = await renderBlogMarkdown(parsed.body);
+			const rendered = await renderBlogDocument(parsed.body);
+			bodyHtml = rendered.html;
+			toc = rendered.toc;
+			readingTimeMinutes = rendered.readingTimeMinutes;
 			const issues = validateRenderedHtml(bodyHtml);
 			if (issues.length > 0) {
 				const summary = issues
@@ -59,7 +66,9 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 			slug,
 			filename,
 			body: parsed.body,
-			bodyHtml
+			bodyHtml,
+			readingTimeMinutes,
+			toc
 		});
 	}
 
@@ -71,6 +80,14 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 	});
 
 	return posts;
+}
+
+function toSummary(post: BlogPost): BlogSummary {
+	const { body: _b, bodyHtml: _bh, toc: _t, ...summary } = post;
+	void _b;
+	void _bh;
+	void _t;
+	return summary;
 }
 
 export async function getAllPosts(
@@ -86,11 +103,7 @@ export async function getAllPosts(
 
 export async function getAllPostSummaries(): Promise<BlogSummary[]> {
 	const posts = await getAllPosts({ includeDisabled: false });
-	return posts.map(({ body: _b, bodyHtml: _bh, ...summary }) => {
-		void _b;
-		void _bh;
-		return summary;
-	});
+	return posts.map(toSummary);
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
@@ -101,4 +114,16 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
 export async function getPostById(id: string): Promise<BlogPost | undefined> {
 	const posts = await getAllPosts({ includeDisabled: false });
 	return posts.find((p) => p.id === id);
+}
+
+export async function getAdjacentPosts(
+	id: string
+): Promise<{ prev: BlogSummary | null; next: BlogSummary | null }> {
+	const posts = await getAllPosts({ includeDisabled: false });
+	const idx = posts.findIndex((p) => p.id === id);
+	if (idx === -1) return { prev: null, next: null };
+	// Posts are sorted newest-first: idx - 1 is newer ("next"), idx + 1 is older ("prev")
+	const next = idx > 0 ? toSummary(posts[idx - 1]) : null;
+	const prev = idx < posts.length - 1 ? toSummary(posts[idx + 1]) : null;
+	return { prev, next };
 }

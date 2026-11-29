@@ -3,6 +3,7 @@
 	import type { LayoutProps } from './$types';
 	import Footer from '#lib/components/Footer.svelte';
 	import Navbar from '#lib/components/Navbar.svelte';
+	import ScrollToTop from '#lib/components/ScrollToTop.svelte';
 
 	let { children }: LayoutProps = $props();
 
@@ -22,3 +23,4 @@
 </main>
 
 <Footer />
+<ScrollToTop />

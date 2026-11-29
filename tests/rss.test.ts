@@ -18,6 +18,8 @@ function makePost(idx: number, overrides: Partial<BlogPost> = {}): BlogPost {
 		filename: `000${idx}-post.md`,
 		body: 'body',
 		bodyHtml: '<p>body</p>',
+		readingTimeMinutes: 1,
+		toc: [],
 		...overrides
 	};
 }

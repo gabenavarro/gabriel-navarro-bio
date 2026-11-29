@@ -3,6 +3,7 @@
 	import { NAV_LINKS } from '#lib/data/site.js';
 
 	let menuOpen = $state(false);
+	let scrolled = $state(false);
 
 	function isActive(href: string): boolean {
 		const path = page.url.pathname;
@@ -13,9 +14,15 @@
 	function closeMenu() {
 		menuOpen = false;
 	}
+
+	function handleScroll() {
+		scrolled = window.scrollY > 12;
+	}
 </script>
 
-<nav class="factory-nav" aria-label="Primary navigation">
+<svelte:window onscroll={handleScroll} />
+
+<nav class="factory-nav" class:scrolled aria-label="Primary navigation">
 	<div class="factory-nav-inner">
 		<a href="/" class="factory-brand" onclick={closeMenu}>GABRIEL</a>
 

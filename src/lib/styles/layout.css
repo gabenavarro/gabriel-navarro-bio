@@ -22,8 +22,14 @@
 	background-color: rgba(0, 0, 0, 0.8);
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
+	border-bottom: 1px solid transparent;
 	padding: 1.5rem 2rem;
 	box-sizing: border-box;
+	transition: border-color 0.2s ease;
+}
+
+.factory-nav.scrolled {
+	border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .factory-nav-inner {
@@ -50,18 +56,30 @@
 }
 
 .factory-nav-link {
+	position: relative;
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 	color: var(--color-base-300);
 	text-decoration: none;
+	padding-bottom: 0.25rem;
 	transition: color 0.15s ease;
 }
 
 .factory-nav-link:hover,
 .factory-nav-link.active {
 	color: var(--color-white);
+}
+
+.factory-nav-link.active::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--color-accent-100);
 }
 
 .factory-nav-toggle {
