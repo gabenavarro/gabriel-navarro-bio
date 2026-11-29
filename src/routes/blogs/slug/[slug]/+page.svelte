@@ -5,4 +5,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<BlogDetail post={data.post} />
+<BlogDetail post={data.post} prev={data.prev} next={data.next} />

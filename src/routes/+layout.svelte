@@ -3,8 +3,14 @@
 	import type { LayoutProps } from './$types';
 	import Footer from '#lib/components/Footer.svelte';
 	import Navbar from '#lib/components/Navbar.svelte';
+	import ScrollToTop from '#lib/components/ScrollToTop.svelte';
+	import { initThemeListener } from '#lib/theme.svelte.js';
 
 	let { children }: LayoutProps = $props();
+
+	$effect(() => {
+		return initThemeListener();
+	});
 
 	function handlePageShow(event: PageTransitionEvent) {
 		if (event.persisted && window.scrollX !== 0) {
@@ -22,3 +28,4 @@
 </main>
 
 <Footer />
+<ScrollToTop />

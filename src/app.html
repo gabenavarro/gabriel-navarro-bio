@@ -4,6 +4,21 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			(function () {
+				try {
+					var pref = localStorage.getItem('theme') || 'auto';
+					if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = 'auto';
+					var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					var resolved = pref === 'auto' ? (dark ? 'dark' : 'light') : pref;
+					document.documentElement.dataset.theme = resolved;
+					document.documentElement.dataset.themePreference = pref;
+				} catch {
+					document.documentElement.dataset.theme = 'light';
+					document.documentElement.dataset.themePreference = 'auto';
+				}
+			})();
+		</script>
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="alternate" type="application/rss+xml" title="Gabriel Navarro" href="/feed.xml" />
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/font/sans.css" />

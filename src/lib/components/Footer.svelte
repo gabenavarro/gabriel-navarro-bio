@@ -23,6 +23,7 @@
 					{link.label}
 				</a>
 			{/each}
+			<a href="/feed.xml" class="factory-footer-link">RSS</a>
 		</div>
 	</div>
 

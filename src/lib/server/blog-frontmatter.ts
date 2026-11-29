@@ -19,11 +19,19 @@ export interface ParsedBlogMarkdown {
 	format: 'legacy' | 'yaml';
 }
 
+export interface TocEntry {
+	id: string;
+	text: string;
+	depth: 2 | 3;
+}
+
 export interface BlogPost extends BlogPostMeta {
 	slug: string;
 	filename: string;
 	body: string;
 	bodyHtml: string;
+	readingTimeMinutes: number;
+	toc: TocEntry[];
 }
 
 /**

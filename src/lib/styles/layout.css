@@ -19,11 +19,19 @@
 	top: 0;
 	z-index: 50;
 	width: 100%;
-	background-color: rgba(0, 0, 0, 0.8);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	padding: 1.5rem 2rem;
+	background-color: var(--surface-nav);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border-bottom: 1px solid transparent;
+	padding: 1.25rem 2rem;
 	box-sizing: border-box;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.factory-nav.scrolled {
+	border-bottom-color: var(--border-subtle);
 }
 
 .factory-nav-inner {
@@ -31,16 +39,23 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
+	gap: 1rem;
 	width: 100%;
 }
 
 .factory-brand {
 	font-family: var(--font-geist-sans), sans-serif;
-	font-weight: 900;
-	font-size: 1.25rem;
-	letter-spacing: -0.05em;
-	color: var(--color-white);
+	font-weight: 800;
+	font-size: 1.125rem;
+	letter-spacing: -0.04em;
+	color: var(--ink-primary);
 	text-decoration: none;
+}
+
+.factory-nav-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
 }
 
 .factory-nav-links {
@@ -50,33 +65,82 @@
 }
 
 .factory-nav-link {
+	position: relative;
+	font-family: var(--font-geist-mono), monospace;
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: var(--color-base-300);
+	letter-spacing: 0.06em;
+	color: var(--ink-muted);
 	text-decoration: none;
+	padding-bottom: 0.25rem;
 	transition: color 0.15s ease;
 }
 
 .factory-nav-link:hover,
 .factory-nav-link.active {
-	color: var(--color-white);
+	color: var(--ink-primary);
+}
+
+.factory-nav-link.active::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--accent-primary);
 }
 
 .factory-nav-toggle {
 	display: none;
 	background: transparent;
-	border: 1px solid var(--color-base-800);
+	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-sm);
-	color: var(--color-white);
-	padding: 0.5rem;
+	color: var(--ink-primary);
+	padding: 0.4rem;
 	cursor: pointer;
+}
+
+/* Light / Dark / Auto theme switcher pill */
+.theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px;
+	border: 1px solid var(--border-subtle);
+	border-radius: 999px;
+	background: var(--surface-card);
+}
+
+.theme-toggle-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.65rem;
+	height: 1.65rem;
+	border: none;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ink-muted);
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+	color: var(--ink-primary);
+}
+
+.theme-toggle-btn.active {
+	background: var(--surface-subtle);
+	color: var(--accent-primary);
 }
 
 @media (max-width: 768px) {
 	.factory-nav {
-		padding: 1.25rem 1.25rem;
+		padding: 1rem 1.25rem;
 	}
 	.factory-nav-toggle {
 		display: inline-flex;
@@ -89,7 +153,8 @@
 		flex-direction: column;
 		align-items: flex-end;
 		gap: 0.75rem;
-		padding-top: 1rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 	.factory-nav-links.open {
 		display: flex;
@@ -98,10 +163,10 @@
 
 /* Footer */
 .factory-footer {
-	border-top: 1px solid var(--color-base-900);
+	border-top: 1px solid var(--border-subtle);
 	padding: 3rem 2rem 2rem 2rem;
 	margin-top: 6rem;
-	background: var(--dark-base-primary);
+	background: var(--surface-canvas);
 }
 
 .factory-footer-row {
@@ -120,41 +185,43 @@
 
 .factory-footer-brand {
 	font-family: var(--font-geist-sans), sans-serif;
-	font-weight: 900;
-	letter-spacing: -0.05em;
-	color: var(--color-white);
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	color: var(--ink-primary);
 	margin: 0;
 }
 
 .factory-footer-tagline {
 	font-size: 0.75rem;
-	color: var(--color-base-500);
-	letter-spacing: 0.05em;
+	color: var(--ink-muted);
+	letter-spacing: 0.04em;
 	margin: 0;
 }
 
 .factory-footer-link {
+	font-family: var(--font-geist-mono), monospace;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--color-base-400);
+	color: var(--ink-secondary);
 	text-decoration: none;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 	margin-right: 1rem;
+	transition: color 0.15s ease;
 }
 
 .factory-footer-link:hover {
-	color: var(--color-accent-100);
+	color: var(--accent-primary);
 }
 
 .factory-footer-divider {
-	border-top: 1px solid var(--color-base-900);
+	border-top: 1px solid var(--border-subtle);
 	margin: 1.5rem 0;
 }
 
 .factory-footer-copyright {
 	font-size: 0.75rem;
-	color: var(--color-base-600);
+	color: var(--ink-muted);
 	margin: 0;
 }
 

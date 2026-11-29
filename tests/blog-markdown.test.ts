@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+	estimateReadingTime,
 	headingSlug,
 	lintBlogBody,
+	renderBlogDocument,
 	renderBlogMarkdown,
+	stripInlineToc,
 	validateRenderedHtml
 } from '#lib/server/blog-markdown.js';
-import { getAllPosts } from '#lib/server/blogs.js';
+import { getAdjacentPosts, getAllPosts } from '#lib/server/blogs.js';
 
 describe('blog-markdown', () => {
 	it('replaces named entities, collapses multiline svg tags, and strips blank lines inside svg', () => {
@@ -62,22 +65,61 @@ Outside prose &mdash; stays untouched.`;
 		expect(headingSlug('Key Takeaways (Summary)')).toBe('key-takeaways-summary');
 	});
 
-	it('renders Shiki code blocks and KaTeX display math cleanly', async () => {
-		const md = `# Intro\n\n$$\nx' = \\frac{x - \\mu}{\\sigma}\n$$\n\n\`\`\`python\nprint("hello")\n\`\`\`\n`;
-		const html = await renderBlogMarkdown(md);
-		expect(html).toContain('<h1 id="intro">Intro</h1>');
-		expect(html).toContain('class="katex-display"');
-		expect(html).toContain('class="code-block"');
-		expect(html).toContain('class="code-copy-btn"');
-		expect(html).toContain('shiki');
+	it('strips inline Table of Contents block when section headings exist', () => {
+		const md = `# Title
+
+## Table of Contents
+
+- [Abstract](#abstract)
+- [Results](#results)
+
+---
+
+## Abstract
+
+Hello world.
+
+## Results
+
+Done.`;
+		const stripped = stripInlineToc(md);
+		expect(stripped).not.toContain('## Table of Contents');
+		expect(stripped).toContain('## Abstract');
+		expect(stripped).toContain('## Results');
 	});
 
-	it('renders all 16 active real blog posts with zero SVG validation issues', async () => {
+	it('estimates reading time ignoring inline SVG markup', () => {
+		const fakeSvg = `<svg viewBox="0 0 100 100">${'<rect x="1" y="1" width="10" height="10"/>'.repeat(500)}</svg>`;
+		const prose = Array.from({ length: 440 }, () => 'word').join(' ');
+		expect(estimateReadingTime(`${prose}\n\n${fakeSvg}`)).toBe(2);
+	});
+
+	it('renders Shiki code blocks, KaTeX display math, and extracts TOC cleanly', async () => {
+		const md = `# Intro\n\n## Table of Contents\n\n- [Math](#math)\n- [Code](#code)\n\n## Math\n\n$$\nx' = \\frac{x - \\mu}{\\sigma}\n$$\n\n## Code\n\n\`\`\`python\nprint("hello")\n\`\`\`\n`;
+		const doc = await renderBlogDocument(md);
+		expect(doc.html).toContain('<h1 id="intro">Intro</h1>');
+		expect(doc.html).not.toContain('id="table-of-contents"');
+		expect(doc.html).toContain('class="katex-display"');
+		expect(doc.html).toContain('class="code-block"');
+		expect(doc.html).toContain('class="code-copy-btn"');
+		expect(doc.html).toContain('shiki');
+		expect(doc.html).toContain('--shiki-light');
+		expect(doc.html).toContain('--shiki-dark');
+		expect(doc.toc).toEqual([
+			{ id: 'math', text: 'Math', depth: 2 },
+			{ id: 'code', text: 'Code', depth: 2 }
+		]);
+		expect(await renderBlogMarkdown(md)).toBe(doc.html);
+	});
+
+	it('renders all 16 active real blog posts with zero SVG validation issues, accurate reading time, and floating TOC', async () => {
 		const posts = await getAllPosts({ includeDisabled: false });
 		expect(posts.length).toBe(16);
 
 		for (const post of posts) {
 			expect(post.bodyHtml.length).toBeGreaterThan(100);
+			expect(post.readingTimeMinutes).toBeGreaterThanOrEqual(1);
+			expect(post.readingTimeMinutes).toBeLessThan(35);
 			const issues = validateRenderedHtml(post.bodyHtml);
 			expect(issues, `Validation issues in ${post.filename}`).toEqual([]);
 		}
@@ -85,5 +127,12 @@ Outside prose &mdash; stays untouched.`;
 		const dino = posts.find((p) => p.filename === '0024-dino-vits.md');
 		expect(dino?.bodyHtml).toContain('class="critical-read"');
 		expect(dino?.bodyHtml).toContain('id="results-noisy-reference-at-inference"');
+		expect(dino?.bodyHtml).not.toContain('id="table-of-contents"');
+		expect(dino?.toc.some((t) => t.id === 'abstract')).toBe(true);
+		expect(dino?.toc.some((t) => t.text === 'Table of Contents')).toBe(false);
+
+		const adj = await getAdjacentPosts(posts[0].id);
+		expect(adj.next).toBeNull();
+		expect(adj.prev?.id).toBe(posts[1].id);
 	});
 });

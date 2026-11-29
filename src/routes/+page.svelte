@@ -11,11 +11,11 @@
 	<link rel="canonical" href={SITE_URL} />
 </svelte:head>
 
-<section class="py-12 md:py-20">
+<section class="hero-surface py-12 md:py-20">
 	<div class="page-spacer-md"></div>
 	<div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
 		<div>
-			<h1 class="factory-title">{HERO_CONTENT.greeting.toUpperCase()}</h1>
+			<h1 class="factory-title">{HERO_CONTENT.greeting}</h1>
 			<div class="factory-sub">
 				{#each HERO_CONTENT.paragraphs as paragraph, i (i)}
 					<p>{paragraph}</p>
@@ -27,7 +27,7 @@
 			href={HERO_CONTENT.linkedinUrl}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="flex items-center justify-center"
+			class="hero-portrait-frame flex items-center justify-center"
 		>
 			<img
 				src={HERO_CONTENT.portraitUrl}

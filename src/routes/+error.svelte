@@ -10,7 +10,7 @@
 <section class="py-24">
 	<div class="factory-label">SYSTEM / {page.status}</div>
 	<h1 class="factory-title">
-		{page.status === 404 ? 'PAGE NOT FOUND' : 'SOMETHING WENT WRONG'}
+		{page.status === 404 ? 'Page not found' : 'Something went wrong'}
 	</h1>
 	<p class="factory-sub">
 		{page.error?.message ?? 'The requested resource could not be found.'}
