@@ -1,7 +1,19 @@
+/**
+ * Structured Curriculum Vitae data rendered at `/cv`.
+ *
+ * Adding upcoming papers or patent filings:
+ * - Prepend a new object to `PUBLICATIONS` or `PATENTS` using the optional
+ *   `doi`, `url`, `patentNumber`, and `status` fields (no template edits needed).
+ */
+
+export type CvStatus = 'Published' | 'Preprint' | 'Submitted' | 'Granted' | 'Pending';
+
 export interface ExperienceEntry {
 	title: string;
 	company: string;
 	period: string;
+	image: string;
+	imageAlt: string;
 	bullets: string[];
 }
 
@@ -19,21 +31,36 @@ export interface SkillGroup {
 export interface PatentEntry {
 	title: string;
 	authors: string;
-	link: string;
 	year: string;
+	patentNumber?: string;
+	status?: CvStatus;
+	url?: string;
 }
 
 export interface PublicationEntry {
 	title: string;
 	authors: string;
 	info: string;
+	doi?: string;
+	url?: string;
+	status?: CvStatus;
+}
+
+/** Resolve the canonical external URL for a publication or patent entry. */
+export function resolveEntryUrl(entry: { url?: string; doi?: string }): string | undefined {
+	if (entry.url) return entry.url;
+	if (entry.doi) return `https://doi.org/${entry.doi}`;
+	return undefined;
 }
 
 export const EXPERIENCES: ExperienceEntry[] = [
 	{
-		title: 'Head of Machine Learning and Bioinformatics',
+		title: 'Head of Bioinformatics and Machine Learning',
 		company: 'Triplebar',
 		period: 'January 2024 — Present',
+		image: '/images/cv/triplebar.webp',
+		imageAlt:
+			'Delicate ivory fungal mycelium beside a titanium and quartz microfluidic sequencing flow cell on volcanic basalt',
 		bullets: [
 			'Designed and trained 2B-parameter genome language model on 4,000 fungal genomes using multi-node distributed training (16 GPUs), achieving 15% improvement in variant effect prediction.',
 			'Fine-tuned 8B foundation models for genotype-phenotype prediction, implementing custom PyTorch workflows with gradient checkpointing and mixed-precision training.',
@@ -45,6 +72,9 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Data Scientist III',
 		company: 'Amyris',
 		period: 'December 2021 — December 2023',
+		image: '/images/cv/amyris.webp',
+		imageAlt:
+			'Borosilicate glass bioreactor vessel with stainless steel fittings holding golden-amber fermentation broth with ascending micro-bubbles',
 		bullets: [
 			'Built end-to-end multi-omics data platform integrating genomics, proteomics, and metabolomics for candidate gene identification.',
 			'Developed unsupervised learning pipeline for metabolite clustering using dimensionality reduction (UMAP, t-SNE) and hierarchical clustering.',
@@ -55,6 +85,9 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Senior Scientist, Computational Metabolomics',
 		company: 'Hexagon Bio',
 		period: 'March 2020 — November 2021',
+		image: '/images/cv/hexagon-bio.webp',
+		imageAlt:
+			'Brushed stainless steel LC-MS electrospray capillary tip emitting a fine backlit golden-terracotta aerosol mist into dark obsidian shadow',
 		bullets: [
 			'Developed high-throughput metabolomics pipeline processing 4+ TB of LC-MS/MS data, reducing analysis time from weeks to days.',
 			'Built deep learning models for retention time prediction and spectral matching, improving accuracy by 35%.',
@@ -65,6 +98,9 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Lead Scientist, Computational Metabolomics',
 		company: 'Brightseed',
 		period: 'February 2018 — February 2020',
+		image: '/images/cv/brightseed.webp',
+		imageAlt:
+			'Overhead flat-lay of dried medicinal botanical seeds, bark fragments, and three sealed borosilicate glass ampoules of warm amber essence on travertine limestone',
 		bullets: [
 			"Architected 'Forager' AI platform achieving 100x increase in phytonutrient identification throughput for 20,000+ compounds.",
 			'Developed custom molecular fingerprinting and supervised learning models to identify 50+ novel bioactive molecules.',
@@ -75,6 +111,9 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Senior Scientist, Mass Spectrometry Specialist',
 		company: 'Mondelez International',
 		period: 'January 2016 — January 2018',
+		image: '/images/cv/mondelez.webp',
+		imageAlt:
+			'Concentric precision-machined brushed steel ion-lens apertures illuminated by a warm terracotta beam inside an analytical mass spectrometer chamber',
 		bullets: [
 			'Developed machine learning-based QC algorithms reducing mass spectrometry analysis time by 90% across 3 global manufacturing facilities.',
 			'Implemented automated decision systems for real-time quality control at industrial scale.'
@@ -102,11 +141,12 @@ export const EDUCATION: EducationEntry[] = [
 
 export const SKILLS: SkillGroup[] = [
 	{
-		category: 'Foundation Models & ML',
+		category: 'Foundation Models & AI Systems',
 		items: [
 			'Pre-training, fine-tuning, evaluation framework design',
 			'Genomic & Protein Language Models (Evo2, ESM, Boltz)',
 			'Diffusion Models (RFDiffusion) for antibody design',
+			'Agentic AI workflows & multi-model tooling (Gemini, Claude, local Qwen LLMs)',
 			'Distributed training (DDP, FSDP, Megatron-LM), Multi-GPU clusters'
 		]
 	},
@@ -135,27 +175,52 @@ export const PATENTS: PatentEntry[] = [
 		title:
 			'Extract, consumable product and method for enriching bioactive metabolite in an extract',
 		authors: 'Chae, L. H., Flatt, J., Herrmann, A. M., Navarro, G., Ochoa, J. L.',
-		link: 'https://patents.google.com/patent/US11647776B2/en',
-		year: '2023'
+		year: '2023',
+		patentNumber: 'US11647776B2',
+		status: 'Granted',
+		url: 'https://patents.google.com/patent/US11647776B2/en'
+	},
+	{
+		title:
+			'Extract, consumable product and method for enriching bioactive metabolite in an extract (Continuation)',
+		authors: 'Chae, L. H., Flatt, J., Herrmann, A. M., Navarro, G., Ochoa, J. L.',
+		year: '2023',
+		patentNumber: 'US App. 18/316,662',
+		status: 'Pending'
+	},
+	{
+		title:
+			'Extract, consumable product and method for enriching bioactive metabolite in an extract (PCT)',
+		authors: 'Chae, L. H., Flatt, J., Herrmann, A. M., Navarro, G., Ochoa, J. L.',
+		year: '2021',
+		patentNumber: 'WO2021096813A1',
+		status: 'Published',
+		url: 'https://patents.google.com/patent/WO2021096813A1/en'
 	},
 	{
 		title:
 			'Methods for making and using novel semi-synthetic small molecules for the treatment parasitic disease',
 		authors: 'Roger R Linington, Gabriel Navarro, Khanitha Pudhom, James McKerrow',
-		link: 'https://patents.google.com/patent/US9290474B2/en',
-		year: '2016'
+		year: '2016',
+		patentNumber: 'US9290474B2',
+		status: 'Granted',
+		url: 'https://patents.google.com/patent/US9290474B2/en'
 	},
 	{
 		title: 'Semi-synthetic small molecules for the treatment parasitic disease',
 		authors: 'Roger Linington, Gabriel Navarro, Khanitha Pudhom, James McKerrow',
-		link: 'https://patents.google.com/patent/US8946455B2/en',
-		year: '2015'
+		year: '2015',
+		patentNumber: 'US8946455B2',
+		status: 'Granted',
+		url: 'https://patents.google.com/patent/US8946455B2/en'
 	},
 	{
 		title: 'Novel semi-synthetic small molecules for the treatment parasitic disease',
 		authors: 'Khanitha Pudhom, Gabriel Navarro, James McKerrow, Roger Linington',
-		link: 'https://patents.google.com/patent/US20140236030A1/en',
-		year: '2014'
+		year: '2014',
+		patentNumber: 'US20140236030A1',
+		status: 'Published',
+		url: 'https://patents.google.com/patent/US20140236030A1/en'
 	}
 ];
 
@@ -165,7 +230,10 @@ export const PUBLICATIONS: PublicationEntry[] = [
 			'Tau oligomers modulate synapse fate by eliciting progressive bipartite synapse dysregulation and synapse loss',
 		authors:
 			'Pareja-Navarro, K. A., King, C. D., Kauwe, G., Ngwala, Y. Y., Lokitiyakul, D., Wong, I., Vira, A., Chen, J. H., Sharma, M., Navarro, G.',
-		info: 'bioRxiv (Under Review: Molecular Neurodegeneration), 2026'
+		info: 'Molecular Neurodegeneration, 2026',
+		doi: '10.1186/s13024-026-00928-2',
+		url: 'https://doi.org/10.1186/s13024-026-00928-2',
+		status: 'Published'
 	},
 	{
 		title:
@@ -237,7 +305,7 @@ export const PUBLICATIONS: PublicationEntry[] = [
 			'Hit-to-lead development of the chamigrane endoperoxide merulin A for the treatment of African sleeping sickness',
 		authors:
 			'Navarro, G., Chokpaiboon, S., De Muylder, G., Bray, W. M., Nisam, S. C., McKerrow, J. H., Pudhom, K., Linington, R. G.',
-		info: 'PLoS Neglected Tropical Diseases (or similar), 2012'
+		info: 'PLoS ONE, 2012'
 	},
 	{
 		title:
