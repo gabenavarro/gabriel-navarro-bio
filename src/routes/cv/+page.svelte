@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>Gabriel - CV</title>
+	<title>Gabriel — CV</title>
 	<meta
 		name="description"
 		content="Curriculum Vitae for Gabriel Navarro, PhD — Computational Biology, Foundation Models, Patents, and Peer-Reviewed Publications."
@@ -14,8 +14,8 @@
 
 <div>
 	<div class="page-spacer-md"></div>
-	<h1 class="factory-title factory-title-tight-bottom">CURRICULUM</h1>
-	<h1 class="factory-title factory-title-tight-bottom">VITAE</h1>
+	<div class="factory-label">CURRICULUM VITAE</div>
+	<h1 class="factory-title factory-title-tight-bottom">Curriculum Vitae</h1>
 
 	<!-- Work Experience -->
 	<section>
@@ -37,7 +37,7 @@
 					</div>
 
 					<div class="col-span-12 md:col-span-9">
-						<h3 class="cv-role-title">{exp.title.toUpperCase()}</h3>
+						<h3 class="cv-role-title">{exp.title}</h3>
 						<p class="cv-company">{exp.company.toUpperCase()}</p>
 						<ul class="cv-bullets">
 							{#each exp.bullets as bullet, idx (idx)}
@@ -65,7 +65,7 @@
 						<p class="cv-period">{edu.period}</p>
 					</div>
 					<div class="col-span-12 md:col-span-9">
-						<h3 class="cv-role-title">{edu.degree.toUpperCase()}</h3>
+						<h3 class="cv-role-title">{edu.degree}</h3>
 						<p class="cv-company-tight">{edu.school.toUpperCase()}</p>
 					</div>
 				</div>
@@ -84,7 +84,7 @@
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
 			{#each SKILLS as group (group.category)}
 				<Card padding="md">
-					<h3 class="cv-skill-category-title">{group.category.toUpperCase()}</h3>
+					<h3 class="cv-skill-category-title">{group.category}</h3>
 					<ul class="cv-skill-list">
 						{#each group.items as item, idx (idx)}
 							<li class="cv-skill-item">{item}</li>
@@ -107,7 +107,7 @@
 			{#each PATENTS as patent (patent.link)}
 				<Card padding="md" class="cv-patent-card">
 					<p class="cv-period-tight">{patent.year}</p>
-					<h3 class="cv-patent-title">{patent.title.toUpperCase()}</h3>
+					<h3 class="cv-patent-title">{patent.title}</h3>
 					<p class="cv-patent-authors">{patent.authors}</p>
 					<a href={patent.link} target="_blank" rel="noopener noreferrer" class="cv-patent-link">
 						VIEW PATENT →
@@ -128,7 +128,7 @@
 		<div class="grid grid-cols-1 gap-4">
 			{#each PUBLICATIONS as pub, idx (idx)}
 				<div class="cv-publication-entry">
-					<h3 class="cv-publication-title">{pub.title.toUpperCase()}</h3>
+					<h3 class="cv-publication-title">{pub.title}</h3>
 					<p class="cv-publication-authors">{pub.authors}</p>
 					<p class="cv-publication-info">{pub.info}</p>
 				</div>

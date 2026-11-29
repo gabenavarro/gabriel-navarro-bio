@@ -6,3 +6,4 @@ export { default as Footer } from './components/Footer.svelte';
 export { default as Navbar } from './components/Navbar.svelte';
 export { default as ScrollToTop } from './components/ScrollToTop.svelte';
 export { default as TableOfContents } from './components/TableOfContents.svelte';
+export { default as ThemeToggle } from './components/ThemeToggle.svelte';

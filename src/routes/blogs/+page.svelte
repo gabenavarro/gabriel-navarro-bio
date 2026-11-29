@@ -116,8 +116,8 @@
 
 <section>
 	<div class="page-spacer-md"></div>
-	<h1 class="factory-title factory-title-tight-bottom">BLOGS</h1>
-	<h1 class="factory-title factory-title-tight-top">&amp; MORE</h1>
+	<div class="factory-label">WRITING &amp; RESEARCH NOTES</div>
+	<h1 class="factory-title factory-title-tight-bottom">Blogs &amp; Notes</h1>
 
 	<div class="blog-controls">
 		<div class="blog-search-row">

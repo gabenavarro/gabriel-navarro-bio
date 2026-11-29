@@ -206,7 +206,7 @@ let highlighterPromise: Promise<Highlighter> | null = null;
 async function getHighlighter(): Promise<Highlighter> {
 	if (!highlighterPromise) {
 		highlighterPromise = createHighlighter({
-			themes: ['github-dark-default'],
+			themes: ['github-light-default', 'github-dark-default'],
 			langs: PRELOADED_LANGS
 		});
 	}
@@ -336,7 +336,11 @@ export async function renderBlogDocument(rawBody: string): Promise<RenderedBlogD
 			if (resolved && highlighter.getLoadedLanguages().includes(resolved)) {
 				codeHtml = highlighter.codeToHtml(text, {
 					lang: resolved,
-					theme: 'github-dark-default'
+					themes: {
+						light: 'github-light-default',
+						dark: 'github-dark-default'
+					},
+					defaultColor: false
 				});
 			} else {
 				codeHtml = `<pre class="shiki"><code>${escapeHtml(text)}</code></pre>`;

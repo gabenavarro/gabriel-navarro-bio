@@ -103,6 +103,8 @@ Done.`;
 		expect(doc.html).toContain('class="code-block"');
 		expect(doc.html).toContain('class="code-copy-btn"');
 		expect(doc.html).toContain('shiki');
+		expect(doc.html).toContain('--shiki-light');
+		expect(doc.html).toContain('--shiki-dark');
 		expect(doc.toc).toEqual([
 			{ id: 'math', text: 'Math', depth: 2 },
 			{ id: 'code', text: 'Code', depth: 2 }

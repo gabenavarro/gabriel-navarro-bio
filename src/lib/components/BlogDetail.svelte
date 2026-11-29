@@ -106,7 +106,7 @@
 
 <article class="pt-6">
 	<div class="factory-label">TECHNICAL OVERVIEW</div>
-	<h1 class="factory-title">{post.title.toUpperCase()}</h1>
+	<h1 class="factory-title">{post.title}</h1>
 	<div class="blog-detail-meta">
 		<div class="blog-detail-meta-row">
 			<span>SYSTEM · {formattedDate} · {post.readingTimeMinutes} MIN READ</span>

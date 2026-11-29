@@ -15,7 +15,7 @@
 	<div class="page-spacer-md"></div>
 	<div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
 		<div>
-			<h1 class="factory-title">{HERO_CONTENT.greeting.toUpperCase()}</h1>
+			<h1 class="factory-title">{HERO_CONTENT.greeting}</h1>
 			<div class="factory-sub">
 				{#each HERO_CONTENT.paragraphs as paragraph, i (i)}
 					<p>{paragraph}</p>
