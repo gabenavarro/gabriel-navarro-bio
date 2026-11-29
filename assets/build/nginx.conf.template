@@ -1,0 +1,38 @@
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_static on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/rss+xml image/svg+xml;
+
+    # Normalize trailing slashes (except root)
+    rewrite ^/(.+)/$ /$1 permanent;
+
+    # Long-term immutable cache for hashed SvelteKit assets
+    location /_app/immutable/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # Explicit RSS content type
+    location = /feed.xml {
+        types { application/rss+xml xml; }
+        default_type application/rss+xml;
+        add_header Cache-Control "public, max-age=300";
+        try_files /feed.xml =404;
+    }
+
+    # Static HTML pages & assets
+    location / {
+        add_header Cache-Control "public, max-age=300";
+        try_files $uri $uri/index.html $uri.html =404;
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

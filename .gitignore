@@ -128,9 +128,9 @@ celerybeat.pid
 
 # Node / SvelteKit / Vite
 node_modules/
-.svelte-kit/
-build/
-dist/
+/.svelte-kit/
+/build/
+/dist/
 .vercel/
 .env
 .env.*
