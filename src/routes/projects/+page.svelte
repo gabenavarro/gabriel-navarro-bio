@@ -1,20 +1,215 @@
 <script lang="ts">
-	import Button from '#lib/components/Button.svelte';
+	import Card from '#lib/components/Card.svelte';
+	import MnemosExplorer from '#lib/components/projects/MnemosExplorer.svelte';
+	import {
+		FLAGSHIP_PROJECT,
+		OPEN_SOURCE_PROJECTS,
+		type ProjectCategory
+	} from '#lib/data/projects.js';
+
+	type CategoryTab = 'all' | ProjectCategory;
+
+	let selectedCategory: CategoryTab = $state('all');
+
+	const visibleRepos = $derived(
+		selectedCategory === 'all'
+			? OPEN_SOURCE_PROJECTS
+			: OPEN_SOURCE_PROJECTS.filter((p) => p.category === selectedCategory)
+	);
+
+	const aiCount = $derived(OPEN_SOURCE_PROJECTS.filter((p) => p.category === 'ai-systems').length);
+	const compBioCount = $derived(
+		OPEN_SOURCE_PROJECTS.filter((p) => p.category === 'comp-bio').length
+	);
 </script>
 
 <svelte:head>
-	<title>Projects — Gabriel Navarro</title>
+	<title>Projects — Gabriel Navarro, PhD</title>
+	<meta
+		name="description"
+		content="Flagship project Mnemos (local Qwen3.6-35B-A3B, Hermes Agent, Memgraph, SQLite FSRS-6 spaced repetition) plus open-source AI agent tooling and GPU bioinformatics pipelines."
+	/>
 </svelte:head>
 
-<section class="py-24 text-center">
-	<div class="mx-auto flex max-w-2xl flex-col items-center">
-		<div class="factory-label">PROJECTS</div>
-		<h1 class="factory-title">Under Construction</h1>
-		<p class="factory-sub">
-			I'm currently building something great. Check back soon for my latest work and case studies.
-		</p>
-		<div class="mt-12">
-			<Button variant="primary" href="/">BACK TO HOME</Button>
+<div>
+	<div class="page-spacer-md"></div>
+
+	<!-- Flagship Hero Header -->
+	<section class="projects-flagship">
+		<div class="projects-flagship-top">
+			<div>
+				<div class="factory-label">{FLAGSHIP_PROJECT.eyebrow}</div>
+				<h1 class="factory-title factory-title-tight-bottom">{FLAGSHIP_PROJECT.title}</h1>
+				<p class="projects-subtitle">{FLAGSHIP_PROJECT.subtitle}</p>
+			</div>
+
+			<div class="projects-flagship-actions">
+				<span class="cv-status-badge" data-status="pending">{FLAGSHIP_PROJECT.status}</span>
+				<a href="#explorer" class="factory-btn factory-btn-primary">TRY LIVE EXPLORER ↓</a>
+			</div>
 		</div>
-	</div>
-</section>
+
+		<p class="projects-lead">{FLAGSHIP_PROJECT.description}</p>
+
+		<div class="projects-tech-row">
+			{#each FLAGSHIP_PROJECT.tech as tech (tech)}
+				<span class="blog-card-tag">{tech}</span>
+			{/each}
+		</div>
+
+		<div class="projects-kpi-grid">
+			{#each FLAGSHIP_PROJECT.metrics as metric (metric.label)}
+				<div class="projects-kpi-card">
+					<div class="projects-kpi-label">{metric.label}</div>
+					<div class="projects-kpi-value">{metric.value}</div>
+					<div class="projects-kpi-note">{metric.note}</div>
+				</div>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Inline Theme-Aware Pipeline Architecture SVG -->
+	<section class="projects-arch-panel" aria-label="Mnemos architecture diagram">
+		<div class="factory-label">SYSTEM ARCHITECTURE · ZERO-CLOUD PIPELINE</div>
+		<svg
+			viewBox="0 0 900 200"
+			class="projects-arch-svg"
+			role="img"
+			aria-label="Mnemos pipeline from sources and Hermes Agent through Docling, Parakeet ASR, Qwen3.6 vLLM extraction, Memgraph, and SQLite FSRS-6 to SvelteKit"
+		>
+			<title>Mnemos Local Pipeline Architecture</title>
+			<defs>
+				<marker
+					id="proj-arrow"
+					viewBox="0 0 10 10"
+					refX="8"
+					refY="5"
+					markerWidth="6"
+					markerHeight="6"
+					orient="auto"
+				>
+					<path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-head" />
+				</marker>
+			</defs>
+
+			<!-- Box 1: Hermes + Sources -->
+			<rect x="12" y="34" width="154" height="118" rx="8" class="arch-box" />
+			<text x="89" y="66" text-anchor="middle" class="arch-title">Hermes Agent</text>
+			<text x="89" y="88" text-anchor="middle" class="arch-meta">PDFs · Audio · URLs</text>
+			<text x="89" y="108" text-anchor="middle" class="arch-accent">kb-ingest · kb-audit</text>
+			<text x="89" y="128" text-anchor="middle" class="arch-meta">MCP Tool Bridge</text>
+
+			<line x1="166" y1="93" x2="196" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+			<!-- Box 2: Parse + Local Qwen -->
+			<rect x="202" y="34" width="194" height="118" rx="8" class="arch-box arch-box-accent" />
+			<text x="299" y="66" text-anchor="middle" class="arch-title">Docling + Local vLLM</text>
+			<text x="299" y="88" text-anchor="middle" class="arch-accent">Qwen3.6-35B-A3B-FP8</text>
+			<text x="299" y="108" text-anchor="middle" class="arch-meta">Parakeet ASR · 131K Ctx</text>
+			<text x="299" y="128" text-anchor="middle" class="arch-meta">Entities + Edge Rationale</text>
+
+			<line x1="396" y1="93" x2="426" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+			<!-- Box 3: Memgraph + SQLite -->
+			<rect x="432" y="34" width="212" height="118" rx="8" class="arch-box" />
+			<text x="538" y="66" text-anchor="middle" class="arch-title">Memgraph + SQLite</text>
+			<text x="538" y="88" text-anchor="middle" class="arch-meta">
+				6 Node Types · Hybrid Ontology
+			</text>
+			<text x="538" y="108" text-anchor="middle" class="arch-accent">WAL Sidecar + FTS5</text>
+			<text x="538" y="128" text-anchor="middle" class="arch-meta">5-Type Card Compiler</text>
+
+			<line x1="644" y1="93" x2="674" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+			<!-- Box 4: SvelteKit + FSRS-6 -->
+			<rect x="680" y="34" width="208" height="118" rx="8" class="arch-box" />
+			<text x="784" y="66" text-anchor="middle" class="arch-title">SvelteKit Review UI</text>
+			<text x="784" y="88" text-anchor="middle" class="arch-accent">FSRS-6 · 4-Grade Loop</text>
+			<text x="784" y="108" text-anchor="middle" class="arch-meta">Cytoscape 1-Hop Subgraph</text>
+			<text x="784" y="128" text-anchor="middle" class="arch-meta">
+				/decks · /audit · Overrides
+			</text>
+		</svg>
+	</section>
+
+	<!-- Interactive Explorer -->
+	<section id="explorer" class="cv-section">
+		<MnemosExplorer />
+	</section>
+
+	<!-- Architectural Pillars -->
+	<section class="projects-pillars">
+		<div class="factory-label">DESIGN &amp; ENGINEERING HIGHLIGHTS</div>
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+			{#each FLAGSHIP_PROJECT.pillars as pillar (pillar.eyebrow)}
+				<Card padding="md">
+					<div class="factory-label">{pillar.eyebrow}</div>
+					<h3 class="factory-card-title">{pillar.title}</h3>
+					<p class="factory-card-description">{pillar.summary}</p>
+				</Card>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Compact More Open-Source Work Strip -->
+	<section id="open-source" class="projects-oss-section cv-section">
+		<div class="projects-oss-header">
+			<div>
+				<div class="factory-label">OPEN-SOURCE PORTFOLIO</div>
+				<h2 class="home-band-title">More Open-Source Work</h2>
+			</div>
+
+			<div class="tag-chip-row" role="group" aria-label="Filter open-source repositories">
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'all'}
+					onclick={() => (selectedCategory = 'all')}
+				>
+					ALL ({OPEN_SOURCE_PROJECTS.length})
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'ai-systems'}
+					onclick={() => (selectedCategory = 'ai-systems')}
+				>
+					AI SYSTEMS &amp; AGENTS ({aiCount})
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'comp-bio'}
+					onclick={() => (selectedCategory = 'comp-bio')}
+				>
+					COMP BIO &amp; GPU ({compBioCount})
+				</button>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+			{#each visibleRepos as repo (repo.id)}
+				<Card href={repo.repoUrl} interactive padding="md">
+					<div class="cv-record-meta">
+						<span class="factory-label projects-card-eyebrow">
+							{repo.category === 'ai-systems' ? 'AI SYSTEMS' : 'COMPUTATIONAL BIOLOGY'}
+						</span>
+						<span class="cv-status-badge" data-status="published">{repo.status}</span>
+					</div>
+					<h3 class="factory-card-title">{repo.name}</h3>
+					<p class="projects-repo-tagline">{repo.tagline}</p>
+					<p class="factory-card-description">{repo.description}</p>
+					<div class="blog-card-tags">
+						{#each repo.tech as tag (tag)}
+							<span class="blog-card-tag">{tag}</span>
+						{/each}
+					</div>
+					<div class="factory-card-meta">
+						<span>{repo.highlights[0]}</span>
+						<span class="factory-card-read" aria-hidden="true">↗</span>
+					</div>
+				</Card>
+			{/each}
+		</div>
+	</section>
+</div>
