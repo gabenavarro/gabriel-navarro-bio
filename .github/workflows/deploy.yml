@@ -87,12 +87,12 @@ jobs:
             --region "${GCP_REGION}" \
             --platform managed \
             --execution-environment gen1 \
-            --memory 128Mi \
+            --memory 256Mi \
             --cpu 1 \
             --min-instances 0 \
-            --concurrency 250 \
+            --concurrency 80 \
             --cpu-throttling \
-            --port 80 \
+            --port 8080 \
             --quiet
 
       - name: Print deployed revision URL

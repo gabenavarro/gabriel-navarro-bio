@@ -1,14 +1,19 @@
-@{id = "e641a543-88bf-4623-a02a-d6216540015f"
-  title = "Breaking Free from Context Limits: Recursive Language Models Explained"
-  date = "2026-01-20T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'language models']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
-  description = "This entry is a summary of the paper \"Recursive Language Models\" by Zhang, Kraska & Khattab"
-  type = "note"
-  disabled = "False"
-}
+---
+id: "e641a543-88bf-4623-a02a-d6216540015f"
+title: "Breaking Free from Context Limits: Recursive Language Models Explained"
+date: "2026-01-20T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "language models"
+description: "This entry is a summary of the paper \"Recursive Language Models\" by Zhang, Kraska & Khattab"
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" max-width="700">

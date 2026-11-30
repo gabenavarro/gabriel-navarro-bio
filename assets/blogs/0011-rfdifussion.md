@@ -1,14 +1,18 @@
-@{id = "7b774e87-fbcb-423c-969b-268d8b4d47d5"
-  title = "RFDiffusion: Protein Design with Diffusion Models"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'protein folding', 'bioinformatics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/rfdifussion-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = "true"
-}
+---
+id: "7b774e87-fbcb-423c-969b-268d8b4d47d5"
+title: "RFDiffusion: Protein Design with Diffusion Models"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/rfdifussion-thumb.svg"
+tags:
+  - "docker"
+  - "protein folding"
+  - "bioinformatics"
+description: "COMING SOON"
+---
 # TODO: COMPLETE
 
 # Setting Up RFdiffusion with Docker

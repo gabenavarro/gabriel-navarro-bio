@@ -1,14 +1,18 @@
-@{id = "99db6486-f2df-4608-a78e-dfd30a337c51"
-  title = "Funannotate: A Tool for Genome Annotation"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'bioinformatics', 'genomics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/funannotate-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = "true"
-}
+---
+id: "99db6486-f2df-4608-a78e-dfd30a337c51"
+title: "Funannotate: A Tool for Genome Annotation"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/funannotate-thumb.svg"
+tags:
+  - "docker"
+  - "bioinformatics"
+  - "genomics"
+description: "COMING SOON"
+---
 # TODO: COMPLETE Funannotate: A Tool for Genome Annotation
 
 # Setting Up Funannotate with Conda and Docker

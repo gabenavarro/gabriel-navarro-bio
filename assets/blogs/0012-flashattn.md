@@ -1,14 +1,18 @@
-@{id = "1badff63-f31f-40c3-b508-d1381bcd9f47"
-  title = "FlashAttention: Accelerating Deep Learning with Docker"
-  date = "2025-05-11T00:00:00Z"
-  tags = ['machine learning', 'deep-learning', 'flashattention']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/flashattn-thumb.svg"
-  description = "A concise, step-by-step demo of how to containerize FlashAttention and train a simple autoregressive Transformer on minimally preprocessed Bitcoin minute-by-minute data."
-  type = "note"
-  disabled = "false"
-}
+---
+id: "1badff63-f31f-40c3-b508-d1381bcd9f47"
+title: "FlashAttention: Accelerating Deep Learning with Docker"
+date: "2025-05-11T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/flashattn-thumb.svg"
+tags:
+  - "machine learning"
+  - "deep-learning"
+  - "flashattention"
+description: "A concise, step-by-step demo of how to containerize FlashAttention and train a simple autoregressive Transformer on minimally preprocessed Bitcoin minute-by-minute data."
+---
 # Accelerating Deep Learning with FlashAttention and Docker
 
 *By Gabriel Navarro*

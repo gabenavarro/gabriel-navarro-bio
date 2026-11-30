@@ -1,14 +1,18 @@
-@{id = "11035607-63d6-46cf-a8ea-daf2384569a7"
-  title = "NanoPlot: Quality Control for Nanopore Sequencing Data"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'bioinformatics', 'genomics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/nanoplot-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = true
-}
+---
+id: "11035607-63d6-46cf-a8ea-daf2384569a7"
+title: "NanoPlot: Quality Control for Nanopore Sequencing Data"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/nanoplot-thumb.svg"
+tags:
+  - "docker"
+  - "bioinformatics"
+  - "genomics"
+description: "COMING SOON"
+---
 # TODO: COMPLETE Mastering Quality Control in Omics with NanoPlot
 
 # Setting Up NanoPlot with Conda and Docker

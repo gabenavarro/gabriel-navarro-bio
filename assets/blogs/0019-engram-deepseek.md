@@ -1,14 +1,20 @@
-@{id = "31fd2528-8fe3-43f7-a863-3f66bfae5bf3"
-  title = "Breaking Free from Context Limits: Recursive Language Models Explained"
-  date = "2026-01-20T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'language models']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
-  description = "This entry is a summary of the paper "Recursive Language Models" where Zhang, Kraska & Khattab introduce an approach to scaling Large Language Models (LLMs) by adding conditional memory"
-  type = "note"
-  disabled = "False"
-}
+---
+id: "31fd2528-8fe3-43f7-a863-3f66bfae5bf3"
+title: "Understanding Engram: A New Memory Primitive for Large Language Models"
+date: "2026-01-20T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "language models"
+  - "architecture"
+description: "DeepSeek's Engram introduces conditional memory via hashed N-gram lookup as a sparsity axis complementary to MoE, deepening reasoning while offloading static pattern reconstruction."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" max-width="700">

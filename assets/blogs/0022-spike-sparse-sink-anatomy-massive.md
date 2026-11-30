@@ -1,14 +1,21 @@
-@{id = "c093aed3-559a-4e9e-ac23-a4a81faa2315"
-  title = "The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks"
-  date = "2026-04-29T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'language models', 'interpretability', 'quantization']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg"
-  description = "Sun, Canziani, LeCun, and Zhu dissect why pre-norm LLMs grow giant outlier activations and attention sinks together, then show the two phenomena are decoupled architectural artifacts you can suppress independently."
-  type = "note"
-  disabled = "false"
-}
+---
+id: "c093aed3-559a-4e9e-ac23-a4a81faa2315"
+title: "The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks"
+date: "2026-04-29T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "language models"
+  - "interpretability"
+  - "quantization"
+description: "Sun, Canziani, LeCun, and Zhu dissect why pre-norm LLMs grow giant outlier activations and attention sinks together, then show the two phenomena are decoupled architectural artifacts you can suppress independently."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg" max-width="700">

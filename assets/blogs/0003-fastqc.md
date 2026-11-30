@@ -1,14 +1,18 @@
-@{id = "87c228cf-446b-4600-9277-e27274a5bd87"
-  title = "FastQC: Quality Control for Omics Data"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'bioinformatics', 'genomics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/fastqc-original-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = "true"
-}
+---
+id: "87c228cf-446b-4600-9277-e27274a5bd87"
+title: "FastQC: Quality Control for Omics Data"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/fastqc-original-thumb.svg"
+tags:
+  - "docker"
+  - "bioinformatics"
+  - "genomics"
+description: "COMING SOON"
+---
 # TODO: COMPLETE Mastering Quality Control in Omics with FastQC
 
 # FastQC: Quality Control for Omics Data

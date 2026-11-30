@@ -5,19 +5,47 @@
 	import type { PageProps } from './$types';
 	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
+	import type { PostStats } from '#lib/types/engagement.js';
+
+	type CategoryFilter = 'all' | 'paper-note' | 'guides-essays';
+	type SortMode = 'newest' | 'most-liked' | 'most-viewed';
 
 	let { data }: PageProps = $props();
 
 	let searchQuery = $state('');
+	let selectedCategory: CategoryFilter = $state('all');
 	let selectedTag: string | null = $state(null);
+	let sortMode: SortMode = $state('newest');
 	let showAllTags = $state(false);
 	let searchInputEl: HTMLInputElement | undefined = $state();
+	let statsById: Record<string, PostStats> = $state({});
 
 	onMount(() => {
 		const initialTag = page.url.searchParams.get('tag');
-		if (initialTag) {
-			selectedTag = initialTag;
+		if (initialTag) selectedTag = initialTag;
+
+		const initialCat = page.url.searchParams.get('category');
+		if (initialCat === 'paper-note' || initialCat === 'guides-essays') {
+			selectedCategory = initialCat;
 		}
+
+		const initialSort = page.url.searchParams.get('sort');
+		if (initialSort === 'most-liked' || initialSort === 'most-viewed') {
+			sortMode = initialSort;
+		}
+
+		async function fetchSummary() {
+			try {
+				const resp = await fetch('/api/engagement/summary');
+				if (resp.ok) {
+					statsById = (await resp.json()) as Record<string, PostStats>;
+				}
+			} catch {
+				// Graceful fallback when stats endpoint is unreachable
+			}
+		}
+		void fetchSummary();
 	});
 
 	interface TagStat {
@@ -46,9 +74,17 @@
 	const visibleTags = $derived(showAllTags ? tagStats : tagStats.slice(0, 8));
 	const hiddenTagCount = $derived(Math.max(0, tagStats.length - 8));
 
+	const featuredPost = $derived(data.posts.find((p) => p.featured) ?? data.posts[0] ?? null);
+	const hasActiveFilters = $derived(
+		selectedCategory !== 'all' || selectedTag !== null || searchQuery.trim().length > 0
+	);
+
 	const filteredPosts = $derived.by(() => {
 		const q = searchQuery.trim().toLowerCase();
-		return data.posts.filter((post) => {
+		const list = data.posts.filter((post) => {
+			if (selectedCategory === 'paper-note' && post.category !== 'paper-note') return false;
+			if (selectedCategory === 'guides-essays' && post.category === 'paper-note') return false;
+
 			if (selectedTag) {
 				const tagMatch = post.tags.some((t) => t.toLowerCase() === selectedTag?.toLowerCase());
 				if (!tagMatch) return false;
@@ -59,34 +95,74 @@
 			}
 			return true;
 		});
+
+		if (sortMode === 'most-liked') {
+			return [...list].sort(
+				(a, b) =>
+					(statsById[b.id]?.likes ?? 0) - (statsById[a.id]?.likes ?? 0) ||
+					Date.parse(b.date) - Date.parse(a.date)
+			);
+		}
+		if (sortMode === 'most-viewed') {
+			return [...list].sort(
+				(a, b) =>
+					(statsById[b.id]?.views ?? 0) - (statsById[a.id]?.views ?? 0) ||
+					Date.parse(b.date) - Date.parse(a.date)
+			);
+		}
+		return list;
 	});
 
-	const hasActiveFilters = $derived(selectedTag !== null || searchQuery.trim().length > 0);
+	const showFeaturedSpotlight = $derived(
+		Boolean(featuredPost && !hasActiveFilters && sortMode === 'newest')
+	);
 
-	function syncTagUrl(tag: string | null) {
+	const gridPosts = $derived(
+		showFeaturedSpotlight && featuredPost
+			? filteredPosts.filter((p) => p.id !== featuredPost.id)
+			: filteredPosts
+	);
+
+	function syncUrlParams() {
 		const url = new URL(window.location.href);
-		if (tag) {
-			url.searchParams.set('tag', tag);
-		} else {
-			url.searchParams.delete('tag');
-		}
+		if (selectedTag) url.searchParams.set('tag', selectedTag);
+		else url.searchParams.delete('tag');
+
+		if (selectedCategory !== 'all') url.searchParams.set('category', selectedCategory);
+		else url.searchParams.delete('category');
+
+		if (sortMode !== 'newest') url.searchParams.set('sort', sortMode);
+		else url.searchParams.delete('sort');
+
 		void replaceState(url, {});
+	}
+
+	function selectCategory(cat: CategoryFilter) {
+		selectedCategory = cat;
+		syncUrlParams();
+	}
+
+	function selectSort(mode: SortMode) {
+		sortMode = mode;
+		syncUrlParams();
 	}
 
 	function selectTag(tag: string | null) {
 		if (tag !== null && selectedTag?.toLowerCase() === tag.toLowerCase()) {
 			selectedTag = null;
-			syncTagUrl(null);
+			syncUrlParams();
 			return;
 		}
 		selectedTag = tag;
-		syncTagUrl(tag);
+		syncUrlParams();
 	}
 
 	function resetFilters() {
 		searchQuery = '';
+		selectedCategory = 'all';
 		selectedTag = null;
-		syncTagUrl(null);
+		sortMode = 'newest';
+		syncUrlParams();
 	}
 
 	function handleGlobalKeydown(event: KeyboardEvent) {
@@ -110,7 +186,7 @@
 	<title>Blogs — Gabriel Navarro</title>
 	<meta
 		name="description"
-		content="Technical notes and journal club analyses on computational biology, foundation models, and cloud infrastructure."
+		content="Technical essays, paper notes, and implementation guides on computational biology, foundation models, AI systems, and infrastructure."
 	/>
 </svelte:head>
 
@@ -148,6 +224,63 @@
 			</div>
 		</div>
 
+		<div class="blog-filter-bar">
+			<div class="blog-category-tabs" role="group" aria-label="Filter by format">
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'all'}
+					onclick={() => selectCategory('all')}
+				>
+					ALL POSTS
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'paper-note'}
+					onclick={() => selectCategory('paper-note')}
+				>
+					PAPER NOTES
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'guides-essays'}
+					onclick={() => selectCategory('guides-essays')}
+				>
+					GUIDES &amp; ESSAYS
+				</button>
+			</div>
+
+			<div class="blog-sort-group" role="group" aria-label="Sort posts">
+				<span class="blog-sort-label">SORT:</span>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={sortMode === 'newest'}
+					onclick={() => selectSort('newest')}
+				>
+					NEWEST
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={sortMode === 'most-liked'}
+					onclick={() => selectSort('most-liked')}
+				>
+					MOST LIKED
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={sortMode === 'most-viewed'}
+					onclick={() => selectSort('most-viewed')}
+				>
+					MOST VIEWED
+				</button>
+			</div>
+		</div>
+
 		<div class="tag-chip-row" role="group" aria-label="Filter posts by tag">
 			<button
 				type="button"
@@ -155,7 +288,7 @@
 				class:active={selectedTag === null}
 				onclick={() => selectTag(null)}
 			>
-				ALL ({data.posts.length})
+				ALL TAGS ({data.posts.length})
 			</button>
 
 			{#each visibleTags as item (item.tag)}
@@ -183,21 +316,65 @@
 
 	<div class="projects-grid-spacer"></div>
 
+	{#if showFeaturedSpotlight && featuredPost}
+		{@const featuredStats = statsById[featuredPost.id]}
+		<a
+			href={`/blogs/slug/${featuredPost.slug}`}
+			class="factory-card factory-card-interactive blog-featured-card"
+		>
+			<div class="blog-featured-grid">
+				{#if featuredPost.image}
+					<div class="blog-featured-media">
+						<img src={featuredPost.image} alt={featuredPost.title} class="blog-featured-img" />
+					</div>
+				{/if}
+				<div class="blog-featured-body">
+					<div class="factory-label">FEATURED · {featuredPost.category.toUpperCase()}</div>
+					<h2 class="blog-featured-title">{featuredPost.title}</h2>
+					<p class="blog-featured-desc">{featuredPost.description}</p>
+					<div class="factory-card-meta">
+						<span>
+							{new Date(featuredPost.date)
+								.toLocaleDateString('en-US', {
+									year: 'numeric',
+									month: 'short',
+									day: 'numeric',
+									timeZone: 'UTC'
+								})
+								.toUpperCase()} · {featuredPost.readingTimeMinutes} MIN READ
+						</span>
+						<span class="factory-card-meta-right">
+							{#if featuredStats && (featuredStats.likes > 0 || featuredStats.commentsCount > 0)}
+								<span class="blog-card-stats">
+									♥ {featuredStats.likes} · {featuredStats.commentsCount} comments
+								</span>
+							{/if}
+							<span class="factory-card-read" aria-hidden="true">↗</span>
+						</span>
+					</div>
+				</div>
+			</div>
+		</a>
+	{/if}
+
 	{#if filteredPosts.length === 0}
 		<div class="factory-card factory-card-padding-lg text-center">
 			<div class="factory-label justify-center">NO MATCHES</div>
 			<p class="factory-card-description mb-6">
-				No posts matched your current search or tag filter.
+				No posts matched your current search or filter selection.
 			</p>
-			{#if hasActiveFilters}
+			{#if hasActiveFilters || sortMode !== 'newest'}
 				<Button variant="outline" onclick={resetFilters}>RESET FILTERS</Button>
 			{/if}
 		</div>
 	{:else}
 		<div class="masonry-columns">
-			{#each filteredPosts as post, i (post.id)}
-				<BlogCard index={filteredPosts.length - i - 1} {post} />
+			{#each gridPosts as post, i (post.id)}
+				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />
 			{/each}
 		</div>
 	{/if}
+
+	<div class="page-spacer-sm"></div>
+	<SubscribeCard />
 </section>

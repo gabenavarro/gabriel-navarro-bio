@@ -1,14 +1,18 @@
-@{id = "210d3bac-6c2f-414f-bbee-6480db899ae0"
-  title = "Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning"
-  date = "2025-05-27T00:00:00Z"
-  tags = ['docker', 'protein folding', 'bioinformatics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/botlz1x-thumb.svg"
-  description = "This technical blog provides a complete tutorial for implementing Boltz-1x, a novel protein structure prediction model that combines Boltzmann-inspired architecture with modern deep learning, including Docker setup instructions and a practical demonstration predicting the GSK3A-FRAT1 protein complex with high accuracy (0.71 Å RMSD)."
-  type = "article"
-  disabled = "false"
-}
+---
+id: "210d3bac-6c2f-414f-bbee-6480db899ae0"
+title: "Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning"
+date: "2025-05-27T00:00:00Z"
+category: essay
+type: article
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/botlz1x-thumb.svg"
+tags:
+  - "docker"
+  - "protein folding"
+  - "bioinformatics"
+description: "This technical blog provides a complete tutorial for implementing Boltz-1x, a novel protein structure prediction model that combines Boltzmann-inspired architecture with modern deep learning, including Docker setup instructions and a practical demonstration predicting the GSK3A-FRAT1 protein complex with high accuracy (0.71 Å RMSD)."
+---
 # Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning
 
 *By Gabriel Navarro* <br>

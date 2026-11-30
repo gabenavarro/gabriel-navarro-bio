@@ -1,14 +1,18 @@
-@{id = "a10b19fa-8736-485e-b8b7-a0f0bd5ce22d"
-  title = "Dragen-GATK: High-Performance Variant Calling"
-  date = "2025-04-26T00:00:00Z"
-  tags = ['docker', 'bioinformatics', 'genomics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/gatk-dragen-thumb.svg"
-  description = "Dragen-GATK combines Illumina’s hardware acceleration with GATK’s best-practice workflows to deliver ultra-fast, clinically robust germline variant calling. This guide walks you through Docker-based setup, sample analysis, and key parameters to optimize high-performance variant discovery in genomics projects."
-  type = "note"
-  disabled = false
-}
+---
+id: "a10b19fa-8736-485e-b8b7-a0f0bd5ce22d"
+title: "Dragen-GATK: High-Performance Variant Calling"
+date: "2025-04-26T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/gatk-dragen-thumb.svg"
+tags:
+  - "docker"
+  - "bioinformatics"
+  - "genomics"
+description: "Dragen-GATK combines Illumina’s hardware acceleration with GATK’s best-practice workflows to deliver ultra-fast, clinically robust germline variant calling. This guide walks you through Docker-based setup, sample analysis, and key parameters to optimize high-performance variant discovery in genomics projects."
+---
 # High-Performance Variant Calling with Dragen-GATK
 
 Accurate variant calling is fundamental to modern genomics research and clinical sequencing. With the rise of ever-larger datasets, **speed** and **precision** are no longer optional — they are mandatory.
