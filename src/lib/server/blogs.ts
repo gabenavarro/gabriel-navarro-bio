@@ -47,11 +47,13 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 		let bodyHtml = '';
 		let toc: TocEntry[] = [];
 		let readingTimeMinutes = 1;
+		let hasMath = false;
 		if (!parsed.meta.disabled) {
 			const rendered = await renderBlogDocument(parsed.body, { stripLeadingH1: true });
 			bodyHtml = rendered.html;
 			toc = rendered.toc;
 			readingTimeMinutes = rendered.readingTimeMinutes;
+			hasMath = rendered.hasMath;
 			const issues = validateRenderedHtml(bodyHtml);
 			if (issues.length > 0) {
 				const summary = issues
@@ -68,7 +70,8 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 			body: parsed.body,
 			bodyHtml,
 			readingTimeMinutes,
-			toc
+			toc,
+			hasMath
 		});
 	}
 
@@ -83,10 +86,11 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 }
 
 function toSummary(post: BlogPost): BlogSummary {
-	const { body: _b, bodyHtml: _bh, toc: _t, ...summary } = post;
+	const { body: _b, bodyHtml: _bh, toc: _t, hasMath: _hm, ...summary } = post;
 	void _b;
 	void _bh;
 	void _t;
+	void _hm;
 	return summary;
 }
 

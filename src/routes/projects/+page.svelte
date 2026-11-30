@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
 	import MnemosExplorer from '#lib/components/projects/MnemosExplorer.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
 	import {
 		FLAGSHIP_PROJECT,
 		OPEN_SOURCE_PROJECTS,
 		type ProjectCategory
 	} from '#lib/data/projects.js';
+	import { SITE_URL } from '#lib/data/site.js';
 
 	type CategoryTab = 'all' | ProjectCategory;
 
@@ -21,15 +23,43 @@
 	const compBioCount = $derived(
 		OPEN_SOURCE_PROJECTS.filter((p) => p.category === 'comp-bio').length
 	);
+
+	const projectsDescription =
+		'Flagship project Mnemos (local Qwen3.6-35B-A3B, Hermes Agent, Memgraph, SQLite FSRS-6 spaced repetition) plus open-source AI agent tooling and GPU bioinformatics pipelines.';
+
+	const projectsJsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'Projects — Gabriel Navarro, PhD',
+		url: `${SITE_URL}/projects`,
+		description: projectsDescription,
+		mainEntity: [
+			{
+				'@type': 'SoftwareApplication',
+				name: FLAGSHIP_PROJECT.title,
+				applicationCategory: 'Scientific Research & Knowledge Graph',
+				operatingSystem: 'Linux',
+				description: FLAGSHIP_PROJECT.subtitle,
+				author: { '@type': 'Person', name: 'Gabriel Navarro, PhD' }
+			},
+			...OPEN_SOURCE_PROJECTS.map((repo) => ({
+				'@type': 'SoftwareSourceCode',
+				name: repo.name,
+				codeRepository: repo.repoUrl,
+				programmingLanguage: repo.tech[0] ?? 'Python',
+				description: repo.description
+			}))
+		]
+	};
 </script>
 
-<svelte:head>
-	<title>Projects — Gabriel Navarro, PhD</title>
-	<meta
-		name="description"
-		content="Flagship project Mnemos (local Qwen3.6-35B-A3B, Hermes Agent, Memgraph, SQLite FSRS-6 spaced repetition) plus open-source AI agent tooling and GPU bioinformatics pipelines."
-	/>
-</svelte:head>
+<SeoHead
+	title="Projects — Gabriel Navarro, PhD"
+	description={projectsDescription}
+	canonicalPath="/projects"
+	ogImagePath="/og/projects.png"
+	jsonLd={projectsJsonLd}
+/>
 
 <div>
 	<div class="page-spacer-md"></div>

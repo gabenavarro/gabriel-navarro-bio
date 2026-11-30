@@ -3,12 +3,46 @@
 	import type { PageProps } from './$types';
 	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
-	import { HERO_CONTENT, SITE_DESCRIPTION, SITE_URL } from '#lib/data/site.js';
+	import { ADVISORY_ENGAGEMENT } from '#lib/data/cv.js';
+	import { HERO_CONTENT, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '#lib/data/site.js';
 	import type { PostStats } from '#lib/types/engagement.js';
 
 	let { data }: PageProps = $props();
 	let statsById: Record<string, PostStats> = $state({});
+
+	const homeJsonLd = [
+		{
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: 'Gabriel Navarro, PhD',
+			jobTitle: 'Head of Bioinformatics and Machine Learning',
+			description: SITE_DESCRIPTION,
+			url: `${SITE_URL}/`,
+			image: `${SITE_URL}${HERO_CONTENT.imageUrl}`,
+			sameAs: ['https://www.linkedin.com/in/gcnavarro/', 'https://github.com/gabenavarro'],
+			alumniOf: [
+				{ '@type': 'CollegeOrUniversity', name: 'University of California, San Diego' },
+				{ '@type': 'CollegeOrUniversity', name: 'University of California, Santa Cruz' },
+				{ '@type': 'CollegeOrUniversity', name: 'University of California, Berkeley' }
+			],
+			knowsAbout: [
+				'Computational Biology',
+				'Genomic Foundation Models',
+				'Protein Design',
+				'LC-MS/MS Metabolomics',
+				'Agentic AI Systems'
+			]
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			name: SITE_TITLE,
+			url: `${SITE_URL}/`,
+			description: SITE_DESCRIPTION
+		}
+	];
 
 	onMount(() => {
 		async function loadStats() {
@@ -25,11 +59,14 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Gabriel Navarro, PhD</title>
-	<meta name="description" content={SITE_DESCRIPTION} />
-	<link rel="canonical" href={SITE_URL} />
-</svelte:head>
+<SeoHead
+	title="Gabriel Navarro, PhD — Computational Biology & AI Systems"
+	description={SITE_DESCRIPTION}
+	canonicalPath="/"
+	ogImagePath="/og/home.png"
+	ogImageAlt="Gabriel Navarro, PhD — Computational Biology & AI Systems"
+	jsonLd={homeJsonLd}
+/>
 
 <section class="hero-surface py-12 md:py-20">
 	<div class="page-spacer-md"></div>
@@ -128,7 +165,24 @@
 	</div>
 </section>
 
-<!-- Living Hub Band 3: Subscribe & RSS -->
+<!-- Living Hub Band 3: Advisory, Leadership & Speaking -->
+<section class="home-band" aria-label="Advisory and leadership">
+	<div class="home-advisory-banner">
+		<div class="home-advisory-copy">
+			<div class="factory-label">{ADVISORY_ENGAGEMENT.eyebrow}</div>
+			<h2 class="home-band-title">{ADVISORY_ENGAGEMENT.title}</h2>
+			<p class="home-advisory-desc">{ADVISORY_ENGAGEMENT.description}</p>
+		</div>
+		<div class="home-advisory-actions">
+			<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
+				GET IN TOUCH →
+			</a>
+			<a href="/cv" class="factory-btn factory-btn-outline">EXECUTIVE CV</a>
+		</div>
+	</div>
+</section>
+
+<!-- Living Hub Band 4: Subscribe & RSS -->
 <section class="home-band home-band-last" aria-label="Updates">
 	<SubscribeCard />
 </section>

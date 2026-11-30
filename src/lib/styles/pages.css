@@ -696,10 +696,126 @@ html[data-theme='dark'] .factory-markdown-content [class*='ptb-'] {
 	}
 }
 
-/* CV header intro & jump navigation */
+/* CV header intro, executive KPIs, print button & jump navigation */
+.cv-header-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+}
+
+.cv-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.cv-location-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.35rem 0.7rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	background: var(--surface-card);
+	color: var(--ink-muted);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.cv-print-contact {
+	display: none;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.65rem;
+	margin-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--border-strong);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.75rem;
+	color: var(--ink-secondary);
+}
+
 .cv-intro {
 	margin-top: 1rem;
 	margin-bottom: 1.5rem;
+	max-width: 74ch;
+}
+
+.cv-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.9rem;
+	margin-bottom: 1.75rem;
+}
+
+@media (max-width: 900px) {
+	.cv-kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 540px) {
+	.cv-kpi-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cv-kpi-card {
+	padding: 0.95rem 1.05rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+}
+
+.cv-kpi-value {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 1.375rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--accent-primary);
+	font-variant-numeric: tabular-nums;
+	margin-bottom: 0.2rem;
+}
+
+.cv-kpi-label {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ink-primary);
+	margin-bottom: 0.2rem;
+}
+
+.cv-kpi-detail {
+	font-size: 0.75rem;
+	line-height: 1.45;
+	color: var(--ink-muted);
+}
+
+.cv-role-scope {
+	margin: 0.1rem 0 0;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.75rem;
+	color: var(--ink-muted);
+	letter-spacing: 0.02em;
+}
+
+.cv-edu-advisor {
+	margin: 0.35rem 0 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--ink-secondary);
+}
+
+.cv-edu-focus {
+	margin: 0.2rem 0 0;
+	font-size: 0.875rem;
+	color: var(--ink-muted);
 }
 
 .cv-jump-nav {
@@ -2282,4 +2398,175 @@ h2.factory-label {
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: var(--accent-primary);
+}
+
+/* Executive Advisory CTA & Recruiter Print Stylesheet */
+.cv-advisory-card {
+	margin-top: 3.5rem;
+}
+
+.cv-advisory-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin: 1rem 0 1.35rem;
+}
+
+.home-advisory-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem 2rem;
+	padding: 1.75rem 2rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-card);
+}
+
+.home-advisory-copy {
+	max-width: 38rem;
+}
+
+.home-advisory-desc {
+	margin: 0.45rem 0 0;
+	font-size: 0.9375rem;
+	line-height: 1.65;
+	color: var(--ink-secondary);
+}
+
+.home-advisory-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+@page {
+	size: letter;
+	margin: 0.5in 0.55in;
+}
+
+@media print {
+	.skip-link,
+	.factory-nav,
+	.factory-footer,
+	.scroll-top-btn,
+	.cv-jump-nav,
+	.cv-print-btn,
+	.cv-exp-media,
+	.cv-advisory-card,
+	.subscribe-card,
+	.engagement-bar,
+	.comments-section,
+	.reading-progress-track {
+		display: none !important;
+	}
+
+	.factory-container {
+		max-width: 100%;
+		padding: 0;
+	}
+
+	.page-spacer-sm,
+	.page-spacer-md,
+	.page-spacer-lg {
+		height: 0.5rem;
+	}
+
+	.cv-print-contact {
+		display: flex !important;
+	}
+
+	.cv-location-badge {
+		border-color: var(--border-subtle);
+		background: transparent;
+		font-size: 0.65rem;
+		padding: 0.2rem 0.5rem;
+	}
+
+	.cv-intro {
+		font-size: 9.5pt;
+		line-height: 1.45;
+		margin: 0.65rem 0 0.85rem;
+		max-width: 100%;
+	}
+
+	.cv-kpi-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.cv-kpi-card {
+		padding: 0.45rem 0.6rem;
+		box-shadow: none;
+	}
+
+	.cv-kpi-value {
+		font-size: 11pt;
+	}
+
+	.cv-section-header {
+		margin-top: 1.15rem;
+		margin-bottom: 0.6rem;
+		break-after: avoid;
+		page-break-after: avoid;
+	}
+
+	h2,
+	h3,
+	h4,
+	.cv-subsection-label {
+		break-after: avoid;
+		page-break-after: avoid;
+	}
+
+	.cv-experience-card,
+	.cv-education-card,
+	.cv-patent-card,
+	.cv-publication-entry,
+	.cv-kpi-card {
+		break-inside: avoid;
+		page-break-inside: avoid;
+		box-shadow: none !important;
+		transform: none !important;
+	}
+
+	.cv-experience-card {
+		margin-bottom: 0.75rem;
+		padding: 0.85rem 1rem !important;
+	}
+
+	.cv-experience-card .cv-exp-details {
+		grid-column: 1 / -1 !important;
+	}
+
+	.cv-education-card {
+		margin-bottom: 0.5rem;
+		padding: 0.65rem 1rem !important;
+	}
+
+	.cv-role-title {
+		font-size: 11pt;
+	}
+
+	.cv-bullet,
+	.cv-skill-item {
+		font-size: 9.25pt;
+		line-height: 1.4;
+		margin-bottom: 0.25rem;
+	}
+
+	.cv-publication-entry {
+		padding: 0.55rem 0;
+	}
+
+	.cv-publication-title {
+		font-size: 9.75pt;
+	}
+
+	.cv-publication-authors,
+	.cv-patent-authors {
+		font-size: 8.75pt;
+	}
 }

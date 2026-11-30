@@ -37,6 +37,7 @@ export interface BlogPost extends BlogPostMeta {
 	bodyHtml: string;
 	readingTimeMinutes: number;
 	toc: TocEntry[];
+	hasMath?: boolean;
 }
 
 /**

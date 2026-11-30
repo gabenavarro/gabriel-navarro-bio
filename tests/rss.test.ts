@@ -28,14 +28,22 @@ function makePost(idx: number, overrides: Partial<BlogPost> = {}): BlogPost {
 }
 
 describe('rss feed', () => {
-	it('emits valid RSS 2.0 XML with items, categories, slug links, and RFC 822 pubDate', () => {
-		const posts = [makePost(0), makePost(1), makePost(2)];
+	it('emits valid RSS 2.0 XML with full content:encoded, author, CDATA safety, and RFC 822 pubDate', () => {
+		const posts = [
+			makePost(0, { bodyHtml: '<p>Full body with ]]> marker</p>' }),
+			makePost(1),
+			makePost(2)
+		];
 		const xml = buildRssFeed(posts);
 
 		expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
-		expect(xml).toContain('<rss version="2.0"');
+		expect(xml).toContain('xmlns:content="http://purl.org/rss/1.0/modules/content/"');
 		expect(xml).toContain('<channel>');
 		expect(xml.match(/<item>/g)?.length).toBe(3);
+		expect(xml).toContain('<author>gchinonavarro@gmail.com (Gabriel Navarro)</author>');
+		expect(xml).toContain(
+			'<content:encoded><![CDATA[<p>Full body with ]]]]><![CDATA[> marker</p>]]></content:encoded>'
+		);
 		expect(xml).toContain('<category>genomics</category>');
 		expect(xml).toContain('<category>bioinformatics</category>');
 		expect(xml).toContain('/blogs/slug/post-0');

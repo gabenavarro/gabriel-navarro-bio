@@ -10,6 +10,10 @@ function escapeXml(value: string): string {
 		.replace(/'/g, '&apos;');
 }
 
+function safeCdata(value: string): string {
+	return value.replace(/]]>/g, ']]]]><![CDATA[>');
+}
+
 function projectLink(post: BlogPost, base: string): string {
 	if (post.slug) {
 		return `${base}/blogs/slug/${post.slug}`;
@@ -28,11 +32,13 @@ function itemXml(post: BlogPost, base: string): string {
 	const pubDate = formatPubDate(post.date);
 	const categories = post.tags.map((t) => `<category>${escapeXml(t)}</category>`).join('\n      ');
 	return `    <item>
-      <title><![CDATA[${post.title}]]></title>
+      <title><![CDATA[${safeCdata(post.title)}]]></title>
       <link>${escapeXml(projectLink(post, base))}</link>
       <guid isPermaLink="false">${escapeXml(post.id)}</guid>
       <pubDate>${pubDate}</pubDate>
-      <description><![CDATA[${post.description}]]></description>
+      <author>gchinonavarro@gmail.com (Gabriel Navarro)</author>
+      <description><![CDATA[${safeCdata(post.description)}]]></description>
+      <content:encoded><![CDATA[${safeCdata(post.bodyHtml)}]]></content:encoded>
       ${categories}
     </item>`;
 }
@@ -48,7 +54,7 @@ export function buildRssFeed(posts: BlogPost[], siteUrl = SITE_URL): string {
 		.join('\n');
 
 	return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${escapeXml(SITE_TITLE)}</title>
     <link>${escapeXml(siteUrl)}/blogs</link>

@@ -1,7 +1,9 @@
 <script lang="ts">
+	import katexCssUrl from 'katex/dist/katex.min.css?url';
 	import Button from '#lib/components/Button.svelte';
 	import CommentSection from '#lib/components/CommentSection.svelte';
 	import PostEngagementBar from '#lib/components/PostEngagementBar.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
 	import { SITE_URL } from '#lib/data/site.js';
@@ -10,7 +12,7 @@
 	import type { PostComment, PostEngagement, SessionResponse } from '#lib/types/engagement.js';
 
 	interface Props {
-		post: BlogPost;
+		post: Omit<BlogPost, 'body'>;
 		prev?: BlogSummary | null;
 		next?: BlogSummary | null;
 	}
@@ -23,10 +25,27 @@
 		guide: 'TECHNICAL GUIDE'
 	};
 
-	const canonicalUrl = $derived(
-		post.slug ? `${SITE_URL}/blogs/slug/${post.slug}` : `${SITE_URL}/blogs/${post.id}`
-	);
 	const returnPath = $derived(post.slug ? `/blogs/slug/${post.slug}` : `/blogs/${post.id}`);
+	const canonicalUrl = $derived(`${SITE_URL}${returnPath}`);
+	const ogImagePath = $derived(`/og/blog-${post.slug}.png`);
+	const blogPostingJsonLd = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: post.title,
+		description: post.description,
+		datePublished: post.date,
+		image: `${SITE_URL}${ogImagePath}`,
+		keywords: post.tags.join(', '),
+		mainEntityOfPage: {
+			'@type': 'WebPage',
+			'@id': canonicalUrl
+		},
+		author: {
+			'@type': 'Person',
+			name: 'Gabriel Navarro, PhD',
+			url: `${SITE_URL}/`
+		}
+	});
 	const categoryLabel = $derived(CATEGORY_LABEL[post.category] ?? 'TECHNICAL OVERVIEW');
 	const formattedDate = $derived(
 		new Date(post.date)
@@ -219,20 +238,22 @@
 
 <svelte:window onscroll={updateScrollProgress} />
 
+<SeoHead
+	title={`${post.title} — Gabriel Navarro, PhD`}
+	description={post.description}
+	canonicalPath={returnPath}
+	{ogImagePath}
+	ogImageAlt={post.title}
+	ogType="article"
+	publishedTime={post.date}
+	tags={post.tags}
+	jsonLd={blogPostingJsonLd}
+/>
+
 <svelte:head>
-	<title>{post.title}</title>
-	<meta name="description" content={post.description} />
-	<meta property="og:title" content={post.title} />
-	<meta property="og:description" content={post.description} />
-	<meta property="og:image" content={post.image} />
-	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:type" content="article" />
-	<meta property="og:site_name" content="Gabriel Navarro" />
-	<link rel="canonical" href={canonicalUrl} />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={post.title} />
-	<meta name="twitter:description" content={post.description} />
-	<meta name="twitter:image" content={post.image} />
+	{#if post.hasMath}
+		<link rel="stylesheet" href={katexCssUrl} />
+	{/if}
 </svelte:head>
 
 <div class="reading-progress-track" aria-hidden="true">
