@@ -256,7 +256,8 @@
 					<svg
 						viewBox="0 0 560 360"
 						class="mnemos-graph-svg"
-						role="img"
+						role="region"
+						aria-roledescription="interactive knowledge graph"
 						aria-label="Interactive knowledge graph of computational biology models and Mnemos systems"
 					>
 						<title>Mnemos interactive knowledge subgraph</title>

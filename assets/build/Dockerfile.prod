@@ -32,9 +32,10 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/build ./build
+COPY assets/build/server.mjs ./server.mjs
 
 USER node
 
 EXPOSE 8080
 
-CMD ["node", "build"]
+CMD ["node", "server.mjs"]

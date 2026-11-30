@@ -27,7 +27,7 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 	const params = new URLSearchParams({
 		client_id: clientId,
 		redirect_uri: `${url.origin}/auth/github/callback`,
-		scope: 'read:user user:email',
+		scope: 'read:user',
 		state: stateObj.nonce
 	});
 

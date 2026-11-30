@@ -211,7 +211,7 @@ A standard workflow incorporating FastP would look like this:
 
 ---
 
-# 🎯 Conclusion
+## 🎯 Conclusion
 
 **FastP** is an amazing tool for sequencing data preprocessing — ultra-fast, user-friendly, and packed with features. If you are building NGS workflows for genomics, transcriptomics, or metagenomics projects, FastP is the perfect starting point for producing high-quality, reliable datasets.
 
@@ -219,7 +219,7 @@ Clean data leads to better science!
 
 ---
 
-# 📚 References
+## 📚 References
 
 - [FastP GitHub](https://github.com/OpenGene/fastp)
 - [FastP Documentation](https://github.com/OpenGene/fastp/blob/v0.24.1/README.md)

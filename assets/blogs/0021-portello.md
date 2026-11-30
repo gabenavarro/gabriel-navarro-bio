@@ -17,14 +17,13 @@ description: "Saunders et al. introduce portello: transfer HiFi read alignments 
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/portello-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/portello-thumb.svg" alt="Portello de novo contig alignment transfer workflow diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
 # Portello: Making Global Assembly More Effective for Rare-Disease Whole Genome Sequencing
 
 *Analysis of Saunders, Kronenberg, Holt, Rowell, Eberle (2026), PacBio — bioRxiv preprint*
-*Generated on April 29, 2026*
 
 ---
 

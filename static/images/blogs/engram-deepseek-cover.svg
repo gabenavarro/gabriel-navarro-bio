@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="engram-cover-title">
+  <title id="engram-cover-title">DeepSeek Engram conditional memory architecture diagram</title>
+  <rect width="800" height="500" fill="#171614" />
+  <rect x="28" y="28" width="744" height="444" rx="10" fill="#1b1917" stroke="#413c37" stroke-width="1.5" />
+  <text x="56" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#ef6f2e">DEEPSEEK ENGRAM · CONDITIONAL MEMORY PRIMITIVE</text>
+  <text x="56" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" fill="#efece7">Decoupling Static N-Gram Recall from MoE Compute</text>
+  <rect x="56" y="148" width="206" height="216" rx="8" fill="#23201d" stroke="#413c37" stroke-width="1.25" />
+  <text x="76" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#9f988e">01 · TOKEN WINDOW</text>
+  <text x="76" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#efece7">[h₁, h₂, ..., hₜ]</text>
+  <rect x="76" y="238" width="166" height="44" rx="6" fill="#1b1917" stroke="#ef6f2e" stroke-width="1.25" />
+  <text x="90" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#ef6f2e">K-head Hashed N-grams</text>
+  <text x="76" y="314" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">Canonicalizes local n-grams</text>
+  <text x="76" y="334" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">for deterministic O(1) lookup</text>
+  <path d="M262 256 L300 256" stroke="#ef6f2e" stroke-width="2" />
+  <polygon points="298,250 310,256 298,262" fill="#ef6f2e" />
+  <rect x="310" y="148" width="212" height="216" rx="8" fill="#23201d" stroke="#ef6f2e" stroke-width="1.5" />
+  <text x="330" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#ef6f2e">02 · EMBEDDING TABLE</text>
+  <text x="330" y="214" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#efece7">Host / DRAM Offload</text>
+  <rect x="330" y="238" width="172" height="44" rx="6" fill="#1b1917" stroke="#413c37" stroke-width="1.25" />
+  <text x="344" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#efece7">Static Memory Bank eₜ</text>
+  <text x="330" y="314" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">Zero FLOP pattern retrieval;</text>
+  <text x="330" y="334" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">prefetched async via PCIe</text>
+  <path d="M522 256 L560 256" stroke="#ef6f2e" stroke-width="2" />
+  <polygon points="558,250 570,256 558,262" fill="#ef6f2e" />
+  <rect x="570" y="148" width="174" height="216" rx="8" fill="#23201d" stroke="#413c37" stroke-width="1.25" />
+  <text x="590" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#9f988e">03 · GATING + MoE</text>
+  <text x="590" y="214" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#efece7">Context Gate αₜ</text>
+  <rect x="590" y="238" width="134" height="44" rx="6" fill="#1b1917" stroke="#413c37" stroke-width="1.25" />
+  <text x="602" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ef6f2e">σ(qₜ·kₜ) + MoE</text>
+  <text x="590" y="314" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">Early residual fusion</text>
+  <text x="590" y="334" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#beb8b0">frees depth for reasoning</text>
+  <rect x="56" y="392" width="688" height="48" rx="6" fill="#161412" stroke="#2a2724" stroke-width="1" />
+  <text x="76" y="421" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#beb8b0">SPARSITY ALLOCATION · COMPLEMENTARY TO ROUTED MIXTURE-OF-EXPERTS · O(1) RETRIEVAL</text>
+</svg>

@@ -41,7 +41,7 @@ jobs:
       - name: Unit & blog pipeline tests
         run: npm test
 
-      - name: Static production build
+      - name: Production build
         run: npm run build
 
   deploy:
@@ -93,6 +93,7 @@ jobs:
             --concurrency 80 \
             --cpu-throttling \
             --port 8080 \
+            --update-env-vars "ORIGIN=https://gabriel.navarro.bio" \
             --quiet
 
       - name: Print deployed revision URL

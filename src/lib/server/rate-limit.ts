@@ -4,10 +4,10 @@ interface Bucket {
 }
 
 const buckets = new Map<string, Bucket>();
-const MAX_BUCKETS = 5000;
+export const MAX_BUCKETS = 5000;
 
 function pruneExpired(now: number): void {
-	if (buckets.size <= MAX_BUCKETS) return;
+	if (buckets.size < MAX_BUCKETS) return;
 	for (const [k, v] of buckets.entries()) {
 		if (v.resetAt <= now) buckets.delete(k);
 	}
@@ -25,8 +25,14 @@ export function checkRateLimit(
 	nowMs = Date.now()
 ): RateLimitResult {
 	pruneExpired(nowMs);
+	if (!buckets.has(key) && buckets.size >= MAX_BUCKETS) {
+		const oldest = buckets.keys().next().value;
+		if (oldest !== undefined) buckets.delete(oldest);
+	}
+
 	const current = buckets.get(key);
 	if (!current || current.resetAt <= nowMs) {
+		buckets.delete(key);
 		buckets.set(key, { count: 1, resetAt: nowMs + windowMs });
 		return { allowed: true, retryAfterSeconds: 0 };
 	}
@@ -43,8 +49,16 @@ export function checkRateLimit(
 }
 
 export function resolveClientIp(request: Request, getClientAddress: () => string): string {
-	const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-	if (forwarded) return forwarded;
+	const header = request.headers.get('x-forwarded-for');
+	if (header) {
+		const hops = header
+			.split(',')
+			.map((part) => part.trim())
+			.filter(Boolean);
+		if (hops.length > 0) {
+			return hops[hops.length - 1];
+		}
+	}
 	try {
 		return getClientAddress();
 	} catch {

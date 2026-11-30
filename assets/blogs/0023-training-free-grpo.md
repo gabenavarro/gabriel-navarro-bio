@@ -18,14 +18,13 @@ description: "Tencent's Youtu-Agent team adapts GRPO to a frozen LLM by replacin
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg" alt="Training-Free GRPO prompt experience buffer diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
 # Training-Free GRPO: Doing RL on the Prompt, Not the Weights
 
 *Analysis of Youtu-Agent Team (2025), arXiv:2510.08191 — preprint*
-*Generated on April 29, 2026*
 
 ---
 

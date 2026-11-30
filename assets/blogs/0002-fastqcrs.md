@@ -25,7 +25,6 @@ High-throughput sequencing generates massive amounts of data, but raw reads can 
 - **Efficiency:** Low memory footprint and minimal CPU load
 - **Active development:** Frequent releases with new features and fixes
 
-## Key Features of FastQC
 ## Key Features
 
 FastQC-RS evaluates multiple aspects of your sequencing data and produces intuitive graphs and tables.
@@ -38,7 +37,7 @@ Provides an overview of each file:
 - **Average read length**
 - **Average GC content**
 
-<img src="https://storage.googleapis.com/gn-portfolio/images/fastqc-rc-gcdist.svg" width=100% alt="fastqc-rc-bsc"/>
+<img src="https://storage.googleapis.com/gn-portfolio/images/fastqc-rc-bsc.svg" style="width:100%" alt="FastQC-RS basic statistics overview" />
 <br>
 
 | Metric                | Value        |
@@ -57,7 +56,7 @@ Shows quality (Phred) scores at each position in the read:
 
 Detects unusual GC patterns that may indicate contamination or bias:
 
-<img src="https://storage.googleapis.com/gn-portfolio/images/fastqc-rc-bsc.svg" alt="Per-sequence GC content" width="100%" />
+<img src="https://storage.googleapis.com/gn-portfolio/images/fastqc-rc-gcdist.svg" style="width:100%" alt="FastQC-RS per-sequence GC content distribution" />
 
 
 ## Why Choose FastQC-RS?
@@ -69,28 +68,22 @@ Detects unusual GC patterns that may indicate contamination or bias:
 
 ## Installing FastQC-RS
 
-### 🐍 Conda Local Installation
-Like most other genomics and transcriptomics software, FastQC is straightforward to install using any flavor of conda. My particular favorite for licensing purposes and improved speed is [mamba](https://mamba.readthedocs.io/en/latest/index.html), but [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) and [anaconda](https://www.anaconda.com/docs/getting-started/anaconda/install) will also work.
+### 🦀 Cargo Local Installation
+Note that `conda install fastqc` installs the separate Java-based **FastQC** tool. To install **FastQC-RS** (the Rust implementation), install via Cargo or use a prebuilt binary / container:
 
-1. Install FastQC-RS using conda or mamba:
-
-    ```bash
-    # Using Conda or Anaconda
-    conda install -c bioconda -c conda-forge fastqc
-    ```
+1. Install FastQC-RS using Cargo (requires Rust toolchain):
 
     ```bash
-    # Using mamba
-    mamba install -c bioconda -c conda-forge fastqc
+    cargo install fastqc-rs
     ```
 2. Verify the installation:
 
     ```bash
-    fastqc --version
+    fqc --version
     ```
-    This should return the version number, e.g., `fastqc 0.3.4`.
+    This should print the installed `fastqc-rs` (`fqc`) version number, e.g., `fqc 0.3.4`.
 
-    **Notes**: If you are using a conda environment, make sure to activate it first. Also, if you are using a different version of FastQC-RS, adjust the version number accordingly.
+    **Notes**: Make sure `~/.cargo/bin` is on your `PATH`, or use the Docker setup below for zero-dependency portability.
 
 ### 🐳 Docker Local Installation
 A containerized setup ensures reproducibility and portability:

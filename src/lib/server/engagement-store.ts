@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { FieldValue, Firestore } from '@google-cloud/firestore';
+import { isKnownPostId } from '#lib/server/post-ids.js';
 import type { AuthUser, PostComment, PostEngagement, PostStats } from '#lib/types/engagement.js';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -204,18 +205,27 @@ export class MemoryEngagementStore implements EngagementStore {
 	}
 }
 
+const SUMMARY_CACHE_TTL_MS = 30_000;
+
 export class FirestoreEngagementStore implements EngagementStore {
 	readonly backend = 'firestore' as const;
 	private db: Firestore;
+	private summaryCache: { data: Record<string, PostStats>; expiresAt: number } | null = null;
 
 	constructor() {
 		this.db = new Firestore({ ignoreUndefinedProperties: true });
 	}
 
 	async getSummary(): Promise<Record<string, PostStats>> {
+		const now = Date.now();
+		if (this.summaryCache && this.summaryCache.expiresAt > now) {
+			return { ...this.summaryCache.data };
+		}
+
 		const snap = await this.db.collection('posts').get();
 		const out: Record<string, PostStats> = {};
 		for (const doc of snap.docs) {
+			if (!isKnownPostId(doc.id)) continue;
 			const data = doc.data();
 			out[doc.id] = {
 				likes: Number(data.likes ?? 0),
@@ -223,7 +233,8 @@ export class FirestoreEngagementStore implements EngagementStore {
 				commentsCount: Number(data.commentsCount ?? 0)
 			};
 		}
-		return out;
+		this.summaryCache = { data: out, expiresAt: now + SUMMARY_CACHE_TTL_MS };
+		return { ...out };
 	}
 
 	async getPostEngagement(postId: string, actorId?: string | null): Promise<PostEngagement> {
@@ -270,7 +281,7 @@ export class FirestoreEngagementStore implements EngagementStore {
 		const likeRef = postRef.collection('likes').doc(sha256Hex(actorId));
 		const now = new Date().toISOString();
 
-		return this.db.runTransaction(async (tx) => {
+		const result = await this.db.runTransaction(async (tx) => {
 			const [postSnap, likeSnap] = await Promise.all([tx.get(postRef), tx.get(likeRef)]);
 			const currentLikes = Number(postSnap.data()?.likes ?? 0);
 
@@ -286,18 +297,18 @@ export class FirestoreEngagementStore implements EngagementStore {
 			tx.set(postRef, { likes: nextLikes, updatedAt: now }, { merge: true });
 			return { likes: nextLikes, liked: true };
 		});
+		this.summaryCache = null;
+		return result;
 	}
 
 	async incrementView(postId: string): Promise<{ views: number }> {
 		const postRef = this.db.collection('posts').doc(postId);
 		const now = new Date().toISOString();
 
-		return this.db.runTransaction(async (tx) => {
-			const snap = await tx.get(postRef);
-			const nextViews = Number(snap.data()?.views ?? 0) + 1;
-			tx.set(postRef, { views: nextViews, updatedAt: now }, { merge: true });
-			return { views: nextViews };
-		});
+		await postRef.set({ views: FieldValue.increment(1), updatedAt: now }, { merge: true });
+		const snap = await postRef.get();
+		this.summaryCache = null;
+		return { views: Number(snap.data()?.views ?? 1) };
 	}
 
 	async addComment(
@@ -310,7 +321,7 @@ export class FirestoreEngagementStore implements EngagementStore {
 		const commentRef = postRef.collection('comments').doc(randomUUID());
 		const now = new Date().toISOString();
 
-		return this.db.runTransaction(async (tx) => {
+		const comment = await this.db.runTransaction(async (tx) => {
 			let resolvedParentId: string | null = null;
 			if (parentId) {
 				const parentSnap = await tx.get(postRef.collection('comments').doc(parentId));
@@ -320,7 +331,7 @@ export class FirestoreEngagementStore implements EngagementStore {
 				}
 			}
 
-			const comment: PostComment = {
+			const nextComment: PostComment = {
 				id: commentRef.id,
 				postId,
 				parentId: resolvedParentId,
@@ -334,7 +345,7 @@ export class FirestoreEngagementStore implements EngagementStore {
 				createdAt: now
 			};
 
-			tx.set(commentRef, comment);
+			tx.set(commentRef, nextComment);
 			tx.set(
 				postRef,
 				{
@@ -343,8 +354,10 @@ export class FirestoreEngagementStore implements EngagementStore {
 				},
 				{ merge: true }
 			);
-			return comment;
+			return nextComment;
 		});
+		this.summaryCache = null;
+		return comment;
 	}
 
 	async deleteComment(
@@ -357,7 +370,7 @@ export class FirestoreEngagementStore implements EngagementStore {
 		const repliesQuery = postRef.collection('comments').where('parentId', '==', commentId);
 		const now = new Date().toISOString();
 
-		return this.db.runTransaction(async (tx) => {
+		const result = await this.db.runTransaction(async (tx) => {
 			const [postSnap, targetSnap, repliesSnap] = await Promise.all([
 				tx.get(postRef),
 				tx.get(targetRef),
@@ -385,6 +398,10 @@ export class FirestoreEngagementStore implements EngagementStore {
 			);
 			return { deleted: true };
 		});
+		if (result.deleted) {
+			this.summaryCache = null;
+		}
+		return result;
 	}
 
 	async subscribe(email: string): Promise<{ ok: true; alreadySubscribed: boolean }> {

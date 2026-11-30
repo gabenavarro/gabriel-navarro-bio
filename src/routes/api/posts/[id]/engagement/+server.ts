@@ -2,12 +2,16 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getOrCreateVisitorId } from '#lib/server/auth.js';
 import { getEngagementStore, isValidPostId } from '#lib/server/engagement-store.js';
+import { isKnownPostId } from '#lib/server/post-ids.js';
 
 export const prerender = false;
 
 export const GET: RequestHandler = async ({ params, locals, cookies, url }) => {
 	if (!isValidPostId(params.id)) {
 		return json({ error: 'Invalid post identifier' }, { status: 400 });
+	}
+	if (!isKnownPostId(params.id)) {
+		return json({ error: 'Post not found' }, { status: 404 });
 	}
 
 	const vid = getOrCreateVisitorId(cookies, url.protocol === 'https:', false);

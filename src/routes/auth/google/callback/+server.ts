@@ -1,6 +1,11 @@
-import { redirect } from '@sveltejs/kit';
+import { isRedirect, redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { consumeOAuthStateCookie, isOwnerAccount, setSessionCookie } from '#lib/server/auth.js';
+import {
+	appendQueryParamPreservingHash,
+	consumeOAuthStateCookie,
+	isOwnerAccount,
+	setSessionCookie
+} from '#lib/server/auth.js';
 
 export const prerender = false;
 
@@ -17,8 +22,7 @@ interface GoogleUserInfo {
 }
 
 function redirectWithAuthError(returnTo: string, code: string): never {
-	const sep = returnTo.includes('?') ? '&' : '?';
-	redirect(302, `${returnTo}${sep}auth_error=${encodeURIComponent(code)}`);
+	redirect(302, appendQueryParamPreservingHash(returnTo, 'auth_error', code));
 }
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
@@ -59,7 +63,8 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		}
 		const tokenJson = (await tokenResp.json()) as GoogleTokenResponse;
 		accessToken = tokenJson.access_token;
-	} catch {
+	} catch (err) {
+		if (isRedirect(err)) throw err;
 		redirectWithAuthError(returnTo, 'google_token');
 	}
 
@@ -82,7 +87,6 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		}
 
 		const verifiedEmail = profile.email_verified ? profile.email?.trim() : '';
-		const handle = verifiedEmail || 'Google account';
 		const isOwner = Boolean(verifiedEmail && isOwnerAccount('google', verifiedEmail));
 
 		const stored = setSessionCookie(
@@ -90,8 +94,8 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 			{
 				id: `google:${profile.sub}`,
 				provider: 'google',
-				name: profile.name?.trim() || verifiedEmail || 'Google User',
-				handle,
+				name: profile.name?.trim() || 'Google Reader',
+				handle: '',
 				avatarUrl: profile.picture ?? '',
 				isOwner
 			},
@@ -100,7 +104,8 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		if (!stored) {
 			redirectWithAuthError(returnTo, 'session_secret');
 		}
-	} catch {
+	} catch (err) {
+		if (isRedirect(err)) throw err;
 		redirectWithAuthError(returnTo, 'google_profile');
 	}
 

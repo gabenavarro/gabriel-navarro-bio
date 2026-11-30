@@ -18,7 +18,6 @@
 			});
 			const data = (await resp.json()) as {
 				ok?: boolean;
-				alreadySubscribed?: boolean;
 				error?: string;
 			};
 
@@ -29,9 +28,7 @@
 
 			feedback = {
 				kind: 'ok',
-				text: data.alreadySubscribed
-					? 'You are already subscribed for new post updates.'
-					: 'Subscribed — thank you for following along.'
+				text: 'Subscribed — thank you for following along.'
 			};
 			email = '';
 		} catch {

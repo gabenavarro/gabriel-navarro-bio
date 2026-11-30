@@ -245,6 +245,23 @@ export function estimateReadingTime(markdownBody: string): number {
 }
 
 /**
+ * Remove a duplicate top-level `# Title` (and optional duplicate byline/date)
+ * when rendered inside a page template that already supplies the article `<h1>`.
+ */
+export function stripLeadingH1(markdownBody: string): string {
+	const coverMatch = markdownBody.match(/^\s*(<p\b[^>]*>\s*<img\b[^>]*>\s*<\/p>\s*\n+)/i);
+	const prefix = coverMatch ? coverMatch[1] : '';
+	const rest = (coverMatch ? markdownBody.slice(coverMatch[0].length) : markdownBody).trimStart();
+
+	const headerPattern =
+		/^#[ \t]+[^\n]+\r?\n+(?:\*By\s+[^\n]+\r?\n+(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}[^\n]*\r?\n+)?)?(?:---\r?\n+)?/;
+	if (!headerPattern.test(rest)) {
+		return markdownBody;
+	}
+	return `${prefix}${rest.replace(headerPattern, '')}`;
+}
+
+/**
  * Remove a redundant inline "## Table of Contents" anchor list when the post
  * has enough section headings for the floating TOC sidebar (issue #96).
  */
@@ -277,9 +294,13 @@ export interface RenderedBlogDocument {
  * Render blog markdown into validated HTML plus extracted TOC entries and
  * estimated reading time.
  */
-export async function renderBlogDocument(rawBody: string): Promise<RenderedBlogDocument> {
+export async function renderBlogDocument(
+	rawBody: string,
+	options: { stripLeadingH1?: boolean } = {}
+): Promise<RenderedBlogDocument> {
 	const { body: linted } = lintBlogBody(rawBody);
-	const withoutInlineToc = stripInlineToc(linted);
+	const withoutH1 = options.stripLeadingH1 ? stripLeadingH1(linted) : linted;
+	const withoutInlineToc = stripInlineToc(withoutH1);
 	const withMath = renderDisplayMathOutsideFences(withoutInlineToc);
 	const highlighter = await getHighlighter();
 

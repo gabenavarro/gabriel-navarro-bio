@@ -21,9 +21,11 @@
 
 <svelte:window onpageshow={handlePageShow} />
 
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
 <Navbar />
 
-<main class="factory-container">
+<main id="main-content" class="factory-container">
 	{@render children()}
 </main>
 

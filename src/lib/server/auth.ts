@@ -136,6 +136,21 @@ export function sanitizeReturnTo(raw: string | null | undefined, fallback = '/bl
 	return trimmed;
 }
 
+/**
+ * Append a query parameter to a relative path while keeping any `#hash` fragment at the end.
+ */
+export function appendQueryParamPreservingHash(
+	pathWithOptionalHash: string,
+	key: string,
+	value: string
+): string {
+	const hashIdx = pathWithOptionalHash.indexOf('#');
+	const base = hashIdx === -1 ? pathWithOptionalHash : pathWithOptionalHash.slice(0, hashIdx);
+	const hash = hashIdx === -1 ? '' : pathWithOptionalHash.slice(hashIdx);
+	const sep = base.includes('?') ? '&' : '?';
+	return `${base}${sep}${encodeURIComponent(key)}=${encodeURIComponent(value)}${hash}`;
+}
+
 export function isOwnerAccount(provider: AuthProvider, identifier: string): boolean {
 	const norm = identifier.trim().toLowerCase();
 	if (!norm) return false;

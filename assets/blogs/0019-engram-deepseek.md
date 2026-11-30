@@ -6,7 +6,7 @@ category: paper-note
 type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
+image: "/images/blogs/engram-deepseek-cover.svg"
 tags:
   - "journal club"
   - "machine learning"
@@ -17,7 +17,7 @@ description: "DeepSeek's Engram introduces conditional memory via hashed N-gram 
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" max-width="700">
+  <img src="/images/blogs/engram-deepseek-cover.svg" alt="DeepSeek Engram conditional memory architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 

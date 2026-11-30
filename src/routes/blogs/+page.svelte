@@ -219,7 +219,7 @@
 				{/if}
 			</div>
 
-			<div class="blog-count-readout">
+			<div class="blog-count-readout" aria-live="polite">
 				SHOWING {filteredPosts.length} OF {data.posts.length}
 			</div>
 		</div>
@@ -230,6 +230,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'all'}
+					aria-pressed={selectedCategory === 'all'}
 					onclick={() => selectCategory('all')}
 				>
 					ALL POSTS
@@ -238,6 +239,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'paper-note'}
+					aria-pressed={selectedCategory === 'paper-note'}
 					onclick={() => selectCategory('paper-note')}
 				>
 					PAPER NOTES
@@ -246,6 +248,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'guides-essays'}
+					aria-pressed={selectedCategory === 'guides-essays'}
 					onclick={() => selectCategory('guides-essays')}
 				>
 					GUIDES &amp; ESSAYS
@@ -258,6 +261,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={sortMode === 'newest'}
+					aria-pressed={sortMode === 'newest'}
 					onclick={() => selectSort('newest')}
 				>
 					NEWEST
@@ -266,6 +270,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={sortMode === 'most-liked'}
+					aria-pressed={sortMode === 'most-liked'}
 					onclick={() => selectSort('most-liked')}
 				>
 					MOST LIKED
@@ -274,6 +279,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={sortMode === 'most-viewed'}
+					aria-pressed={sortMode === 'most-viewed'}
 					onclick={() => selectSort('most-viewed')}
 				>
 					MOST VIEWED
@@ -286,16 +292,19 @@
 				type="button"
 				class="tag-chip"
 				class:active={selectedTag === null}
+				aria-pressed={selectedTag === null}
 				onclick={() => selectTag(null)}
 			>
 				ALL TAGS ({data.posts.length})
 			</button>
 
 			{#each visibleTags as item (item.tag)}
+				{@const tagActive = selectedTag?.toLowerCase() === item.tag.toLowerCase()}
 				<button
 					type="button"
 					class="tag-chip"
-					class:active={selectedTag?.toLowerCase() === item.tag.toLowerCase()}
+					class:active={tagActive}
+					aria-pressed={tagActive}
 					onclick={() => selectTag(item.tag)}
 				>
 					{item.tag.toUpperCase()} ({item.count})
@@ -306,6 +315,7 @@
 				<button
 					type="button"
 					class="tag-chip tag-chip-more"
+					aria-expanded={showAllTags}
 					onclick={() => (showAllTags = !showAllTags)}
 				>
 					{showAllTags ? 'LESS' : `+${hiddenTagCount} MORE`}
@@ -368,6 +378,9 @@
 			{/if}
 		</div>
 	{:else}
+		{#if !showFeaturedSpotlight}
+			<h2 class="sr-only">Articles</h2>
+		{/if}
 		<div class="masonry-columns">
 			{#each gridPosts as post, i (post.id)}
 				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />

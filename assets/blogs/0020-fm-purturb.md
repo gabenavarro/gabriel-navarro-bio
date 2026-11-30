@@ -16,14 +16,13 @@ description: "This entry is a summary of the paper \"Foundation Models Improve P
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg" alt="Foundation models for perturbation response prediction overview diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
 # Foundation Models Improve Perturbation Response Prediction
 
 *Analysis of Cole et al. (2026), GenBio AI — bioRxiv preprint*
-*Generated on March 20, 2026*
 
 ---
 

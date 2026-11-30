@@ -11,7 +11,7 @@ tags:
   - "docker"
   - "protein folding"
   - "bioinformatics"
-description: "This technical blog provides a complete tutorial for implementing Boltz-1x, a novel protein structure prediction model that combines Boltzmann-inspired architecture with modern deep learning, including Docker setup instructions and a practical demonstration predicting the GSK3A-FRAT1 protein complex with high accuracy (0.71 Å RMSD)."
+description: "This technical blog provides a complete tutorial for implementing Boltz-1x, an open-source biomolecular structure prediction model combining diffusion-based folding with Boltzmann inference-time steering potentials, including Docker setup instructions and a demonstration predicting the GSK3B-FRAT1 protein complex (0.71 Å RMSD)."
 ---
 # Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning
 
@@ -42,14 +42,14 @@ While these discriminative networks excel at predicting structures from known se
 
 ### Introducing Boltz-1x
 
-Building on this rich heritage, **Boltz-1x** adopts a novel **Boltzmann-inspired** architecture that integrates state-space recurrence with graph-based potential terms to learn both long-range sequence correlations and local geometric constraints. By fusing the statistical rigor of energy-based models with modern deep learning and graph representations, Boltz-1x promises faster, more resource-efficient predictions and generative design capabilities on par with the latest diffusion frameworks.
+Building on this heritage, **Boltz-1x** pairs an AlphaFold3-style open-source biomolecular diffusion backbone with **Boltzmann-inspired inference-time steering potentials** that guide coordinate sampling away from steric clashes and stereochemical violations without retraining. This physical guidance produces reliable all-atom structures across protein-protein complexes, ligands, and nucleic acids in reproducible workflows.
 
 ### What's Next
 
 In the following sections, we will:
 
 1. **Set up** Boltz-1x inside a Docker container for reproducible local development and seamless cloud scaling
-2. **Demonstrate** inference and design workflows through a practical GSK3A-FRAT1 protein complex prediction example
+2. **Demonstrate** inference and design workflows through a practical GSK3B-FRAT1 protein complex prediction example
 3. **Evaluate** prediction accuracy using structural alignment metrics
 4. **Outline** best practices for optimization and deployment
 
@@ -158,22 +158,22 @@ This command displays comprehensive parameter options including output directori
 
 ## 🧬 Using Boltz-1x for Biomolecular Prediction: A Practical Example
 
-Now that we have Boltz-1x set up, let's explore its capabilities through a practical example. We'll focus on predicting the structure of a protein complex involving glycogen synthase kinase 3 alpha (GSK3A) and frequently rearranged in advanced T-cell lymphomas 1 (FRAT1)—two proteins that play crucial roles in cellular signaling pathways.
+Now that we have Boltz-1x set up, let's explore its capabilities through a practical example. We'll focus on predicting the structure of a protein complex involving glycogen synthase kinase-3 beta (GSK3B) and frequently rearranged in advanced T-cell lymphomas 1 (FRAT1)—two proteins that play crucial roles in cellular signaling pathways.
 
 ### Understanding the Biological Context
 
 Before diving into the computational work, it's important to understand the biological significance of our target proteins and their interaction.
 
-#### 🔬 GSK3A: A Critical Regulatory Kinase
+#### 🔬 GSK3B: A Critical Regulatory Kinase
 
-Glycogen synthase kinase-3 alpha (GSK3A) is a serine/threonine kinase that serves multiple regulatory functions in cellular biology ([Atlas of Genetics in Oncology][17]):
+Glycogen synthase kinase-3 beta (GSK3B) is a serine/threonine kinase that serves multiple regulatory functions in cellular biology ([Atlas of Genetics in Oncology][17]):
 
 * **Metabolic Regulation**: Controls glycogen synthesis in response to insulin signaling ([Wikipedia][18])
 * **Cell Signaling**: Participates in multiple pathways, including Wnt/β-catenin, influencing cell fate decisions
 * **Neuronal Development**: Impacts neurogenesis and synaptic plasticity
-* **Disease Association**: Aberrant GSK3A activity is linked to conditions like bipolar disorder, Alzheimer's disease, and various cancers
+* **Disease Association**: Aberrant GSK3B activity is linked to conditions like bipolar disorder, Alzheimer's disease, and various cancers
 
-GSK3A is constitutively active in resting cells and becomes inhibited upon stimulation by various signals, including insulin and growth factors, through phosphorylation at specific serine residues.
+GSK3B is constitutively active in resting cells and becomes inhibited upon stimulation by various signals, including insulin and growth factors, through phosphorylation at specific serine residues.
 
 #### 🧩 FRAT1: A Wnt Signaling Modulator
 
@@ -184,30 +184,30 @@ FRAT1 is a member of the GSK-3-binding protein family and functions as a positiv
 * **Developmental Processes**: Critical for embryonic development and cell proliferation
 * **Cancer Association**: Overexpression observed in certain cancers, suggesting a role in tumor progression
 
-#### 🔗 The GSK3A-FRAT1 Interaction
+#### 🔗 The GSK3B-FRAT1 Interaction
 
-The interaction between GSK3A and FRAT1 is central to Wnt/β-catenin pathway modulation ([GeneCards][21]):
+The interaction between GSK3B and FRAT1 is central to Wnt/β-catenin pathway modulation ([GeneCards][21]):
 
-* **Direct Binding**: FRAT1 binds to GSK3A, inhibiting its kinase activity towards β-catenin ([ScienceDirect][22])
+* **Direct Binding**: FRAT1 binds to GSK3B, inhibiting its kinase activity towards β-catenin ([ScienceDirect][22])
 * **Pathway Regulation**: This interaction prevents β-catenin phosphorylation and subsequent degradation ([Wikipedia][23])
 * **Structural Basis**: Crystal structures have revealed the molecular details of this interaction, providing insights into their regulatory relationship ([PMC][24])
 
 Understanding this interaction is crucial for drug design and therapeutic interventions targeting the Wnt signaling pathway.
 
-### Practical Structure Prediction: GSK3A-FRAT1 Complex (PDB ID: 1GNG)
+### Practical Structure Prediction: GSK3B-FRAT1 Complex (PDB ID: 1GNG)
 
-Let's demonstrate Boltz-1x's capabilities by predicting the structure of the GSK3A-FRAT1 complex, using the experimentally determined structure (PDB ID: 1GNG) as our reference.
+Let's demonstrate Boltz-1x's capabilities by predicting the structure of the GSK3B-FRAT1 complex, using the experimentally determined structure (PDB ID: 1GNG) as our reference.
 
 #### Experimental Structure Overview
 
-The crystal structure of GSK3A bound to FRAT1 (PDB ID: 1GNG) provides valuable insights into their interaction mechanism:
+The crystal structure of GSK3B bound to FRAT1 (PDB ID: 1GNG) provides valuable insights into their interaction mechanism:
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/1GNG.png" max-width="360">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/1GNG.png" alt="Experimental crystal structure of the GSK3B-FRAT1 complex (PDB ID 1GNG)" style="max-width:360px;width:100%" loading="lazy" />
 </p>
 
 
-This structure reveals how FRAT1 binds to the active site region of GSK3A, effectively blocking substrate access and inhibiting kinase activity.
+This structure reveals how FRAT1 binds to the catalytic domain region of GSK3B, modulating substrate access and signaling interactions.
 
 #### Preparing the Input
 
@@ -219,7 +219,7 @@ version: 1
 sequences:
   - protein:
       id: A
-      sequence: MSGRPRTTSF... # GSK3A sequence (truncated for display)
+      sequence: MSGRPRTTSF... # GSK3B sequence (truncated for display)
   - protein:
       id: B
       sequence: MPCRREEE... # FRAT1 sequence (truncated for display)
@@ -249,20 +249,20 @@ boltz predict /workspace/1GNG-boltz1.yaml \
 
 #### Prediction Results and Visualization
 
-The prediction generates a complete structural model of the GSK3A-FRAT1 complex:
+The prediction generates a complete structural model of the GSK3B-FRAT1 complex:
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/boltz_1GNG.png" max-width="360">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/boltz_1GNG.png" alt="Boltz-1x predicted structure of the GSK3B-FRAT1 complex" style="max-width:360px;width:100%" loading="lazy" />
 </p>
 
-In green, we see the predicted structure of GSK3A, while FRAT1 is shown in teal. The model captures the key features of the interaction, including the binding interface and overall complex architecture and demonstrates the ability of Boltz-1x to accurately predict multi-chain protein complexes.
+In green, we see the predicted structure of GSK3B, while FRAT1 is shown in teal. The model captures the key features of the interaction, including the binding interface and overall complex architecture and demonstrates the ability of Boltz-1x to accurately predict multi-chain protein complexes.
 
 ### Quantitative Accuracy Assessment
 
 To validate the accuracy of our prediction, we compare the Boltz-1x model against the experimentally determined structure using structural alignment techniques. The predicted structure is aligned with the experimental structure (PDB ID: 1GNG) to assess how closely they match.
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/Overlay_Boltz_1GNG.gif" max-width="170">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/Overlay_Boltz_1GNG.gif" alt="Animated structural alignment overlay comparing Boltz-1x prediction and PDB 1GNG crystal structure" style="max-width:170px;width:100%" loading="lazy" />
 </p>
 
 This animated overlay shows the predicted structure (green) aligned with the experimental structure (magenta), demonstrating the high accuracy of the Boltz-1x prediction.
@@ -292,7 +292,7 @@ This exceptionally low RMSD value indicates high prediction accuracy. For contex
 * **2.0-4.0 Å**: Moderate accuracy, useful for general structural insights
 * **> 4.0 Å**: Poor accuracy, limited utility
 
-The 0.71 Å RMSD demonstrates that Boltz-1x successfully captured the essential features of the GSK3A-FRAT1 interaction, including the precise positioning of binding interfaces and overall complex architecture.
+The 0.71 Å RMSD demonstrates that Boltz-1x successfully captured the essential features of the GSK3B-FRAT1 interaction, including the precise positioning of binding interfaces and overall complex architecture.
 
 ### Implications and Applications
 
@@ -312,7 +312,7 @@ Such predictions can inform:
 
 ## Conclusion
 
-This comprehensive guide has demonstrated the power and accessibility of Boltz-1x for next-generation protein structure prediction. Through our practical example of the GSK3A-FRAT1 complex, we've shown how this Boltzmann-inspired deep learning framework can achieve remarkable accuracy (0.71 Å RMSD) in predicting complex protein-protein interactions.
+This comprehensive guide has demonstrated the power and accessibility of Boltz-1x for next-generation protein structure prediction. Through our practical example of the GSK3B-FRAT1 complex, we've shown how inference-time physical steering on top of biomolecular diffusion models can achieve remarkable accuracy (0.71 Å RMSD) in predicting complex protein-protein interactions.
 
 ### Key Achievements Demonstrated
 
@@ -323,7 +323,7 @@ This comprehensive guide has demonstrated the power and accessibility of Boltz-1
 
 ### Future Directions
 
-The success with the GSK3A-FRAT1 complex represents just the beginning of Boltz-1x's potential applications. Future work could explore:
+The success with the GSK3B-FRAT1 complex represents just the beginning of Boltz-1x's potential applications. Future work could explore:
 
 * **Larger Multi-protein Assemblies**: Testing scalability to more complex systems
 * **Drug Design Applications**: Leveraging accurate predictions for therapeutic development
@@ -332,7 +332,7 @@ The success with the GSK3A-FRAT1 complex represents just the beginning of Boltz-
 
 ### Final Thoughts
 
-Boltz-1x represents a significant advancement in computational structural biology, combining the theoretical rigor of statistical mechanics with the practical power of modern deep learning. As demonstrated through our GSK3A-FRAT1 example, this approach promises to accelerate both fundamental research and therapeutic development by providing accurate, accessible, and efficient protein structure prediction capabilities.
+Boltz-1x represents a significant advancement in computational structural biology, combining inference-time Boltzmann physical potentials with biomolecular diffusion modeling. As demonstrated through our GSK3B-FRAT1 example, this approach promises to accelerate both fundamental research and therapeutic development by providing accurate, accessible, and efficient protein structure prediction capabilities.
 
 The integration of energy-based principles with graph neural networks and diffusion models positions Boltz-1x as a valuable tool for the broader scientific community, democratizing access to high-quality structural predictions and enabling new discoveries in protein science and drug design.
 

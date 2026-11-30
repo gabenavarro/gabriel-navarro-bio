@@ -5,6 +5,7 @@
 
 	let menuOpen = $state(false);
 	let scrolled = $state(false);
+	let toggleBtnEl: HTMLButtonElement | undefined = $state();
 
 	function isActive(href: string): boolean {
 		const path = page.url.pathname;
@@ -19,35 +20,46 @@
 	function handleScroll() {
 		scrolled = window.scrollY > 12;
 	}
+
+	function handleWindowKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape' && menuOpen) {
+			menuOpen = false;
+			toggleBtnEl?.focus();
+		}
+	}
 </script>
 
-<svelte:window onscroll={handleScroll} />
+<svelte:window onscroll={handleScroll} onkeydown={handleWindowKeydown} />
 
-<nav class="factory-nav" class:scrolled aria-label="Primary navigation">
-	<div class="factory-nav-inner">
+<header class="factory-nav" class:scrolled>
+	<nav class="factory-container factory-nav-inner" aria-label="Primary navigation">
 		<a href="/" class="factory-brand" onclick={closeMenu}>GABRIEL</a>
 
-		<div class="factory-nav-controls">
-			<div class="factory-nav-links" class:open={menuOpen}>
-				{#each NAV_LINKS as link (link.href)}
-					<a
-						href={link.href}
-						class="factory-nav-link"
-						class:active={isActive(link.href)}
-						onclick={closeMenu}
-					>
-						{link.label}
-					</a>
-				{/each}
-			</div>
+		<div id="primary-nav-links" class="factory-nav-links" class:open={menuOpen}>
+			{#each NAV_LINKS as link (link.href)}
+				{@const active = isActive(link.href)}
+				<a
+					href={link.href}
+					class="factory-nav-link"
+					class:active
+					aria-current={active ? 'page' : undefined}
+					onclick={closeMenu}
+				>
+					{link.label}
+				</a>
+			{/each}
+		</div>
 
+		<div class="factory-nav-controls">
 			<ThemeToggle />
 
 			<button
+				bind:this={toggleBtnEl}
 				type="button"
 				class="factory-nav-toggle"
 				aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
 				aria-expanded={menuOpen}
+				aria-controls="primary-nav-links"
 				onclick={() => (menuOpen = !menuOpen)}
 			>
 				<svg
@@ -66,5 +78,5 @@
 				</svg>
 			</button>
 		</div>
-	</div>
-</nav>
+	</nav>
+</header>

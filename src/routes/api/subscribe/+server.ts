@@ -25,7 +25,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 
 	// Silent honeypot for naive bots
 	if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
-		return json({ ok: true, alreadySubscribed: false });
+		return json({ ok: true });
 	}
 
 	const email = isValidEmail(payload.email);
@@ -34,8 +34,8 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	}
 
 	try {
-		const res = await getEngagementStore().subscribe(email);
-		return json(res);
+		await getEngagementStore().subscribe(email);
+		return json({ ok: true });
 	} catch (err) {
 		console.error('[subscribe] Failed to save subscriber:', err);
 		return json({ error: 'Subscription service temporarily unavailable.' }, { status: 503 });

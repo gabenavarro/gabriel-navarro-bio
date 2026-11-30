@@ -48,8 +48,15 @@
 	let commentsCount = $state(0);
 	let liked = $state(false);
 	let likePending = $state(false);
-	let comments: PostComment[] = $state([]);
-	let session: SessionResponse | null = $state(null);
+	let comments = $state<PostComment[]>([]);
+	let session = $state<SessionResponse | null>(null);
+
+	const hasOAuthProviders = $derived(
+		Boolean(session?.providers.github || session?.providers.google)
+	);
+	const showCommentsSection = $derived(
+		session !== null && (hasOAuthProviders || comments.length > 0)
+	);
 
 	function updateScrollProgress() {
 		if (!articleEl) return;
@@ -70,6 +77,12 @@
 	$effect(() => {
 		const postId = post.id;
 		let cancelled = false;
+
+		likes = 0;
+		views = 0;
+		commentsCount = 0;
+		liked = false;
+		comments = [];
 
 		async function hydrateEngagement() {
 			try {
@@ -166,35 +179,40 @@
 
 	$effect(() => {
 		if (!articleEl) return;
-		const buttons = articleEl.querySelectorAll<HTMLButtonElement>('.code-copy-btn');
-		const cleanups: Array<() => void> = [];
+		const el = articleEl;
 
-		for (const btn of buttons) {
-			const handleClick = () => {
-				const block = btn.closest('.code-block');
-				const codeText = block?.querySelector('pre code')?.textContent ?? '';
-				if (!codeText) return;
-				void navigator.clipboard
-					.writeText(codeText)
-					.then(() => {
-						btn.textContent = 'COPIED';
-						setTimeout(() => {
-							btn.textContent = 'COPY';
-						}, 1500);
-					})
-					.catch(() => {
-						btn.textContent = 'ERROR';
-						setTimeout(() => {
-							btn.textContent = 'COPY';
-						}, 1500);
-					});
-			};
-			btn.addEventListener('click', handleClick);
-			cleanups.push(() => btn.removeEventListener('click', handleClick));
-		}
+		const handleClick = (event: MouseEvent) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			const btn = target.closest<HTMLButtonElement>('.code-copy-btn');
+			if (!btn || !el.contains(btn)) return;
 
+			const block = btn.closest('.code-block');
+			const codeText = block?.querySelector('pre code')?.textContent ?? '';
+			if (!codeText) return;
+			void navigator.clipboard
+				.writeText(codeText)
+				.then(() => {
+					btn.textContent = 'COPIED';
+					btn.setAttribute('aria-label', 'Copied code to clipboard');
+					setTimeout(() => {
+						btn.textContent = 'COPY';
+						btn.setAttribute('aria-label', 'Copy code');
+					}, 1500);
+				})
+				.catch(() => {
+					btn.textContent = 'ERROR';
+					btn.setAttribute('aria-label', 'Failed to copy code');
+					setTimeout(() => {
+						btn.textContent = 'COPY';
+						btn.setAttribute('aria-label', 'Copy code');
+					}, 1500);
+				});
+		};
+
+		el.addEventListener('click', handleClick);
 		return () => {
-			for (const cleanup of cleanups) cleanup();
+			el.removeEventListener('click', handleClick);
 		};
 	});
 </script>
@@ -260,19 +278,22 @@
 		{commentsCount}
 		{liked}
 		{likePending}
+		showCommentsLink={showCommentsSection}
 		shareUrl={canonicalUrl}
 		onToggleLike={() => void toggleLike()}
 	/>
 
-	<CommentSection
-		postId={post.id}
-		{comments}
-		{session}
-		returnTo={returnPath}
-		onCommentAdded={handleCommentAdded}
-		onCommentDeleted={handleCommentDeleted}
-		onSignedOut={handleSignedOut}
-	/>
+	{#if showCommentsSection}
+		<CommentSection
+			postId={post.id}
+			{comments}
+			{session}
+			returnTo={returnPath}
+			onCommentAdded={handleCommentAdded}
+			onCommentDeleted={handleCommentDeleted}
+			onSignedOut={handleSignedOut}
+		/>
+	{/if}
 
 	<SubscribeCard />
 

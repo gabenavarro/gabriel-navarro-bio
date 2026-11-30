@@ -326,7 +326,7 @@ A typical NGS analysis workflow with Dragen-GATK would look like:
 
 ---
 
-# 🎯 Conclusion
+## 🎯 Conclusion
 
 **Dragen-GATK** provides the best of both worlds: blazing speed and rock-solid accuracy.
 If you're building high-throughput sequencing pipelines — whether for research, diagnostics, or clinical genomics — integrating Dragen-GATK will significantly boost your variant discovery pipeline’s performance.
@@ -335,7 +335,7 @@ High-quality variant calling is closer (and faster) than ever!
 
 ---
 
-# 📚 References
+## 📚 References
 
 - [Dragen-GATK Documentation](https://gatk.broadinstitute.org/hc/en-us/articles/4410953761563-Introducing-DRAGMAP-the-new-genome-mapper-in-DRAGEN-GATK)
 - [GATK GitHub](https://github.com/broadinstitute/gatk)

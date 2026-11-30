@@ -165,7 +165,7 @@ trainer.fit(model, train_loader, val_loader)
 ### Loss Curves
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0012-flash-attn/flash_attn_tensorBoard_scalars.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0012-flash-attn/flash_attn_tensorBoard_scalars.svg" alt="FlashAttention Transformer training and validation loss curves on TensorBoard" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 > **Insight:** Training loss (blue) drops rapidly, and validation loss (orange) follows—no signs of severe overfitting.
@@ -190,7 +190,7 @@ After loading the best checkpoint, we run `trainer.test()` and compute:
 ### Prediction Examples
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0012-flash-attn/flash_attn_all_features_predictions.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0012-flash-attn/flash_attn_all_features_predictions.svg" alt="FlashAttention autoregressive OHLCV price and volume prediction plots" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 > Notice that the model captures smooth price trends but underestimates sudden volume surges.

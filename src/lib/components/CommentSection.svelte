@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { PostComment, SessionResponse } from '#lib/types/engagement.js';
 
 	interface Props {
@@ -32,6 +33,14 @@
 
 	const user = $derived(session?.user ?? null);
 	const providers = $derived(session?.providers ?? { github: false, google: false });
+	const hasProviders = $derived(providers.github || providers.google);
+
+	onMount(() => {
+		const authError = new URLSearchParams(window.location.search).get('auth_error');
+		if (authError && !errorMsg) {
+			errorMsg = 'Sign-in could not be completed. Please try again.';
+		}
+	});
 	const topComments = $derived(comments.filter((c) => !c.parentId));
 	const repliesByParent = $derived.by(() => {
 		const grouped: Record<string, PostComment[]> = {};
@@ -142,40 +151,48 @@
 		</div>
 	</div>
 
-	<div class="comment-auth-bar">
-		{#if user}
-			<div class="comment-user-identity">
-				{#if user.avatarUrl}
-					<img src={user.avatarUrl} alt={user.name} class="comment-avatar" width="32" height="32" />
-				{/if}
-				<div>
-					<div class="comment-user-name">
-						{user.name}
-						{#if user.isOwner}
-							<span class="owner-badge">Author</span>
-						{/if}
+	{#if user || hasProviders}
+		<div class="comment-auth-bar">
+			{#if user}
+				<div class="comment-user-identity">
+					{#if user.avatarUrl}
+						<img
+							src={user.avatarUrl}
+							alt={user.name}
+							class="comment-avatar"
+							width="32"
+							height="32"
+						/>
+					{/if}
+					<div>
+						<div class="comment-user-name">
+							{user.name}
+							{#if user.isOwner}
+								<span class="owner-badge">Author</span>
+							{/if}
+						</div>
+						<div class="comment-user-handle">
+							{#if user.handle}{user.handle} ·
+							{/if}{user.provider}
+						</div>
 					</div>
-					<div class="comment-user-handle">{user.handle} · {user.provider}</div>
 				</div>
-			</div>
-			<button type="button" class="share-btn" onclick={handleSignOut}>SIGN OUT</button>
-		{:else}
-			<div class="comment-signin-prompt">
-				<span>Sign in with GitHub or Google to join the discussion.</span>
-			</div>
-			<div class="comment-oauth-group">
-				{#if providers.github}
-					<a href={`/auth/github?${returnQuery}`} class="oauth-btn">Continue with GitHub</a>
-				{/if}
-				{#if providers.google}
-					<a href={`/auth/google?${returnQuery}`} class="oauth-btn">Continue with Google</a>
-				{/if}
-				{#if !providers.github && !providers.google}
-					<span class="comment-unconfigured">OAuth sign-in is disabled on this preview.</span>
-				{/if}
-			</div>
-		{/if}
-	</div>
+				<button type="button" class="share-btn" onclick={handleSignOut}>SIGN OUT</button>
+			{:else}
+				<div class="comment-signin-prompt">
+					<span>Sign in with GitHub or Google to join the discussion.</span>
+				</div>
+				<div class="comment-oauth-group">
+					{#if providers.github}
+						<a href={`/auth/github?${returnQuery}`} class="oauth-btn">Continue with GitHub</a>
+					{/if}
+					{#if providers.google}
+						<a href={`/auth/google?${returnQuery}`} class="oauth-btn">Continue with Google</a>
+					{/if}
+				</div>
+			{/if}
+		</div>
+	{/if}
 
 	{#if errorMsg}
 		<p class="comment-error" role="alert">{errorMsg}</p>
@@ -216,7 +233,9 @@
 	{/if}
 
 	{#if topComments.length === 0}
-		<p class="comment-empty">No comments yet. Start the thread above.</p>
+		{#if user || hasProviders}
+			<p class="comment-empty">No comments yet. Start the thread above.</p>
+		{/if}
 	{:else}
 		<div class="comment-list">
 			{#each topComments as comment (comment.id)}

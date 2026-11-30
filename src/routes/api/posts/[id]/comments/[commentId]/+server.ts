@@ -1,12 +1,16 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getEngagementStore, isValidPostId } from '#lib/server/engagement-store.js';
+import { isKnownPostId } from '#lib/server/post-ids.js';
 
 export const prerender = false;
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	if (!isValidPostId(params.id) || !params.commentId.trim()) {
 		return json({ error: 'Invalid identifier' }, { status: 400 });
+	}
+	if (!isKnownPostId(params.id)) {
+		return json({ error: 'Post not found' }, { status: 404 });
 	}
 
 	if (!locals.user) {

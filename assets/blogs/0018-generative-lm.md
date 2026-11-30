@@ -16,7 +16,7 @@ description: "This entry is a summary of the paper \"Recursive Language Models\"
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" alt="Recursive Language Models context management diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
