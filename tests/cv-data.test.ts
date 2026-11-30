@@ -78,12 +78,19 @@ describe('cv & hero data', () => {
 		expect(numbers).toContain('WO2021096813A1');
 	});
 
-	it('has clean publication records including the published 2026 Tau oligomers DOI', () => {
+	it('has clean publication records with verified DOIs and external resolution', () => {
+		const seenDois = new Set<string>();
+		expect(PUBLICATIONS.length).toBe(16);
+
 		for (const pub of PUBLICATIONS) {
 			expect(pub.title.trim().length).toBeGreaterThan(0);
 			expect(pub.authors.trim().length).toBeGreaterThan(0);
 			expect(pub.info.trim().length).toBeGreaterThan(0);
 			expect(pub.info.toLowerCase()).not.toContain('(or similar)');
+			expect(pub.doi).toMatch(/^10\.\d{4,9}\/\S+$/);
+			expect(seenDois.has(pub.doi!)).toBe(false);
+			seenDois.add(pub.doi!);
+			expect(resolveEntryUrl(pub)).toBe(`https://doi.org/${pub.doi}`);
 			if (pub.status) {
 				expect(VALID_STATUSES.has(pub.status)).toBe(true);
 			}
