@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://gabriel.navarro.bio';
 export const SITE_TITLE = 'Gabriel Navarro';
 export const SITE_DESCRIPTION =
-	'Posts on computational biology, foundation models, and infrastructure.';
+	'Writing on computational biology, foundation models, AI systems, and scientific software.';
 
 export interface NavLink {
 	label: string;
@@ -21,16 +21,19 @@ export const SOCIAL_LINKS: NavLink[] = [
 ];
 
 export const HERO_CONTENT = {
+	eyebrow: 'COMPUTATIONAL BIOLOGY · AI SYSTEMS',
 	greeting: "Hi, I'm Gabriel Navarro, PhD",
-	portraitUrl: 'https://storage.googleapis.com/gn-portfolio/images/portriat.png',
-	portraitAlt: 'Gabriel Navarro',
-	linkedinUrl: 'https://www.linkedin.com/in/gcnavarro/',
+	imageUrl: '/images/hero/hero-centerpiece.webp',
+	imageAlt:
+		'Editorial studio still life of an anodized black compute heatsink, an etched quartz microfluidic sequencing wafer, and a borosilicate pipette with a warm amber droplet on travertine limestone',
+	imageCaption: 'FIG. 01 — COMPUTE · MICROFLUIDICS · BIOACTIVE DISCOVERY',
 	paragraphs: [
-		'I am a computational scientist who loves building tools that help biologists do amazing science.',
-		'I spent the past decade bridging machine learning and biology by training genome language models, fine-tuning protein models for antibody design, and creating platforms that turned terabytes of messy omics data into actual discoveries.',
-		"These days I'm all about creating scalable, cloud-native tools that make complex biology accessible. Whether that's through interactive dashboards, automated genomics workflows, or full-stack web apps. I geek out on making science faster and more intuitive, one pipeline at a time.",
-		"Let's push the boundaries of research together!"
-	]
+		"I'm a computational scientist and Head of Bioinformatics & Machine Learning building AI systems that accelerate biological discovery.",
+		"Over the past decade, I've bridged machine learning and biology—pre-training genome language models, fine-tuning protein foundation models for antibody design, and architecting cloud-native pipelines that turn terabytes of multi-omics and mass spectrometry data into new molecules.",
+		'Today, I focus on agentic research workflows and multi-model AI tooling—combining frontier models like Gemini and Claude with local Qwen LLMs—to make complex genomics, bioinformatics, and scientific software faster and more intuitive.'
+	],
+	primaryCta: { label: 'Explore CV', href: '/cv' },
+	secondaryCta: { label: 'Read Writing', href: '/blogs' }
 } as const;
 
 const CATEGORY_TAG_TO_CLASS: Record<string, string> = {
