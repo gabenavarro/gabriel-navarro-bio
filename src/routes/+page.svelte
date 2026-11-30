@@ -112,13 +112,16 @@
 
 		<Card href="/projects" interactive padding="lg">
 			<div class="factory-label">AI SYSTEMS &amp; AGENTIC TOOLING</div>
-			<h3 class="factory-card-title">Multi-Model Workflows (Gemini · Claude · Qwen)</h3>
+			<h3 class="factory-card-title">
+				Mnemos &amp; Multi-Model Workflows (Qwen · Gemini · Claude)
+			</h3>
 			<p class="factory-card-description">
-				Orchestrating frontier and local LLMs alongside structured evaluation harnesses, scientific
-				interfaces, and reproducible bioinformatics developer tooling.
+				Flagship local-first knowledge graph and FSRS-6 spaced-repetition platform powered by
+				Qwen3.6-35B-A3B and Hermes Agent MCP, alongside open-source GPU genomics &amp; agentic
+				developer tools.
 			</p>
 			<div class="factory-card-meta">
-				<span>PROJECTS SHOWCASE</span>
+				<span>FLAGSHIP: MNEMOS · 8 OPEN-SOURCE REPOS</span>
 				<span class="factory-card-read" aria-hidden="true">↗</span>
 			</div>
 		</Card>

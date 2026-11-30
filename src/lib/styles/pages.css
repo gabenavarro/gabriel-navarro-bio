@@ -1604,3 +1604,587 @@ html[data-theme='dark'] .factory-markdown-content [class*='ptb-'] {
 .subscribe-feedback[data-kind='err'] {
 	color: #c70445;
 }
+
+/* Step 4: Projects Flagship Showcase & Interactive Mnemos Explorer */
+.projects-flagship {
+	margin-bottom: 2.5rem;
+}
+
+.projects-flagship-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1.25rem;
+	margin-bottom: 1.25rem;
+}
+
+.projects-subtitle {
+	margin: 0.45rem 0 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+	color: var(--ink-secondary);
+}
+
+.projects-flagship-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.projects-lead {
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--ink-secondary);
+	max-width: 52rem;
+	margin: 0 0 1.25rem;
+}
+
+.projects-tech-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin-bottom: 1.75rem;
+}
+
+.projects-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+@media (min-width: 640px) {
+	.projects-kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.projects-kpi-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.projects-kpi-card {
+	padding: 1rem 1.15rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+}
+
+.projects-kpi-label {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--ink-muted);
+	margin-bottom: 0.35rem;
+}
+
+.projects-kpi-value {
+	font-size: 1.125rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ink-primary);
+}
+
+.projects-kpi-note {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--accent-primary);
+	margin-top: 0.25rem;
+}
+
+/* Inline Architecture SVG */
+.projects-arch-panel {
+	margin: 2.5rem 0;
+	padding: 1.35rem 1.5rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-card);
+}
+
+.projects-arch-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.arch-box {
+	fill: var(--surface-elevated);
+	stroke: var(--border-strong);
+	stroke-width: 1.5;
+}
+
+.arch-box-accent {
+	stroke: var(--accent-primary);
+	stroke-width: 1.8;
+}
+
+.arch-title {
+	font-size: 14px;
+	font-weight: 700;
+	fill: var(--ink-primary);
+}
+
+.arch-meta {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 11px;
+	fill: var(--ink-secondary);
+}
+
+.arch-accent {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 11px;
+	font-weight: 700;
+	fill: var(--accent-primary);
+}
+
+.arch-line {
+	stroke: var(--accent-primary);
+	stroke-width: 2;
+}
+
+.arch-arrow-head {
+	fill: var(--accent-primary);
+}
+
+/* Mnemos Interactive Explorer */
+.mnemos-explorer {
+	margin: 2.5rem 0;
+	padding: 1.5rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-card);
+}
+
+.mnemos-explorer-topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.mnemos-explorer-title {
+	margin: 0;
+	font-size: 1.375rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ink-primary);
+}
+
+.mnemos-explorer-stats {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.mnemos-stat-pill {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--accent-primary);
+}
+
+.mnemos-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	height: 100%;
+	padding: 1.15rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-elevated);
+}
+
+.mnemos-panel-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.mnemos-panel-label {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--accent-primary);
+}
+
+.mnemos-panel-hint {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+}
+
+.mnemos-graph-wrap {
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+	padding: 0.35rem;
+}
+
+.mnemos-graph-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	color: var(--border-strong);
+}
+
+.mnemos-edge {
+	cursor: pointer;
+	color: var(--border-strong);
+	transition: color 0.15s ease;
+}
+
+.mnemos-edge-line {
+	stroke: currentColor;
+	stroke-width: 1.75;
+	opacity: 0.65;
+	transition:
+		stroke-width 0.15s ease,
+		opacity 0.15s ease;
+}
+
+.mnemos-edge-hit {
+	stroke: transparent;
+	stroke-width: 16;
+}
+
+.mnemos-edge.active,
+.mnemos-edge:hover {
+	color: var(--accent-primary);
+}
+
+.mnemos-edge.active .mnemos-edge-line,
+.mnemos-edge:hover .mnemos-edge-line {
+	stroke-width: 2.6;
+	opacity: 1;
+}
+
+.mnemos-edge-tag-bg {
+	fill: var(--surface-card);
+	stroke: var(--accent-border);
+	stroke-width: 1;
+}
+
+.mnemos-edge-tag-text {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 9px;
+	font-weight: 700;
+	fill: var(--accent-primary);
+}
+
+.mnemos-node {
+	cursor: pointer;
+}
+
+.mnemos-node-circle {
+	fill: var(--surface-elevated);
+	stroke: var(--border-strong);
+	stroke-width: 2;
+	transition:
+		fill 0.15s ease,
+		stroke 0.15s ease,
+		stroke-width 0.15s ease;
+}
+
+.mnemos-node.connected .mnemos-node-circle {
+	stroke: var(--ink-secondary);
+}
+
+.mnemos-node.selected .mnemos-node-circle,
+.mnemos-node:hover .mnemos-node-circle {
+	fill: var(--accent-soft);
+	stroke: var(--accent-primary);
+	stroke-width: 2.5;
+}
+
+.mnemos-node-label {
+	font-family: var(--font-geist-sans), sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	fill: var(--ink-primary);
+}
+
+.mnemos-inspector {
+	margin-top: auto;
+	padding: 0.95rem 1.05rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+}
+
+.mnemos-inspector-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.55rem;
+}
+
+.mnemos-confidence {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	color: var(--ink-muted);
+}
+
+.mnemos-triple {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--ink-primary);
+	margin-bottom: 0.4rem;
+}
+
+.mnemos-triple-rel {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.8125rem;
+	color: var(--accent-primary);
+	margin: 0 0.25rem;
+}
+
+.mnemos-inspector-rationale {
+	margin: 0 0 0.6rem;
+	font-size: 0.8125rem;
+	line-height: 1.55;
+	color: var(--ink-secondary);
+}
+
+.mnemos-provenance-meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.35rem 1rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+}
+
+/* Flashcard Stage & FSRS Grading */
+.mnemos-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+}
+
+.mnemos-search-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.mnemos-search-input {
+	flex: 1 1 14rem;
+	min-width: 0;
+	padding: 0.48rem 0.8rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	background: var(--surface-card);
+	color: var(--ink-primary);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.8125rem;
+}
+
+.mnemos-search-input:focus {
+	border-color: var(--accent-primary);
+}
+
+.mnemos-card-stage {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background: var(--surface-card);
+}
+
+.mnemos-card-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.85rem;
+}
+
+.mnemos-card-counter {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.mnemos-card-anchor {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.75rem;
+	color: var(--accent-primary);
+	margin-bottom: 0.45rem;
+}
+
+.mnemos-card-front {
+	margin: 0 0 1.25rem;
+	font-size: 1.0625rem;
+	font-weight: 650;
+	line-height: 1.45;
+	color: var(--ink-primary);
+}
+
+.mnemos-reveal-wrap {
+	margin: 0.5rem 0 1.25rem;
+}
+
+.mnemos-card-back {
+	padding: 1rem 1.05rem;
+	border-left: 3px solid var(--accent-primary);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	background: var(--surface-elevated);
+	margin-bottom: 1.15rem;
+}
+
+.mnemos-card-back-summary {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.55;
+	color: var(--ink-primary);
+}
+
+.mnemos-back-list {
+	margin-top: 0.65rem;
+}
+
+.mnemos-fsrs-bar {
+	margin-bottom: 1.1rem;
+}
+
+.mnemos-fsrs-label {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--ink-muted);
+	margin-bottom: 0.5rem;
+}
+
+.mnemos-grade-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+@media (min-width: 540px) {
+	.mnemos-grade-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.mnemos-grade-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.15rem;
+	padding: 0.5rem 0.4rem;
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	background: var(--surface-elevated);
+	color: var(--ink-primary);
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.mnemos-grade-btn:hover {
+	border-color: var(--accent-primary);
+	background: var(--accent-soft);
+	color: var(--accent-primary);
+}
+
+.mnemos-grade-name {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	font-weight: 700;
+}
+
+.mnemos-grade-interval {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+}
+
+.mnemos-card-footer {
+	margin-top: auto;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--border-subtle);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.mnemos-fsrs-telemetry {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.mnemos-nav-btns {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.mnemos-card-empty {
+	padding: 2rem 1rem;
+	text-align: center;
+	color: var(--ink-secondary);
+}
+
+/* Pillars & Open-Source Grid */
+.projects-pillars {
+	margin: 3rem 0;
+}
+
+.projects-oss-section {
+	margin-top: 4rem;
+	padding-top: 2.5rem;
+	border-top: 1px solid var(--border-subtle);
+}
+
+.projects-oss-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+
+.projects-card-eyebrow {
+	margin-bottom: 0;
+}
+
+.projects-repo-tagline {
+	margin: 0 0 0.55rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--accent-primary);
+}
