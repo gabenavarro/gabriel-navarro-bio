@@ -34,14 +34,26 @@ COPY assets/blogs ./assets/blogs
 RUN npm run build
 
 # -------------------------------------------------------------
-# STAGE 3: prod — Minimal Nginx static runtime (default target)
+# STAGE 3: prod — Minimal Node 24 production runtime
 # -------------------------------------------------------------
-FROM nginx:1.27-alpine AS prod
+FROM node:24-alpine AS prod
 
-COPY assets/build/nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=builder /app/build /usr/share/nginx/html
+WORKDIR /app
 
-ENV PORT=80 \
-    NGINX_ENVSUBST_FILTER="^PORT$"
+ENV NODE_ENV=production \
+    PORT=8080 \
+    HOST=0.0.0.0 \
+    PROTOCOL_HEADER=x-forwarded-proto \
+    HOST_HEADER=x-forwarded-host
 
-EXPOSE 80
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY --from=builder /app/build ./build
+COPY assets/build/server.mjs ./server.mjs
+
+USER node
+
+EXPOSE 8080
+
+CMD ["node", "server.mjs"]

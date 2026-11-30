@@ -76,7 +76,7 @@
 
 .factory-btn-primary:hover {
 	background-color: var(--accent-primary);
-	color: #ffffff;
+	color: var(--ink-on-accent);
 }
 
 .factory-btn-outline {
@@ -89,7 +89,13 @@
 
 .factory-btn-outline:hover {
 	background-color: var(--accent-primary);
-	color: #ffffff;
+	color: var(--ink-on-accent);
+}
+
+.factory-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	pointer-events: none;
 }
 
 .factory-btn-ghost {

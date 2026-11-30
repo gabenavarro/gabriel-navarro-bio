@@ -139,7 +139,7 @@
 
 	<!-- Architectural Pillars -->
 	<section class="projects-pillars">
-		<div class="factory-label">DESIGN &amp; ENGINEERING HIGHLIGHTS</div>
+		<h2 class="factory-label">DESIGN &amp; ENGINEERING HIGHLIGHTS</h2>
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 			{#each FLAGSHIP_PROJECT.pillars as pillar (pillar.eyebrow)}
 				<Card padding="md">
@@ -164,6 +164,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'all'}
+					aria-pressed={selectedCategory === 'all'}
 					onclick={() => (selectedCategory = 'all')}
 				>
 					ALL ({OPEN_SOURCE_PROJECTS.length})
@@ -172,6 +173,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'ai-systems'}
+					aria-pressed={selectedCategory === 'ai-systems'}
 					onclick={() => (selectedCategory = 'ai-systems')}
 				>
 					AI SYSTEMS &amp; AGENTS ({aiCount})
@@ -180,6 +182,7 @@
 					type="button"
 					class="tag-chip"
 					class:active={selectedCategory === 'comp-bio'}
+					aria-pressed={selectedCategory === 'comp-bio'}
 					onclick={() => (selectedCategory = 'comp-bio')}
 				>
 					COMP BIO &amp; GPU ({compBioCount})

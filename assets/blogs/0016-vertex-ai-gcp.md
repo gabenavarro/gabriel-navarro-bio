@@ -15,7 +15,7 @@ description: "This blog is a step-by-step guide to scaling machine learning trai
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg" alt="Scaling ML training with Vertex AI Custom Jobs architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 # Scaling Your ML Training with Vertex AI Custom Jobs on GCP

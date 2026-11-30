@@ -48,7 +48,7 @@ async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
 		let toc: TocEntry[] = [];
 		let readingTimeMinutes = 1;
 		if (!parsed.meta.disabled) {
-			const rendered = await renderBlogDocument(parsed.body);
+			const rendered = await renderBlogDocument(parsed.body, { stripLeadingH1: true });
 			bodyHtml = rendered.html;
 			toc = rendered.toc;
 			readingTimeMinutes = rendered.readingTimeMinutes;

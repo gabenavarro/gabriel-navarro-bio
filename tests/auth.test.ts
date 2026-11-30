@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	appendQueryParamPreservingHash,
 	createOAuthStateToken,
 	createSessionToken,
 	isOwnerAccount,
@@ -72,5 +73,17 @@ describe('auth & session tokens', () => {
 		expect(isOwnerAccount('github', 'someoneelse')).toBe(false);
 		expect(isOwnerAccount('google', 'GChinoNavarro@gmail.com')).toBe(true);
 		expect(isOwnerAccount('google', 'reader@example.com')).toBe(false);
+	});
+
+	it('appends query params before hash fragments cleanly', () => {
+		expect(appendQueryParamPreservingHash('/blogs/slug/test#comments', 'auth_error', 'token')).toBe(
+			'/blogs/slug/test?auth_error=token#comments'
+		);
+		expect(appendQueryParamPreservingHash('/blogs?tag=ml#comments', 'auth_error', 'state')).toBe(
+			'/blogs?tag=ml&auth_error=state#comments'
+		);
+		expect(appendQueryParamPreservingHash('/blogs', 'auth_error', 'secret')).toBe(
+			'/blogs?auth_error=secret'
+		);
 	});
 });

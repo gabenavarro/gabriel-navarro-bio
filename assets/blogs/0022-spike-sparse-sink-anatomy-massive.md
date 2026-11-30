@@ -18,14 +18,13 @@ description: "Sun, Canziani, LeCun, and Zhu dissect why pre-norm LLMs grow giant
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg" alt="Anatomy of massive activations and attention sinks diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
 # The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks
 
 *Analysis of Sun, Canziani, LeCun, Zhu (2026), New York University — arXiv preprint*
-*Generated on April 29, 2026*
 
 ---
 
@@ -116,7 +115,7 @@ To see why this paper is more than an interpretability curiosity, it helps to wa
 
 The first hints of "outlier dimensions" came from BERT-era work in 2021 (Kovaleva et al.) and from Dettmers et al.'s 2022 quantization paper, which found that 8-bit quantization of GPT-3 only worked if you handled a few outlier channels in higher precision. The second oddity — attention sinks — was named and characterized by Xiao et al. in 2024, who showed that streaming inference works well only when you keep the first few tokens around as "sinks". Sun et al. (2024) brought the two together by showing the outlier tokens *are* the sink tokens, but framed the link as observational. This paper is the mechanistic follow-up: it asks *why* they share tokens, and *what each phenomenon is for*.
 
-The "why now?" is largely about practical pressure. Modern LLM serving lives or dies by quantization (FP16 weights and activations are too expensive at scale, so the field has driven hard into INT8, INT4, and now FP4 / NVFP4). Massive activations sabotage low-precision arithmetic because their magnitudes do not fit into the dynamic range of small integer types (BondarenkoĀ etĀ al., 2021; Wei et al., 2022). At the same time, the success of long-context inference techniques like StreamingLLM (Xiao et al., 2024b) and adaptive KV-cache eviction (Ge et al., 2024) hinges on protecting sink tokens. So if you are an LLM systems engineer in 2026, you have been simultaneously trying to *suppress* spikes (for quantization) and *preserve* sinks (for long-context fidelity). It would be very useful to know whether you have to trade off, or whether the two can be controlled independently. This paper says you can.
+The "why now?" is largely about practical pressure. Modern LLM serving lives or dies by quantization (FP16 weights and activations are too expensive at scale, so the field has driven hard into INT8, INT4, and now FP4 / NVFP4). Massive activations sabotage low-precision arithmetic because their magnitudes do not fit into the dynamic range of small integer types (Bondarenko et al., 2021; Wei et al., 2022). At the same time, the success of long-context inference techniques like StreamingLLM (Xiao et al., 2024b) and adaptive KV-cache eviction (Ge et al., 2024) hinges on protecting sink tokens. So if you are an LLM systems engineer in 2026, you have been simultaneously trying to *suppress* spikes (for quantization) and *preserve* sinks (for long-context fidelity). It would be very useful to know whether you have to trade off, or whether the two can be controlled independently. This paper says you can.
 
 The paper makes three central claims, which structure the rest of the post:
 

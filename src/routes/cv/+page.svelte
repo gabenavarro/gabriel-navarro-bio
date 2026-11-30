@@ -6,8 +6,22 @@
 		PATENTS,
 		PUBLICATIONS,
 		SKILLS,
-		resolveEntryUrl
+		resolveEntryUrl,
+		type PublicationEntry
 	} from '#lib/data/cv.js';
+
+	const peerReviewedArticles = PUBLICATIONS.filter((p) => (p.kind ?? 'article') === 'article');
+	const conferenceAbstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract');
+
+	function splitHighlightedAuthor(authors: string): Array<{ text: string; highlight: boolean }> {
+		const parts = authors.split(/(Navarro, G\.‡?)/g);
+		return parts
+			.filter((part) => part.length > 0)
+			.map((part) => ({
+				text: part,
+				highlight: part.startsWith('Navarro, G.')
+			}));
+	}
 </script>
 
 <svelte:head>
@@ -31,14 +45,16 @@
 		<a href="#experience" class="cv-jump-link">Experience ({EXPERIENCES.length})</a>
 		<a href="#education" class="cv-jump-link">Education ({EDUCATION.length})</a>
 		<a href="#skills" class="cv-jump-link">Skills ({SKILLS.length})</a>
-		<a href="#patents" class="cv-jump-link">Patents ({PATENTS.length})</a>
-		<a href="#publications" class="cv-jump-link">Publications ({PUBLICATIONS.length})</a>
+		<a href="#patents" class="cv-jump-link">Patents ({PATENTS.length} Granted)</a>
+		<a href="#publications" class="cv-jump-link">
+			Publications ({peerReviewedArticles.length} Articles · {conferenceAbstracts.length} Abstracts)
+		</a>
 	</nav>
 
 	<!-- Work Experience -->
 	<section id="experience" class="cv-section">
 		<div class="cv-section-header">
-			<div class="factory-label">WORK EXPERIENCE</div>
+			<h2 class="factory-label">WORK EXPERIENCE</h2>
 		</div>
 
 		{#each EXPERIENCES as exp, expIdx (exp.company)}
@@ -80,7 +96,7 @@
 	<!-- Education -->
 	<section id="education" class="cv-section">
 		<div class="cv-section-header">
-			<div class="factory-label">EDUCATION</div>
+			<h2 class="factory-label">EDUCATION</h2>
 		</div>
 
 		{#each EDUCATION as edu (edu.school)}
@@ -103,7 +119,7 @@
 	<!-- Skills -->
 	<section id="skills" class="cv-section">
 		<div class="cv-section-header">
-			<div class="factory-label">SKILLS</div>
+			<h2 class="factory-label">SKILLS</h2>
 		</div>
 
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -125,7 +141,7 @@
 	<!-- Patents -->
 	<section id="patents" class="cv-section">
 		<div class="cv-section-header">
-			<div class="factory-label">PATENTS</div>
+			<h2 class="factory-label">PATENTS</h2>
 		</div>
 
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -144,8 +160,35 @@
 							</span>
 						{/if}
 					</div>
+					{#if patent.assignee}
+						<p class="cv-patent-assignee">{patent.assignee}</p>
+					{/if}
 					<h3 class="cv-patent-title">{patent.title}</h3>
 					<p class="cv-patent-authors">{patent.authors}</p>
+					{#if patent.relatedFilings && patent.relatedFilings.length > 0}
+						<ul class="cv-patent-related">
+							{#each patent.relatedFilings as filing (filing.number)}
+								<li>
+									<span class="cv-patent-related-label">{filing.label}:</span>
+									{#if filing.url}
+										<a
+											href={filing.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="cv-doi-link"
+										>
+											{filing.number} ↗
+										</a>
+									{:else}
+										<span>{filing.number}</span>
+									{/if}
+									<span class="cv-status-badge" data-status={filing.status.toLowerCase()}>
+										{filing.status}
+									</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
 					{#if href}
 						<a {href} target="_blank" rel="noopener noreferrer" class="cv-patent-link">
 							VIEW PATENT ↗
@@ -160,45 +203,69 @@
 
 	<div class="page-spacer-md"></div>
 
+	{#snippet publicationRow(pub: PublicationEntry)}
+		{@const href = resolveEntryUrl(pub)}
+		<div class="cv-publication-entry">
+			<h4 class="cv-publication-title">
+				{#if href}
+					<a {href} target="_blank" rel="noopener noreferrer" class="cv-publication-link">
+						{pub.title} <span aria-hidden="true">↗</span>
+					</a>
+				{:else}
+					{pub.title}
+				{/if}
+			</h4>
+			<p class="cv-publication-authors">
+				{#each splitHighlightedAuthor(pub.authors) as seg, sIdx (sIdx)}
+					{#if seg.highlight}
+						<strong class="cv-author-self">{seg.text}</strong>
+					{:else}
+						{seg.text}
+					{/if}
+				{/each}
+			</p>
+			<div class="cv-publication-meta">
+				<span class="cv-publication-info">{pub.info}</span>
+				{#if pub.doi}
+					<a
+						href={`https://doi.org/${pub.doi}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="cv-doi-link"
+					>
+						DOI: {pub.doi}
+					</a>
+				{/if}
+				{#if pub.coFirst}
+					<span class="cv-status-badge">Co-first author</span>
+				{/if}
+				{#if pub.status}
+					<span class="cv-status-badge" data-status={pub.status.toLowerCase()}>
+						{pub.status}
+					</span>
+				{/if}
+			</div>
+		</div>
+	{/snippet}
+
 	<!-- Publications -->
 	<section id="publications" class="cv-section">
 		<div class="cv-section-header">
-			<div class="factory-label">PUBLICATIONS</div>
+			<h2 class="factory-label">PUBLICATIONS</h2>
+			<p class="cv-co-first-note">‡ Equal contribution (co-first author)</p>
 		</div>
 
+		<h3 class="cv-subsection-label">Peer-Reviewed Articles ({peerReviewedArticles.length})</h3>
 		<div class="grid grid-cols-1 gap-4">
-			{#each PUBLICATIONS as pub, idx (idx)}
-				{@const href = resolveEntryUrl(pub)}
-				<div class="cv-publication-entry">
-					<h3 class="cv-publication-title">
-						{#if href}
-							<a {href} target="_blank" rel="noopener noreferrer" class="cv-publication-link">
-								{pub.title} <span aria-hidden="true">↗</span>
-							</a>
-						{:else}
-							{pub.title}
-						{/if}
-					</h3>
-					<p class="cv-publication-authors">{pub.authors}</p>
-					<div class="cv-publication-meta">
-						<span class="cv-publication-info">{pub.info}</span>
-						{#if pub.doi}
-							<a
-								href={`https://doi.org/${pub.doi}`}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="cv-doi-link"
-							>
-								DOI: {pub.doi}
-							</a>
-						{/if}
-						{#if pub.status}
-							<span class="cv-status-badge" data-status={pub.status.toLowerCase()}>
-								{pub.status}
-							</span>
-						{/if}
-					</div>
-				</div>
+			{#each peerReviewedArticles as pub (pub.doi ?? pub.title)}
+				{@render publicationRow(pub)}
+			{/each}
+		</div>
+
+		<h3 class="cv-subsection-label">Conference Abstracts ({conferenceAbstracts.length})</h3>
+		<div class="grid grid-cols-1 gap-4">
+			{#each conferenceAbstracts as pub (pub.doi ?? pub.title)}
+				{@render publicationRow(pub)}
 			{/each}
 		</div>
 	</section>

@@ -52,10 +52,12 @@ describe('cv & hero data', () => {
 			title: 'Head of Bioinformatics and Machine Learning',
 			period: 'January 2024 — Present'
 		});
+		expect(EXPERIENCES[0].bullets[0]).toContain('team of 3 bioinformaticians and data scientists');
 	});
 
-	it('includes confirmed and pending Brightseed patents with valid optional fields', () => {
+	it('provides 3 granted US patents with assignees, related filings, and valid links', () => {
 		const ids = new Set<string>();
+		expect(PATENTS.length).toBe(3);
 		for (const patent of PATENTS) {
 			const key = patent.patentNumber ?? patent.title;
 			expect(ids.has(key)).toBe(false);
@@ -63,24 +65,31 @@ describe('cv & hero data', () => {
 
 			expect(patent.title.trim().length).toBeGreaterThan(0);
 			expect(patent.authors.trim().length).toBeGreaterThan(0);
+			expect(patent.assignee?.trim().length).toBeGreaterThan(0);
+			expect(patent.status).toBe('Granted');
 			expect(patent.year).toMatch(/^\d{4}$/);
-			if (patent.status) {
-				expect(VALID_STATUSES.has(patent.status)).toBe(true);
-			}
 			if (patent.url) {
 				expect(patent.url).toMatch(/^https:\/\//);
 			}
 		}
 
 		const numbers = PATENTS.map((p) => p.patentNumber);
-		expect(numbers).toContain('US11647776B2');
-		expect(numbers).toContain('US App. 18/316,662');
-		expect(numbers).toContain('WO2021096813A1');
+		expect(numbers).toEqual(['US11647776B2', 'US9290474B2', 'US8946455B2']);
+		expect(numbers).not.toContain('US20140236030A1');
+
+		const relatedNumbers = PATENTS[0].relatedFilings?.map((f) => f.number) ?? [];
+		expect(relatedNumbers).toContain('US App. 18/316,662');
+		expect(relatedNumbers).toContain('WO2021096813A1');
 	});
 
-	it('has clean publication records with verified DOIs and external resolution', () => {
+	it('has verified publication records separated into articles and abstracts', () => {
 		const seenDois = new Set<string>();
 		expect(PUBLICATIONS.length).toBe(16);
+
+		const articles = PUBLICATIONS.filter((p) => (p.kind ?? 'article') === 'article');
+		const abstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract');
+		expect(articles.length).toBe(13);
+		expect(abstracts.length).toBe(3);
 
 		for (const pub of PUBLICATIONS) {
 			expect(pub.title.trim().length).toBeGreaterThan(0);
@@ -97,10 +106,21 @@ describe('cv & hero data', () => {
 		}
 
 		expect(PUBLICATIONS[0]).toMatchObject({
-			info: 'Molecular Neurodegeneration, 2026',
+			info: 'Molecular Neurodegeneration, 21(1), 2026',
 			doi: '10.1186/s13024-026-00928-2',
-			status: 'Published'
+			status: 'Published',
+			kind: 'article'
 		});
+		expect(PUBLICATIONS[0].authors).toMatch(/Tracy, T\. E\.$/);
+
+		const salinipostins = PUBLICATIONS.find((p) => p.doi === '10.1021/jo5024409');
+		expect(salinipostins?.authors).toMatch(/^Schulze, C\. J\.‡, Navarro, G\.‡/);
+		expect(salinipostins?.coFirst).toBe(true);
+
+		const abyssomicin = PUBLICATIONS.find((p) => p.doi === '10.1021/ol503349y');
+		expect(abyssomicin?.authors).toMatch(/^León, B\.‡, Navarro, G\.‡/);
+		expect(abyssomicin?.authors).toMatch(/Linington, R\. G\.$/);
+		expect(abyssomicin?.coFirst).toBe(true);
 	});
 
 	it('resolves canonical external links from url or doi', () => {

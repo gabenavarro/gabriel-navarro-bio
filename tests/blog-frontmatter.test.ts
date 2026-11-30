@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseBlogMarkdown, slugifyTitle } from '#lib/server/blog-frontmatter.js';
 import { getAllPosts, getFeaturedPost } from '#lib/server/blogs.js';
+import { KNOWN_POST_IDS, isKnownPostId } from '#lib/server/post-ids.js';
 
 describe('blog-frontmatter', () => {
 	it('parses legacy @{...} frontmatter format for backward compatibility', () => {
@@ -126,5 +127,8 @@ Some body text.
 		expect(featured?.slug).toBe(
 			'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning'
 		);
+
+		expect([...KNOWN_POST_IDS].sort()).toEqual(active.map((p) => p.id.toLowerCase()).sort());
+		expect(isKnownPostId('11111111-1111-1111-1111-111111111111')).toBe(false);
 	});
 });

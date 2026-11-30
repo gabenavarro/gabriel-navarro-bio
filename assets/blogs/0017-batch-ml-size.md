@@ -16,7 +16,7 @@ description: "This journal club blog reviews the paper \"Small Batch Training fo
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg" alt="Small batch training for language models illustration" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 # Small Batch Training for Language Models: Why Simple SGD Works

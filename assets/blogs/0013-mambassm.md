@@ -15,7 +15,7 @@ description: "An intuitive guide to forecasting minute-by-minute Bitcoin OHLCV d
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/mamba-statespace-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/mamba-statespace-thumb.svg" alt="Mamba state-space forecasting overview illustration" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
@@ -73,7 +73,7 @@ We recommend **Mamba** (fast Conda) to isolate dependencies:
 
 ```bash
 # Install mamba in base
-conda install -n base -c conda-forge mamba   # :contentReference[oaicite:7]{index=7}
+conda install -n base -c conda-forge mamba
 
 # Create env & install PyTorch, Lightning, etc.
 mamba create -n mamba-ssm python=3.10
@@ -167,7 +167,7 @@ trainer.fit(model, train_loader, val_loader)
 
 ### Loss Curves
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/13-ssm-mamba/mamba_tensorBoard_scalars.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/13-ssm-mamba/mamba_tensorBoard_scalars.svg" alt="Mamba state-space model training and validation loss curves on TensorBoard" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 The training (blue) and validation (orange) curves track closely, indicating stable generalization without heavy overfitting.
@@ -189,7 +189,7 @@ After `trainer.test()`, we compute per-feature **MSE, RMSE, MAE, MAPE, R²** and
 Mamba matches or slightly exceeds FlashAttention on price series, cutting percentage errors nearly in half—and both struggle on noisy volume ([Maarten Grootendorst Substack][9]).
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/13-ssm-mamba/mamba_all_features_predictions.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/13-ssm-mamba/mamba_all_features_predictions.svg" alt="Mamba state-space model multi-feature OHLCV prediction comparison plots" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 

@@ -21,24 +21,27 @@ html[data-theme='light'] {
 	--surface-code-header: #ece7de;
 	--border-subtle: #e6e2dc;
 	--border-strong: #cfc8be;
+	--border-control: #8d867c;
 	--ink-primary: #171614;
 	--ink-secondary: #4a4641;
-	--ink-muted: #7a746c;
-	--accent-primary: #c85a24;
-	--accent-hover: #a94718;
-	--accent-soft: rgba(200, 90, 36, 0.09);
-	--accent-border: rgba(200, 90, 36, 0.42);
+	--ink-muted: #625d56;
+	--accent-primary: #a84715;
+	--accent-hover: #8e3a0f;
+	--ink-on-accent: #ffffff;
+	--accent-soft: rgba(168, 71, 21, 0.09);
+	--accent-border: rgba(168, 71, 21, 0.42);
+	--status-danger: #b41840;
 	--link-color: #1e5aa8;
 	--shadow-card-hover: 0 12px 32px -16px rgba(23, 22, 20, 0.14);
 	--dot-grid-color: rgba(23, 22, 20, 0.065);
-	--selection-bg: rgba(200, 90, 36, 0.22);
+	--selection-bg: rgba(168, 71, 21, 0.22);
 	--scrollbar-thumb: #d3ccc2;
 
 	/* Category colors */
 	--cat-omics: #0064b6;
 	--cat-ml: #c70445;
-	--cat-infra: #a48404;
-	--cat-viz: #00a405;
+	--cat-infra: #7d6200;
+	--cat-viz: #007a04;
 	--cat-neutral: #5c5855;
 
 	color-scheme: light;
@@ -60,13 +63,16 @@ html[data-theme='light'] {
 		--surface-code-header: #1f1c19;
 		--border-subtle: #2a2724;
 		--border-strong: #413c37;
+		--border-control: #766f66;
 		--ink-primary: #efece7;
 		--ink-secondary: #beb8b0;
-		--ink-muted: #8c857c;
+		--ink-muted: #9f988e;
 		--accent-primary: #ef6f2e;
 		--accent-hover: #f4854b;
+		--ink-on-accent: #121110;
 		--accent-soft: rgba(239, 111, 46, 0.12);
 		--accent-border: rgba(239, 111, 46, 0.45);
+		--status-danger: #ff7092;
 		--link-color: #6ea8f7;
 		--shadow-card-hover:
 			0 14px 36px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -89,13 +95,16 @@ html[data-theme='dark'] {
 	--surface-code-header: #1f1c19;
 	--border-subtle: #2a2724;
 	--border-strong: #413c37;
+	--border-control: #766f66;
 	--ink-primary: #efece7;
 	--ink-secondary: #beb8b0;
-	--ink-muted: #8c857c;
+	--ink-muted: #9f988e;
 	--accent-primary: #ef6f2e;
 	--accent-hover: #f4854b;
+	--ink-on-accent: #121110;
 	--accent-soft: rgba(239, 111, 46, 0.12);
 	--accent-border: rgba(239, 111, 46, 0.45);
+	--status-danger: #ff7092;
 	--link-color: #6ea8f7;
 	--shadow-card-hover:
 		0 14px 36px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -167,4 +176,16 @@ html {
 	outline: 2px solid var(--accent-primary);
 	outline-offset: 3px;
 	border-radius: var(--radius-sm);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }

@@ -5,6 +5,7 @@
 		commentsCount: number;
 		liked: boolean;
 		likePending?: boolean;
+		showCommentsLink?: boolean;
 		shareUrl: string;
 		onToggleLike: () => void;
 	}
@@ -15,6 +16,7 @@
 		commentsCount,
 		liked,
 		likePending = false,
+		showCommentsLink = true,
 		shareUrl,
 		onToggleLike
 	}: Props = $props();
@@ -36,7 +38,7 @@
 	}
 </script>
 
-<div class="engagement-bar" aria-label="Post engagement">
+<div class="engagement-bar" role="region" aria-label="Post engagement">
 	<div class="engagement-left">
 		<button
 			type="button"
@@ -64,9 +66,11 @@
 			<span class="engagement-count">{likes}</span>
 		</button>
 
-		<a href="#comments" class="engagement-stat-link">
-			<span>{commentsCount} {commentsCount === 1 ? 'comment' : 'comments'}</span>
-		</a>
+		{#if showCommentsLink}
+			<a href="#comments" class="engagement-stat-link">
+				<span>{commentsCount} {commentsCount === 1 ? 'comment' : 'comments'}</span>
+			</a>
+		{/if}
 
 		{#if views > 0}
 			<span class="engagement-stat">{views.toLocaleString('en-US')} views</span>
@@ -76,4 +80,5 @@
 	<button type="button" class="share-btn" onclick={copyShareUrl}>
 		{copied ? 'COPIED LINK ✓' : 'SHARE LINK'}
 	</button>
+	<span class="sr-only" aria-live="polite">{copied ? 'Article link copied to clipboard' : ''}</span>
 </div>

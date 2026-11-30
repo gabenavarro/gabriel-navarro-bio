@@ -122,6 +122,17 @@ Done.`;
 			expect(post.readingTimeMinutes).toBeLessThan(35);
 			const issues = validateRenderedHtml(post.bodyHtml);
 			expect(issues, `Validation issues in ${post.filename}`).toEqual([]);
+
+			expect(post.bodyHtml, `Duplicate <h1> in ${post.filename}`).not.toContain('<h1');
+			expect(post.bodyHtml, `AI stamp in ${post.filename}`).not.toContain('Generated on');
+			expect(post.bodyHtml, `ChatGPT citation leak in ${post.filename}`).not.toContain(
+				'contentReference'
+			);
+			expect(post.bodyHtml, `PDF mojibake in ${post.filename}`).not.toContain('BondarenkoĀ');
+			const imgTags = post.bodyHtml.match(/<img\b[^>]*>/gi) ?? [];
+			for (const imgTag of imgTags) {
+				expect(imgTag, `Missing alt on <img> in ${post.filename}: ${imgTag}`).toMatch(/\balt\s*=/i);
+			}
 		}
 
 		const dino = posts.find((p) => p.filename === '0024-dino-vits.md');

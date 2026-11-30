@@ -17,14 +17,13 @@ description: "Pankov et al. attach a DINO self-supervised loss to the speaker en
 ---
 
 <p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg" max-width="700">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg" alt="DINO-VITS self-supervised speaker sidecar architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
 </p>
 
 
 # DINO-VITS: A Self-Supervised Sidecar for Noise-Robust Zero-Shot Voice Cloning
 
 *Analysis of Pankov, Pronina, Kuzmin, Borisov, Usoltsev, Zeng, Golubkov, Ermolenko, Shirshova, Matveeva (Huawei + ITMO + HSE + SPbU), arXiv:2311.09770v3, June 2024*
-*Generated on May 6, 2026*
 
 ---
 
