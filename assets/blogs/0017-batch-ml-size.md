@@ -1,14 +1,19 @@
-@{id = "3d71e896-a306-4877-ac0b-2f37486e3f40"
-  title = "Small Batch Training for Language Models: Why Simple SGD Works"
-  date = "2026-01-11T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'neurips', 'language models']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg"
-  description = "This journal club blog reviews the paper "Small Batch Training for Language Models: Why Simple SGD Works" by Marek et al."
-  type = "note"
-  disabled = "False"
-}
+---
+id: "3d71e896-a306-4877-ac0b-2f37486e3f40"
+title: "Small Batch Training for Language Models: Why Simple SGD Works"
+date: "2026-01-11T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "neurips"
+  - "language models"
+description: "This journal club blog reviews the paper \"Small Batch Training for Language Models: Why Simple SGD Works\" by Marek et al."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg" max-width="700">

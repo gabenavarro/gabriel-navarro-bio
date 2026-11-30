@@ -1,5 +1,7 @@
 import { parse as parseYaml } from 'yaml';
 
+export type BlogCategory = 'paper-note' | 'essay' | 'guide';
+
 export interface BlogPostMeta {
 	id: string;
 	title: string;
@@ -8,6 +10,9 @@ export interface BlogPostMeta {
 	description: string;
 	image: string;
 	type: 'note' | 'article';
+	category: BlogCategory;
+	featured: boolean;
+	draft: boolean;
 	disabled: boolean;
 	views: number;
 	likes: number;
@@ -167,6 +172,28 @@ function requireString(value: unknown, field: string, source: string): string {
 	return value.trim();
 }
 
+function resolveCategory(
+	rawCategory: unknown,
+	tags: string[],
+	postType: 'note' | 'article',
+	source: string
+): BlogCategory {
+	if (typeof rawCategory === 'string' && rawCategory.trim()) {
+		const norm = rawCategory.trim().toLowerCase();
+		if (norm === 'paper-note' || norm === 'essay' || norm === 'guide') {
+			return norm;
+		}
+		throw new Error(
+			`Invalid category '${norm}' in ${source}; expected 'paper-note', 'essay', or 'guide'`
+		);
+	}
+
+	if (tags.some((t) => t.toLowerCase() === 'journal club')) {
+		return 'paper-note';
+	}
+	return postType === 'article' ? 'essay' : 'guide';
+}
+
 export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedBlogMarkdown {
 	const { format, frontmatter, body } = splitFrontmatter(rawText);
 
@@ -214,7 +241,9 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 		throw new Error(`Invalid type '${rawType}' in ${source}; expected 'note' or 'article'`);
 	}
 
-	const disabled = parseBool(rawData.disabled ?? false, 'disabled', source);
+	const category = resolveCategory(rawData.category, tags, rawType, source);
+	const featured = parseBool(rawData.featured ?? false, 'featured', source);
+	const draft = parseBool(rawData.draft ?? rawData.disabled ?? false, 'draft', source);
 	const views = parseNumber(rawData.views, 0);
 	const likes = parseNumber(rawData.likes, 0);
 
@@ -229,7 +258,10 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			description,
 			image,
 			type: rawType,
-			disabled,
+			category,
+			featured,
+			draft,
+			disabled: draft,
 			views,
 			likes
 		}

@@ -1,9 +1,13 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
+	import CommentSection from '#lib/components/CommentSection.svelte';
+	import PostEngagementBar from '#lib/components/PostEngagementBar.svelte';
+	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
 	import { SITE_URL } from '#lib/data/site.js';
-	import type { BlogPost } from '#lib/server/blog-frontmatter.js';
+	import type { BlogCategory, BlogPost } from '#lib/server/blog-frontmatter.js';
 	import type { BlogSummary } from '#lib/server/blogs.js';
+	import type { PostComment, PostEngagement, SessionResponse } from '#lib/types/engagement.js';
 
 	interface Props {
 		post: BlogPost;
@@ -13,9 +17,17 @@
 
 	let { post, prev = null, next = null }: Props = $props();
 
+	const CATEGORY_LABEL: Record<BlogCategory, string> = {
+		'paper-note': 'PAPER NOTE',
+		essay: 'ESSAY',
+		guide: 'TECHNICAL GUIDE'
+	};
+
 	const canonicalUrl = $derived(
 		post.slug ? `${SITE_URL}/blogs/slug/${post.slug}` : `${SITE_URL}/blogs/${post.id}`
 	);
+	const returnPath = $derived(post.slug ? `/blogs/slug/${post.slug}` : `/blogs/${post.id}`);
+	const categoryLabel = $derived(CATEGORY_LABEL[post.category] ?? 'TECHNICAL OVERVIEW');
 	const formattedDate = $derived(
 		new Date(post.date)
 			.toLocaleDateString('en-US', {
@@ -30,6 +42,14 @@
 
 	let articleEl: HTMLElement | undefined = $state();
 	let progress = $state(0);
+
+	let likes = $state(0);
+	let views = $state(0);
+	let commentsCount = $state(0);
+	let liked = $state(false);
+	let likePending = $state(false);
+	let comments: PostComment[] = $state([]);
+	let session: SessionResponse | null = $state(null);
 
 	function updateScrollProgress() {
 		if (!articleEl) return;
@@ -46,6 +66,103 @@
 	$effect(() => {
 		updateScrollProgress();
 	});
+
+	$effect(() => {
+		const postId = post.id;
+		let cancelled = false;
+
+		async function hydrateEngagement() {
+			try {
+				const [engResp, sessResp] = await Promise.all([
+					fetch(`/api/posts/${postId}/engagement`),
+					fetch('/api/auth/session')
+				]);
+				if (cancelled) return;
+
+				if (engResp.ok) {
+					const eng = (await engResp.json()) as PostEngagement;
+					likes = eng.likes;
+					views = eng.views;
+					commentsCount = eng.commentsCount;
+					liked = eng.liked;
+					comments = eng.comments;
+				}
+				if (sessResp.ok) {
+					session = (await sessResp.json()) as SessionResponse;
+				}
+
+				const viewKey = `gnbio_viewed_${postId}`;
+				if (!sessionStorage.getItem(viewKey)) {
+					sessionStorage.setItem(viewKey, '1');
+					const viewResp = await fetch(`/api/posts/${postId}/view`, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: '{}'
+					});
+					if (!cancelled && viewResp.ok) {
+						const v = (await viewResp.json()) as { views?: number };
+						if (typeof v.views === 'number') {
+							views = v.views;
+						}
+					}
+				}
+			} catch {
+				// Graceful fallback: article content remains readable even offline
+			}
+		}
+
+		void hydrateEngagement();
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	async function toggleLike() {
+		if (likePending) return;
+		likePending = true;
+		const prevLiked = liked;
+		const prevLikes = likes;
+
+		liked = !prevLiked;
+		likes = Math.max(0, prevLikes + (liked ? 1 : -1));
+
+		try {
+			const resp = await fetch(`/api/posts/${post.id}/like`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: '{}'
+			});
+			if (!resp.ok) {
+				liked = prevLiked;
+				likes = prevLikes;
+				return;
+			}
+			const data = (await resp.json()) as { likes: number; liked: boolean };
+			likes = data.likes;
+			liked = data.liked;
+		} catch {
+			liked = prevLiked;
+			likes = prevLikes;
+		} finally {
+			likePending = false;
+		}
+	}
+
+	function handleCommentAdded(comment: PostComment) {
+		comments = [...comments, comment];
+		commentsCount = comments.length;
+	}
+
+	function handleCommentDeleted(commentId: string) {
+		comments = comments.filter((c) => c.id !== commentId && c.parentId !== commentId);
+		commentsCount = comments.length;
+	}
+
+	function handleSignedOut() {
+		if (session) {
+			session = { ...session, user: null };
+		}
+	}
 
 	$effect(() => {
 		if (!articleEl) return;
@@ -105,11 +222,14 @@
 </div>
 
 <article class="pt-6">
-	<div class="factory-label">TECHNICAL OVERVIEW</div>
+	<div class="factory-label">{categoryLabel}</div>
 	<h1 class="factory-title">{post.title}</h1>
 	<div class="blog-detail-meta">
 		<div class="blog-detail-meta-row">
-			<span>SYSTEM · {formattedDate} · {post.readingTimeMinutes} MIN READ</span>
+			<span>
+				{formattedDate} · {post.readingTimeMinutes} MIN READ{#if views > 0}
+					· {views.toLocaleString('en-US')} VIEWS{/if}
+			</span>
 			<div class="blog-detail-tags">
 				{#each post.tags as tag (tag)}
 					<a href="/blogs?tag={encodeURIComponent(tag)}" class="blog-meta-tag">
@@ -133,6 +253,28 @@
 			{@html post.bodyHtml}
 		</div>
 	</div>
+
+	<PostEngagementBar
+		{likes}
+		{views}
+		{commentsCount}
+		{liked}
+		{likePending}
+		shareUrl={canonicalUrl}
+		onToggleLike={() => void toggleLike()}
+	/>
+
+	<CommentSection
+		postId={post.id}
+		{comments}
+		{session}
+		returnTo={returnPath}
+		onCommentAdded={handleCommentAdded}
+		onCommentDeleted={handleCommentDeleted}
+		onSignedOut={handleSignedOut}
+	/>
+
+	<SubscribeCard />
 
 	{#if prev || next}
 		<nav class="blog-adjacent-nav" aria-label="Adjacent posts">

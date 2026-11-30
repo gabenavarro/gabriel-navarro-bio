@@ -1,14 +1,17 @@
-@{id = "54eb9b1c-0da3-4903-b126-ef6411072c5c"
-  title = "Reproducibility in ML with Docker"
-  date = "2025-05-10T00:00:00Z"
-  tags = ['docker', 'machine learning']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/reproducibility-in-ml-with-docker-thumb.svg"
-  description = "Learn how to use Docker to ensure reproducibility in machine learning projects, from local development to production deployment."
-  type = "note"
-  disabled = False
-}
+---
+id: "54eb9b1c-0da3-4903-b126-ef6411072c5c"
+title: "Reproducibility in ML with Docker"
+date: "2025-05-10T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/reproducibility-in-ml-with-docker-thumb.svg"
+tags:
+  - "docker"
+  - "machine learning"
+description: "Learn how to use Docker to ensure reproducibility in machine learning projects, from local development to production deployment."
+---
 
 
 # Reproducibility in ML with Docker

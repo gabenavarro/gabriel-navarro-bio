@@ -2,10 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseBlogMarkdown, slugifyTitle } from '#lib/server/blog-frontmatter.js';
-import { getAllPosts } from '#lib/server/blogs.js';
+import { getAllPosts, getFeaturedPost } from '#lib/server/blogs.js';
 
 describe('blog-frontmatter', () => {
-	it('parses legacy @{...} frontmatter format', () => {
+	it('parses legacy @{...} frontmatter format for backward compatibility', () => {
 		const raw = `@{id = "abc-123"
   title = "Test Post"
   date = "2025-04-26T00:00:00Z"
@@ -26,24 +26,26 @@ Body content here.
 		expect(parsed.meta.id).toBe('abc-123');
 		expect(parsed.meta.title).toBe('Test Post');
 		expect(parsed.meta.tags).toEqual(['bioinformatics', 'genomics']);
+		expect(parsed.meta.draft).toBe(false);
 		expect(parsed.meta.disabled).toBe(false);
+		expect(parsed.meta.category).toBe('guide');
 		expect(parsed.body).toContain('# Heading');
 	});
 
-	it('parses standard YAML --- frontmatter format', () => {
+	it('parses standard YAML --- frontmatter with draft, featured, and category', () => {
 		const raw = `---
 id: yaml-456
 title: YAML Post
 date: 2026-01-10T00:00:00Z
+category: paper-note
+featured: true
+draft: true
 tags:
   - ml
   - genomics
 description: YAML frontmatter post
 image: https://example.com/yaml.svg
 type: article
-disabled: false
-views: 10
-likes: 2
 ---
 # YAML Heading
 
@@ -53,34 +55,50 @@ Some body text.
 		expect(parsed.format).toBe('yaml');
 		expect(parsed.meta.id).toBe('yaml-456');
 		expect(parsed.meta.type).toBe('article');
+		expect(parsed.meta.category).toBe('paper-note');
+		expect(parsed.meta.featured).toBe(true);
+		expect(parsed.meta.draft).toBe(true);
+		expect(parsed.meta.disabled).toBe(true);
 		expect(parsed.meta.tags).toEqual(['ml', 'genomics']);
-		expect(parsed.meta.views).toBe(10);
 	});
 
-	it('throws on missing required fields or empty body', () => {
+	it('throws on missing required fields, invalid category, or empty body', () => {
 		expect(() => parseBlogMarkdown('no frontmatter', 'bad.md')).toThrow();
 		expect(() =>
 			parseBlogMarkdown(
-				`@{id = "1"\n  title = "T"\n  date = "2025-01-01T00:00:00Z"\n  tags = ["a"]\n  description = "d"\n  image = "https://example.com/a.svg"\n  type = "note"\n  disabled = false\n}\n   \n`,
+				`---\nid: "1"\ntitle: "T"\ndate: "2025-01-01T00:00:00Z"\ncategory: invalid-cat\ntags: [a]\ndescription: d\nimage: https://example.com/a.svg\n---\n\nBody\n`,
+				'bad-cat.md'
+			)
+		).toThrow(/Invalid category/);
+		expect(() =>
+			parseBlogMarkdown(
+				`---\nid: "1"\ntitle: "T"\ndate: "2025-01-01T00:00:00Z"\ntags: [a]\ndescription: d\nimage: https://example.com/a.svg\n---\n   \n`,
 				'empty.md'
 			)
 		).toThrow(/non-empty/);
 	});
 
-	it('parses all 24 real files in assets/blogs/*.md without error', async () => {
+	it('verifies all 24 real files in assets/blogs/*.md use clean YAML frontmatter', async () => {
 		const dir = path.resolve(process.cwd(), 'assets/blogs');
 		const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.md')).sort();
 		expect(files.length).toBe(24);
 
+		let published = 0;
+		let drafts = 0;
 		for (const file of files) {
 			const text = await fs.readFile(path.join(dir, file), 'utf-8');
 			const parsed = parseBlogMarkdown(text, file);
+			expect(parsed.format, `${file} should use YAML frontmatter`).toBe('yaml');
 			expect(parsed.meta.id.length).toBeGreaterThan(0);
 			expect(parsed.meta.title.length).toBeGreaterThan(0);
+			if (parsed.meta.draft) drafts += 1;
+			else published += 1;
 		}
+		expect(published).toBe(16);
+		expect(drafts).toBe(8);
 	});
 
-	it('computes expected live slugs and deduplicates colliding slugs', async () => {
+	it('computes unique live slugs including the corrected Engram post', async () => {
 		expect(slugifyTitle('Speeding Up FASTQ Preprocessing with FastP')).toBe(
 			'speeding-up-fastq-preprocessing-with-fastp'
 		);
@@ -97,7 +115,16 @@ Some body text.
 			'breaking-free-from-context-limits-recursive-language-models-explained'
 		);
 		expect(slugs).toContain(
+			'understanding-engram-a-new-memory-primitive-for-large-language-models'
+		);
+		expect(slugs).not.toContain(
 			'breaking-free-from-context-limits-recursive-language-models-explained-2'
+		);
+
+		const featured = await getFeaturedPost();
+		expect(featured?.featured).toBe(true);
+		expect(featured?.slug).toBe(
+			'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning'
 		);
 	});
 });

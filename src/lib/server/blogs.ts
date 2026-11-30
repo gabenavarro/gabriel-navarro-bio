@@ -106,6 +106,12 @@ export async function getAllPostSummaries(): Promise<BlogSummary[]> {
 	return posts.map(toSummary);
 }
 
+/** Return the flagged featured active post, falling back to the newest post. */
+export async function getFeaturedPost(): Promise<BlogSummary | null> {
+	const summaries = await getAllPostSummaries();
+	return summaries.find((p) => p.featured) ?? summaries[0] ?? null;
+}
+
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
 	const posts = await getAllPosts({ includeDisabled: false });
 	return posts.find((p) => p.slug === slug);

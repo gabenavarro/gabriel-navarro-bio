@@ -1,14 +1,20 @@
-@{id = "b805efc1-8155-496e-bc7c-d48eb5bff03e"
-  title = "DINO-VITS: A Self-Supervised Sidecar for Noise-Robust Zero-Shot Voice Cloning"
-  date = "2026-05-06T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'speech synthesis', 'self-supervised learning']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg"
-  description = "Pankov et al. attach a DINO self-supervised loss to the speaker encoder of a VITS-based zero-shot TTS system. Noise robustness improves; here is what survives an honest read."
-  type = "note"
-  disabled = "false"
-}
+---
+id: "b805efc1-8155-496e-bc7c-d48eb5bff03e"
+title: "DINO-VITS: A Self-Supervised Sidecar for Noise-Robust Zero-Shot Voice Cloning"
+date: "2026-05-06T00:00:00Z"
+category: paper-note
+type: note
+featured: true
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "speech synthesis"
+  - "self-supervised learning"
+description: "Pankov et al. attach a DINO self-supervised loss to the speaker encoder of a VITS-based zero-shot TTS system. Noise robustness improves; here is what survives an honest read."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg" max-width="700">

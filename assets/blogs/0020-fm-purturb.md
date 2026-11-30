@@ -1,14 +1,19 @@
-@{id = "de0ddce7-b63b-4c12-a554-bdbafd5eedb5"
-  title = "Foundation Models Improve Perturbation Response Prediction"
-  date = "2026-01-20T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'language models']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg"
-  description = ""This entry is a summary of the paper "Foundation Models Improve Perturbation Response Prediction" where Cole et al. tackles a central question in computational biology: can foundation models — large pretrained neural networks — actually help predict how cells respond to genetic or chemical perturbations? ""
-  type = "note"
-  disabled = "False"
-}
+---
+id: "de0ddce7-b63b-4c12-a554-bdbafd5eedb5"
+title: "Foundation Models Improve Perturbation Response Prediction"
+date: "2026-01-20T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "language models"
+description: "This entry is a summary of the paper \"Foundation Models Improve Perturbation Response Prediction\" where Cole et al. tackles a central question in computational biology: can foundation models — large pretrained neural networks — actually help predict how cells respond to genetic or chemical perturbations?"
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg" max-width="700">

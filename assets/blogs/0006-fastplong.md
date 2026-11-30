@@ -1,14 +1,18 @@
-@{id = "a3656312-e236-42a9-b7f9-6d046619ff2f"
-  title = "FastPLong: Quality Control for Long Read Sequencing Data"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'bioinformatics', 'genomics']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/fastplong-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = "true"
-}
+---
+id: "a3656312-e236-42a9-b7f9-6d046619ff2f"
+title: "FastPLong: Quality Control for Long Read Sequencing Data"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/fastplong-thumb.svg"
+tags:
+  - "docker"
+  - "bioinformatics"
+  - "genomics"
+description: "COMING SOON"
+---
 # TODO: COMPLETE FastPLong: Quality Control for Long Read Sequencing Data
 
 # Setting Up FastPLong with Conda and Docker

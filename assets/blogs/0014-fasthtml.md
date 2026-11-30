@@ -1,14 +1,18 @@
-@{id = "cfe27c28-2686-4ed6-88b4-f9563df532d5"
-  title = "Web Development with FastHTML"
-  date = "2025-04-27T00:00:00Z"
-  tags = ['docker', 'webdevelopment', 'html']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/fasthtml-thumb.svg"
-  description = "COMING SOON"
-  type = "note"
-  disabled = "true"
-}
+---
+id: "cfe27c28-2686-4ed6-88b4-f9563df532d5"
+title: "Web Development with FastHTML"
+date: "2025-04-27T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: true
+image: "https://storage.googleapis.com/gn-portfolio/images/fasthtml-thumb.svg"
+tags:
+  - "docker"
+  - "webdevelopment"
+  - "html"
+description: "COMING SOON"
+---
 # TODO: COMPLETE Web Development with FastHTML
 
 # Getting Started with FastHTML in Docker

@@ -1,14 +1,21 @@
-@{id = "e24bdadd-bd73-43a9-8358-f6cf6e75cf15"
-  title = "Training-Free GRPO: Doing RL on the Prompt, Not the Weights"
-  date = "2026-05-01T00:00:00Z"
-  tags = ['journal club', 'machine learning', 'arxiv', 'language models', 'reinforcement learning', 'agents']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg"
-  description = "Tencent's Youtu-Agent team adapts GRPO to a frozen LLM by replacing the gradient with a natural-language experience buffer, beating fine-tuned 32B models for around eighteen dollars."
-  type = "note"
-  disabled = "false"
-}
+---
+id: "e24bdadd-bd73-43a9-8358-f6cf6e75cf15"
+title: "Training-Free GRPO: Doing RL on the Prompt, Not the Weights"
+date: "2026-05-01T00:00:00Z"
+category: paper-note
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg"
+tags:
+  - "journal club"
+  - "machine learning"
+  - "arxiv"
+  - "language models"
+  - "reinforcement learning"
+  - "agents"
+description: "Tencent's Youtu-Agent team adapts GRPO to a frozen LLM by replacing the gradient with a natural-language experience buffer, beating fine-tuned 32B models for around eighteen dollars."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg" max-width="700">

@@ -1,5 +1,5 @@
 # -------------------------------------------------------------
-# STAGE 1: Build static SvelteKit 3.0 site
+# STAGE 1: Build SvelteKit 3.0 hybrid Node + precompressed static site
 # -------------------------------------------------------------
 FROM node:24-alpine AS builder
 
@@ -16,14 +16,25 @@ COPY assets/blogs ./assets/blogs
 RUN npm run build
 
 # -------------------------------------------------------------
-# STAGE 2: Minimal Nginx static runtime (~20MB compressed)
+# STAGE 2: Minimal Node 24 runtime with Firestore client only
 # -------------------------------------------------------------
-FROM nginx:1.27-alpine AS prod
+FROM node:24-alpine AS prod
 
-COPY assets/build/nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=builder /app/build /usr/share/nginx/html
+WORKDIR /app
 
-ENV PORT=80 \
-    NGINX_ENVSUBST_FILTER="^PORT$"
+ENV NODE_ENV=production \
+    PORT=8080 \
+    HOST=0.0.0.0 \
+    PROTOCOL_HEADER=x-forwarded-proto \
+    HOST_HEADER=x-forwarded-host
 
-EXPOSE 80
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY --from=builder /app/build ./build
+
+USER node
+
+EXPOSE 8080
+
+CMD ["node", "build"]

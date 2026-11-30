@@ -1,14 +1,18 @@
-@{id = "eacbeecc-3062-4bd4-83a7-8671829caaea"
-  title = "Scaling Your ML Training with Vertex AI Custom Jobs on GCP"
-  date = "2025-05-14T00:00:00Z"
-  tags = ['cloud', 'gcp', 'machine learning']
-  views = 0
-  likes = 0
-  image = "https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg"
-  description = "This blog is a step-by-step guide to scaling machine learning training with Vertex AI Custom Jobs on Google Cloud, covering Docker image creation, data upload, job submission, and GPU optimization for efficient cloud-based workflows."
-  type = "note"
-  disabled = "False"
-}
+---
+id: "eacbeecc-3062-4bd4-83a7-8671829caaea"
+title: "Scaling Your ML Training with Vertex AI Custom Jobs on GCP"
+date: "2025-05-14T00:00:00Z"
+category: guide
+type: note
+featured: false
+draft: false
+image: "https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg"
+tags:
+  - "cloud"
+  - "gcp"
+  - "machine learning"
+description: "This blog is a step-by-step guide to scaling machine learning training with Vertex AI Custom Jobs on Google Cloud, covering Docker image creation, data upload, job submission, and GPU optimization for efficient cloud-based workflows."
+---
 
 <p align="center">
   <img src="https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg" max-width="700">
