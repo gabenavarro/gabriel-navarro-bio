@@ -6,7 +6,13 @@
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import { ADVISORY_ENGAGEMENT } from '#lib/data/cv.js';
-	import { HERO_CONTENT, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '#lib/data/site.js';
+	import {
+		HERO_CONTENT,
+		PERSON_SAME_AS,
+		SITE_DESCRIPTION,
+		SITE_TITLE,
+		SITE_URL
+	} from '#lib/data/site.js';
 	import type { PostStats } from '#lib/types/engagement.js';
 
 	let { data }: PageProps = $props();
@@ -21,7 +27,7 @@
 			description: SITE_DESCRIPTION,
 			url: `${SITE_URL}/`,
 			image: `${SITE_URL}${HERO_CONTENT.imageUrl}`,
-			sameAs: ['https://www.linkedin.com/in/gcnavarro/', 'https://github.com/gabenavarro'],
+			sameAs: PERSON_SAME_AS,
 			alumniOf: [
 				{ '@type': 'CollegeOrUniversity', name: 'University of California, San Diego' },
 				{ '@type': 'CollegeOrUniversity', name: 'University of California, Santa Cruz' },

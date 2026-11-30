@@ -6,7 +6,7 @@
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
-	import { SITE_URL } from '#lib/data/site.js';
+	import { PERSON_SAME_AS, SITE_URL } from '#lib/data/site.js';
 	import type { BlogCategory, BlogPost } from '#lib/server/blog-frontmatter.js';
 	import type { BlogSummary } from '#lib/server/blogs.js';
 	import type { PostComment, PostEngagement, SessionResponse } from '#lib/types/engagement.js';
@@ -43,7 +43,8 @@
 		author: {
 			'@type': 'Person',
 			name: 'Gabriel Navarro, PhD',
-			url: `${SITE_URL}/`
+			url: `${SITE_URL}/`,
+			sameAs: PERSON_SAME_AS
 		}
 	});
 	const categoryLabel = $derived(CATEGORY_LABEL[post.category] ?? 'TECHNICAL OVERVIEW');

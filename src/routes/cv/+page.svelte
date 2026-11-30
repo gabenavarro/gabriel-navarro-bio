@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
-	import { SITE_URL } from '#lib/data/site.js';
+	import { GOOGLE_SCHOLAR_URL, PERSON_SAME_AS, SITE_URL } from '#lib/data/site.js';
 	import {
 		ADVISORY_ENGAGEMENT,
 		CV_EXECUTIVE_PROFILE,
@@ -30,7 +30,7 @@
 			jobTitle: 'Head of Bioinformatics and Machine Learning',
 			description: CV_EXECUTIVE_PROFILE.summary,
 			url: `${SITE_URL}/cv`,
-			sameAs: ['https://www.linkedin.com/in/gcnavarro/', 'https://github.com/gabenavarro'],
+			sameAs: PERSON_SAME_AS,
 			alumniOf: EDUCATION.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
 			knowsAbout: SKILLS.flatMap((g) => g.items.slice(0, 2))
 		}
@@ -87,6 +87,8 @@
 		<span>·</span>
 		<span>github.com/gabenavarro</span>
 		<span>·</span>
+		<span>scholar.google.com/citations?user=ftHQZfwAAAAJ</span>
+		<span>·</span>
 		<span>gchinonavarro@gmail.com</span>
 	</div>
 
@@ -96,11 +98,24 @@
 
 	<div class="cv-kpi-grid" aria-label="Executive career highlights">
 		{#each CV_EXECUTIVE_PROFILE.metrics as item (item.label)}
-			<div class="cv-kpi-card">
-				<div class="cv-kpi-value">{item.value}</div>
-				<div class="cv-kpi-label">{item.label}</div>
-				<div class="cv-kpi-detail">{item.detail}</div>
-			</div>
+			{#if item.href}
+				<a
+					href={item.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="cv-kpi-card cv-kpi-card-link"
+				>
+					<div class="cv-kpi-value">{item.value}</div>
+					<div class="cv-kpi-label">{item.label} <span aria-hidden="true">↗</span></div>
+					<div class="cv-kpi-detail">{item.detail}</div>
+				</a>
+			{:else}
+				<div class="cv-kpi-card">
+					<div class="cv-kpi-value">{item.value}</div>
+					<div class="cv-kpi-label">{item.label}</div>
+					<div class="cv-kpi-detail">{item.detail}</div>
+				</div>
+			{/if}
 		{/each}
 	</div>
 
@@ -324,7 +339,12 @@
 	<section id="publications" class="cv-section">
 		<div class="cv-section-header">
 			<h2 class="factory-label">PUBLICATIONS</h2>
-			<p class="cv-co-first-note">‡ Equal contribution (co-first author)</p>
+			<div class="cv-section-header-meta">
+				<a href={GOOGLE_SCHOLAR_URL} target="_blank" rel="noopener noreferrer" class="cv-doi-link">
+					Google Scholar ↗
+				</a>
+				<p class="cv-co-first-note">‡ Equal contribution (co-first author)</p>
+			</div>
 		</div>
 
 		<h3 class="cv-subsection-label">Peer-Reviewed Articles ({peerReviewedArticles.length})</h3>

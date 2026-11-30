@@ -12,7 +12,7 @@ import {
 	resolveEntryUrl,
 	type CvStatus
 } from '#lib/data/cv.js';
-import { HERO_CONTENT } from '#lib/data/site.js';
+import { GOOGLE_SCHOLAR_URL, HERO_CONTENT } from '#lib/data/site.js';
 
 const STATIC_DIR = path.resolve(process.cwd(), 'static');
 const VALID_STATUSES: ReadonlySet<CvStatus> = new Set([
@@ -62,6 +62,9 @@ describe('cv & hero data', () => {
 		expect(SKILLS.length).toBe(4);
 		expect(SKILLS[0].category).toBe('Leadership & Biotech R&D Strategy');
 		expect(CV_EXECUTIVE_PROFILE.metrics.length).toBe(4);
+		expect(CV_EXECUTIVE_PROFILE.metrics.find((m) => m.label === 'Citations')?.href).toBe(
+			GOOGLE_SCHOLAR_URL
+		);
 		expect(ADVISORY_ENGAGEMENT.areas.length).toBe(4);
 	});
 

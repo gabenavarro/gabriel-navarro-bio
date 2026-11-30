@@ -14,9 +14,18 @@ export const NAV_LINKS: NavLink[] = [
 	{ label: 'CV', href: '/cv' }
 ];
 
+export const GOOGLE_SCHOLAR_URL = 'https://scholar.google.com/citations?user=ftHQZfwAAAAJ&hl=en';
+
+export const PERSON_SAME_AS: string[] = [
+	'https://www.linkedin.com/in/gcnavarro/',
+	'https://github.com/gabenavarro',
+	GOOGLE_SCHOLAR_URL
+];
+
 export const SOCIAL_LINKS: NavLink[] = [
 	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/gcnavarro/' },
 	{ label: 'GitHub', href: 'https://github.com/gabenavarro' },
+	{ label: 'Google Scholar', href: GOOGLE_SCHOLAR_URL },
 	{ label: 'Email', href: 'mailto:gchinonavarro@gmail.com' }
 ];
 

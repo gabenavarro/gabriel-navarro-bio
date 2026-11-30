@@ -6,6 +6,8 @@
  *   `doi`, `url`, `patentNumber`, and `status` fields (no template edits needed).
  */
 
+import { GOOGLE_SCHOLAR_URL } from '#lib/data/site.js';
+
 export type CvStatus = 'Published' | 'Preprint' | 'Submitted' | 'Granted' | 'Pending';
 
 export interface ExperienceEntry {
@@ -30,6 +32,7 @@ export interface ExecutiveMetric {
 	value: string;
 	label: string;
 	detail: string;
+	href?: string;
 }
 
 export interface ExecutiveProfile {
@@ -71,7 +74,8 @@ export const CV_EXECUTIVE_PROFILE: ExecutiveProfile = {
 		{
 			value: '600+',
 			label: 'Citations',
-			detail: '13 Peer-Reviewed Articles · 3 Abstracts'
+			detail: '13 Peer-Reviewed Articles · 3 Abstracts',
+			href: GOOGLE_SCHOLAR_URL
 		}
 	]
 };
