@@ -23,8 +23,8 @@ export function buildSitemapXml(posts: BlogPost[], siteUrl = SITE_URL): string {
 	const staticRoutes = [
 		{ path: '/', priority: '1.0', changefreq: 'monthly' },
 		{ path: '/blogs', priority: '0.9', changefreq: 'weekly' },
-		{ path: '/cv', priority: '0.8', changefreq: 'monthly' },
-		{ path: '/projects', priority: '0.6', changefreq: 'monthly' }
+		{ path: '/cv', priority: '0.9', changefreq: 'monthly' },
+		{ path: '/projects', priority: '0.9', changefreq: 'monthly' }
 	];
 
 	const urls = [
@@ -59,6 +59,8 @@ ${urls.join('\n')}
 export function buildRobotsTxt(siteUrl = SITE_URL): string {
 	return `User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /auth/
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;

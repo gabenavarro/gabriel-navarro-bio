@@ -5,7 +5,9 @@
 	import type { PageProps } from './$types';
 	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
+	import { SITE_URL } from '#lib/data/site.js';
 	import type { PostStats } from '#lib/types/engagement.js';
 
 	type CategoryFilter = 'all' | 'paper-note' | 'guides-essays';
@@ -178,17 +180,35 @@
 			searchInputEl?.blur();
 		}
 	}
+
+	const blogsDescription =
+		'Technical essays, paper notes, and implementation guides on computational biology, foundation models, AI systems, and infrastructure.';
+
+	const blogsJsonLd = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'Blog',
+		name: 'Writing — Gabriel Navarro, PhD',
+		url: `${SITE_URL}/blogs`,
+		description: blogsDescription,
+		author: { '@type': 'Person', name: 'Gabriel Navarro, PhD' },
+		blogPost: data.posts.slice(0, 10).map((post) => ({
+			'@type': 'BlogPosting',
+			headline: post.title,
+			datePublished: post.date,
+			url: `${SITE_URL}/blogs/slug/${post.slug}`
+		}))
+	});
 </script>
 
 <svelte:window onkeydown={handleGlobalKeydown} />
 
-<svelte:head>
-	<title>Blogs — Gabriel Navarro</title>
-	<meta
-		name="description"
-		content="Technical essays, paper notes, and implementation guides on computational biology, foundation models, AI systems, and infrastructure."
-	/>
-</svelte:head>
+<SeoHead
+	title="Writing — Gabriel Navarro, PhD"
+	description={blogsDescription}
+	canonicalPath="/blogs"
+	ogImagePath="/og/blogs.png"
+	jsonLd={blogsJsonLd}
+/>
 
 <section>
 	<div class="page-spacer-md"></div>
@@ -335,7 +355,15 @@
 			<div class="blog-featured-grid">
 				{#if featuredPost.image}
 					<div class="blog-featured-media">
-						<img src={featuredPost.image} alt={featuredPost.title} class="blog-featured-img" />
+						<img
+							src={featuredPost.image}
+							alt={featuredPost.title}
+							width="800"
+							height="500"
+							fetchpriority="high"
+							decoding="async"
+							class="blog-featured-img"
+						/>
 					</div>
 				{/if}
 				<div class="blog-featured-body">

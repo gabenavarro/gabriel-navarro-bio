@@ -1,6 +1,10 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
+	import { GOOGLE_SCHOLAR_URL, PERSON_SAME_AS, SITE_URL } from '#lib/data/site.js';
 	import {
+		ADVISORY_ENGAGEMENT,
+		CV_EXECUTIVE_PROFILE,
 		EDUCATION,
 		EXPERIENCES,
 		PATENTS,
@@ -13,6 +17,25 @@
 	const peerReviewedArticles = PUBLICATIONS.filter((p) => (p.kind ?? 'article') === 'article');
 	const conferenceAbstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract');
 
+	const cvDescription =
+		'Executive Curriculum Vitae for Gabriel Navarro, PhD — Head of Bioinformatics & Machine Learning, 2B–8B genomic & protein foundation models, 3 granted US patents, and 600+ citations.';
+
+	const cvJsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		url: `${SITE_URL}/cv`,
+		mainEntity: {
+			'@type': 'Person',
+			name: 'Gabriel Navarro, PhD',
+			jobTitle: 'Head of Bioinformatics and Machine Learning',
+			description: CV_EXECUTIVE_PROFILE.summary,
+			url: `${SITE_URL}/cv`,
+			sameAs: PERSON_SAME_AS,
+			alumniOf: EDUCATION.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
+			knowsAbout: SKILLS.flatMap((g) => g.items.slice(0, 2))
+		}
+	};
+
 	function splitHighlightedAuthor(authors: string): Array<{ text: string; highlight: boolean }> {
 		const parts = authors.split(/(Navarro, G\.‡?)/g);
 		return parts
@@ -24,22 +47,77 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Gabriel — CV</title>
-	<meta
-		name="description"
-		content="Curriculum Vitae for Gabriel Navarro, PhD — Computational Biology, Foundation Models, AI Systems, Patents, and Peer-Reviewed Publications."
-	/>
-</svelte:head>
+<SeoHead
+	title="Curriculum Vitae — Gabriel Navarro, PhD"
+	description={cvDescription}
+	canonicalPath="/cv"
+	ogImagePath="/og/cv.png"
+	ogType="profile"
+	jsonLd={cvJsonLd}
+/>
 
 <div>
 	<div class="page-spacer-md"></div>
-	<div class="factory-label">CURRICULUM VITAE</div>
-	<h1 class="factory-title factory-title-tight-bottom">Curriculum Vitae</h1>
+	<div class="cv-header-row">
+		<div>
+			<div class="factory-label">CURRICULUM VITAE</div>
+			<h1 class="factory-title factory-title-tight-bottom">Gabriel Navarro, PhD</h1>
+		</div>
+
+		<div class="cv-header-actions">
+			<span class="cv-location-badge">{CV_EXECUTIVE_PROFILE.location}</span>
+			<button
+				type="button"
+				class="factory-btn factory-btn-primary cv-print-btn"
+				onclick={() => window.print()}
+			>
+				PRINT / SAVE PDF
+			</button>
+		</div>
+	</div>
+
+	<div class="cv-print-contact" aria-hidden="true">
+		<span>{CV_EXECUTIVE_PROFILE.headline}</span>
+		<span>·</span>
+		<span>{CV_EXECUTIVE_PROFILE.location}</span>
+		<span>·</span>
+		<span>gabriel.navarro.bio</span>
+		<span>·</span>
+		<span>linkedin.com/in/gcnavarro</span>
+		<span>·</span>
+		<span>github.com/gabenavarro</span>
+		<span>·</span>
+		<span>scholar.google.com/citations?user=ftHQZfwAAAAJ</span>
+		<span>·</span>
+		<span>gchinonavarro@gmail.com</span>
+	</div>
+
 	<p class="factory-sub cv-intro">
-		Computational biologist and ML leader bridging genome &amp; protein foundation models, AI
-		systems, and mass spectrometry-driven discovery.
+		{CV_EXECUTIVE_PROFILE.summary}
 	</p>
+
+	<div class="cv-kpi-grid" aria-label="Executive career highlights">
+		{#each CV_EXECUTIVE_PROFILE.metrics as item (item.label)}
+			{#if item.href}
+				<a
+					href={item.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="cv-kpi-card cv-kpi-card-link"
+				>
+					<div class="cv-kpi-value">{item.value}</div>
+					<div class="cv-kpi-label">{item.label} <span aria-hidden="true">↗</span></div>
+					<div class="cv-kpi-detail">{item.detail}</div>
+				</a>
+			{:else}
+				<div class="cv-kpi-card">
+					<div class="cv-kpi-value">{item.value}</div>
+					<div class="cv-kpi-label">{item.label}</div>
+					<div class="cv-kpi-detail">{item.detail}</div>
+				</div>
+			{/if}
+		{/each}
+	</div>
 
 	<nav class="cv-jump-nav" aria-label="CV sections">
 		<a href="#experience" class="cv-jump-link">Experience ({EXPERIENCES.length})</a>
@@ -74,12 +152,15 @@
 						</div>
 					</div>
 
-					<div class="col-span-12 md:col-span-8">
+					<div class="cv-exp-details col-span-12 md:col-span-8">
 						<div class="cv-role-meta">
 							<span class="cv-company">{exp.company.toUpperCase()}</span>
 							<span class="cv-period-tag">{exp.period}</span>
 						</div>
 						<h3 class="cv-role-title">{exp.title}</h3>
+						{#if exp.scope}
+							<p class="cv-role-scope">{exp.scope}</p>
+						{/if}
 						<ul class="cv-bullets">
 							{#each exp.bullets as bullet, idx (idx)}
 								<li class="cv-bullet">{bullet}</li>
@@ -108,6 +189,12 @@
 					<div class="col-span-12 md:col-span-9">
 						<h3 class="cv-role-title">{edu.degree}</h3>
 						<p class="cv-company-tight">{edu.school.toUpperCase()}</p>
+						{#if edu.advisor}
+							<p class="cv-edu-advisor">{edu.advisor}</p>
+						{/if}
+						{#if edu.focus}
+							<p class="cv-edu-focus">{edu.focus}</p>
+						{/if}
 					</div>
 				</div>
 			</Card>
@@ -122,7 +209,7 @@
 			<h2 class="factory-label">SKILLS</h2>
 		</div>
 
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			{#each SKILLS as group (group.category)}
 				<Card padding="md">
 					<h3 class="cv-skill-category-title">{group.category}</h3>
@@ -252,7 +339,12 @@
 	<section id="publications" class="cv-section">
 		<div class="cv-section-header">
 			<h2 class="factory-label">PUBLICATIONS</h2>
-			<p class="cv-co-first-note">‡ Equal contribution (co-first author)</p>
+			<div class="cv-section-header-meta">
+				<a href={GOOGLE_SCHOLAR_URL} target="_blank" rel="noopener noreferrer" class="cv-doi-link">
+					Google Scholar ↗
+				</a>
+				<p class="cv-co-first-note">‡ Equal contribution (co-first author)</p>
+			</div>
 		</div>
 
 		<h3 class="cv-subsection-label">Peer-Reviewed Articles ({peerReviewedArticles.length})</h3>
@@ -269,4 +361,21 @@
 			{/each}
 		</div>
 	</section>
+
+	<Card padding="lg" class="cv-advisory-card">
+		<div class="factory-label">{ADVISORY_ENGAGEMENT.eyebrow}</div>
+		<h2 class="cv-role-title">{ADVISORY_ENGAGEMENT.title}</h2>
+		<p class="home-advisory-desc">{ADVISORY_ENGAGEMENT.description}</p>
+		<div class="cv-advisory-chips">
+			{#each ADVISORY_ENGAGEMENT.areas as area (area)}
+				<span class="cv-status-badge">{area}</span>
+			{/each}
+		</div>
+		<div class="home-advisory-actions">
+			<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
+				DISCUSS ADVISORY OR LEADERSHIP →
+			</a>
+			<a href="/projects" class="factory-btn factory-btn-outline">EXPLORE SYSTEMS &amp; CODE</a>
+		</div>
+	</Card>
 </div>

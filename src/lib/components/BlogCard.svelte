@@ -37,7 +37,15 @@
 	<div class="factory-label">{prefix} / {categoryLabel}</div>
 	{#if post.image}
 		<div class="factory-card-media">
-			<img src={post.image} alt={post.title} class="factory-card-image" loading="lazy" />
+			<img
+				src={post.image}
+				alt={post.title}
+				width="800"
+				height="500"
+				class="factory-card-image"
+				loading="lazy"
+				decoding="async"
+			/>
 		</div>
 	{/if}
 	<h3 class="factory-card-title">{post.title}</h3>

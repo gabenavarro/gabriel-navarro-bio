@@ -109,6 +109,7 @@ Done.`;
 			{ id: 'math', text: 'Math', depth: 2 },
 			{ id: 'code', text: 'Code', depth: 2 }
 		]);
+		expect(doc.hasMath).toBe(true);
 		expect(await renderBlogMarkdown(md)).toBe(doc.html);
 	});
 
@@ -129,6 +130,11 @@ Done.`;
 				'contentReference'
 			);
 			expect(post.bodyHtml, `PDF mojibake in ${post.filename}`).not.toContain('BondarenkoĀ');
+			if (post.filename === '0013-mambassm.md') {
+				expect(post.hasMath).toBe(true);
+			} else {
+				expect(post.hasMath).toBe(false);
+			}
 			const imgTags = post.bodyHtml.match(/<img\b[^>]*>/gi) ?? [];
 			for (const imgTag of imgTags) {
 				expect(imgTag, `Missing alt on <img> in ${post.filename}: ${imgTag}`).toMatch(/\balt\s*=/i);

@@ -2,13 +2,17 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+	ADVISORY_ENGAGEMENT,
+	CV_EXECUTIVE_PROFILE,
+	EDUCATION,
 	EXPERIENCES,
 	PATENTS,
 	PUBLICATIONS,
+	SKILLS,
 	resolveEntryUrl,
 	type CvStatus
 } from '#lib/data/cv.js';
-import { HERO_CONTENT } from '#lib/data/site.js';
+import { GOOGLE_SCHOLAR_URL, HERO_CONTENT } from '#lib/data/site.js';
 
 const STATIC_DIR = path.resolve(process.cwd(), 'static');
 const VALID_STATUSES: ReadonlySet<CvStatus> = new Set([
@@ -53,6 +57,15 @@ describe('cv & hero data', () => {
 			period: 'January 2024 — Present'
 		});
 		expect(EXPERIENCES[0].bullets[0]).toContain('team of 3 bioinformaticians and data scientists');
+		expect(EXPERIENCES.every((e) => Boolean(e.scope?.trim()))).toBe(true);
+		expect(EDUCATION.every((e) => Boolean(e.advisor?.trim() && e.focus?.trim()))).toBe(true);
+		expect(SKILLS.length).toBe(4);
+		expect(SKILLS[0].category).toBe('Leadership & Biotech R&D Strategy');
+		expect(CV_EXECUTIVE_PROFILE.metrics.length).toBe(4);
+		expect(CV_EXECUTIVE_PROFILE.metrics.find((m) => m.label === 'Citations')?.href).toBe(
+			GOOGLE_SCHOLAR_URL
+		);
+		expect(ADVISORY_ENGAGEMENT.areas.length).toBe(4);
 	});
 
 	it('provides 3 granted US patents with assignees, related filings, and valid links', () => {

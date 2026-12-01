@@ -3,7 +3,12 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseBlogMarkdown, slugifyTitle } from '#lib/server/blog-frontmatter.js';
 import { getAllPosts, getFeaturedPost } from '#lib/server/blogs.js';
-import { KNOWN_POST_IDS, isKnownPostId } from '#lib/server/post-ids.js';
+import {
+	KNOWN_POST_IDS,
+	POST_ID_TO_SLUG,
+	getCanonicalSlugForPostId,
+	isKnownPostId
+} from '#lib/server/post-ids.js';
 
 describe('blog-frontmatter', () => {
 	it('parses legacy @{...} frontmatter format for backward compatibility', () => {
@@ -129,6 +134,10 @@ Some body text.
 		);
 
 		expect([...KNOWN_POST_IDS].sort()).toEqual(active.map((p) => p.id.toLowerCase()).sort());
+		expect(POST_ID_TO_SLUG).toEqual(
+			Object.fromEntries(active.map((p) => [p.id.toLowerCase(), p.slug]))
+		);
+		expect(getCanonicalSlugForPostId('11111111-1111-1111-1111-111111111111')).toBeUndefined();
 		expect(isKnownPostId('11111111-1111-1111-1111-111111111111')).toBe(false);
 	});
 });

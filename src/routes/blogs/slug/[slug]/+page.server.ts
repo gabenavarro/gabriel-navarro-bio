@@ -13,5 +13,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		error(404, 'Post not found');
 	}
 	const { prev, next } = await getAdjacentPosts(post.id);
-	return { post, prev, next };
+	const { body: _rawBody, ...clientPost } = post;
+	void _rawBody;
+	return { post: clientPost, prev, next };
 };

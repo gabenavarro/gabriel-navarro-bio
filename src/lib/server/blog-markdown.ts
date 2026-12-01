@@ -1,7 +1,23 @@
 import type { TocEntry } from '#lib/server/blog-frontmatter.js';
 import katex from 'katex';
 import { Marked, type Renderer, type Tokens } from 'marked';
-import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki';
+import { createHighlighterCore, type HighlighterCore } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import bashLang from 'shiki/langs/bash.mjs';
+import cssLang from 'shiki/langs/css.mjs';
+import diffLang from 'shiki/langs/diff.mjs';
+import dockerfileLang from 'shiki/langs/dockerfile.mjs';
+import htmlLang from 'shiki/langs/html.mjs';
+import javascriptLang from 'shiki/langs/javascript.mjs';
+import jsonLang from 'shiki/langs/json.mjs';
+import markdownLang from 'shiki/langs/markdown.mjs';
+import pythonLang from 'shiki/langs/python.mjs';
+import sqlLang from 'shiki/langs/sql.mjs';
+import tomlLang from 'shiki/langs/toml.mjs';
+import typescriptLang from 'shiki/langs/typescript.mjs';
+import yamlLang from 'shiki/langs/yaml.mjs';
+import githubDarkDefault from 'shiki/themes/github-dark-default.mjs';
+import githubLightDefault from 'shiki/themes/github-light-default.mjs';
 
 export interface LintFix {
 	kind: 'named-entity' | 'multi-line-svg-open' | 'blank-line-in-svg';
@@ -185,37 +201,40 @@ const LANG_ALIASES: Record<string, string> = {
 	js: 'javascript'
 };
 
-const PRELOADED_LANGS: BundledLanguage[] = [
-	'bash',
-	'dockerfile',
-	'python',
-	'yaml',
-	'typescript',
-	'javascript',
-	'json',
-	'html',
-	'css',
-	'sql',
-	'toml',
-	'diff',
-	'markdown'
+const PRELOADED_LANG_MODULES = [
+	bashLang,
+	cssLang,
+	diffLang,
+	dockerfileLang,
+	htmlLang,
+	javascriptLang,
+	jsonLang,
+	markdownLang,
+	pythonLang,
+	sqlLang,
+	tomlLang,
+	typescriptLang,
+	yamlLang
 ];
 
-let highlighterPromise: Promise<Highlighter> | null = null;
+let highlighterPromise: Promise<HighlighterCore> | null = null;
 
-async function getHighlighter(): Promise<Highlighter> {
+async function getHighlighter(): Promise<HighlighterCore> {
 	if (!highlighterPromise) {
-		highlighterPromise = createHighlighter({
-			themes: ['github-light-default', 'github-dark-default'],
-			langs: PRELOADED_LANGS
+		highlighterPromise = createHighlighterCore({
+			themes: [githubLightDefault, githubDarkDefault],
+			langs: PRELOADED_LANG_MODULES,
+			engine: createJavaScriptRegexEngine()
 		});
 	}
 	return highlighterPromise;
 }
 
-function renderDisplayMathOutsideFences(markdown: string): string {
+function renderDisplayMathOutsideFences(markdown: string): { markdown: string; hasMath: boolean } {
 	const { text: stashed, stash } = stashFencedCode(markdown);
+	let hasMath = false;
 	const withMath = stashed.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr: string) => {
+		hasMath = true;
 		try {
 			return `<div class="math-display my-6 overflow-x-auto">${katex.renderToString(expr.trim(), {
 				displayMode: true,
@@ -225,7 +244,10 @@ function renderDisplayMathOutsideFences(markdown: string): string {
 			return `<pre><code>${escapeHtml(expr.trim())}</code></pre>`;
 		}
 	});
-	return restoreFencedCode(withMath, stash);
+	return {
+		markdown: restoreFencedCode(withMath, stash),
+		hasMath
+	};
 }
 
 /**
@@ -288,6 +310,7 @@ export interface RenderedBlogDocument {
 	html: string;
 	toc: TocEntry[];
 	readingTimeMinutes: number;
+	hasMath: boolean;
 }
 
 /**
@@ -301,7 +324,7 @@ export async function renderBlogDocument(
 	const { body: linted } = lintBlogBody(rawBody);
 	const withoutH1 = options.stripLeadingH1 ? stripLeadingH1(linted) : linted;
 	const withoutInlineToc = stripInlineToc(withoutH1);
-	const withMath = renderDisplayMathOutsideFences(withoutInlineToc);
+	const { markdown: withMath, hasMath } = renderDisplayMathOutsideFences(withoutInlineToc);
 	const highlighter = await getHighlighter();
 
 	const markedInstance = new Marked({
@@ -311,27 +334,7 @@ export async function renderBlogDocument(
 
 	const seenHeadingSlugs = new Map<string, number>();
 	const toc: TocEntry[] = [];
-
-	// Ensure any dynamic fenced language not in PRELOADED_LANGS is loaded before render
-	const tokensToHighlight = new Set<string>();
 	const lexed = markedInstance.lexer(withMath);
-	void markedInstance.walkTokens(lexed, (token) => {
-		if (token.type === 'code') {
-			const codeToken = token as Tokens.Code;
-			const rawLang = (codeToken.lang ?? '').trim().split(/\s+/)[0].toLowerCase();
-			const resolved = LANG_ALIASES[rawLang] ?? rawLang;
-			if (resolved && resolved in bundledLanguages) {
-				tokensToHighlight.add(resolved);
-			}
-		}
-	});
-
-	for (const lang of tokensToHighlight) {
-		const loaded = highlighter.getLoadedLanguages();
-		if (!loaded.includes(lang)) {
-			await highlighter.loadLanguage(lang as BundledLanguage);
-		}
-	}
 
 	const renderer: Partial<Renderer> = {
 		heading(this: Renderer, { tokens, text, depth }: Tokens.Heading) {
@@ -385,7 +388,8 @@ export async function renderBlogDocument(
 	return {
 		html,
 		toc,
-		readingTimeMinutes: estimateReadingTime(withoutInlineToc)
+		readingTimeMinutes: estimateReadingTime(withoutInlineToc),
+		hasMath
 	};
 }
 

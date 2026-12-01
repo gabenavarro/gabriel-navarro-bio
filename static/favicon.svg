@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GN">
+  <rect width="64" height="64" rx="14" fill="#121110" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#413c37" stroke-width="2" />
+  <circle cx="50" cy="14" r="4.5" fill="#ef6f2e" />
+  <text x="30" y="42" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="-1.5" fill="#efece7">GN</text>
+</svg>

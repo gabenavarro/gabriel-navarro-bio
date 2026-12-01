@@ -6,12 +6,15 @@
  *   `doi`, `url`, `patentNumber`, and `status` fields (no template edits needed).
  */
 
+import { GOOGLE_SCHOLAR_URL } from '#lib/data/site.js';
+
 export type CvStatus = 'Published' | 'Preprint' | 'Submitted' | 'Granted' | 'Pending';
 
 export interface ExperienceEntry {
 	title: string;
 	company: string;
 	period: string;
+	scope?: string;
 	image: string;
 	imageAlt: string;
 	bullets: string[];
@@ -21,7 +24,75 @@ export interface EducationEntry {
 	degree: string;
 	school: string;
 	period: string;
+	advisor?: string;
+	focus?: string;
 }
+
+export interface ExecutiveMetric {
+	value: string;
+	label: string;
+	detail: string;
+	href?: string;
+}
+
+export interface ExecutiveProfile {
+	headline: string;
+	location: string;
+	summary: string;
+	metrics: ExecutiveMetric[];
+}
+
+export interface AdvisoryEngagement {
+	eyebrow: string;
+	title: string;
+	description: string;
+	areas: string[];
+	emailHref: string;
+}
+
+export const CV_EXECUTIVE_PROFILE: ExecutiveProfile = {
+	headline: 'Head of Bioinformatics & Machine Learning · PhD Chemical Biology',
+	location: 'San Francisco Bay Area, CA',
+	summary:
+		'Biotech AI leader and hands-on computational scientist with 10+ years spanning wet-lab chemical biology, metabolomics, and production 2B–8B genomic & protein foundation models. Track record of architecting R&D data and ML platforms—from Brightseed Forager AI to Parabricks GPU genomics and Boltz/RFDiffusion antibody triage—that translate compute directly into experimentally validated molecules and granted IP.',
+	metrics: [
+		{
+			value: '10+ yrs',
+			label: 'Biotech & AI R&D',
+			detail: 'Triplebar · Amyris · Hexagon · Brightseed · Mondelez'
+		},
+		{
+			value: '2B–8B',
+			label: 'Foundation Models',
+			detail: 'Fungal Genome LM · Boltz · ESM · RFDiffusion'
+		},
+		{
+			value: '3 Granted',
+			label: 'US Patents',
+			detail: '2 Patent Families · 1 Pending Continuation'
+		},
+		{
+			value: '600+',
+			label: 'Citations',
+			detail: '13 Peer-Reviewed Articles · 3 Abstracts',
+			href: GOOGLE_SCHOLAR_URL
+		}
+	]
+};
+
+export const ADVISORY_ENGAGEMENT: AdvisoryEngagement = {
+	eyebrow: 'ADVISORY, LEADERSHIP & SPEAKING',
+	title: 'Executive leadership, scientific advisory & technical diligence',
+	description:
+		'Open to conversations with biotech founders, R&D executives, and deep-tech investors on computational biology strategy, foundation model architecture, scientific advisory boards, technical diligence, and speaking.',
+	areas: [
+		'VP / Head of CompBio & AI',
+		'Scientific Advisory Boards',
+		'VC Technical Diligence',
+		'Keynotes & Technical Talks'
+	],
+	emailHref: 'mailto:gchinonavarro@gmail.com?subject=Advisory%20%2F%20Leadership%20Inquiry'
+};
 
 export interface SkillGroup {
 	category: string;
@@ -69,6 +140,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Head of Bioinformatics and Machine Learning',
 		company: 'Triplebar',
 		period: 'January 2024 — Present',
+		scope: 'Leadership · Team of 3 · 16-GPU multi-node training · 200+ WGS/wk',
 		image: '/images/cv/triplebar.webp',
 		imageAlt:
 			'Delicate ivory fungal mycelium beside a titanium and quartz microfluidic sequencing flow cell on volcanic basalt',
@@ -84,6 +156,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Data Scientist III',
 		company: 'Amyris',
 		period: 'December 2021 — December 2023',
+		scope: 'Platform Architecture · Multi-omics infrastructure for 50+ R&D scientists',
 		image: '/images/cv/amyris.webp',
 		imageAlt:
 			'Borosilicate glass bioreactor vessel with stainless steel fittings holding golden-amber fermentation broth with ascending micro-bubbles',
@@ -97,6 +170,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Senior Scientist, Computational Metabolomics',
 		company: 'Hexagon Bio',
 		period: 'March 2020 — November 2021',
+		scope: 'Computational Metabolomics · 4+ TB LC-MS/MS · 5x discovery acceleration',
 		image: '/images/cv/hexagon-bio.webp',
 		imageAlt:
 			'Brushed stainless steel LC-MS electrospray capillary tip emitting a fine backlit golden-terracotta aerosol mist into dark obsidian shadow',
@@ -110,6 +184,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Lead Scientist, Computational Metabolomics',
 		company: 'Brightseed',
 		period: 'February 2018 — February 2020',
+		scope: 'Platform Co-Architect · Forager AI (100x throughput) · 50+ validated bioactives',
 		image: '/images/cv/brightseed.webp',
 		imageAlt:
 			'Overhead flat-lay of dried medicinal botanical seeds, bark fragments, and three sealed borosilicate glass ampoules of warm amber essence on travertine limestone',
@@ -123,6 +198,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
 		title: 'Senior Scientist, Mass Spectrometry Specialist',
 		company: 'Mondelez International',
 		period: 'January 2016 — January 2018',
+		scope: 'Industrial Analytics · ML-driven QC across 3 global manufacturing sites',
 		image: '/images/cv/mondelez.webp',
 		imageAlt:
 			'Concentric precision-machined brushed steel ion-lens apertures illuminated by a warm terracotta beam inside an analytical mass spectrometer chamber',
@@ -138,21 +214,37 @@ export const EDUCATION: EducationEntry[] = [
 	{
 		degree: 'Postdoctoral Researcher, IRACDA Fellow',
 		school: 'University of California, San Diego',
-		period: '2014 — 2015'
+		period: '2014 — 2015',
+		advisor: 'Scripps Institution of Oceanography (CMBB) · Gerwick Lab',
+		focus: 'Marine natural products & mass spectrometry metabolomics'
 	},
 	{
 		degree: 'PhD in Chemistry, NSF GRFP Fellow',
 		school: 'University of California, Santa Cruz',
-		period: '2008 — 2013'
+		period: '2008 — 2013',
+		advisor: 'Department of Chemistry & Biochemistry · Linington Lab',
+		focus: 'Natural product discovery, phenotypic HTS & medicinal chemistry'
 	},
 	{
 		degree: 'Bachelor of Science in Chemical Biology',
 		school: 'University of California, Berkeley',
-		period: '2004 — 2008'
+		period: '2004 — 2008',
+		advisor: 'College of Chemistry · Trauner Lab (Undergraduate Research)',
+		focus: 'Chemical biology & biomimetic synthesis'
 	}
 ];
 
 export const SKILLS: SkillGroup[] = [
+	{
+		category: 'Leadership & Biotech R&D Strategy',
+		items: [
+			'Bioinformatics & ML team leadership, mentoring & reproducible research standards',
+			'Dry-lab to wet-lab validation loops for strain engineering & antibody triage',
+			'R&D platform architecture (Forager AI, multi-omics, GPU genomics)',
+			'Therapeutic & bioactive modalities: biologics, small molecules, natural products',
+			'Patent strategy, external academic collaborations & scientific governance'
+		]
+	},
 	{
 		category: 'Foundation Models & AI Systems',
 		items: [
