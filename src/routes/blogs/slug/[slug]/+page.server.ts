@@ -1,6 +1,11 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
-import { getAdjacentPosts, getAllPosts, getPostBySlug } from '#lib/server/blogs.js';
+import {
+	getAdjacentPosts,
+	getAllPosts,
+	getPostBySlug,
+	getRelatedPosts
+} from '#lib/server/blogs.js';
 
 export const entries: EntryGenerator = async () => {
 	const posts = await getAllPosts({ includeDisabled: false });
@@ -12,8 +17,11 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (!post) {
 		error(404, 'Post not found');
 	}
-	const { prev, next } = await getAdjacentPosts(post.id);
+	const [{ prev, next }, related] = await Promise.all([
+		getAdjacentPosts(post.id),
+		getRelatedPosts(post.id, 3)
+	]);
 	const { body: _rawBody, ...clientPost } = post;
 	void _rawBody;
-	return { post: clientPost, prev, next };
+	return { post: clientPost, prev, next, related };
 };

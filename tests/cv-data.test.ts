@@ -12,7 +12,7 @@ import {
 	resolveEntryUrl,
 	type CvStatus
 } from '#lib/data/cv.js';
-import { GOOGLE_SCHOLAR_URL, HERO_CONTENT } from '#lib/data/site.js';
+import { GOOGLE_SCHOLAR_URL, HERO_CONTENT, SITE_DESCRIPTION } from '#lib/data/site.js';
 
 const STATIC_DIR = path.resolve(process.cwd(), 'static');
 const VALID_STATUSES: ReadonlySet<CvStatus> = new Set([
@@ -54,7 +54,7 @@ describe('cv & hero data', () => {
 		expect(EXPERIENCES[0]).toMatchObject({
 			company: 'Triplebar',
 			title: 'Head of Bioinformatics and Machine Learning',
-			period: 'January 2024 — Present'
+			period: 'January 2024 – Present'
 		});
 		expect(EXPERIENCES[0].bullets[0]).toContain('team of 3 bioinformaticians and data scientists');
 		expect(EXPERIENCES.every((e) => Boolean(e.scope?.trim()))).toBe(true);
@@ -66,6 +66,17 @@ describe('cv & hero data', () => {
 			GOOGLE_SCHOLAR_URL
 		);
 		expect(ADVISORY_ENGAGEMENT.areas.length).toBe(4);
+
+		const nonBlogCopy = JSON.stringify({
+			SITE_DESCRIPTION,
+			HERO_CONTENT,
+			CV_EXECUTIVE_PROFILE,
+			ADVISORY_ENGAGEMENT,
+			EXPERIENCES,
+			EDUCATION,
+			SKILLS
+		});
+		expect(nonBlogCopy).not.toContain('—');
 	});
 
 	it('provides 3 granted US patents with assignees, related filings, and valid links', () => {

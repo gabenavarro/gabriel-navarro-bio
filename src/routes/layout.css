@@ -7,6 +7,10 @@
 @import '@fontsource/geist-mono/400.css';
 @import '@fontsource/geist-mono/600.css';
 @import '@fontsource/geist-mono/700.css';
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/500.css';
+@import '@fontsource/newsreader/600.css';
+@import '@fontsource/newsreader/400-italic.css';
 @import '../lib/styles/base.css';
 @import '../lib/styles/layout.css';
 @import '../lib/styles/components.css';

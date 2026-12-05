@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseBlogMarkdown, slugifyTitle } from '#lib/server/blog-frontmatter.js';
-import { getAllPosts, getFeaturedPost } from '#lib/server/blogs.js';
+import { getAllPosts, getFeaturedPost, getRelatedPosts } from '#lib/server/blogs.js';
 import {
 	KNOWN_POST_IDS,
 	POST_ID_TO_SLUG,
@@ -130,8 +131,23 @@ Some body text.
 		const featured = await getFeaturedPost();
 		expect(featured?.featured).toBe(true);
 		expect(featured?.slug).toBe(
-			'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning'
+			'boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning'
 		);
+
+		const staticDir = path.resolve(process.cwd(), 'static');
+		const aspectCounts = new Set<string>();
+		for (const post of active) {
+			expect(post.image).toBe(`/images/blogs/${post.slug}.webp`);
+			expect(existsSync(path.join(staticDir, post.image.replace(/^\/+/, '')))).toBe(true);
+			expect(post.coverAspect).toMatch(/^(portrait|square|landscape|wide)$/);
+			aspectCounts.add(post.coverAspect ?? '');
+			expect(post.description).not.toContain('—');
+		}
+		expect(aspectCounts).toEqual(new Set(['portrait', 'square', 'landscape', 'wide']));
+
+		const related = await getRelatedPosts(active[0].id, 3);
+		expect(related.length).toBe(3);
+		expect(related.every((p) => p.id !== active[0].id)).toBe(true);
 
 		expect([...KNOWN_POST_IDS].sort()).toEqual(active.map((p) => p.id.toLowerCase()).sort());
 		expect(POST_ID_TO_SLUG).toEqual(

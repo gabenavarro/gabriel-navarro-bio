@@ -1,9 +1,10 @@
 /* Editorial Typography & Section Labels */
 .factory-title {
-	font-size: clamp(2.25rem, 5vw, 3.75rem);
-	font-weight: 700;
-	line-height: 1.12;
-	letter-spacing: -0.035em;
+	font-family: var(--font-editorial);
+	font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+	font-weight: 600;
+	line-height: 1.08;
+	letter-spacing: -0.025em;
 	color: var(--ink-primary);
 	margin-top: 0;
 	margin-bottom: 1.75rem;
@@ -198,15 +199,36 @@
 	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.factory-card-image-masonry {
+	aspect-ratio: 4 / 3;
+}
+
+.factory-card-image-masonry.aspect-portrait {
+	aspect-ratio: 3 / 4;
+}
+
+.factory-card-image-masonry.aspect-square {
+	aspect-ratio: 1 / 1;
+}
+
+.factory-card-image-masonry.aspect-landscape {
+	aspect-ratio: 4 / 3;
+}
+
+.factory-card-image-masonry.aspect-wide {
+	aspect-ratio: 16 / 10;
+}
+
 .factory-card-interactive:hover .factory-card-image {
 	transform: scale(1.025);
 }
 
 .factory-card-title {
-	font-size: 1.1875rem;
-	font-weight: 650;
-	line-height: 1.35;
-	letter-spacing: -0.02em;
+	font-family: var(--font-editorial);
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.28;
+	letter-spacing: -0.018em;
 	color: var(--ink-primary);
 	margin-top: 0;
 	margin-bottom: 0.55rem;

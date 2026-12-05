@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} — Gabriel Navarro</title>
+	<title>{page.status} | Gabriel Navarro</title>
 </svelte:head>
 
 <section class="py-24">

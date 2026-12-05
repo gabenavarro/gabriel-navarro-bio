@@ -1,17 +1,18 @@
 ---
-id: "210d3bac-6c2f-414f-bbee-6480db899ae0"
-title: "Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning"
-date: "2025-05-27T00:00:00Z"
+id: 210d3bac-6c2f-414f-bbee-6480db899ae0
+title: 'Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning'
+date: '2025-05-27T00:00:00Z'
 category: essay
-type: article
-featured: false
+featured: true
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/botlz1x-thumb.svg"
 tags:
-  - "docker"
-  - "protein folding"
-  - "bioinformatics"
-description: "This technical blog provides a complete tutorial for implementing Boltz-1x, an open-source biomolecular structure prediction model combining diffusion-based folding with Boltzmann inference-time steering potentials, including Docker setup instructions and a demonstration predicting the GSK3B-FRAT1 protein complex (0.71 Å RMSD)."
+- docker
+- protein folding
+- bioinformatics
+description: Boltz-1x pairs an AlphaFold3-style biomolecular diffusion backbone with Boltzmann inference-time steering potentials. Includes CUDA 12.6 Docker setup and YAML inference predicting the GSK3B-FRAT1 complex (PDB 1GNG) at 0.71 Å RMSD in PyMOL.
+image: /images/blogs/boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning.webp
+coverAspect: landscape
+type: article
 ---
 # Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning
 

@@ -1,17 +1,18 @@
 ---
-id: "1badff63-f31f-40c3-b508-d1381bcd9f47"
-title: "FlashAttention: Accelerating Deep Learning with Docker"
-date: "2025-05-11T00:00:00Z"
+id: 1badff63-f31f-40c3-b508-d1381bcd9f47
+title: 'FlashAttention: Accelerating Deep Learning with Docker'
+date: '2025-05-11T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/flashattn-thumb.svg"
 tags:
-  - "machine learning"
-  - "deep-learning"
-  - "flashattention"
-description: "A concise, step-by-step demo of how to containerize FlashAttention and train a simple autoregressive Transformer on minimally preprocessed Bitcoin minute-by-minute data."
+- machine learning
+- deep-learning
+- flashattention
+description: Packaging FlashAttention in a CUDA 12.8 container to train a 4-layer causal Transformer on 2048-step minute-level Bitcoin bars, hitting 0.8242 average R² (~0.99 on prices).
+image: /images/blogs/flashattention-accelerating-deep-learning-with-docker.webp
+coverAspect: square
+type: note
 ---
 # Accelerating Deep Learning with FlashAttention and Docker
 

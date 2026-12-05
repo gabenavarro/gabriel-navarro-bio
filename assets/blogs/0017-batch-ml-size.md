@@ -1,18 +1,19 @@
 ---
-id: "3d71e896-a306-4877-ac0b-2f37486e3f40"
-title: "Small Batch Training for Language Models: Why Simple SGD Works"
-date: "2026-01-11T00:00:00Z"
+id: 3d71e896-a306-4877-ac0b-2f37486e3f40
+title: 'Small Batch Training for Language Models: Why Simple SGD Works'
+date: '2026-01-11T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "neurips"
-  - "language models"
-description: "This journal club blog reviews the paper \"Small Batch Training for Language Models: Why Simple SGD Works\" by Marek et al."
+- journal club
+- machine learning
+- neurips
+- language models
+description: Marek et al. (NeurIPS 2025) show 30M–1.3B language models train cleanly down to batch size 1 by scaling Adam's β₂ to preserve constant token half-life, letting state-free vanilla SGD match Adam with roughly half the memory.
+image: /images/blogs/small-batch-training-for-language-models-why-simple-sgd-works.webp
+coverAspect: portrait
+type: note
 ---
 
 <p align="center">

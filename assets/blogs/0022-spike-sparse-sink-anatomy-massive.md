@@ -1,20 +1,21 @@
 ---
-id: "c093aed3-559a-4e9e-ac23-a4a81faa2315"
-title: "The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks"
-date: "2026-04-29T00:00:00Z"
+id: c093aed3-559a-4e9e-ac23-a4a81faa2315
+title: 'The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks'
+date: '2026-04-29T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "arxiv"
-  - "language models"
-  - "interpretability"
-  - "quantization"
-description: "Sun, Canziani, LeCun, and Zhu dissect why pre-norm LLMs grow giant outlier activations and attention sinks together, then show the two phenomena are decoupled architectural artifacts you can suppress independently."
+- journal club
+- machine learning
+- arxiv
+- language models
+- interpretability
+- quantization
+description: Sun, Canziani, LeCun, and Zhu trace massive activations in pre-norm LLMs to SwiGLU quadratic amplification and sinks to RMSNorm key-subspace collapse, showing in 7B ablations that QKNorm or DynamicTanh suppresses spikes while conditional gating removes sinks without hurting perplexity.
+image: /images/blogs/the-spike-the-sparse-and-the-sink-anatomy-of-massive-activations-and-attention-sinks.webp
+coverAspect: portrait
+type: note
 ---
 
 <p align="center">

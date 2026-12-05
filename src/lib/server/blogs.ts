@@ -137,3 +137,27 @@ export async function getAdjacentPosts(
 	const prev = idx < posts.length - 1 ? toSummary(posts[idx + 1]) : null;
 	return { prev, next };
 }
+
+export async function getRelatedPosts(postId: string, limit = 3): Promise<BlogSummary[]> {
+	const posts = await getAllPostSummaries();
+	const current = posts.find((p) => p.id === postId);
+	if (!current) return [];
+
+	const currentTags = new Set(current.tags.map((t) => t.toLowerCase()));
+	const scored = posts
+		.filter((candidate) => candidate.id !== postId)
+		.map((candidate) => {
+			let sharedTags = 0;
+			for (const tag of candidate.tags) {
+				if (currentTags.has(tag.toLowerCase())) sharedTags += 1;
+			}
+			const sameCategory = candidate.category === current.category ? 1 : 0;
+			const score = sharedTags * 3 + sameCategory;
+			return { candidate, score };
+		});
+
+	scored.sort(
+		(a, b) => b.score - a.score || Date.parse(b.candidate.date) - Date.parse(a.candidate.date)
+	);
+	return scored.slice(0, limit).map((item) => item.candidate);
+}

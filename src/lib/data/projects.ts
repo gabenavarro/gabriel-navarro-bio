@@ -21,21 +21,25 @@ export interface FlagshipPillar {
 
 export const FLAGSHIP_PROJECT = {
 	id: 'mnemos',
-	eyebrow: 'FLAGSHIP PROJECT · LOCAL-FIRST AI & KNOWLEDGE SYSTEMS',
+	eyebrow: 'FLAGSHIP SYSTEM · AIR-GAPPED R&D LITERATURE INTELLIGENCE',
 	title: 'Mnemos',
-	subtitle: 'Local-first personal knowledge graph with edge-aware FSRS-6 spaced repetition.',
+	subtitle: 'Air-gapped, auditable scientific literature intelligence for proprietary biotech R&D.',
 	description:
-		'Documents, papers, and lectures enter through Hermes Agent on the host, flow through Docling and Parakeet ASR, and are distilled into typed nodes and directed relationships by a local Qwen3.6-35B-A3B model served over vLLM. Every relationship compiles into Memgraph alongside five flashcards per concept in SQLite FTS5—keeping every extraction auditable down to its source chunk and model rationale, with zero cloud APIs.',
+		'Designed for biotech teams analyzing confidential target dossiers, assay protocols, and internal PDFs without cloud egress. Papers, decks, and recorded talks enter via Hermes Agent, parse locally through Docling and Parakeet ASR, and compile into typed entities and directed mechanistic claims via Qwen3.6-35B-A3B over local vLLM. Every claim writes to Memgraph with chunk-level source provenance and model rationale, backed by SQLite FTS5 search and five-type FSRS-6 spaced repetition.',
 	status: 'Open-Sourcing Soon' as ProjectStatus,
 	metrics: [
-		{ label: 'EXTRACTION ENGINE', value: 'Qwen3.6-35B-A3B', note: 'vLLM FP8 · 131K ctx' },
 		{
-			label: 'FLASHCARD MODEL',
+			label: 'LOCAL INFERENCE',
+			value: 'Qwen3.6-35B-A3B',
+			note: 'vLLM FP8 · 131K ctx · Zero Egress'
+		},
+		{
+			label: 'RECALL SYSTEM',
 			value: '5 Card Types',
 			note: 'Atomic · Edge · Provenance · Neighborhood'
 		},
-		{ label: 'STORAGE ENGINE', value: 'Memgraph + SQLite', note: 'Graph + WAL FTS5 Sidecar' },
-		{ label: 'CLOUD DEPENDENCY', value: 'Zero APIs', note: '100% Local + Hermes MCP' }
+		{ label: 'GRAPH & SEARCH', value: 'Memgraph + SQLite', note: 'OpenCypher + WAL FTS5 Sidecar' },
+		{ label: 'DATA BOUNDARY', value: 'Air-Gapped', note: '100% Local · Hermes MCP' }
 	],
 	tech: [
 		'SvelteKit 5',
@@ -50,93 +54,45 @@ export const FLAGSHIP_PROJECT = {
 	],
 	pillars: [
 		{
-			eyebrow: '01 · HYBRID ONTOLOGY GOVERNANCE',
-			title: 'Proposed Edge Types Without Schema Drift',
+			eyebrow: '01 · CONTROLLED ONTOLOGY GOVERNANCE',
+			title: 'Candidate Edge Proposals Without Schema Drift',
 			summary:
-				'Extraction starts from a closed 6-node, 11-edge seed taxonomy. When local Qwen encounters a genuinely new relationship, it logs a candidate proposal instead of mutating production labels—a nightly Hermes audit surfaced in /audit lets a human promote or merge.'
+				'Extraction is constrained to a closed 6-node, 11-edge seed taxonomy. When local Qwen encounters a genuinely new biological or mechanistic relationship, it logs a candidate proposal instead of mutating live graph labels. A nightly Hermes audit surfaces proposals in /audit for human promotion or merge.'
 		},
 		{
-			eyebrow: '02 · FIVE-TYPE EDGE-AWARE CARDS',
-			title: 'Memory Anchored in Graph Topology & Evidence',
+			eyebrow: '02 · PROVENANCE-BACKED RECALL DECKS',
+			title: 'Every Claim Tied to Source Chunk & Subgraph',
 			summary:
-				'Instead of isolated Q&A trivia, ingestion generates Atomic, Forward Edge, Reverse Edge, Provenance, and composite Neighborhood cards scheduled by FSRS-6—plus a 1-hop subgraph inspector revealing the exact source chunk and rationale behind every link.'
+				'Ingestion compiles Atomic, Forward Edge, Reverse Edge, Provenance, and composite Neighborhood cards scheduled by FSRS-6. A 1-hop subgraph inspector exposes the exact source document, chunk ID, confidence score, and extractor rationale behind every edge.'
 		},
 		{
 			eyebrow: '03 · HERMES AGENT + MCP ORCHESTRATION',
-			title: 'Conversational Ingestion, Search & Rollback',
+			title: 'Local Audits, Contradiction Checks & Rollbacks',
 			summary:
-				'Hermes runs on the host backed by the local vLLM endpoint, driving read-only Memgraph Cypher and a custom kg-srs MCP server (low-confidence edges, temporal contradictions, FTS5 kb-search, and pre-job snapshot rollbacks).'
+				'Hermes runs on the host against the local vLLM server, calling read-only Memgraph Cypher and a custom kg-srs MCP server for low-confidence edge flags, temporal contradiction checks across papers, FTS5 lookups, and pre-job snapshot rollbacks.'
 		}
 	] satisfies FlagshipPillar[]
 } as const;
 
 export const OPEN_SOURCE_PROJECTS: ProjectRepo[] = [
 	{
-		id: 'buildboard',
-		name: 'buildboard',
-		tagline: 'Interactive AI planning whiteboard & SQLite decision database',
-		description:
-			'Structured SvelteKit node-graph workspace combining typed planning nodes, compact SQLite context retrieval, streaming OpenCode subagents, an MCP server, and live SSE synchronization.',
-		category: 'ai-systems',
-		tech: ['SvelteKit', 'TypeScript', 'SQLite', 'MCP', 'SSE'],
-		repoUrl: 'https://github.com/gabenavarro/buildboard',
-		status: 'Public',
-		highlights: ['Typed node-graph planning canvas', 'MCP + streaming subagent runner']
-	},
-	{
-		id: 'table-talk',
-		name: 'table-talk',
-		tagline: 'Structured agent collaboration protocol & live NiceGUI dashboard',
-		description:
-			'Append-only event log and terminal/UI bridge organizing every assistant response into explicit decision requests, background tasks, and dual-register glossary entries with board synchronization.',
-		category: 'ai-systems',
-		tech: ['Python', 'NiceGUI', 'CLI', 'JSONL', 'SQLite'],
-		repoUrl: 'https://github.com/gabenavarro/table-talk',
-		status: 'Public',
-		highlights: ['Zero-dependency stdlib CLI', 'Live multi-session NiceGUI wall']
-	},
-	{
-		id: 'honeycomb',
-		name: 'honeycomb',
-		tagline: 'Containerized multi-agent Claude Code hive orchestrator',
-		description:
-			'Command-and-control FastAPI + WebSocket orchestrator managing isolated Dev Container environments, repository discovery, git worktrees, and token-authenticated local container control.',
-		category: 'ai-systems',
-		tech: ['FastAPI', 'TypeScript', 'Docker', 'WebSockets'],
-		repoUrl: 'https://github.com/gabenavarro/honeycomb',
-		status: 'Public',
-		highlights: ['Bearer-authenticated local control plane', 'Multi-container git & repo discovery']
-	},
-	{
-		id: 'md2html',
-		name: 'md2html',
-		tagline: 'Editorial single-file HTML report renderer & agent skill',
-		description:
-			'Self-contained agent skill compiling technical Markdown reports with Shiki syntax highlighting, KaTeX equations, Mermaid diagrams, and XY charts into light/dark standalone artifacts.',
-		category: 'ai-systems',
-		tech: ['HTML/CSS', 'Shiki', 'KaTeX', 'Mermaid'],
-		repoUrl: 'https://github.com/gabenavarro/md2html',
-		status: 'Public',
-		highlights: ['Dual light/dark typography', 'Zero-server single-file output']
-	},
-	{
 		id: 'parabrick',
 		name: 'parabrick',
 		tagline: 'GPU-accelerated NVIDIA Parabricks genomics pipelines',
 		description:
-			'Reproducible local (WSL2 + Docker) and cloud workflows bringing human 30x WGS alignment, GATK variant calling, and bulk RNA-seq down from day-scale CPU jobs to minutes on NVIDIA GPUs.',
+			'Reproducible local (WSL2 + Docker) and cloud pipelines running 30x human WGS alignment, GATK variant calling, and bulk RNA-seq on NVIDIA GPUs in minutes instead of day-scale CPU jobs.',
 		category: 'comp-bio',
 		tech: ['NVIDIA Parabricks', 'Python', 'Docker', 'CUDA', 'GATK'],
 		repoUrl: 'https://github.com/gabenavarro/parabrick',
 		status: 'Public',
-		highlights: ['GIAB variant benchmarking', 'Cloud & local GPU parity']
+		highlights: ['GIAB variant benchmarking', 'Local & cloud GPU parity']
 	},
 	{
 		id: 'PepContainerLab',
 		name: 'PepContainerLab',
-		tagline: 'Curated GPU containers for protein & peptide structure design',
+		tagline: 'Curated GPU containers for protein and peptide design',
 		description:
-			'Version-controlled Docker environments packaging protein structure prediction (AlphaFold, ESMFold), inverse folding (ProteinMPNN, ProDESIGN), and docking (DiffDock).',
+			'Pinned Docker environments packaging protein structure prediction (AlphaFold, ESMFold), inverse folding (ProteinMPNN, ProDESIGN), and docking (DiffDock).',
 		category: 'comp-bio',
 		tech: ['Docker', 'AlphaFold', 'ESMFold', 'ProteinMPNN', 'DiffDock'],
 		repoUrl: 'https://github.com/gabenavarro/PepContainerLab',
@@ -146,26 +102,74 @@ export const OPEN_SOURCE_PROJECTS: ProjectRepo[] = [
 	{
 		id: 'SeqContainerLab',
 		name: 'SeqContainerLab',
-		tagline: 'Standardized Docker pipelines for DNA & RNA-seq workflows',
+		tagline: 'Pinned Docker pipelines for DNA and RNA-seq analysis',
 		description:
-			'Containerized sequencing toolchains spanning variant calling (GATK, FreeBayes) and transcript quantification (HISAT2, Salmon) built for portable HPC and cloud execution.',
+			'Containerized sequencing workflows spanning variant calling (GATK, FreeBayes) and transcript quantification (HISAT2, Salmon) for portable HPC and cloud runs.',
 		category: 'comp-bio',
 		tech: ['Docker', 'GATK', 'HISAT2', 'Salmon', 'Bash'],
 		repoUrl: 'https://github.com/gabenavarro/SeqContainerLab',
 		status: 'Public',
-		highlights: ['Pinned bioinformatics versions', 'Composable workflow containers']
+		highlights: ['Pinned bioinformatics toolchains', 'Composable workflow containers']
 	},
 	{
 		id: 'MLContainerLab',
 		name: 'MLContainerLab',
-		tagline: 'Modular Docker environments for deep learning experimentation',
+		tagline: 'Modular Docker environments for PyTorch training',
 		description:
-			'Clean CUDA, PyTorch, and scientific ML container templates engineered for rapid local prototyping and seamless lift-and-shift to cloud training clusters.',
+			'Deterministic CUDA, PyTorch, and scientific ML container templates built for local prototyping and direct deployment to multi-GPU cloud clusters.',
 		category: 'comp-bio',
 		tech: ['Python', 'PyTorch', 'Docker', 'CUDA'],
 		repoUrl: 'https://github.com/gabenavarro/MLContainerLab',
 		status: 'Public',
-		highlights: ['Deterministic dependency pinning', 'Cloud-ready GPU images']
+		highlights: ['Deterministic dependency pinning', 'Cluster-ready GPU images']
+	},
+	{
+		id: 'buildboard',
+		name: 'buildboard',
+		tagline: 'Interactive AI planning canvas and SQLite decision store',
+		description:
+			'SvelteKit node-graph workspace pairing typed planning nodes and compact SQLite context retrieval with streaming OpenCode subagents, an MCP server, and live SSE state sync.',
+		category: 'ai-systems',
+		tech: ['SvelteKit', 'TypeScript', 'SQLite', 'MCP', 'SSE'],
+		repoUrl: 'https://github.com/gabenavarro/buildboard',
+		status: 'Public',
+		highlights: ['Typed node-graph planning canvas', 'MCP + streaming subagent runner']
+	},
+	{
+		id: 'table-talk',
+		name: 'table-talk',
+		tagline: 'Structured agent event log and live NiceGUI wall',
+		description:
+			'Append-only JSONL log and CLI/UI bridge separating assistant output into explicit decision prompts, background task states, and dual-register glossary entries synced to the board.',
+		category: 'ai-systems',
+		tech: ['Python', 'NiceGUI', 'CLI', 'JSONL', 'SQLite'],
+		repoUrl: 'https://github.com/gabenavarro/table-talk',
+		status: 'Public',
+		highlights: ['Zero-dependency Python stdlib CLI', 'Live multi-session NiceGUI board']
+	},
+	{
+		id: 'honeycomb',
+		name: 'honeycomb',
+		tagline: 'Containerized multi-agent Claude Code orchestrator',
+		description:
+			'FastAPI and WebSocket control plane managing isolated Dev Containers, local git worktree discovery, and bearer-authenticated agent sessions.',
+		category: 'ai-systems',
+		tech: ['FastAPI', 'TypeScript', 'Docker', 'WebSockets'],
+		repoUrl: 'https://github.com/gabenavarro/honeycomb',
+		status: 'Public',
+		highlights: ['Bearer-authenticated control plane', 'Multi-container git worktree routing']
+	},
+	{
+		id: 'md2html',
+		name: 'md2html',
+		tagline: 'Standalone HTML technical report compiler and agent skill',
+		description:
+			'Self-contained rendering skill compiling Markdown engineering reports with Shiki code blocks, KaTeX math, Mermaid diagrams, and XY charts into single-file light/dark HTML artifacts.',
+		category: 'ai-systems',
+		tech: ['HTML/CSS', 'Shiki', 'KaTeX', 'Mermaid'],
+		repoUrl: 'https://github.com/gabenavarro/md2html',
+		status: 'Public',
+		highlights: ['Dual light/dark typography', 'Zero-server single-file output']
 	}
 ];
 
@@ -285,7 +289,7 @@ export const MNEMOS_SAMPLE_NODES: MnemosGraphNode[] = [
 		type: 'concept',
 		domain: 'knowledge-graph',
 		definition:
-			'In-memory C++ OpenCypher property graph engine backing Mnemos entities, weighted evidence edges, and MCP graph audits.',
+			'In-memory C++ OpenCypher property graph engine storing Mnemos entities, evidence-backed edges, and MCP audit queries.',
 		aliases: ['Graph Store'],
 		x: 455,
 		y: 278
@@ -433,7 +437,7 @@ export const MNEMOS_SAMPLE_CARDS: MnemosFlashcard[] = [
 		anchorNodeId: 'evo2',
 		anchorLabel: 'Evo2 Genome LM · Neighborhood',
 		front:
-			'Synthesize Evo2 in one pass: what upstream pipeline feeds it genomic variants, which kernel unlocks 1M-bp context, and how does Mnemos retain it?',
+			'Synthesize Evo2 in one pass: which upstream pipeline feeds it genomic variants, which attention kernel enables 1M-bp context, and how does Mnemos retain it?',
 		backSummary: 'Evo2 connects three subsystems in the graph:',
 		backDetails: [
 			'preceded_by <- Parabricks (fast GPU alignment & variant calling output)',
@@ -541,7 +545,7 @@ export const MNEMOS_SAMPLE_CARDS: MnemosFlashcard[] = [
 		front:
 			'Why do cloud genomics teams run NVIDIA Parabricks instead of pure CPU GATK pipelines for large cohorts?',
 		backSummary:
-			'Parabricks shrinks 30x human WGS germline turnaround from ~72 CPU hours down to ~2 GPU hours (often 10–15 min on H100s) while keeping variant calls concordant with standard CPU tools.',
+			'Parabricks cuts 30x human WGS germline turnaround to ~2 GPU hours compared with ~72 CPU hours (often 10–15 min on H100s) while keeping variant calls concordant with standard CPU tools.',
 		backDetails: [
 			'Re-implements BWA-MEM, MarkDuplicates, BQSR, HaplotypeCaller, and DeepVariant on CUDA.',
 			'Drops total cloud VM wall-clock cost significantly when paired with spot/preemptible GPU workers.'

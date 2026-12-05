@@ -12,11 +12,38 @@
 
 	type CategoryFilter = 'all' | 'paper-note' | 'guides-essays';
 	type SortMode = 'newest' | 'most-liked' | 'most-viewed';
+	type ReadingTrack = 'all' | 'protein-structural' | 'genomics-gpu' | 'llm-systems';
+
+	const READING_TRACK_SLUGS: Record<Exclude<ReadingTrack, 'all'>, ReadonlySet<string>> = {
+		'protein-structural': new Set([
+			'boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning',
+			'foundation-models-improve-perturbation-response-prediction'
+		]),
+		'genomics-gpu': new Set([
+			'portello-making-global-assembly-more-effective-for-rare-disease-whole-genome-sequencing',
+			'dragen-gatk-high-performance-variant-calling',
+			'fastqc-rs-quality-control-for-omics-data',
+			'speeding-up-fastq-preprocessing-with-fastp',
+			'scaling-your-ml-training-with-vertex-ai-custom-jobs-on-gcp',
+			'reproducibility-in-ml-with-docker'
+		]),
+		'llm-systems': new Set([
+			'understanding-engram-a-new-memory-primitive-for-large-language-models',
+			'breaking-free-from-context-limits-recursive-language-models-explained',
+			'training-free-grpo-doing-rl-on-the-prompt-not-the-weights',
+			'the-spike-the-sparse-and-the-sink-anatomy-of-massive-activations-and-attention-sinks',
+			'small-batch-training-for-language-models-why-simple-sgd-works',
+			'flashattention-accelerating-deep-learning-with-docker',
+			'forecasting-bitcoin-with-mamba-state-space-models',
+			'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning'
+		])
+	};
 
 	let { data }: PageProps = $props();
 
 	let searchQuery = $state('');
 	let selectedCategory: CategoryFilter = $state('all');
+	let selectedTrack: ReadingTrack = $state('all');
 	let selectedTag: string | null = $state(null);
 	let sortMode: SortMode = $state('newest');
 	let showAllTags = $state(false);
@@ -30,6 +57,15 @@
 		const initialCat = page.url.searchParams.get('category');
 		if (initialCat === 'paper-note' || initialCat === 'guides-essays') {
 			selectedCategory = initialCat;
+		}
+
+		const initialTrack = page.url.searchParams.get('track');
+		if (
+			initialTrack === 'protein-structural' ||
+			initialTrack === 'genomics-gpu' ||
+			initialTrack === 'llm-systems'
+		) {
+			selectedTrack = initialTrack;
 		}
 
 		const initialSort = page.url.searchParams.get('sort');
@@ -78,7 +114,10 @@
 
 	const featuredPost = $derived(data.posts.find((p) => p.featured) ?? data.posts[0] ?? null);
 	const hasActiveFilters = $derived(
-		selectedCategory !== 'all' || selectedTag !== null || searchQuery.trim().length > 0
+		selectedCategory !== 'all' ||
+			selectedTrack !== 'all' ||
+			selectedTag !== null ||
+			searchQuery.trim().length > 0
 	);
 
 	const filteredPosts = $derived.by(() => {
@@ -86,6 +125,9 @@
 		const list = data.posts.filter((post) => {
 			if (selectedCategory === 'paper-note' && post.category !== 'paper-note') return false;
 			if (selectedCategory === 'guides-essays' && post.category === 'paper-note') return false;
+			if (selectedTrack !== 'all' && !READING_TRACK_SLUGS[selectedTrack].has(post.slug)) {
+				return false;
+			}
 
 			if (selectedTag) {
 				const tagMatch = post.tags.some((t) => t.toLowerCase() === selectedTag?.toLowerCase());
@@ -133,6 +175,9 @@
 		if (selectedCategory !== 'all') url.searchParams.set('category', selectedCategory);
 		else url.searchParams.delete('category');
 
+		if (selectedTrack !== 'all') url.searchParams.set('track', selectedTrack);
+		else url.searchParams.delete('track');
+
 		if (sortMode !== 'newest') url.searchParams.set('sort', sortMode);
 		else url.searchParams.delete('sort');
 
@@ -141,6 +186,11 @@
 
 	function selectCategory(cat: CategoryFilter) {
 		selectedCategory = cat;
+		syncUrlParams();
+	}
+
+	function selectTrack(track: ReadingTrack) {
+		selectedTrack = selectedTrack === track ? 'all' : track;
 		syncUrlParams();
 	}
 
@@ -162,6 +212,7 @@
 	function resetFilters() {
 		searchQuery = '';
 		selectedCategory = 'all';
+		selectedTrack = 'all';
 		selectedTag = null;
 		sortMode = 'newest';
 		syncUrlParams();
@@ -182,12 +233,12 @@
 	}
 
 	const blogsDescription =
-		'Technical essays, paper notes, and implementation guides on computational biology, foundation models, AI systems, and infrastructure.';
+		'Paper audits, technical essays, and engineering notes on genomic foundation models, local-first AI systems, and GPU bioinformatics.';
 
 	const blogsJsonLd = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'Blog',
-		name: 'Writing — Gabriel Navarro, PhD',
+		name: 'Writing | Gabriel Navarro, PhD',
 		url: `${SITE_URL}/blogs`,
 		description: blogsDescription,
 		author: { '@type': 'Person', name: 'Gabriel Navarro, PhD' },
@@ -203,7 +254,7 @@
 <svelte:window onkeydown={handleGlobalKeydown} />
 
 <SeoHead
-	title="Writing — Gabriel Navarro, PhD"
+	title="Writing | Gabriel Navarro, PhD"
 	description={blogsDescription}
 	canonicalPath="/blogs"
 	ogImagePath="/og/blogs.png"
@@ -342,6 +393,37 @@
 				</button>
 			{/if}
 		</div>
+
+		<div class="blog-tracks-row" role="group" aria-label="Curated reading tracks">
+			<span class="blog-sort-label">TRACKS:</span>
+			<button
+				type="button"
+				class="tag-chip"
+				class:active={selectedTrack === 'protein-structural'}
+				aria-pressed={selectedTrack === 'protein-structural'}
+				onclick={() => selectTrack('protein-structural')}
+			>
+				PROTEIN &amp; STRUCTURAL BIO
+			</button>
+			<button
+				type="button"
+				class="tag-chip"
+				class:active={selectedTrack === 'genomics-gpu'}
+				aria-pressed={selectedTrack === 'genomics-gpu'}
+				onclick={() => selectTrack('genomics-gpu')}
+			>
+				GENOMICS &amp; GPU PIPELINES
+			</button>
+			<button
+				type="button"
+				class="tag-chip"
+				class:active={selectedTrack === 'llm-systems'}
+				aria-pressed={selectedTrack === 'llm-systems'}
+				onclick={() => selectTrack('llm-systems')}
+			>
+				LLM ARCHITECTURES &amp; MEMORY
+			</button>
+		</div>
 	</div>
 
 	<div class="projects-grid-spacer"></div>
@@ -411,7 +493,7 @@
 		{/if}
 		<div class="masonry-columns">
 			{#each gridPosts as post, i (post.id)}
-				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />
+				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} masonry />
 			{/each}
 		</div>
 	{/if}

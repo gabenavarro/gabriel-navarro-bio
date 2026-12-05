@@ -1,17 +1,18 @@
 ---
-id: "f1f23d77-289f-4072-8788-cd7fced1d221"
-title: "FastQC-RS: Quality Control for Omics Data"
-date: "2025-04-26T00:00:00Z"
+id: f1f23d77-289f-4072-8788-cd7fced1d221
+title: 'FastQC-RS: Quality Control for Omics Data'
+date: '2025-04-26T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/fastqc-thumb.svg"
 tags:
-  - "docker"
-  - "bioinformatics"
-  - "genomics"
-description: "FastQC-RS is a modern, Rust-based tool for fast and efficient quality control of FASTQ files, delivering lightweight performance and detailed HTML reports—perfect for ensuring high-quality omics data in genomics and transcriptomics workflows. This guide walks you through Docker-based setup, usage, and key features."
+- docker
+- bioinformatics
+- genomics
+description: Cargo and Docker workflows for FastQC-RS (fqc v0.3.4). Scans 8.86M Bacillus subtilis reads for Phred scores, GC distribution, and HTML QC reports.
+image: /images/blogs/fastqc-rs-quality-control-for-omics-data.webp
+coverAspect: wide
+type: note
 ---
 # Mastering Quality Control in Omics with FastQC-RS
 High-throughput sequencing generates massive amounts of data, but raw reads can contain errors, adapter remnants or biases that compromise downstream analyses. Performing quality control (QC) on FASTQ files *before and after* trimming is essential to catch these issues early. **FastQC-RS** is a modern, Rust-based QC tool that delivers fast, reliable assessments and easy-to-read HTML reports—perfect for genomics and transcriptomics workflows.

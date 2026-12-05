@@ -1,19 +1,20 @@
 ---
-id: "69f05224-a229-4c51-8555-22eee53c0d20"
-title: "Portello: Making Global Assembly More Effective for Rare-Disease Whole Genome Sequencing"
-date: "2026-04-29T00:00:00Z"
+id: 69f05224-a229-4c51-8555-22eee53c0d20
+title: 'Portello: Making Global Assembly More Effective for Rare-Disease Whole Genome Sequencing'
+date: '2026-04-29T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/portello-thumb.svg"
 tags:
-  - "journal club"
-  - "genomics"
-  - "biorxiv"
-  - "long-read sequencing"
-  - "rare disease"
-description: "Saunders et al. introduce portello: transfer HiFi read alignments from the sample's own de novo contigs onto GRCh38, and DeepVariant removes 47% of small-variant basecall errors compared with conventional read mapping."
+- journal club
+- genomics
+- biorxiv
+- long-read sequencing
+- rare disease
+description: Portello composes HiFi read-to-contig and contig-to-GRCh38 alignments so unchanged DeepVariant cuts HG002 small-variant errors by 47%, adds HP/PS phasing, and untangles segmental-duplication CNVs.
+image: /images/blogs/portello-making-global-assembly-more-effective-for-rare-disease-whole-genome-sequencing.webp
+coverAspect: square
+type: note
 ---
 
 <p align="center">

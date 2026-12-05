@@ -1,17 +1,18 @@
 ---
-id: "eacbeecc-3062-4bd4-83a7-8671829caaea"
-title: "Scaling Your ML Training with Vertex AI Custom Jobs on GCP"
-date: "2025-05-14T00:00:00Z"
+id: eacbeecc-3062-4bd4-83a7-8671829caaea
+title: Scaling Your ML Training with Vertex AI Custom Jobs on GCP
+date: '2025-05-14T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg"
 tags:
-  - "cloud"
-  - "gcp"
-  - "machine learning"
-description: "This blog is a step-by-step guide to scaling machine learning training with Vertex AI Custom Jobs on Google Cloud, covering Docker image creation, data upload, job submission, and GPU optimization for efficient cloud-based workflows."
+- cloud
+- gcp
+- machine learning
+description: Deploying a FlashAttention container to GCP Artifact Registry, staging configs and datasets in Cloud Storage, and submitting 8x H100 (a3-megagpu-8g) Vertex AI Custom Jobs with optional GPU reservation pinning.
+image: /images/blogs/scaling-your-ml-training-with-vertex-ai-custom-jobs-on-gcp.webp
+coverAspect: portrait
+type: note
 ---
 
 <p align="center">

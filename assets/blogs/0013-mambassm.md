@@ -1,17 +1,18 @@
 ---
-id: "28b30727-8521-4637-acfc-4c48747e2fe2"
-title: "Forecasting Bitcoin with Mamba State Space Models"
-date: "2025-05-17T00:00:00Z"
+id: 28b30727-8521-4637-acfc-4c48747e2fe2
+title: Forecasting Bitcoin with Mamba State Space Models
+date: '2025-05-17T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/mamba-statespace-thumb.svg"
 tags:
-  - "machine learning"
-  - "deep-learning"
-  - "state-space-models"
-description: "An intuitive guide to forecasting minute-by-minute Bitcoin OHLCV data using the fast, memory-efficient Mamba State Space Model—from Docker setup and minimal preprocessing to PyTorch Lightning training and comparison against Transformer baselines."
+- machine learning
+- deep-learning
+- state-space-models
+description: Autoregressive Mamba2 state-space forecasting on 1-minute Bitcoin OHLCV bars in PyTorch Lightning, streaming litdata windows and cutting price MAPE nearly in half against a FlashAttention Transformer baseline.
+image: /images/blogs/forecasting-bitcoin-with-mamba-state-space-models.webp
+coverAspect: wide
+type: note
 ---
 
 <p align="center">
