@@ -2,9 +2,9 @@ import type { PageServerLoad } from './$types';
 import { getAllPostSummaries } from '#lib/server/blogs.js';
 
 const HOME_SELECTED_SLUGS = [
-	'boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning',
-	'portello-making-global-assembly-more-effective-for-rare-disease-whole-genome-sequencing',
-	'understanding-engram-a-new-memory-primitive-for-large-language-models'
+	'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6',
+	'from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai',
+	'training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop'
 ];
 
 export const load: PageServerLoad = async () => {

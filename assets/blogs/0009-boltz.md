@@ -3,7 +3,7 @@ id: 210d3bac-6c2f-414f-bbee-6480db899ae0
 title: 'Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning'
 date: '2025-05-27T00:00:00Z'
 category: essay
-featured: true
+featured: false
 draft: false
 tags:
 - docker

@@ -85,10 +85,10 @@ Some body text.
 		).toThrow(/non-empty/);
 	});
 
-	it('verifies all 24 real files in assets/blogs/*.md use clean YAML frontmatter', async () => {
+	it('verifies all 27 real files in assets/blogs/*.md use clean YAML frontmatter', async () => {
 		const dir = path.resolve(process.cwd(), 'assets/blogs');
 		const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.md')).sort();
-		expect(files.length).toBe(24);
+		expect(files.length).toBe(27);
 
 		let published = 0;
 		let drafts = 0;
@@ -101,11 +101,11 @@ Some body text.
 			if (parsed.meta.draft) drafts += 1;
 			else published += 1;
 		}
-		expect(published).toBe(16);
+		expect(published).toBe(19);
 		expect(drafts).toBe(8);
 	});
 
-	it('computes unique live slugs including the corrected Engram post', async () => {
+	it('computes unique live slugs including flagship Wave 4 essays', async () => {
 		expect(slugifyTitle('Speeding Up FASTQ Preprocessing with FastP')).toBe(
 			'speeding-up-fastq-preprocessing-with-fastp'
 		);
@@ -114,10 +114,17 @@ Some body text.
 		).toBe('dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning');
 
 		const active = await getAllPosts({ includeDisabled: false });
-		expect(active.length).toBe(16);
+		expect(active.length).toBe(19);
 
 		const slugs = active.map((p) => p.slug);
 		expect(new Set(slugs).size).toBe(slugs.length);
+		expect(slugs).toContain(
+			'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6'
+		);
+		expect(slugs).toContain(
+			'from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai'
+		);
+		expect(slugs).toContain('training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop');
 		expect(slugs).toContain(
 			'breaking-free-from-context-limits-recursive-language-models-explained'
 		);
@@ -131,8 +138,20 @@ Some body text.
 		const featured = await getFeaturedPost();
 		expect(featured?.featured).toBe(true);
 		expect(featured?.slug).toBe(
-			'boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning'
+			'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6'
 		);
+
+		const flagshipSlugs = new Set([
+			'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6',
+			'from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai',
+			'training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop'
+		]);
+		for (const post of active) {
+			if (flagshipSlugs.has(post.slug)) {
+				expect(post.body).not.toContain('—');
+				expect(post.body.toLowerCase()).not.toContain('engrambio');
+			}
+		}
 
 		const staticDir = path.resolve(process.cwd(), 'static');
 		const aspectCounts = new Set<string>();
