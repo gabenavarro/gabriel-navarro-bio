@@ -1,19 +1,20 @@
 ---
-id: "31fd2528-8fe3-43f7-a863-3f66bfae5bf3"
-title: "Understanding Engram: A New Memory Primitive for Large Language Models"
-date: "2026-01-20T00:00:00Z"
+id: 31fd2528-8fe3-43f7-a863-3f66bfae5bf3
+title: 'Understanding Engram: A New Memory Primitive for Large Language Models'
+date: '2026-01-20T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "/images/blogs/engram-deepseek-cover.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "arxiv"
-  - "language models"
-  - "architecture"
-description: "DeepSeek's Engram introduces conditional memory via hashed N-gram lookup as a sparsity axis complementary to MoE, deepening reasoning while offloading static pattern reconstruction."
+- journal club
+- machine learning
+- arxiv
+- language models
+- architecture
+description: DeepSeek's Engram pairs MoE computation with O(1) multi-head hashed N-gram memory lookups and context-aware gating, uncovering a U-shaped 75–80% MoE allocation optimum and lifting Engram-27B across BBH (+5.0), MMLU (+3.4), and HumanEval (+3.0).
+image: /images/blogs/understanding-engram-a-new-memory-primitive-for-large-language-models.webp
+coverAspect: wide
+type: note
 ---
 
 <p align="center">

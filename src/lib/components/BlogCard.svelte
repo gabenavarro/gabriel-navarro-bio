@@ -1,6 +1,10 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
-	import type { BlogCategory } from '#lib/server/blog-frontmatter.js';
+	import {
+		BLOG_COVER_DIMENSIONS,
+		type BlogCategory,
+		type BlogCoverAspect
+	} from '#lib/data/blogs.js';
 	import type { BlogSummary } from '#lib/server/blogs.js';
 	import type { PostStats } from '#lib/types/engagement.js';
 
@@ -8,9 +12,10 @@
 		index: number;
 		post: BlogSummary;
 		stats?: PostStats;
+		masonry?: boolean;
 	}
 
-	let { index, post, stats = undefined }: Props = $props();
+	let { index, post, stats = undefined, masonry = false }: Props = $props();
 
 	const CATEGORY_LABEL: Record<BlogCategory, string> = {
 		'paper-note': 'PAPER NOTE',
@@ -21,6 +26,15 @@
 	const prefix = $derived(String(index + 1).padStart(2, '0'));
 	const categoryLabel = $derived(CATEGORY_LABEL[post.category] ?? 'NOTE');
 	const href = $derived(post.slug ? `/blogs/slug/${post.slug}` : `/blogs/${post.id}`);
+	const coverAspect = $derived<BlogCoverAspect>(post.coverAspect ?? 'landscape');
+	const coverDims = $derived(
+		masonry ? BLOG_COVER_DIMENSIONS[coverAspect] : { width: 800, height: 500 }
+	);
+	const imageClass = $derived(
+		masonry
+			? `factory-card-image factory-card-image-masonry aspect-${coverAspect}`
+			: 'factory-card-image'
+	);
 	const shortDate = $derived(
 		new Date(post.date)
 			.toLocaleDateString('en-US', {
@@ -40,9 +54,9 @@
 			<img
 				src={post.image}
 				alt={post.title}
-				width="800"
-				height="500"
-				class="factory-card-image"
+				width={coverDims.width}
+				height={coverDims.height}
+				class={imageClass}
 				loading="lazy"
 				decoding="async"
 			/>

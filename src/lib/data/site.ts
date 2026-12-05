@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://gabriel.navarro.bio';
 export const SITE_TITLE = 'Gabriel Navarro';
 export const SITE_DESCRIPTION =
-	'Writing on computational biology, foundation models, AI systems, and scientific software.';
+	'Technical writing on computational biology, genomic foundation models, local-first AI systems, and scientific software.';
 
 export interface NavLink {
 	label: string;
@@ -35,13 +35,13 @@ export const HERO_CONTENT = {
 	imageUrl: '/images/hero/hero-centerpiece.webp',
 	imageAlt:
 		'Editorial studio still life of an anodized black compute heatsink, an etched quartz microfluidic sequencing wafer, and a borosilicate pipette with a warm amber droplet on travertine limestone',
-	imageCaption: 'FIG. 01 — COMPUTE · MICROFLUIDICS · BIOACTIVE DISCOVERY',
+	imageCaption: 'FIG. 01 · COMPUTE · MICROFLUIDICS · BIOACTIVE DISCOVERY',
 	paragraphs: [
-		"I'm a computational scientist and Head of Bioinformatics & Machine Learning building AI systems that accelerate biological discovery.",
-		"Over the past decade, I've bridged machine learning and biology—pre-training genome language models, fine-tuning protein foundation models for antibody design, and architecting cloud-native pipelines that turn terabytes of multi-omics and mass spectrometry data into new molecules.",
-		'Today, I focus on agentic research workflows and multi-model AI tooling—combining frontier models like Gemini and Claude with local Qwen LLMs—to make complex genomics, bioinformatics, and scientific software faster and more intuitive.'
+		'I lead bioinformatics and machine learning teams in biotech R&D, trained first as a natural products chemist before moving into large-scale modeling.',
+		'Over the past decade, my teams have pre-trained 2B–8B genomic language models, adapted Boltz and RFDiffusion for antibody triage, and built cloud multi-omics and LC-MS/MS platforms behind validated molecules and three granted US patents.',
+		'Outside production strain and biologics programs, I build air-gapped scientific software: local Qwen models over vLLM, Memgraph literature graphs, and GPU genomics pipelines that keep sensitive R&D reading off third-party clouds.'
 	],
-	primaryCta: { label: 'Explore CV', href: '/cv' },
+	primaryCta: { label: 'View CV', href: '/cv' },
 	secondaryCta: { label: 'Read Writing', href: '/blogs' }
 } as const;
 

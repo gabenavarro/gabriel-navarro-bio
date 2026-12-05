@@ -38,11 +38,13 @@ async function loadOgFonts() {
 		fontsPromise = Promise.all([
 			fs.readFile(require.resolve('@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff')),
 			fs.readFile(require.resolve('@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff')),
-			fs.readFile(require.resolve('@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff'))
-		]).then(([sans400, sans700, mono600]) => [
+			fs.readFile(require.resolve('@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff')),
+			fs.readFile(require.resolve('@fontsource/newsreader/files/newsreader-latin-600-normal.woff'))
+		]).then(([sans400, sans700, mono600, newsreader600]) => [
 			{ name: 'Geist Sans', data: sans400, weight: 400 as const, style: 'normal' as const },
 			{ name: 'Geist Sans', data: sans700, weight: 700 as const, style: 'normal' as const },
-			{ name: 'Geist Mono', data: mono600, weight: 600 as const, style: 'normal' as const }
+			{ name: 'Geist Mono', data: mono600, weight: 600 as const, style: 'normal' as const },
+			{ name: 'Newsreader', data: newsreader600, weight: 600 as const, style: 'normal' as const }
 		]);
 	}
 	return fontsPromise;
@@ -149,10 +151,11 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 								'div',
 								{
 									display: 'flex',
+									fontFamily: 'Newsreader',
 									fontSize: `${titleFontSize}px`,
-									fontWeight: 700,
-									lineHeight: 1.15,
-									letterSpacing: '-1.5px',
+									fontWeight: 600,
+									lineHeight: 1.12,
+									letterSpacing: '-1.2px',
 									color: '#efece7'
 								},
 								title

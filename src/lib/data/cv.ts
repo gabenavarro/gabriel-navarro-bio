@@ -51,10 +51,10 @@ export interface AdvisoryEngagement {
 }
 
 export const CV_EXECUTIVE_PROFILE: ExecutiveProfile = {
-	headline: 'Head of Bioinformatics & Machine Learning · PhD Chemical Biology',
+	headline: 'Head of Bioinformatics & Machine Learning · PhD Chemistry',
 	location: 'San Francisco Bay Area, CA',
 	summary:
-		'Biotech AI leader and hands-on computational scientist with 10+ years spanning wet-lab chemical biology, metabolomics, and production 2B–8B genomic & protein foundation models. Track record of architecting R&D data and ML platforms—from Brightseed Forager AI to Parabricks GPU genomics and Boltz/RFDiffusion antibody triage—that translate compute directly into experimentally validated molecules and granted IP.',
+		'Biotech AI leader and builder-scientist with 10+ years spanning wet-lab natural products chemistry, LC-MS/MS metabolomics, and production 2B–8B genomic and protein foundation models. Built core R&D platforms including Brightseed Forager AI, Amyris multi-omics infrastructure, Parabricks GPU genomics, and Boltz/RFDiffusion antibody triage, turning compute into validated molecules, lower wet-lab screening costs, and three granted US patents.',
 	metrics: [
 		{
 			value: '10+ yrs',
@@ -82,9 +82,9 @@ export const CV_EXECUTIVE_PROFILE: ExecutiveProfile = {
 
 export const ADVISORY_ENGAGEMENT: AdvisoryEngagement = {
 	eyebrow: 'ADVISORY, LEADERSHIP & SPEAKING',
-	title: 'Executive leadership, scientific advisory & technical diligence',
+	title: 'Leadership, scientific advisory & technical diligence',
 	description:
-		'Open to conversations with biotech founders, R&D executives, and deep-tech investors on computational biology strategy, foundation model architecture, scientific advisory boards, technical diligence, and speaking.',
+		'Available to biotech founders, R&D executives, and deep-tech investors for VP/Head of CompBio & AI leadership, scientific advisory boards, technical diligence on computational platforms, and invited talks.',
 	areas: [
 		'VP / Head of CompBio & AI',
 		'Scientific Advisory Boards',
@@ -139,73 +139,73 @@ export const EXPERIENCES: ExperienceEntry[] = [
 	{
 		title: 'Head of Bioinformatics and Machine Learning',
 		company: 'Triplebar',
-		period: 'January 2024 — Present',
+		period: 'January 2024 – Present',
 		scope: 'Leadership · Team of 3 · 16-GPU multi-node training · 200+ WGS/wk',
 		image: '/images/cv/triplebar.webp',
 		imageAlt:
 			'Delicate ivory fungal mycelium beside a titanium and quartz microfluidic sequencing flow cell on volcanic basalt',
 		bullets: [
-			'Mentor and lead a cross-functional team of 3 bioinformaticians and data scientists, establishing best practices for reproducible ML research and scalable pipeline development.',
-			'Designed and trained 2B-parameter genome language model on 4,000 fungal genomes using multi-node distributed training (16 GPUs), achieving 15% improvement in variant effect prediction for strain engineering.',
-			'Fine-tuned 8B foundation models for genotype-phenotype prediction, implementing custom PyTorch workflows with gradient checkpointing and mixed-precision training to optimize GPU memory utilization.',
-			'Applied protein structure prediction (Boltz, ESM) and diffusion-based design (RFDiffusion) to develop naïve antibody screening strategies, reducing experimental screening costs by 40%.',
-			'Architected cloud-native genomic analysis pipeline processing 200+ whole genomes weekly, reducing variant calling time from 72 to 2 hours using GATK and NVIDIA Parabricks on GCP Vertex AI.'
+			'Lead and mentor a cross-functional team of 3 bioinformaticians and data scientists, setting engineering standards for reproducible ML training, evaluation, and production genomics.',
+			'Designed and trained a 2B-parameter genome language model on 4,000 fungal genomes using 16-GPU multi-node distributed training, improving variant effect prediction by 15% for strain engineering.',
+			'Fine-tuned 8B foundation models for genotype-phenotype prediction using custom PyTorch workflows with gradient checkpointing and mixed-precision training to fit within cluster GPU memory.',
+			'Combined protein structure prediction (Boltz, ESM) with diffusion backbone generation (RFDiffusion) for naïve antibody screening, cutting experimental screening costs by 40%.',
+			'Architected a cloud-native genomics pipeline processing 200+ whole genomes weekly on GCP Vertex AI, cutting 72-hour GATK variant calling runs down to 2 hours with NVIDIA Parabricks.'
 		]
 	},
 	{
 		title: 'Data Scientist III',
 		company: 'Amyris',
-		period: 'December 2021 — December 2023',
-		scope: 'Platform Architecture · Multi-omics infrastructure for 50+ R&D scientists',
+		period: 'December 2021 – December 2023',
+		scope: 'Platform Architecture · Multi-omics infrastructure · 50+ R&D scientists',
 		image: '/images/cv/amyris.webp',
 		imageAlt:
-			'Borosilicate glass bioreactor vessel with stainless steel fittings holding golden-amber fermentation broth with ascending micro-bubbles',
+			'Borosilicate glass bioreactor vessel with stainless steel fittings holding golden-amber fermentation broth on textured sandstone against dark charcoal-umber slate',
 		bullets: [
-			'Built end-to-end multi-omics data platform integrating genomics, proteomics, and metabolomics, enabling 50+ R&D scientists to identify candidate genes for metabolic pathway optimization.',
-			'Developed unsupervised learning pipeline for metabolite clustering using dimensionality reduction (UMAP, t-SNE) and hierarchical clustering.',
-			'Implemented automated feature extraction from mass spectrometry data using convolutional neural networks, achieving 92% accuracy in compound classification across 1,000+ metabolites.'
+			'Built a multi-omics data platform unifying genomics, proteomics, and metabolomics so 50+ R&D scientists could prioritize candidate genes for pathway engineering.',
+			'Implemented unsupervised metabolite clustering workflows using UMAP, t-SNE, and hierarchical clustering across untargeted fermentation datasets.',
+			'Trained convolutional neural networks for automated mass spectrometry feature extraction, reaching 92% classification accuracy across 1,000+ metabolites.'
 		]
 	},
 	{
 		title: 'Senior Scientist, Computational Metabolomics',
 		company: 'Hexagon Bio',
-		period: 'March 2020 — November 2021',
-		scope: 'Computational Metabolomics · 4+ TB LC-MS/MS · 5x discovery acceleration',
+		period: 'March 2020 – November 2021',
+		scope: 'Computational Metabolomics · 4+ TB LC-MS/MS · 5x throughput',
 		image: '/images/cv/hexagon-bio.webp',
 		imageAlt:
-			'Brushed stainless steel LC-MS electrospray capillary tip emitting a fine backlit golden-terracotta aerosol mist into dark obsidian shadow',
+			'Brushed stainless steel LC-MS electrospray emitter atomizing a fine cone of amber micro-droplets against mid-tone warm weathered taupe limestone',
 		bullets: [
-			'Developed high-throughput metabolomics pipeline processing 4+ TB of LC-MS/MS data, implementing a distributed computing framework that reduced analysis time from weeks to days.',
-			'Built deep learning models for retention time prediction and spectral matching, improving compound identification accuracy by 35% compared to traditional database search methods.',
-			'Collaborated with chemists to integrate computational predictions with experimental validation, accelerating the natural product discovery pipeline by 5x.'
+			'Built a distributed LC-MS/MS processing pipeline spanning 4+ TB of spectral data, compressing metabolomics analysis turnaround to days instead of weeks.',
+			'Trained deep learning models for retention time prediction and spectral matching, increasing compound identification accuracy by 35% over standard database search.',
+			'Partnered with natural products chemists to feed computational rankings directly into isolation and assay triage, increasing natural product hit throughput by 5x.'
 		]
 	},
 	{
 		title: 'Lead Scientist, Computational Metabolomics',
 		company: 'Brightseed',
-		period: 'February 2018 — February 2020',
+		period: 'February 2018 – February 2020',
 		scope: 'Platform Co-Architect · Forager AI (100x throughput) · 50+ validated bioactives',
 		image: '/images/cv/brightseed.webp',
 		imageAlt:
 			'Overhead flat-lay of dried medicinal botanical seeds, bark fragments, and three sealed borosilicate glass ampoules of warm amber essence on travertine limestone',
 		bullets: [
-			"Architected 'Forager' AI platform achieving 100x increase in phytonutrient identification throughput for 20,000+ compounds.",
-			'Developed custom molecular fingerprinting and supervised learning models to identify 50+ novel bioactive molecules validated in vitro.',
-			'Led research initiatives connecting computational predictions to experimental design, resulting in a granted US patent (US11647776B2), a pending US continuation, and 3 academic research collaborations.'
+			"Co-architected the 'Forager' AI platform, increasing phytonutrient identification throughput 100x across 20,000+ plant-derived compounds.",
+			'Developed custom molecular fingerprinting and supervised learning models that identified 50+ novel bioactive molecules confirmed in vitro.',
+			'Directed computational-to-experimental validation programs yielding a granted US patent (US11647776B2), a pending US continuation, and 3 academic research collaborations.'
 		]
 	},
 	{
 		title: 'Senior Scientist, Mass Spectrometry Specialist',
 		company: 'Mondelez International',
-		period: 'January 2016 — January 2018',
-		scope: 'Industrial Analytics · ML-driven QC across 3 global manufacturing sites',
+		period: 'January 2016 – January 2018',
+		scope: 'Industrial Analytics · ML quality control · 3 global manufacturing sites',
 		image: '/images/cv/mondelez.webp',
 		imageAlt:
-			'Concentric precision-machined brushed steel ion-lens apertures illuminated by a warm terracotta beam inside an analytical mass spectrometer chamber',
+			'Concentric precision-machined brushed stainless steel ion-optical apertures resting on pale ivory-alabaster travertine',
 		bullets: [
-			'Developed machine learning-based QC algorithms reducing mass spectrometry analysis time by 90% across 3 global manufacturing facilities.',
-			'Implemented automated decision systems for real-time quality control at industrial scale.',
-			'Built robust data pipelines processing high-throughput analytical chemistry data with statistical rigor and regulatory compliance.'
+			'Deployed machine learning QC algorithms that cut mass spectrometry analysis time by 90% across 3 global manufacturing facilities.',
+			'Built automated decision systems for real-time analytical quality control in high-volume production.',
+			'Engineered high-throughput analytical chemistry data pipelines meeting strict statistical process control and regulatory compliance.'
 		]
 	}
 ];
@@ -214,21 +214,21 @@ export const EDUCATION: EducationEntry[] = [
 	{
 		degree: 'Postdoctoral Researcher, IRACDA Fellow',
 		school: 'University of California, San Diego',
-		period: '2014 — 2015',
+		period: '2014 – 2015',
 		advisor: 'Scripps Institution of Oceanography (CMBB) · Gerwick Lab',
 		focus: 'Marine natural products & mass spectrometry metabolomics'
 	},
 	{
 		degree: 'PhD in Chemistry, NSF GRFP Fellow',
 		school: 'University of California, Santa Cruz',
-		period: '2008 — 2013',
+		period: '2008 – 2013',
 		advisor: 'Department of Chemistry & Biochemistry · Linington Lab',
 		focus: 'Natural product discovery, phenotypic HTS & medicinal chemistry'
 	},
 	{
 		degree: 'Bachelor of Science in Chemical Biology',
 		school: 'University of California, Berkeley',
-		period: '2004 — 2008',
+		period: '2004 – 2008',
 		advisor: 'College of Chemistry · Trauner Lab (Undergraduate Research)',
 		focus: 'Chemical biology & biomimetic synthesis'
 	}
@@ -238,21 +238,21 @@ export const SKILLS: SkillGroup[] = [
 	{
 		category: 'Leadership & Biotech R&D Strategy',
 		items: [
-			'Bioinformatics & ML team leadership, mentoring & reproducible research standards',
-			'Dry-lab to wet-lab validation loops for strain engineering & antibody triage',
-			'R&D platform architecture (Forager AI, multi-omics, GPU genomics)',
+			'Bioinformatics & ML team leadership, mentoring, and reproducible training standards',
+			'Dry-lab to wet-lab validation loops for strain engineering and antibody triage',
+			'R&D data & ML platforms (Forager AI, multi-omics, GPU genomics)',
 			'Therapeutic & bioactive modalities: biologics, small molecules, natural products',
-			'Patent strategy, external academic collaborations & scientific governance'
+			'IP strategy, external academic collaborations, and technical diligence'
 		]
 	},
 	{
 		category: 'Foundation Models & AI Systems',
 		items: [
-			'Pre-training, fine-tuning, evaluation framework design',
+			'Pre-training, fine-tuning, and evaluation harness design',
 			'Genomic & Protein Language Models (Evo2, ESM, Boltz)',
-			'Diffusion Models (RFDiffusion) for antibody design',
-			'Agentic AI workflows & multi-model tooling (Gemini, Claude, local Qwen LLMs)',
-			'Distributed training (DDP, FSDP, Megatron-LM), Multi-GPU clusters, Blackwell architecture optimization'
+			'Diffusion Models (RFDiffusion) for antibody backbone design',
+			'Local-first & agentic scientific workflows (Qwen over vLLM, Hermes MCP, Claude, Gemini)',
+			'Distributed training (DDP, FSDP, Megatron-LM), multi-GPU clusters, Blackwell optimization'
 		]
 	},
 	{

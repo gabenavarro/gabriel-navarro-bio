@@ -15,9 +15,10 @@
 		post: Omit<BlogPost, 'body'>;
 		prev?: BlogSummary | null;
 		next?: BlogSummary | null;
+		related?: BlogSummary[];
 	}
 
-	let { post, prev = null, next = null }: Props = $props();
+	let { post, prev = null, next = null, related = [] }: Props = $props();
 
 	const CATEGORY_LABEL: Record<BlogCategory, string> = {
 		'paper-note': 'PAPER NOTE',
@@ -240,7 +241,7 @@
 <svelte:window onscroll={updateScrollProgress} />
 
 <SeoHead
-	title={`${post.title} — Gabriel Navarro, PhD`}
+	title={`${post.title} | Gabriel Navarro, PhD`}
 	description={post.description}
 	canonicalPath={returnPath}
 	{ogImagePath}
@@ -318,6 +319,22 @@
 	{/if}
 
 	<SubscribeCard />
+
+	{#if related.length > 0}
+		<section class="blog-related-section" aria-label="Related writing">
+			<div class="factory-label">RELATED WRITING</div>
+			<div class="blog-related-grid">
+				{#each related as rel (rel.id)}
+					<a href="/blogs/slug/{rel.slug}" class="blog-related-card">
+						<span class="blog-adjacent-dir">
+							{rel.category.replace('-', ' ').toUpperCase()} · {rel.readingTimeMinutes} MIN
+						</span>
+						<span class="blog-adjacent-title">{rel.title}</span>
+					</a>
+				{/each}
+			</div>
+		</section>
+	{/if}
 
 	{#if prev || next}
 		<nav class="blog-adjacent-nav" aria-label="Adjacent posts">

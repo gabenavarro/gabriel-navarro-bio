@@ -1,6 +1,7 @@
 import { parse as parseYaml } from 'yaml';
+import { BLOG_COVER_DIMENSIONS, type BlogCategory, type BlogCoverAspect } from '#lib/data/blogs.js';
 
-export type BlogCategory = 'paper-note' | 'essay' | 'guide';
+export { BLOG_COVER_DIMENSIONS, type BlogCategory, type BlogCoverAspect };
 
 export interface BlogPostMeta {
 	id: string;
@@ -9,6 +10,7 @@ export interface BlogPostMeta {
 	tags: string[];
 	description: string;
 	image: string;
+	coverAspect?: BlogCoverAspect;
 	type: 'note' | 'article';
 	category: BlogCategory;
 	featured: boolean;
@@ -243,6 +245,17 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 	}
 
 	const category = resolveCategory(rawData.category, tags, rawType, source);
+	let coverAspect: BlogCoverAspect | undefined;
+	if (typeof rawData.coverAspect === 'string' && rawData.coverAspect.trim()) {
+		const norm = rawData.coverAspect.trim().toLowerCase();
+		if (norm === 'portrait' || norm === 'square' || norm === 'landscape' || norm === 'wide') {
+			coverAspect = norm;
+		} else {
+			throw new Error(
+				`Invalid coverAspect '${norm}' in ${source}; expected 'portrait', 'square', 'landscape', or 'wide'`
+			);
+		}
+	}
 	const featured = parseBool(rawData.featured ?? false, 'featured', source);
 	const draft = parseBool(rawData.draft ?? rawData.disabled ?? false, 'draft', source);
 	const views = parseNumber(rawData.views, 0);
@@ -258,6 +271,7 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			tags,
 			description,
 			image,
+			coverAspect,
 			type: rawType,
 			category,
 			featured,

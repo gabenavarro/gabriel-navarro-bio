@@ -66,11 +66,11 @@
 </script>
 
 <SeoHead
-	title="Gabriel Navarro, PhD — Computational Biology & AI Systems"
+	title="Gabriel Navarro, PhD | Computational Biology & AI Systems"
 	description={SITE_DESCRIPTION}
 	canonicalPath="/"
 	ogImagePath="/og/home.png"
-	ogImageAlt="Gabriel Navarro, PhD — Computational Biology & AI Systems"
+	ogImageAlt="Gabriel Navarro, PhD: Computational Biology & AI Systems"
 	jsonLd={homeJsonLd}
 />
 
@@ -118,7 +118,7 @@
 	<div class="home-band-header">
 		<div>
 			<div class="factory-label">SELECTED WRITING</div>
-			<h2 class="home-band-title">Latest research notes &amp; essays</h2>
+			<h2 class="home-band-title">Research notes &amp; technical essays</h2>
 		</div>
 		<a href="/blogs" class="home-band-link">All {data.totalPosts} posts →</a>
 	</div>
@@ -134,7 +134,7 @@
 <section class="home-band" aria-label="Focus and current work">
 	<div class="home-band-header">
 		<div>
-			<div class="factory-label">FOCUS &amp; CRAFT</div>
+			<div class="factory-label">CURRENT FOCUS</div>
 			<h2 class="home-band-title">What I’m building</h2>
 		</div>
 	</div>
@@ -142,10 +142,10 @@
 	<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 		<Card href="/cv" interactive padding="lg">
 			<div class="factory-label">BIOINFORMATICS &amp; FOUNDATION MODELS</div>
-			<h3 class="factory-card-title">Genome LMs, Protein Design &amp; Discovery</h3>
+			<h3 class="factory-card-title">Genome LMs, Protein Design &amp; Metabolomics</h3>
 			<p class="factory-card-description">
-				Pre-training 2B–8B genomic foundation models, deploying Boltz and RFDiffusion for antibody
-				screening, and building cloud-native multi-omics &amp; LC-MS/MS platforms.
+				Training 2B–8B genomic language models, applying Boltz and RFDiffusion to antibody triage,
+				and running cloud multi-omics and LC-MS/MS platforms.
 			</p>
 			<div class="factory-card-meta">
 				<span>TRIPLEBAR · AMYRIS · HEXAGON · BRIGHTSEED</span>
@@ -154,14 +154,12 @@
 		</Card>
 
 		<Card href="/projects" interactive padding="lg">
-			<div class="factory-label">AI SYSTEMS &amp; AGENTIC TOOLING</div>
-			<h3 class="factory-card-title">
-				Mnemos &amp; Multi-Model Workflows (Qwen · Gemini · Claude)
-			</h3>
+			<div class="factory-label">AI SYSTEMS &amp; LOCAL INFRASTRUCTURE</div>
+			<h3 class="factory-card-title">Mnemos &amp; Open-Source Scientific Tooling</h3>
 			<p class="factory-card-description">
-				Flagship local-first knowledge graph and FSRS-6 spaced-repetition platform powered by
-				Qwen3.6-35B-A3B and Hermes Agent MCP, alongside open-source GPU genomics &amp; agentic
-				developer tools.
+				Air-gapped scientific literature intelligence and auditable knowledge graph for proprietary
+				biotech R&amp;D (Qwen3.6-35B-A3B, Memgraph, Hermes MCP, FSRS-6), plus open-source GPU
+				genomics and agent tools.
 			</p>
 			<div class="factory-card-meta">
 				<span>FLAGSHIP: MNEMOS · 8 OPEN-SOURCE REPOS</span>

@@ -28,7 +28,7 @@
 
 			feedback = {
 				kind: 'ok',
-				text: 'Subscribed — thank you for following along.'
+				text: 'Subscribed. New notes will arrive by email.'
 			};
 			email = '';
 		} catch {
@@ -41,11 +41,11 @@
 
 <aside class="subscribe-card" aria-label="Subscribe for updates">
 	<div class="subscribe-copy">
-		<div class="factory-label">UPDATES &amp; SYNDICATION</div>
-		<h2 class="subscribe-title">Follow new research notes &amp; tooling</h2>
+		<div class="factory-label">UPDATES &amp; RSS</div>
+		<h2 class="subscribe-title">Follow new research notes and tooling</h2>
 		<p class="subscribe-desc">
-			Occasional dispatches on foundation models, agentic AI systems, and computational biology — or
-			follow directly via RSS.
+			Occasional notes on genomic foundation models, local-first scientific AI, and bioinformatics
+			pipelines, or follow via RSS.
 		</p>
 	</div>
 

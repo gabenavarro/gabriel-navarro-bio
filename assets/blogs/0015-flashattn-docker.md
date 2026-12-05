@@ -1,16 +1,17 @@
 ---
-id: "54eb9b1c-0da3-4903-b126-ef6411072c5c"
-title: "Reproducibility in ML with Docker"
-date: "2025-05-10T00:00:00Z"
+id: 54eb9b1c-0da3-4903-b126-ef6411072c5c
+title: Reproducibility in ML with Docker
+date: '2025-05-10T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/reproducibility-in-ml-with-docker-thumb.svg"
 tags:
-  - "docker"
-  - "machine learning"
-description: "Learn how to use Docker to ensure reproducibility in machine learning projects, from local development to production deployment."
+- docker
+- machine learning
+description: GPU Dockerfile layering, NCCL tuning, and dependency pinning, demonstrated by compiling flash-attention v2.7.4.post1 from source for Vertex AI.
+image: /images/blogs/reproducibility-in-ml-with-docker.webp
+coverAspect: landscape
+type: note
 ---
 
 

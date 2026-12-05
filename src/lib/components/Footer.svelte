@@ -9,7 +9,7 @@
 		<div class="factory-footer-row">
 			<div class="factory-footer-col">
 				<p class="factory-footer-brand">GABRIEL</p>
-				<p class="factory-footer-tagline">Computational biology × foundation models</p>
+				<p class="factory-footer-tagline">Computational biology · foundation models · local AI</p>
 			</div>
 
 			<nav class="factory-footer-row" aria-label="Social links">

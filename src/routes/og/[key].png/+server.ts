@@ -10,29 +10,28 @@ const STATIC_OG_CARDS: Record<string, OgCardInput> = {
 		eyebrow: 'COMPUTATIONAL BIOLOGY · AI SYSTEMS',
 		title: 'Gabriel Navarro, PhD',
 		subtitle:
-			'Head of Bioinformatics & ML building 2B–8B genome & protein foundation models and local-first scientific AI systems.',
-		meta: 'FOUNDATION MODELS · PROTEOMICS · AGENTIC SYSTEMS'
+			'Head of Bioinformatics & ML building 2B–8B genomic and protein foundation models and air-gapped scientific AI systems.',
+		meta: 'FOUNDATION MODELS · PROTEOMICS · LOCAL AI'
 	},
 	cv: {
 		eyebrow: 'CURRICULUM VITAE · SF BAY AREA',
-		title: 'Gabriel Navarro, PhD — Executive CV',
+		title: 'Gabriel Navarro, PhD: Executive CV',
 		subtitle:
 			'10+ yrs across Triplebar, Amyris, Hexagon Bio, Brightseed & Mondelez · 2B–8B Foundation Models · 3 Granted US Patents · 600+ Citations.',
 		meta: 'HEAD OF BIOINFORMATICS & ML · PHD CHEMISTRY'
 	},
 	projects: {
 		eyebrow: 'FLAGSHIP ARCHITECTURE & OPEN SOURCE',
-		title: 'Mnemos & Scientific Systems Portfolio',
+		title: 'Mnemos & Scientific Systems',
 		subtitle:
-			'Local-first knowledge graph (Qwen3.6, Memgraph, FSRS-6) plus 8 open-source GPU bioinformatics and multi-agent tools.',
+			'Air-gapped scientific literature intelligence (Qwen3.6, Memgraph, Hermes MCP, FSRS-6) plus 8 open-source GPU bioinformatics and agent tools.',
 		meta: 'QWEN3.6-35B-A3B · MEMGRAPH · FSRS-6 · 8 OSS REPOS'
 	},
 	blogs: {
 		eyebrow: 'WRITING & RESEARCH NOTES',
 		title: 'Blogs & Critical Paper Audits',
-		subtitle:
-			'Technical essays, foundation model dissections, and reproducible GPU bioinformatics guides.',
-		meta: 'GENOMICS · PROTEIN DESIGN · AI SYSTEMS'
+		subtitle: 'Paper audits, engineering essays, and reproducible GPU bioinformatics guides.',
+		meta: 'GENOMICS · PROTEIN DESIGN · LOCAL AI'
 	}
 };
 

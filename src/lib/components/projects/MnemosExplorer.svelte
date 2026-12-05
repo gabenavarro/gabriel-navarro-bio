@@ -234,8 +234,8 @@
 <div class="mnemos-explorer">
 	<div class="mnemos-explorer-topbar">
 		<div>
-			<div class="factory-label">INTERACTIVE SANDBOX · LIVE FSRS-6 &amp; GRAPH PROVENANCE</div>
-			<h2 class="mnemos-explorer-title">Explore the Knowledge Graph &amp; Five-Type Deck</h2>
+			<div class="factory-label">INTERACTIVE SANDBOX · PROVENANCE GRAPH &amp; FSRS-6</div>
+			<h2 class="mnemos-explorer-title">Inspect Provenance Edges &amp; Five-Type Recall Cards</h2>
 		</div>
 		<div class="mnemos-explorer-stats">
 			<span class="mnemos-stat-pill">REVIEWS: {reviewsCompleted}</span>
@@ -249,7 +249,9 @@
 			<div class="mnemos-panel">
 				<div class="mnemos-panel-header">
 					<span class="mnemos-panel-label">MEMGRAPH 1-HOP SUBGRAPH</span>
-					<span class="mnemos-panel-hint">Click any node or edge to inspect provenance</span>
+					<span class="mnemos-panel-hint">
+						Click any node or edge to inspect source chunk provenance
+					</span>
 				</div>
 
 				<div class="mnemos-graph-wrap">
@@ -370,7 +372,7 @@
 						</div>
 						<div class="mnemos-triple">
 							<span>{src?.label ?? selectedEdge.from}</span>
-							<span class="mnemos-triple-rel">— {selectedEdge.type} →</span>
+							<span class="mnemos-triple-rel">· {selectedEdge.type} →</span>
 							<span>{dst?.label ?? selectedEdge.to}</span>
 						</div>
 						<p class="mnemos-inspector-rationale">{selectedEdge.rationale}</p>
@@ -521,7 +523,7 @@
 					</div>
 				{:else}
 					<div class="mnemos-card-empty">
-						<p>No sample flashcards match your current search/filter.</p>
+						<p>No sample cards match your current search or filter.</p>
 						<button type="button" class="tag-chip active" onclick={resetSandbox}>
 							RESET FILTERS
 						</button>

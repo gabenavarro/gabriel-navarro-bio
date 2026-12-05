@@ -1,18 +1,19 @@
 ---
-id: "de0ddce7-b63b-4c12-a554-bdbafd5eedb5"
-title: "Foundation Models Improve Perturbation Response Prediction"
-date: "2026-01-20T00:00:00Z"
+id: de0ddce7-b63b-4c12-a554-bdbafd5eedb5
+title: Foundation Models Improve Perturbation Response Prediction
+date: '2026-01-20T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "arxiv"
-  - "language models"
-description: "This entry is a summary of the paper \"Foundation Models Improve Perturbation Response Prediction\" where Cole et al. tackles a central question in computational biology: can foundation models — large pretrained neural networks — actually help predict how cells respond to genetic or chemical perturbations?"
+- journal club
+- machine learning
+- arxiv
+- language models
+description: Across 600+ foundation models on Essential and Tahoe-100M perturbations, Cole et al. find interactome embeddings beat sequence FMs, kNN outperforms costly generative decoders, and attention fusion hits the noise floor on K562 and Jurkat cells.
+image: /images/blogs/foundation-models-improve-perturbation-response-prediction.webp
+coverAspect: portrait
+type: note
 ---
 
 <p align="center">

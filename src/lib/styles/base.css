@@ -7,6 +7,7 @@ html[data-theme='light'] {
 	--radius-xl: 0.75rem;
 	--font-geist-sans: 'Geist Sans', 'Geist', sans-serif;
 	--font-geist-mono: 'Geist Mono', monospace;
+	--font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
 	--default-font-family: var(--font-geist-sans);
 	--default-mono-font-family: var(--font-geist-mono);
 

@@ -79,7 +79,7 @@ describe('projects & mnemos sample dataset', () => {
 		);
 	});
 
-	it('exports 8 verified public GitHub repositories across AI Systems and Comp Bio', () => {
+	it('exports 8 verified public GitHub repositories leading with Comp Bio & GPU stacks', () => {
 		expect(OPEN_SOURCE_PROJECTS.length).toBe(8);
 		const ids = new Set(OPEN_SOURCE_PROJECTS.map((p) => p.id));
 		expect(ids.size).toBe(8);
@@ -89,18 +89,19 @@ describe('projects & mnemos sample dataset', () => {
 			expect(repo.status).toBe('Public');
 		}
 
-		expect(OPEN_SOURCE_PROJECTS.some((p) => p.category === 'ai-systems')).toBe(true);
-		expect(OPEN_SOURCE_PROJECTS.some((p) => p.category === 'comp-bio')).toBe(true);
+		expect(OPEN_SOURCE_PROJECTS.slice(0, 4).every((p) => p.category === 'comp-bio')).toBe(true);
+		expect(OPEN_SOURCE_PROJECTS.slice(4).every((p) => p.category === 'ai-systems')).toBe(true);
 	});
 
-	it('holds unreleased consulting names out of public projects data', () => {
-		const raw = JSON.stringify({
+	it('holds unreleased consulting names and em-dashes out of public projects data', () => {
+		const serialized = JSON.stringify({
 			FLAGSHIP_PROJECT,
 			OPEN_SOURCE_PROJECTS,
 			MNEMOS_SAMPLE_NODES,
 			MNEMOS_SAMPLE_EDGES,
 			MNEMOS_SAMPLE_CARDS
-		}).toLowerCase();
-		expect(raw).not.toContain('engram');
+		});
+		expect(serialized).not.toContain('—');
+		expect(serialized.toLowerCase()).not.toContain('engram');
 	});
 });

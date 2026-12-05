@@ -1,20 +1,21 @@
 ---
-id: "e24bdadd-bd73-43a9-8358-f6cf6e75cf15"
-title: "Training-Free GRPO: Doing RL on the Prompt, Not the Weights"
-date: "2026-05-01T00:00:00Z"
+id: e24bdadd-bd73-43a9-8358-f6cf6e75cf15
+title: 'Training-Free GRPO: Doing RL on the Prompt, Not the Weights'
+date: '2026-05-01T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "arxiv"
-  - "language models"
-  - "reinforcement learning"
-  - "agents"
-description: "Tencent's Youtu-Agent team adapts GRPO to a frozen LLM by replacing the gradient with a natural-language experience buffer, beating fine-tuned 32B models for around eighteen dollars."
+- journal club
+- machine learning
+- arxiv
+- language models
+- reinforcement learning
+- agents
+description: Tencent Youtu-Agent swaps GRPO gradients for a prompt experience buffer, lifting frozen DeepSeek-V3.1-Terminus to 82.7% on AIME24 for ~$18.
+image: /images/blogs/training-free-grpo-doing-rl-on-the-prompt-not-the-weights.webp
+coverAspect: wide
+type: note
 ---
 
 <p align="center">

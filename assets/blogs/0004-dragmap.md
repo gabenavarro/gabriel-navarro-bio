@@ -1,17 +1,18 @@
 ---
-id: "a10b19fa-8736-485e-b8b7-a0f0bd5ce22d"
-title: "Dragen-GATK: High-Performance Variant Calling"
-date: "2025-04-26T00:00:00Z"
+id: a10b19fa-8736-485e-b8b7-a0f0bd5ce22d
+title: 'Dragen-GATK: High-Performance Variant Calling'
+date: '2025-04-26T00:00:00Z'
 category: guide
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/gatk-dragen-thumb.svg"
 tags:
-  - "docker"
-  - "bioinformatics"
-  - "genomics"
-description: "Dragen-GATK combines Illumina’s hardware acceleration with GATK’s best-practice workflows to deliver ultra-fast, clinically robust germline variant calling. This guide walks you through Docker-based setup, sample analysis, and key parameters to optimize high-performance variant discovery in genomics projects."
+- docker
+- bioinformatics
+- genomics
+description: Dockerized DRAGMAP and GATK4 4.6.1.0 germline variant calling on Bacillus subtilis reads against ASM904v1, running STR table prep, dragen-os hash-table mapping, MarkDuplicatesSpark, DragStr calibration, and HaplotypeCaller in DRAGEN mode.
+image: /images/blogs/dragen-gatk-high-performance-variant-calling.webp
+coverAspect: portrait
+type: note
 ---
 # High-Performance Variant Calling with Dragen-GATK
 

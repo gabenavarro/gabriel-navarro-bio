@@ -25,19 +25,19 @@
 	);
 
 	const projectsDescription =
-		'Flagship project Mnemos (local Qwen3.6-35B-A3B, Hermes Agent, Memgraph, SQLite FSRS-6 spaced repetition) plus open-source AI agent tooling and GPU bioinformatics pipelines.';
+		'Mnemos (air-gapped, auditable scientific literature intelligence on local Qwen3.6-35B-A3B, Memgraph, Hermes Agent MCP, and FSRS-6) plus 8 open-source GPU genomics and agent tooling repos.';
 
 	const projectsJsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'CollectionPage',
-		name: 'Projects — Gabriel Navarro, PhD',
+		name: 'Projects | Gabriel Navarro, PhD',
 		url: `${SITE_URL}/projects`,
 		description: projectsDescription,
 		mainEntity: [
 			{
 				'@type': 'SoftwareApplication',
 				name: FLAGSHIP_PROJECT.title,
-				applicationCategory: 'Scientific Research & Knowledge Graph',
+				applicationCategory: 'Scientific Literature Intelligence & Knowledge Graph',
 				operatingSystem: 'Linux',
 				description: FLAGSHIP_PROJECT.subtitle,
 				author: { '@type': 'Person', name: 'Gabriel Navarro, PhD' }
@@ -54,7 +54,7 @@
 </script>
 
 <SeoHead
-	title="Projects — Gabriel Navarro, PhD"
+	title="Projects | Gabriel Navarro, PhD"
 	description={projectsDescription}
 	canonicalPath="/projects"
 	ogImagePath="/og/projects.png"
@@ -75,7 +75,7 @@
 
 			<div class="projects-flagship-actions">
 				<span class="cv-status-badge" data-status="pending">{FLAGSHIP_PROJECT.status}</span>
-				<a href="#explorer" class="factory-btn factory-btn-primary">TRY LIVE EXPLORER ↓</a>
+				<a href="#explorer" class="factory-btn factory-btn-primary">INSPECT LIVE GRAPH ↓</a>
 			</div>
 		</div>
 
@@ -100,14 +100,14 @@
 
 	<!-- Inline Theme-Aware Pipeline Architecture SVG -->
 	<section class="projects-arch-panel" aria-label="Mnemos architecture diagram">
-		<div class="factory-label">SYSTEM ARCHITECTURE · ZERO-CLOUD PIPELINE</div>
+		<div class="factory-label">SYSTEM ARCHITECTURE · AIR-GAPPED PIPELINE</div>
 		<svg
 			viewBox="0 0 900 200"
 			class="projects-arch-svg"
 			role="img"
-			aria-label="Mnemos pipeline from sources and Hermes Agent through Docling, Parakeet ASR, Qwen3.6 vLLM extraction, Memgraph, and SQLite FSRS-6 to SvelteKit"
+			aria-label="Mnemos air-gapped pipeline processing confidential PDFs via Hermes Agent, Docling, Parakeet ASR, local Qwen3.6 vLLM extraction, Memgraph, and SQLite FSRS-6 into SvelteKit"
 		>
-			<title>Mnemos Local Pipeline Architecture</title>
+			<title>Mnemos Air-Gapped Pipeline Architecture</title>
 			<defs>
 				<marker
 					id="proj-arrow"
@@ -127,7 +127,7 @@
 			<text x="89" y="66" text-anchor="middle" class="arch-title">Hermes Agent</text>
 			<text x="89" y="88" text-anchor="middle" class="arch-meta">PDFs · Audio · URLs</text>
 			<text x="89" y="108" text-anchor="middle" class="arch-accent">kb-ingest · kb-audit</text>
-			<text x="89" y="128" text-anchor="middle" class="arch-meta">MCP Tool Bridge</text>
+			<text x="89" y="128" text-anchor="middle" class="arch-meta">MCP Tool Server</text>
 
 			<line x1="166" y1="93" x2="196" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
 
@@ -169,7 +169,7 @@
 
 	<!-- Architectural Pillars -->
 	<section class="projects-pillars">
-		<h2 class="factory-label">DESIGN &amp; ENGINEERING HIGHLIGHTS</h2>
+		<h2 class="factory-label">SYSTEM GUARANTEES &amp; ARCHITECTURE</h2>
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 			{#each FLAGSHIP_PROJECT.pillars as pillar (pillar.eyebrow)}
 				<Card padding="md">
@@ -185,8 +185,8 @@
 	<section id="open-source" class="projects-oss-section cv-section">
 		<div class="projects-oss-header">
 			<div>
-				<div class="factory-label">OPEN-SOURCE PORTFOLIO</div>
-				<h2 class="home-band-title">More Open-Source Work</h2>
+				<div class="factory-label">OPEN-SOURCE REPOSITORIES</div>
+				<h2 class="home-band-title">Tools &amp; Genomics Pipelines</h2>
 			</div>
 
 			<div class="tag-chip-row" role="group" aria-label="Filter open-source repositories">
@@ -202,20 +202,20 @@
 				<button
 					type="button"
 					class="tag-chip"
-					class:active={selectedCategory === 'ai-systems'}
-					aria-pressed={selectedCategory === 'ai-systems'}
-					onclick={() => (selectedCategory = 'ai-systems')}
-				>
-					AI SYSTEMS &amp; AGENTS ({aiCount})
-				</button>
-				<button
-					type="button"
-					class="tag-chip"
 					class:active={selectedCategory === 'comp-bio'}
 					aria-pressed={selectedCategory === 'comp-bio'}
 					onclick={() => (selectedCategory = 'comp-bio')}
 				>
 					COMP BIO &amp; GPU ({compBioCount})
+				</button>
+				<button
+					type="button"
+					class="tag-chip"
+					class:active={selectedCategory === 'ai-systems'}
+					aria-pressed={selectedCategory === 'ai-systems'}
+					onclick={() => (selectedCategory = 'ai-systems')}
+				>
+					AI SYSTEMS &amp; AGENTS ({aiCount})
 				</button>
 			</div>
 		</div>

@@ -18,7 +18,7 @@
 	const conferenceAbstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract');
 
 	const cvDescription =
-		'Executive Curriculum Vitae for Gabriel Navarro, PhD — Head of Bioinformatics & Machine Learning, 2B–8B genomic & protein foundation models, 3 granted US patents, and 600+ citations.';
+		'Curriculum Vitae for Gabriel Navarro, PhD: Head of Bioinformatics & Machine Learning, 2B–8B genomic and protein foundation models, 3 granted US patents, and 600+ citations.';
 
 	const cvJsonLd = {
 		'@context': 'https://schema.org',
@@ -48,7 +48,7 @@
 </script>
 
 <SeoHead
-	title="Curriculum Vitae — Gabriel Navarro, PhD"
+	title="Curriculum Vitae | Gabriel Navarro, PhD"
 	description={cvDescription}
 	canonicalPath="/cv"
 	ogImagePath="/og/cv.png"
@@ -180,25 +180,27 @@
 			<h2 class="factory-label">EDUCATION</h2>
 		</div>
 
-		{#each EDUCATION as edu (edu.school)}
-			<Card padding="lg" class="cv-education-card">
-				<div class="grid grid-cols-12 gap-4">
-					<div class="col-span-12 md:col-span-3">
-						<p class="cv-period">{edu.period}</p>
-					</div>
-					<div class="col-span-12 md:col-span-9">
-						<h3 class="cv-role-title">{edu.degree}</h3>
-						<p class="cv-company-tight">{edu.school.toUpperCase()}</p>
-						{#if edu.advisor}
-							<p class="cv-edu-advisor">{edu.advisor}</p>
-						{/if}
-						{#if edu.focus}
-							<p class="cv-edu-focus">{edu.focus}</p>
-						{/if}
+		<div class="cv-edu-list">
+			{#each EDUCATION as edu (edu.school)}
+				<div class="cv-edu-row">
+					<div class="grid grid-cols-12 gap-4">
+						<div class="col-span-12 md:col-span-3">
+							<p class="cv-period">{edu.period}</p>
+						</div>
+						<div class="col-span-12 md:col-span-9">
+							<h3 class="cv-role-title">{edu.degree}</h3>
+							<p class="cv-company-tight">{edu.school.toUpperCase()}</p>
+							{#if edu.advisor}
+								<p class="cv-edu-advisor">{edu.advisor}</p>
+							{/if}
+							{#if edu.focus}
+								<p class="cv-edu-focus">{edu.focus}</p>
+							{/if}
+						</div>
 					</div>
 				</div>
-			</Card>
-		{/each}
+			{/each}
+		</div>
 	</section>
 
 	<div class="page-spacer-md"></div>
@@ -209,16 +211,16 @@
 			<h2 class="factory-label">SKILLS</h2>
 		</div>
 
-		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+		<div class="cv-skills-grid">
 			{#each SKILLS as group (group.category)}
-				<Card padding="md">
+				<div class="cv-skill-group">
 					<h3 class="cv-skill-category-title">{group.category}</h3>
 					<ul class="cv-skill-list">
 						{#each group.items as item, idx (idx)}
 							<li class="cv-skill-item">{item}</li>
 						{/each}
 					</ul>
-				</Card>
+				</div>
 			{/each}
 		</div>
 	</section>
@@ -375,7 +377,7 @@
 			<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
 				DISCUSS ADVISORY OR LEADERSHIP →
 			</a>
-			<a href="/projects" class="factory-btn factory-btn-outline">EXPLORE SYSTEMS &amp; CODE</a>
+			<a href="/projects" class="factory-btn factory-btn-outline">VIEW PROJECTS &amp; CODE</a>
 		</div>
 	</Card>
 </div>

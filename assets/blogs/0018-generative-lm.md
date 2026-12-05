@@ -1,18 +1,19 @@
 ---
-id: "e641a543-88bf-4623-a02a-d6216540015f"
-title: "Breaking Free from Context Limits: Recursive Language Models Explained"
-date: "2026-01-20T00:00:00Z"
+id: e641a543-88bf-4623-a02a-d6216540015f
+title: 'Breaking Free from Context Limits: Recursive Language Models Explained'
+date: '2026-01-20T00:00:00Z'
 category: paper-note
-type: note
 featured: false
 draft: false
-image: "https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg"
 tags:
-  - "journal club"
-  - "machine learning"
-  - "arxiv"
-  - "language models"
-description: "This entry is a summary of the paper \"Recursive Language Models\" by Zhang, Kraska & Khattab"
+- journal club
+- machine learning
+- arxiv
+- language models
+description: Zhang, Kraska, and Khattab store 10M-token prompts inside a Python REPL so an LLM can filter, chunk, and issue recursive sub-calls, beating base GPT-5 across BrowseComp+ and OOLONG-Pairs.
+image: /images/blogs/breaking-free-from-context-limits-recursive-language-models-explained.webp
+coverAspect: square
+type: note
 ---
 
 <p align="center">
