@@ -19,7 +19,7 @@ describe('seo endpoints', () => {
 		for (const post of posts) {
 			expect(xml).toContain(`<loc>https://gabriel.navarro.bio/blogs/slug/${post.slug}</loc>`);
 		}
-		expect(xml).toContain('<lastmod>2026-05-06</lastmod>');
+		expect(xml).toContain('<lastmod>2026-06-18</lastmod>');
 	});
 
 	it('builds robots.txt pointing to sitemap.xml and disallowing internal routes', () => {

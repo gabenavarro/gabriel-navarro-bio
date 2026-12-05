@@ -113,9 +113,9 @@ Done.`;
 		expect(await renderBlogMarkdown(md)).toBe(doc.html);
 	});
 
-	it('renders all 16 active real blog posts with zero SVG validation issues, accurate reading time, and floating TOC', async () => {
+	it('renders all 19 active real blog posts with zero SVG validation issues, accurate reading time, and floating TOC', async () => {
 		const posts = await getAllPosts({ includeDisabled: false });
-		expect(posts.length).toBe(16);
+		expect(posts.length).toBe(19);
 
 		for (const post of posts) {
 			expect(post.bodyHtml.length).toBeGreaterThan(100);

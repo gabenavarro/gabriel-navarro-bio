@@ -29,7 +29,13 @@ export const POST_ID_TO_SLUG: Readonly<Record<string, string>> = {
 	'e24bdadd-bd73-43a9-8358-f6cf6e75cf15':
 		'training-free-grpo-doing-rl-on-the-prompt-not-the-weights', // 0023-training-free-grpo.md
 	'b805efc1-8155-496e-bc7c-d48eb5bff03e':
-		'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning' // 0024-dino-vits.md
+		'dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning', // 0024-dino-vits.md
+	'51a575d8-33ae-4afa-a846-b65685748584':
+		'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6', // 0025-building-mnemos.md
+	'30b01ac8-ee72-47f9-a115-702dd04edd31':
+		'from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai', // 0026-parabricks-gpu-genomics.md
+	'dfaf7eb0-870f-4a57-a4b8-9dad5fdefd04':
+		'training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop' // 0027-fungal-genome-lm-antibody-triage.md
 };
 
 export const KNOWN_POST_IDS: ReadonlySet<string> = new Set(Object.keys(POST_ID_TO_SLUG));
