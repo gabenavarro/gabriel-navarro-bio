@@ -1,5 +1,6 @@
 <script lang="ts">
 	import katexCssUrl from 'katex/dist/katex.min.css?url';
+	import BlogRecallDeck from '#lib/components/BlogRecallDeck.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import CommentSection from '#lib/components/CommentSection.svelte';
 	import PostEngagementBar from '#lib/components/PostEngagementBar.svelte';
@@ -305,6 +306,8 @@
 		shareUrl={canonicalUrl}
 		onToggleLike={() => void toggleLike()}
 	/>
+
+	<BlogRecallDeck slug={post.slug} />
 
 	{#if showCommentsSection}
 		<CommentSection

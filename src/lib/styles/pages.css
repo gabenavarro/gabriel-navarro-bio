@@ -2098,6 +2098,26 @@ h2.factory-label {
 	gap: 0.75rem;
 }
 
+.mnemos-telemetry-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1.25rem;
+	margin: -0.75rem 0 1.35rem;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	background: var(--surface-elevated);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+}
+
+.mnemos-telemetry-strip strong {
+	color: var(--ink-primary);
+	font-weight: 600;
+}
+
 .mnemos-stat-pill {
 	font-family: var(--font-geist-mono), monospace;
 	font-size: 0.75rem;
@@ -2178,9 +2198,19 @@ h2.factory-label {
 }
 
 .mnemos-edge.active .mnemos-edge-line,
-.mnemos-edge:hover .mnemos-edge-line {
+.mnemos-edge:hover .mnemos-edge-line,
+.mnemos-edge:focus-visible .mnemos-edge-line {
 	stroke-width: 2.6;
 	opacity: 1;
+}
+
+.mnemos-edge:focus-visible,
+.mnemos-node:focus-visible {
+	outline: none;
+}
+
+.mnemos-edge:focus-visible .mnemos-edge-tag-bg {
+	stroke-width: 2;
 }
 
 .mnemos-edge-tag-bg {
@@ -2215,10 +2245,15 @@ h2.factory-label {
 }
 
 .mnemos-node.selected .mnemos-node-circle,
-.mnemos-node:hover .mnemos-node-circle {
+.mnemos-node:hover .mnemos-node-circle,
+.mnemos-node:focus-visible .mnemos-node-circle {
 	fill: var(--accent-soft);
 	stroke: var(--accent-primary);
 	stroke-width: 2.5;
+}
+
+.mnemos-node:focus-visible .mnemos-node-circle {
+	stroke-dasharray: 4 2;
 }
 
 .mnemos-node-label {
@@ -2280,6 +2315,178 @@ h2.factory-label {
 	font-family: var(--font-geist-mono), monospace;
 	font-size: 0.6875rem;
 	color: var(--ink-muted);
+}
+
+.mnemos-inspector-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 0.75rem;
+	margin-top: 0.65rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid var(--border-subtle);
+}
+
+.mnemos-source-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: var(--accent-primary);
+	text-decoration: none;
+}
+
+.mnemos-source-link:hover {
+	text-decoration: underline;
+}
+
+.mnemos-node-aliases {
+	margin: -0.15rem 0 0.45rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	color: var(--ink-muted);
+}
+
+.mnemos-node-edges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 0.55rem;
+}
+
+.mnemos-edge-chip {
+	padding: 0.22rem 0.55rem;
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	background: var(--surface-elevated);
+	color: var(--ink-secondary);
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.6875rem;
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.mnemos-edge-chip:hover {
+	border-color: var(--accent-primary);
+	background: var(--accent-soft);
+	color: var(--accent-primary);
+}
+
+.mnemos-curve-panel {
+	margin: 0.15rem 0 0.85rem;
+	padding: 0.65rem 0.8rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	background: var(--surface-elevated);
+}
+
+.mnemos-curve-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.35rem;
+	margin-bottom: 0.35rem;
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--ink-muted);
+}
+
+.mnemos-curve-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	overflow: visible;
+}
+
+.mnemos-curve-axis {
+	stroke: var(--border-subtle);
+	stroke-width: 1;
+}
+
+.mnemos-curve-threshold {
+	stroke: var(--ink-muted);
+	stroke-width: 1;
+	stroke-dasharray: 4 3;
+	opacity: 0.6;
+}
+
+.mnemos-curve-line {
+	fill: none;
+	stroke: var(--accent-primary);
+	stroke-width: 2;
+}
+
+.mnemos-curve-line.preview {
+	stroke-dasharray: 4 3;
+	opacity: 0.65;
+}
+
+.mnemos-curve-dot {
+	fill: var(--accent-primary);
+	stroke: var(--surface-card);
+	stroke-width: 1.5;
+}
+
+.mnemos-curve-label {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 9px;
+	fill: var(--ink-muted);
+}
+
+.mnemos-kbd-hint {
+	font-family: var(--font-geist-mono), monospace;
+	font-size: 0.625rem;
+	color: var(--ink-muted);
+	letter-spacing: 0.05em;
+}
+
+/* Inline Blog Recall Deck */
+.blog-recall-deck {
+	margin: 2.25rem 0 0.5rem;
+	padding: 1.35rem 1.5rem;
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-card);
+}
+
+.blog-recall-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+	margin-bottom: 1rem;
+	padding-bottom: 0.85rem;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.blog-recall-title {
+	margin: 0.15rem 0 0;
+	font-family: var(--font-editorial);
+	font-size: 1.35rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	color: var(--ink-primary);
+}
+
+.blog-recall-subtitle {
+	margin: 0.25rem 0 0;
+	font-size: 0.875rem;
+	color: var(--ink-secondary);
+}
+
+.blog-recall-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
 }
 
 /* Flashcard Stage & FSRS Grading */
@@ -2560,6 +2767,7 @@ h2.factory-label {
 	.subscribe-card,
 	.engagement-bar,
 	.comments-section,
+	.blog-recall-deck,
 	.reading-progress-track {
 		display: none !important;
 	}

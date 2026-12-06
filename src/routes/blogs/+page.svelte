@@ -16,10 +16,12 @@
 
 	const READING_TRACK_SLUGS: Record<Exclude<ReadingTrack, 'all'>, ReadonlySet<string>> = {
 		'protein-structural': new Set([
+			'training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop',
 			'boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning',
 			'foundation-models-improve-perturbation-response-prediction'
 		]),
 		'genomics-gpu': new Set([
+			'from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai',
 			'portello-making-global-assembly-more-effective-for-rare-disease-whole-genome-sequencing',
 			'dragen-gatk-high-performance-variant-calling',
 			'fastqc-rs-quality-control-for-omics-data',
@@ -28,6 +30,7 @@
 			'reproducibility-in-ml-with-docker'
 		]),
 		'llm-systems': new Set([
+			'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6',
 			'understanding-engram-a-new-memory-primitive-for-large-language-models',
 			'breaking-free-from-context-limits-recursive-language-models-explained',
 			'training-free-grpo-doing-rl-on-the-prompt-not-the-weights',

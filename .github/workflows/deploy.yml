@@ -70,6 +70,7 @@ jobs:
       - name: Build image
         run: |
           docker build \
+            --provenance=false \
             -f assets/build/Dockerfile.prod \
             -t "${AR_REPO}/${IMAGE_NAME}:prod" \
             -t "${AR_REPO}/${IMAGE_NAME}:sha-${{ steps.sha.outputs.short }}" \
@@ -89,7 +90,9 @@ jobs:
             --execution-environment gen1 \
             --memory 256Mi \
             --cpu 1 \
+            --min 0 \
             --min-instances 0 \
+            --max 10 \
             --concurrency 80 \
             --cpu-throttling \
             --port 8080 \
