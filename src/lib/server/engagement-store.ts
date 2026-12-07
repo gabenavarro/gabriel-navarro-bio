@@ -1,7 +1,16 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { FieldValue, Firestore } from '@google-cloud/firestore';
 import { isKnownPostId } from '#lib/server/post-ids.js';
-import type { AuthUser, PostComment, PostEngagement, PostStats } from '#lib/types/engagement.js';
+import type {
+	AuthUser,
+	PostComment,
+	PostEngagement,
+	PostStats,
+	SubscribeResult,
+	SubscriberRecord,
+	SubscriberStatus,
+	SubscriberTransitionResult
+} from '#lib/types/engagement.js';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -34,7 +43,9 @@ export interface EngagementStore {
 		commentId: string,
 		requester: AuthUser
 	): Promise<{ deleted: boolean; forbidden?: boolean }>;
-	subscribe(email: string): Promise<{ ok: true; alreadySubscribed: boolean }>;
+	subscribe(email: string): Promise<SubscribeResult>;
+	confirmSubscription(email: string): Promise<SubscriberTransitionResult>;
+	unsubscribe(email: string): Promise<SubscriberTransitionResult>;
 }
 
 export function isValidPostId(postId: string): boolean {
@@ -59,6 +70,15 @@ function sha256Hex(value: string): string {
 	return createHash('sha256').update(value).digest('hex');
 }
 
+function resolveExistingStatus(data: Record<string, unknown> | undefined): SubscriberStatus {
+	const status = data?.status;
+	if (status === 'pending' || status === 'active' || status === 'unsubscribed') {
+		return status;
+	}
+	// Legacy subscriber records written before double opt-in had no status field.
+	return 'active';
+}
+
 interface MemoryPostRecord {
 	likes: number;
 	views: number;
@@ -69,7 +89,7 @@ interface MemoryPostRecord {
 export class MemoryEngagementStore implements EngagementStore {
 	readonly backend = 'memory' as const;
 	private posts = new Map<string, MemoryPostRecord>();
-	private subscribers = new Set<string>();
+	private subscribers = new Map<string, SubscriberRecord>();
 
 	private ensurePost(postId: string): MemoryPostRecord {
 		let record = this.posts.get(postId);
@@ -195,13 +215,97 @@ export class MemoryEngagementStore implements EngagementStore {
 		return Promise.resolve({ deleted: true });
 	}
 
-	subscribe(email: string): Promise<{ ok: true; alreadySubscribed: boolean }> {
+	getSubscriber(email: string): SubscriberRecord | null {
+		const rec = this.subscribers.get(sha256Hex(email));
+		return rec ? { ...rec } : null;
+	}
+
+	subscribe(email: string): Promise<SubscribeResult> {
 		const key = sha256Hex(email);
-		if (this.subscribers.has(key)) {
-			return Promise.resolve({ ok: true, alreadySubscribed: true });
+		const now = new Date().toISOString();
+		const existing = this.subscribers.get(key);
+
+		if (!existing) {
+			this.subscribers.set(key, {
+				email,
+				status: 'pending',
+				createdAt: now,
+				updatedAt: now
+			});
+			return Promise.resolve({
+				ok: true,
+				status: 'pending',
+				alreadySubscribed: false,
+				needsConfirmation: true
+			});
 		}
-		this.subscribers.add(key);
-		return Promise.resolve({ ok: true, alreadySubscribed: false });
+
+		if (existing.status === 'active') {
+			return Promise.resolve({
+				ok: true,
+				status: 'active',
+				alreadySubscribed: true,
+				needsConfirmation: false
+			});
+		}
+
+		if (existing.status === 'pending') {
+			existing.email = email;
+			existing.updatedAt = now;
+			return Promise.resolve({
+				ok: true,
+				status: 'pending',
+				alreadySubscribed: false,
+				needsConfirmation: true
+			});
+		}
+
+		delete existing.confirmedAt;
+		delete existing.unsubscribedAt;
+		existing.email = email;
+		existing.status = 'pending';
+		existing.updatedAt = now;
+		return Promise.resolve({
+			ok: true,
+			status: 'pending',
+			alreadySubscribed: false,
+			needsConfirmation: true
+		});
+	}
+
+	confirmSubscription(email: string): Promise<SubscriberTransitionResult> {
+		const rec = this.subscribers.get(sha256Hex(email));
+		if (!rec) {
+			return Promise.resolve({ ok: false, status: 'not_found' });
+		}
+		if (rec.status === 'active') {
+			return Promise.resolve({ ok: true, status: 'active', email: rec.email });
+		}
+		if (rec.status === 'unsubscribed') {
+			return Promise.resolve({ ok: false, status: 'unsubscribed', email: rec.email });
+		}
+
+		const now = new Date().toISOString();
+		rec.status = 'active';
+		rec.confirmedAt = now;
+		rec.updatedAt = now;
+		return Promise.resolve({ ok: true, status: 'active', email: rec.email });
+	}
+
+	unsubscribe(email: string): Promise<SubscriberTransitionResult> {
+		const rec = this.subscribers.get(sha256Hex(email));
+		if (!rec) {
+			return Promise.resolve({ ok: false, status: 'not_found' });
+		}
+		if (rec.status === 'unsubscribed') {
+			return Promise.resolve({ ok: true, status: 'unsubscribed', email: rec.email });
+		}
+
+		const now = new Date().toISOString();
+		rec.status = 'unsubscribed';
+		rec.unsubscribedAt = now;
+		rec.updatedAt = now;
+		return Promise.resolve({ ok: true, status: 'unsubscribed', email: rec.email });
 	}
 }
 
@@ -404,15 +508,105 @@ export class FirestoreEngagementStore implements EngagementStore {
 		return result;
 	}
 
-	async subscribe(email: string): Promise<{ ok: true; alreadySubscribed: boolean }> {
+	async subscribe(email: string): Promise<SubscribeResult> {
 		const ref = this.db.collection('subscribers').doc(sha256Hex(email));
+		const now = new Date().toISOString();
 		return this.db.runTransaction(async (tx) => {
 			const snap = await tx.get(ref);
-			if (snap.exists) {
-				return { ok: true, alreadySubscribed: true };
+			if (!snap.exists) {
+				tx.set(ref, {
+					email,
+					status: 'pending',
+					createdAt: now,
+					updatedAt: now
+				});
+				return {
+					ok: true,
+					status: 'pending',
+					alreadySubscribed: false,
+					needsConfirmation: true
+				};
 			}
-			tx.set(ref, { email, createdAt: new Date().toISOString() });
-			return { ok: true, alreadySubscribed: false };
+
+			const data = snap.data();
+			const currentStatus = resolveExistingStatus(data);
+			if (currentStatus === 'active') {
+				return {
+					ok: true,
+					status: 'active',
+					alreadySubscribed: true,
+					needsConfirmation: false
+				};
+			}
+
+			if (currentStatus === 'pending') {
+				tx.set(ref, { email, status: 'pending', updatedAt: now }, { merge: true });
+				return {
+					ok: true,
+					status: 'pending',
+					alreadySubscribed: false,
+					needsConfirmation: true
+				};
+			}
+
+			tx.set(
+				ref,
+				{
+					email,
+					status: 'pending',
+					updatedAt: now,
+					confirmedAt: FieldValue.delete(),
+					unsubscribedAt: FieldValue.delete()
+				},
+				{ merge: true }
+			);
+			return {
+				ok: true,
+				status: 'pending',
+				alreadySubscribed: false,
+				needsConfirmation: true
+			};
+		});
+	}
+
+	async confirmSubscription(email: string): Promise<SubscriberTransitionResult> {
+		const ref = this.db.collection('subscribers').doc(sha256Hex(email));
+		const now = new Date().toISOString();
+		return this.db.runTransaction(async (tx) => {
+			const snap = await tx.get(ref);
+			if (!snap.exists) {
+				return { ok: false, status: 'not_found' };
+			}
+			const data = snap.data();
+			const storedEmail = String(data?.email ?? email);
+			const currentStatus = resolveExistingStatus(data);
+			if (currentStatus === 'active') {
+				return { ok: true, status: 'active', email: storedEmail };
+			}
+			if (currentStatus === 'unsubscribed') {
+				return { ok: false, status: 'unsubscribed', email: storedEmail };
+			}
+			tx.set(ref, { status: 'active', confirmedAt: now, updatedAt: now }, { merge: true });
+			return { ok: true, status: 'active', email: storedEmail };
+		});
+	}
+
+	async unsubscribe(email: string): Promise<SubscriberTransitionResult> {
+		const ref = this.db.collection('subscribers').doc(sha256Hex(email));
+		const now = new Date().toISOString();
+		return this.db.runTransaction(async (tx) => {
+			const snap = await tx.get(ref);
+			if (!snap.exists) {
+				return { ok: false, status: 'not_found' };
+			}
+			const data = snap.data();
+			const storedEmail = String(data?.email ?? email);
+			const currentStatus = resolveExistingStatus(data);
+			if (currentStatus === 'unsubscribed') {
+				return { ok: true, status: 'unsubscribed', email: storedEmail };
+			}
+			tx.set(ref, { status: 'unsubscribed', unsubscribedAt: now, updatedAt: now }, { merge: true });
+			return { ok: true, status: 'unsubscribed', email: storedEmail };
 		});
 	}
 }

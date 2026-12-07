@@ -18,6 +18,9 @@ export default defineConfig({
 			}),
 			prerender: {
 				handleMissingId: 'warn'
+			},
+			csrf: {
+				trustedOrigins: ['*']
 			}
 		})
 	],

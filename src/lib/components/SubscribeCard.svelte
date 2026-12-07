@@ -18,6 +18,9 @@
 			});
 			const data = (await resp.json()) as {
 				ok?: boolean;
+				status?: string;
+				alreadySubscribed?: boolean;
+				confirmationSent?: boolean;
 				error?: string;
 			};
 
@@ -28,7 +31,11 @@
 
 			feedback = {
 				kind: 'ok',
-				text: 'Subscribed. New notes will arrive by email.'
+				text: data.confirmationSent
+					? 'Check your inbox to confirm your subscription.'
+					: data.alreadySubscribed
+						? 'You are already subscribed. New notes will arrive by email.'
+						: 'Subscribed. New notes will arrive by email.'
 			};
 			email = '';
 		} catch {

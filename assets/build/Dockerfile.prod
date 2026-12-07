@@ -16,7 +16,7 @@ COPY assets/blogs ./assets/blogs
 RUN npm run build
 
 # -------------------------------------------------------------
-# STAGE 2: Minimal Node 24 runtime with Firestore client only
+# STAGE 2: Minimal Node 24 runtime with Firestore and SMTP clients
 # -------------------------------------------------------------
 FROM node:24-alpine AS prod
 

@@ -8,6 +8,8 @@ dist
 .devcontainer
 .playwright-mcp
 env
+.env
+.env.*
 assets/secrets
 tests
 docs

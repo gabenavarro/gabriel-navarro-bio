@@ -31,6 +31,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/katex": "^0.16.7",
 		"@types/node": "^22",
+		"@types/nodemailer": "^8.0.2",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -52,6 +53,7 @@
 		"yaml": "^2.7.0"
 	},
 	"dependencies": {
-		"@google-cloud/firestore": "^9.4.1"
+		"@google-cloud/firestore": "^9.4.1",
+		"nodemailer": "^10.6.4"
 	}
 }

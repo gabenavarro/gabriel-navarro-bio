@@ -33,5 +33,7 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 		prompt: 'select_account'
 	});
 
-	redirect(302, `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+	redirect(302, `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`, {
+		external: ['https://accounts.google.com']
+	});
 };
