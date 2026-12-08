@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isRedirect } from '@sveltejs/kit';
+import { GET as githubAuthGet } from '../src/routes/auth/github/+server.js';
+import { GET as googleAuthGet } from '../src/routes/auth/google/+server.js';
 import {
 	appendQueryParamPreservingHash,
 	createOAuthStateToken,
@@ -85,5 +88,90 @@ describe('auth & session tokens', () => {
 		expect(appendQueryParamPreservingHash('/blogs', 'auth_error', 'secret')).toBe(
 			'/blogs?auth_error=secret'
 		);
+	});
+});
+
+describe('OAuth initiation external redirects', () => {
+	const origEnv = {
+		SESSION_SECRET: process.env.SESSION_SECRET,
+		GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
+		GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
+		GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+		GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET
+	};
+
+	afterEach(() => {
+		for (const [k, v] of Object.entries(origEnv)) {
+			if (v === undefined) delete process.env[k];
+			else process.env[k] = v;
+		}
+	});
+
+	function createMockCookies() {
+		return {
+			get: vi.fn(),
+			getAll: vi.fn(() => []),
+			set: vi.fn(),
+			delete: vi.fn(),
+			serialize: vi.fn(() => '')
+		};
+	}
+
+	it('redirects /auth/github to GitHub OAuth authorize without external redirect error', async () => {
+		process.env.SESSION_SECRET = SECRET;
+		process.env.GITHUB_CLIENT_ID = 'gh-client-id-123';
+		process.env.GITHUB_CLIENT_SECRET = 'gh-client-secret-123';
+
+		const cookies = createMockCookies();
+		let caught: unknown;
+		try {
+			await githubAuthGet({
+				url: new URL('https://gabriel.navarro.bio/auth/github?returnTo=%2Fblogs%2Fslug%2Ftest'),
+				cookies
+			} as unknown as Parameters<typeof githubAuthGet>[0]);
+		} catch (err) {
+			caught = err;
+		}
+
+		expect(isRedirect(caught)).toBe(true);
+		if (isRedirect(caught)) {
+			expect(caught.status).toBe(302);
+			expect(caught.location).toMatch(/^https:\/\/github\.com\/login\/oauth\/authorize\?/);
+			const parsed = new URL(caught.location);
+			expect(parsed.searchParams.get('client_id')).toBe('gh-client-id-123');
+			expect(parsed.searchParams.get('redirect_uri')).toBe(
+				'https://gabriel.navarro.bio/auth/github/callback'
+			);
+		}
+		expect(cookies.set).toHaveBeenCalledOnce();
+	});
+
+	it('redirects /auth/google to Google OAuth without external redirect error', async () => {
+		process.env.SESSION_SECRET = SECRET;
+		process.env.GOOGLE_CLIENT_ID = 'google-client-id-123';
+		process.env.GOOGLE_CLIENT_SECRET = 'google-client-secret-123';
+
+		const cookies = createMockCookies();
+		let caught: unknown;
+		try {
+			await googleAuthGet({
+				url: new URL('https://gabriel.navarro.bio/auth/google?returnTo=%2Fblogs%2Fslug%2Ftest'),
+				cookies
+			} as unknown as Parameters<typeof googleAuthGet>[0]);
+		} catch (err) {
+			caught = err;
+		}
+
+		expect(isRedirect(caught)).toBe(true);
+		if (isRedirect(caught)) {
+			expect(caught.status).toBe(302);
+			expect(caught.location).toMatch(/^https:\/\/accounts\.google\.com\/o\/oauth2\/v2\/auth\?/);
+			const parsed = new URL(caught.location);
+			expect(parsed.searchParams.get('client_id')).toBe('google-client-id-123');
+			expect(parsed.searchParams.get('redirect_uri')).toBe(
+				'https://gabriel.navarro.bio/auth/google/callback'
+			);
+		}
+		expect(cookies.set).toHaveBeenCalledOnce();
 	});
 });

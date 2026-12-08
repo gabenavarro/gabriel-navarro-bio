@@ -84,14 +84,93 @@ describe('engagement store & validators', () => {
 		expect(summary[POST_ID]).toEqual({ likes: 0, views: 0, commentsCount: 0 });
 	});
 
-	it('deduplicates email subscriptions', async () => {
+	it('tracks subscriber double opt-in state transitions cleanly', async () => {
+		// New email starts pending
 		expect(await store.subscribe('ada@example.com')).toEqual({
 			ok: true,
-			alreadySubscribed: false
+			status: 'pending',
+			alreadySubscribed: false,
+			needsConfirmation: true
 		});
+		expect(store.getSubscriber('ada@example.com')?.status).toBe('pending');
+
+		// Re-subscribing while pending stays pending and allows resending confirmation
 		expect(await store.subscribe('ada@example.com')).toEqual({
 			ok: true,
-			alreadySubscribed: true
+			status: 'pending',
+			alreadySubscribed: false,
+			needsConfirmation: true
+		});
+
+		// Confirming transitions pending -> active, and repeating confirm is idempotent
+		expect(await store.confirmSubscription('ada@example.com')).toEqual({
+			ok: true,
+			status: 'active',
+			email: 'ada@example.com'
+		});
+		expect(store.getSubscriber('ada@example.com')?.confirmedAt).toBeTruthy();
+		expect(await store.confirmSubscription('ada@example.com')).toEqual({
+			ok: true,
+			status: 'active',
+			email: 'ada@example.com'
+		});
+
+		// Re-subscribing while active never downgrades back to pending
+		expect(await store.subscribe('ada@example.com')).toEqual({
+			ok: true,
+			status: 'active',
+			alreadySubscribed: true,
+			needsConfirmation: false
+		});
+		expect(store.getSubscriber('ada@example.com')?.status).toBe('active');
+
+		// Unsubscribing transitions active -> unsubscribed and is idempotent
+		expect(await store.unsubscribe('ada@example.com')).toEqual({
+			ok: true,
+			status: 'unsubscribed',
+			email: 'ada@example.com'
+		});
+		expect(store.getSubscriber('ada@example.com')?.unsubscribedAt).toBeTruthy();
+		expect(await store.unsubscribe('ada@example.com')).toEqual({
+			ok: true,
+			status: 'unsubscribed',
+			email: 'ada@example.com'
+		});
+
+		// Stale confirmation link must not resurrect an unsubscribed reader
+		expect(await store.confirmSubscription('ada@example.com')).toEqual({
+			ok: false,
+			status: 'unsubscribed',
+			email: 'ada@example.com'
+		});
+
+		// Explicit re-subscribe returns unsubscribed -> pending -> active cleanly
+		const initialCreatedAt = store.getSubscriber('ada@example.com')?.createdAt;
+		expect(await store.subscribe('ada@example.com')).toEqual({
+			ok: true,
+			status: 'pending',
+			alreadySubscribed: false,
+			needsConfirmation: true
+		});
+		const resetRec = store.getSubscriber('ada@example.com');
+		expect(resetRec?.createdAt).toBe(initialCreatedAt);
+		expect(resetRec?.confirmedAt).toBeUndefined();
+		expect(resetRec?.unsubscribedAt).toBeUndefined();
+
+		expect(await store.confirmSubscription('ada@example.com')).toEqual({
+			ok: true,
+			status: 'active',
+			email: 'ada@example.com'
+		});
+
+		// Unknown records return not_found
+		expect(await store.confirmSubscription('missing@example.com')).toEqual({
+			ok: false,
+			status: 'not_found'
+		});
+		expect(await store.unsubscribe('missing@example.com')).toEqual({
+			ok: false,
+			status: 'not_found'
 		});
 	});
 });

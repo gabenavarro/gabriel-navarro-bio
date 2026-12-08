@@ -48,3 +48,27 @@ export interface PostEngagement {
 	liked: boolean;
 	comments: PostComment[];
 }
+
+export type SubscriberStatus = 'pending' | 'active' | 'unsubscribed';
+
+export interface SubscriberRecord {
+	email: string;
+	status: SubscriberStatus;
+	createdAt: string;
+	updatedAt: string;
+	confirmedAt?: string;
+	unsubscribedAt?: string;
+}
+
+export interface SubscribeResult {
+	ok: true;
+	status: SubscriberStatus;
+	alreadySubscribed: boolean;
+	needsConfirmation: boolean;
+}
+
+export interface SubscriberTransitionResult {
+	ok: boolean;
+	status: SubscriberStatus | 'not_found';
+	email?: string;
+}

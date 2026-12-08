@@ -31,5 +31,7 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 		state: stateObj.nonce
 	});
 
-	redirect(302, `https://github.com/login/oauth/authorize?${params.toString()}`);
+	redirect(302, `https://github.com/login/oauth/authorize?${params.toString()}`, {
+		external: ['https://github.com']
+	});
 };

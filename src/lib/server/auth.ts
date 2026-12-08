@@ -22,7 +22,7 @@ interface OAuthStatePayload {
 	exp: number;
 }
 
-function resolveSecret(overrideSecret?: string): string | null {
+export function resolveSessionSecret(overrideSecret?: string): string | null {
 	const candidate = overrideSecret ?? process.env.SESSION_SECRET;
 	if (candidate && candidate.trim().length >= 16) {
 		return candidate.trim();
@@ -37,7 +37,14 @@ function signData(encodedPayload: string, secret: string): string {
 	return createHmac('sha256', secret).update(encodedPayload).digest('base64url');
 }
 
-function verifySignedPayload<T>(token: string | undefined, secret: string | null): T | null {
+export function createSignedToken(payload: unknown, overrideSecret?: string): string | null {
+	const secret = resolveSessionSecret(overrideSecret);
+	if (!secret) return null;
+	const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+	return `${encoded}.${signData(encoded, secret)}`;
+}
+
+export function verifySignedPayload<T>(token: string | undefined, secret: string | null): T | null {
 	if (!token || !secret) return null;
 	const dot = token.indexOf('.');
 	if (dot <= 0 || dot === token.length - 1) return null;
@@ -63,11 +70,8 @@ export function createSessionToken(
 	overrideSecret?: string,
 	nowMs = Date.now()
 ): string | null {
-	const secret = resolveSecret(overrideSecret);
-	if (!secret) return null;
 	const payload: SessionPayload = { user, exp: nowMs + SESSION_TTL_MS };
-	const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-	return `${encoded}.${signData(encoded, secret)}`;
+	return createSignedToken(payload, overrideSecret);
 }
 
 export function verifySessionToken(
@@ -75,7 +79,7 @@ export function verifySessionToken(
 	overrideSecret?: string,
 	nowMs = Date.now()
 ): AuthUser | null {
-	const secret = resolveSecret(overrideSecret);
+	const secret = resolveSessionSecret(overrideSecret);
 	const payload = verifySignedPayload<SessionPayload>(token, secret);
 	if (!payload || typeof payload.exp !== 'number' || payload.exp <= nowMs) {
 		return null;
@@ -91,16 +95,15 @@ export function createOAuthStateToken(
 	overrideSecret?: string,
 	nowMs = Date.now()
 ): { nonce: string; token: string } | null {
-	const secret = resolveSecret(overrideSecret);
-	if (!secret) return null;
 	const nonce = randomBytes(16).toString('hex');
 	const payload: OAuthStatePayload = {
 		nonce,
 		returnTo: sanitizeReturnTo(returnTo),
 		exp: nowMs + OAUTH_STATE_TTL_MS
 	};
-	const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-	return { nonce, token: `${encoded}.${signData(encoded, secret)}` };
+	const token = createSignedToken(payload, overrideSecret);
+	if (!token) return null;
+	return { nonce, token };
 }
 
 export function verifyOAuthStateToken(
@@ -110,7 +113,7 @@ export function verifyOAuthStateToken(
 	nowMs = Date.now()
 ): { returnTo: string } | null {
 	if (!expectedState) return null;
-	const secret = resolveSecret(overrideSecret);
+	const secret = resolveSessionSecret(overrideSecret);
 	const payload = verifySignedPayload<OAuthStatePayload>(token, secret);
 	if (!payload || typeof payload.exp !== 'number' || payload.exp <= nowMs) {
 		return null;
@@ -163,7 +166,7 @@ export function isOwnerAccount(provider: AuthProvider, identifier: string): bool
 }
 
 export function getConfiguredProviders(): AuthProviders {
-	const hasSecret = resolveSecret() !== null;
+	const hasSecret = resolveSessionSecret() !== null;
 	return {
 		github: Boolean(
 			hasSecret && process.env.GITHUB_CLIENT_ID?.trim() && process.env.GITHUB_CLIENT_SECRET?.trim()
