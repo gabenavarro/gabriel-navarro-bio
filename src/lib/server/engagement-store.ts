@@ -1,6 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { FieldValue, Firestore } from '@google-cloud/firestore';
-import { isKnownPostId } from '#lib/server/post-ids.js';
 import type {
 	AuthUser,
 	PostComment,
@@ -317,7 +316,11 @@ export class FirestoreEngagementStore implements EngagementStore {
 	private summaryCache: { data: Record<string, PostStats>; expiresAt: number } | null = null;
 
 	constructor() {
-		this.db = new Firestore({ ignoreUndefinedProperties: true });
+		const databaseId = process.env.FIRESTORE_DATABASE_ID?.trim() || undefined;
+		this.db = new Firestore({
+			ignoreUndefinedProperties: true,
+			...(databaseId ? { databaseId } : {})
+		});
 	}
 
 	async getSummary(): Promise<Record<string, PostStats>> {
@@ -329,7 +332,6 @@ export class FirestoreEngagementStore implements EngagementStore {
 		const snap = await this.db.collection('posts').get();
 		const out: Record<string, PostStats> = {};
 		for (const doc of snap.docs) {
-			if (!isKnownPostId(doc.id)) continue;
 			const data = doc.data();
 			out[doc.id] = {
 				likes: Number(data.likes ?? 0),

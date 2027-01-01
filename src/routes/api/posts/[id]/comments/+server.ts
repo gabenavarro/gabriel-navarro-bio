@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { isPostCurrentlyPublic } from '#lib/server/blogs.js';
 import {
 	getEngagementStore,
 	isValidPostId,
 	validateCommentBody
 } from '#lib/server/engagement-store.js';
-import { isKnownPostId } from '#lib/server/post-ids.js';
 import { checkRateLimit } from '#lib/server/rate-limit.js';
 
 export const prerender = false;
@@ -14,7 +14,7 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 	if (!isValidPostId(params.id)) {
 		return json({ error: 'Invalid post identifier' }, { status: 400 });
 	}
-	if (!isKnownPostId(params.id)) {
+	if (!(await isPostCurrentlyPublic(params.id))) {
 		return json({ error: 'Post not found' }, { status: 404 });
 	}
 

@@ -32,6 +32,12 @@ export interface TocEntry {
 	depth: 2 | 3;
 }
 
+export interface BlogValidationIssue {
+	kind: 'p-wraps-svg' | 'svg-tag-mismatch' | 'svg-missing-title' | 'svg-missing-role';
+	line: number | null;
+	snippet: string;
+}
+
 export interface BlogPost extends BlogPostMeta {
 	slug: string;
 	filename: string;
@@ -40,6 +46,7 @@ export interface BlogPost extends BlogPostMeta {
 	readingTimeMinutes: number;
 	toc: TocEntry[];
 	hasMath?: boolean;
+	validationIssues?: BlogValidationIssue[];
 }
 
 /**

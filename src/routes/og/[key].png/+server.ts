@@ -1,9 +1,15 @@
 import { error } from '@sveltejs/kit';
-import type { EntryGenerator, RequestHandler } from './$types';
-import { getAllPostSummaries } from '#lib/server/blogs.js';
+import type { RequestHandler } from './$types';
+import { getEffectivePublicPostSummaries } from '#lib/server/blogs.js';
 import { renderOgCardPng, type OgCardInput } from '#lib/server/og.js';
 
-export const prerender = true;
+export const prerender = false;
+
+const KEY_PATTERN = /^[a-z0-9-]{1,140}$/;
+const OG_CACHE_MAX = 40;
+const OG_CACHE_TTL_MS = 60 * 60_000;
+
+const ogCache = new Map<string, { png: Uint8Array; expiresAt: number }>();
 
 const STATIC_OG_CARDS: Record<string, OgCardInput> = {
 	home: {
@@ -35,23 +41,33 @@ const STATIC_OG_CARDS: Record<string, OgCardInput> = {
 	}
 };
 
-export const entries: EntryGenerator = async () => {
-	const posts = await getAllPostSummaries();
-	return [
-		{ key: 'home' },
-		{ key: 'cv' },
-		{ key: 'projects' },
-		{ key: 'blogs' },
-		...posts.map((post) => ({ key: `blog-${post.slug}` }))
-	];
-};
+function storeOgCache(key: string, png: Uint8Array): void {
+	const now = Date.now();
+	if (ogCache.size >= OG_CACHE_MAX) {
+		for (const [k, v] of ogCache.entries()) {
+			if (v.expiresAt <= now) ogCache.delete(k);
+		}
+		if (ogCache.size >= OG_CACHE_MAX) {
+			const oldest = ogCache.keys().next().value;
+			if (oldest !== undefined) ogCache.delete(oldest);
+		}
+	}
+	ogCache.set(key, { png, expiresAt: now + OG_CACHE_TTL_MS });
+}
 
-export const GET: RequestHandler = async ({ params }) => {
-	let card: OgCardInput | undefined = STATIC_OG_CARDS[params.key];
+export const GET: RequestHandler = async ({ params, setHeaders }) => {
+	// Explicitly ignore locals.user so link unfurlers and slug guessers never extract private titles.
+	const key = params.key;
+	if (!KEY_PATTERN.test(key)) {
+		setHeaders({ 'Cache-Control': 'no-store' });
+		error(404, 'Open Graph card not found');
+	}
 
-	if (!card && params.key.startsWith('blog-')) {
-		const slug = params.key.slice('blog-'.length);
-		const posts = await getAllPostSummaries();
+	let card: OgCardInput | undefined = STATIC_OG_CARDS[key];
+
+	if (!card && key.startsWith('blog-')) {
+		const slug = key.slice('blog-'.length);
+		const posts = await getEffectivePublicPostSummaries();
 		const post = posts.find((p) => p.slug === slug);
 		if (post) {
 			const categoryLabel =
@@ -78,14 +94,26 @@ export const GET: RequestHandler = async ({ params }) => {
 	}
 
 	if (!card) {
+		setHeaders({ 'Cache-Control': 'no-store' });
 		error(404, 'Open Graph card not found');
 	}
 
+	const cached = ogCache.get(key);
+	if (cached && cached.expiresAt > Date.now()) {
+		return new Response(new Uint8Array(cached.png), {
+			headers: {
+				'Content-Type': 'image/png',
+				'Cache-Control': 'public, max-age=3600'
+			}
+		});
+	}
+
 	const png = await renderOgCardPng(card);
+	storeOgCache(key, png);
 	return new Response(new Uint8Array(png), {
 		headers: {
 			'Content-Type': 'image/png',
-			'Cache-Control': 'public, max-age=31536000, immutable'
+			'Cache-Control': 'public, max-age=3600'
 		}
 	});
 };

@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getAllPostSummaries } from '#lib/server/blogs.js';
+import { getEffectivePublicPostSummaries } from '#lib/server/blogs.js';
 
 const HOME_SELECTED_SLUGS = [
 	'building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6',
@@ -8,7 +8,7 @@ const HOME_SELECTED_SLUGS = [
 ];
 
 export const load: PageServerLoad = async () => {
-	const allPosts = await getAllPostSummaries();
+	const allPosts = await getEffectivePublicPostSummaries();
 	const bySlug = new Map(allPosts.map((p) => [p.slug, p]));
 	const curated = HOME_SELECTED_SLUGS.map((slug) => bySlug.get(slug)).filter(
 		(p): p is NonNullable<typeof p> => Boolean(p)

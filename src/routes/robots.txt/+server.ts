@@ -1,12 +1,14 @@
 import type { RequestHandler } from './$types';
-import { buildRobotsTxt } from '#lib/server/seo.js';
+import { buildRobotsTxt, isRobotsDisallowAll } from '#lib/server/seo.js';
 
-export const prerender = true;
+export const prerender = false;
 
 export const GET: RequestHandler = () => {
-	return new Response(buildRobotsTxt(), {
+	const disallowAll = isRobotsDisallowAll();
+	return new Response(buildRobotsTxt({ disallowAll }), {
 		headers: {
-			'Content-Type': 'text/plain; charset=utf-8'
+			'Content-Type': 'text/plain; charset=utf-8',
+			'Cache-Control': disallowAll ? 'no-store' : 'public, max-age=3600'
 		}
 	});
 };
