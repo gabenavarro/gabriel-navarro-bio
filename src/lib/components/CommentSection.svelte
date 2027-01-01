@@ -1,6 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { SvelteMap } from 'svelte/reactivity';
+	import { toastStore } from '#lib/stores/toast.svelte.js';
 	import type { PostComment, SessionResponse } from '#lib/types/engagement.js';
+	import { useDebounced } from '#lib/utils/debounce.svelte.js';
+
+	type ClientComment = PostComment & {
+		_optimistic?: 'pending' | 'failed';
+		_error?: string;
+	};
 
 	interface Props {
 		postId: string;
@@ -23,33 +31,65 @@
 	}: Props = $props();
 
 	let body = $state('');
-	let submitting = $state(false);
 	let errorMsg: string | null = $state(null);
+	let liveAnnouncement = $state('');
 
 	let replyTargetId: string | null = $state(null);
 	let replyBody = $state('');
-	let replySubmitting = $state(false);
-	let deletingId: string | null = $state(null);
+	let optimisticComments = $state<ClientComment[]>([]);
+	let hiddenIds = $state<Record<string, boolean>>({});
+	let pendingDeletes = new SvelteMap<string, ReturnType<typeof setTimeout>>();
 
 	const user = $derived(session?.user ?? null);
 	const providers = $derived(session?.providers ?? { github: false, google: false });
 	const hasProviders = $derived(providers.github || providers.google);
+	const draftKey = $derived(`gnbio_draft_${postId}`);
+	const debouncedDraft = useDebounced(() => body, 400);
 
 	onMount(() => {
 		const authError = new URLSearchParams(window.location.search).get('auth_error');
 		if (authError && !errorMsg) {
 			errorMsg = 'Sign-in could not be completed. Please try again.';
 		}
+		try {
+			const saved = sessionStorage.getItem(draftKey);
+			if (saved && !body) body = saved;
+		} catch {
+			// Ignore storage failures
+		}
 	});
-	const topComments = $derived(comments.filter((c) => !c.parentId));
-	const repliesByParent = $derived.by(() => {
-		const grouped: Record<string, PostComment[]> = {};
-		for (const item of comments) {
+
+	$effect(() => {
+		if (typeof sessionStorage === 'undefined') return;
+		try {
+			if (debouncedDraft.value.trim()) {
+				sessionStorage.setItem(draftKey, debouncedDraft.value);
+			} else {
+				sessionStorage.removeItem(draftKey);
+			}
+		} catch {
+			// Ignore storage failures
+		}
+	});
+
+	const mergedComments = $derived.by((): ClientComment[] => {
+		const base = comments.filter((c) => !hiddenIds[c.id]) as ClientComment[];
+		return [...base, ...optimisticComments];
+	});
+
+	const topCommentsWithReplies = $derived.by(() => {
+		const grouped: Record<string, ClientComment[]> = {};
+		for (const item of mergedComments) {
 			if (!item.parentId) continue;
 			if (!grouped[item.parentId]) grouped[item.parentId] = [];
 			grouped[item.parentId].push(item);
 		}
-		return grouped;
+		return mergedComments
+			.filter((c) => !c.parentId)
+			.map((comment) => ({
+				comment,
+				replies: grouped[comment.id] ?? []
+			}));
 	});
 
 	const returnQuery = $derived(`returnTo=${encodeURIComponent(`${returnTo}#comments`)}`);
@@ -64,10 +104,38 @@
 		});
 	}
 
-	async function postComment(text: string, parentId: string | null): Promise<boolean> {
+	async function sendOptimisticComment(
+		text: string,
+		parentId: string | null,
+		existingTempId?: string
+	) {
 		const trimmed = text.trim();
-		if (!trimmed) return false;
+		if (!trimmed || !user) return;
 		errorMsg = null;
+
+		const tempId = existingTempId ?? `temp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+		const tempComment: ClientComment = {
+			id: tempId,
+			postId,
+			parentId,
+			authorId: user.id,
+			authorName: user.name,
+			authorHandle: user.handle,
+			authorAvatar: user.avatarUrl,
+			authorProvider: user.provider,
+			isOwner: user.isOwner,
+			body: trimmed,
+			createdAt: new Date().toISOString(),
+			_optimistic: 'pending'
+		};
+
+		if (existingTempId) {
+			optimisticComments = optimisticComments.map((c) =>
+				c.id === existingTempId ? tempComment : c
+			);
+		} else {
+			optimisticComments = [...optimisticComments, tempComment];
+		}
 
 		try {
 			const resp = await fetch(`/api/posts/${postId}/comments`, {
@@ -77,57 +145,97 @@
 			});
 			const data = (await resp.json()) as { comment?: PostComment; error?: string };
 			if (!resp.ok || !data.comment) {
-				errorMsg = data.error ?? 'Could not post comment.';
-				return false;
-			}
-			onCommentAdded(data.comment);
-			return true;
-		} catch {
-			errorMsg = 'Network error while posting comment.';
-			return false;
-		}
-	}
-
-	async function handleTopSubmit(event: SubmitEvent) {
-		event.preventDefault();
-		if (submitting || !body.trim()) return;
-		submitting = true;
-		const ok = await postComment(body, null);
-		if (ok) body = '';
-		submitting = false;
-	}
-
-	async function handleReplySubmit(event: SubmitEvent, parentId: string) {
-		event.preventDefault();
-		if (replySubmitting || !replyBody.trim()) return;
-		replySubmitting = true;
-		const ok = await postComment(replyBody, parentId);
-		if (ok) {
-			replyBody = '';
-			replyTargetId = null;
-		}
-		replySubmitting = false;
-	}
-
-	async function handleDelete(commentId: string) {
-		if (deletingId) return;
-		deletingId = commentId;
-		errorMsg = null;
-		try {
-			const resp = await fetch(`/api/posts/${postId}/comments/${commentId}`, {
-				method: 'DELETE'
-			});
-			if (!resp.ok) {
-				const data = (await resp.json()) as { error?: string };
-				errorMsg = data.error ?? 'Could not delete comment.';
+				const errText = data.error ?? 'Could not post comment.';
+				optimisticComments = optimisticComments.map((c) =>
+					c.id === tempId ? { ...c, _optimistic: 'failed', _error: errText } : c
+				);
+				liveAnnouncement = 'Failed to post comment. Use Retry or Edit Draft.';
 				return;
 			}
-			onCommentDeleted(commentId);
+			optimisticComments = optimisticComments.filter((c) => c.id !== tempId);
+			onCommentAdded(data.comment);
+			liveAnnouncement = 'Comment posted.';
 		} catch {
-			errorMsg = 'Network error while deleting comment.';
-		} finally {
-			deletingId = null;
+			optimisticComments = optimisticComments.map((c) =>
+				c.id === tempId ? { ...c, _optimistic: 'failed', _error: 'Network error.' } : c
+			);
+			liveAnnouncement = 'Failed to post comment. Use Retry or Edit Draft.';
 		}
+	}
+
+	function handleTopSubmit(event: SubmitEvent) {
+		event.preventDefault();
+		const text = body;
+		if (!text.trim()) return;
+		body = '';
+		try {
+			sessionStorage.removeItem(draftKey);
+		} catch {
+			// Ignore
+		}
+		void sendOptimisticComment(text, null);
+	}
+
+	function handleReplySubmit(event: SubmitEvent, parentId: string) {
+		event.preventDefault();
+		const text = replyBody;
+		if (!text.trim()) return;
+		replyBody = '';
+		replyTargetId = null;
+		void sendOptimisticComment(text, parentId);
+	}
+
+	function restoreDraft(temp: ClientComment) {
+		optimisticComments = optimisticComments.filter((c) => c.id !== temp.id);
+		if (temp.parentId) {
+			replyTargetId = temp.parentId;
+			replyBody = temp.body;
+		} else {
+			body = temp.body;
+		}
+	}
+
+	function handleOptimisticDelete(commentId: string) {
+		if (hiddenIds[commentId]) return;
+		hiddenIds = { ...hiddenIds, [commentId]: true };
+
+		const timer = setTimeout(() => {
+			pendingDeletes.delete(commentId);
+			void fetch(`/api/posts/${postId}/comments/${commentId}`, { method: 'DELETE' })
+				.then(async (resp) => {
+					if (!resp.ok) {
+						const data = (await resp.json()) as { error?: string };
+						const next = { ...hiddenIds };
+						delete next[commentId];
+						hiddenIds = next;
+						toastStore.error(data.error ?? 'Could not delete comment — restored.');
+						return;
+					}
+					onCommentDeleted(commentId);
+				})
+				.catch(() => {
+					const next = { ...hiddenIds };
+					delete next[commentId];
+					hiddenIds = next;
+					toastStore.error('Network error while deleting comment — restored.');
+				});
+		}, 4500);
+
+		pendingDeletes.set(commentId, timer);
+		toastStore.info('Comment deleted.', {
+			actionLabel: 'UNDO',
+			durationMs: 4500,
+			onAction: () => {
+				const existing = pendingDeletes.get(commentId);
+				if (existing !== undefined) {
+					clearTimeout(existing);
+					pendingDeletes.delete(commentId);
+				}
+				const next = { ...hiddenIds };
+				delete next[commentId];
+				hiddenIds = next;
+			}
+		});
 	}
 
 	async function handleSignOut() {
@@ -143,13 +251,14 @@
 	}
 </script>
 
-<section id="comments" class="comments-section" aria-label="Comments">
+<section id="comments" class="comments-section print:hidden" aria-label="Comments">
 	<div class="comments-header">
 		<div>
 			<div class="factory-label">DISCUSSION</div>
-			<h2 class="comments-title">Comments ({comments.length})</h2>
+			<h2 class="comments-title">Comments ({mergedComments.length})</h2>
 		</div>
 	</div>
+	<span class="sr-only" aria-live="polite">{liveAnnouncement}</span>
 
 	{#if user || hasProviders}
 		<div class="comment-auth-bar">
@@ -177,17 +286,27 @@
 						</div>
 					</div>
 				</div>
-				<button type="button" class="share-btn" onclick={handleSignOut}>SIGN OUT</button>
+				<button type="button" class="share-btn min-h-10" onclick={handleSignOut}>SIGN OUT</button>
 			{:else}
 				<div class="comment-signin-prompt">
 					<span>Sign in with GitHub or Google to join the discussion.</span>
 				</div>
 				<div class="comment-oauth-group">
 					{#if providers.github}
-						<a href={`/auth/github?${returnQuery}`} class="oauth-btn">Continue with GitHub</a>
+						<a
+							href={`/auth/github?${returnQuery}`}
+							class="oauth-btn inline-flex min-h-10 items-center"
+						>
+							Continue with GitHub
+						</a>
 					{/if}
 					{#if providers.google}
-						<a href={`/auth/google?${returnQuery}`} class="oauth-btn">Continue with Google</a>
+						<a
+							href={`/auth/google?${returnQuery}`}
+							class="oauth-btn inline-flex min-h-10 items-center"
+						>
+							Continue with Google
+						</a>
 					{/if}
 				</div>
 			{/if}
@@ -208,118 +327,168 @@
 				aria-label="Write a comment"
 				class="comment-textarea"
 				onkeydown={(e) => {
-					if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+					if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && body.trim()) {
 						e.preventDefault();
-						if (!submitting && body.trim()) {
-							submitting = true;
-							void postComment(body, null).then((ok) => {
-								if (ok) body = '';
-								submitting = false;
-							});
-						}
+						const text = body;
+						body = '';
+						void sendOptimisticComment(text, null);
 					}
 				}}></textarea>
 			<div class="comment-composer-footer">
 				<span class="comment-char-count">{body.length} / 2000</span>
 				<button
 					type="submit"
-					disabled={submitting || !body.trim()}
-					class="factory-btn factory-btn-primary"
+					disabled={!body.trim()}
+					class="factory-btn factory-btn-primary min-h-10"
 				>
-					{submitting ? 'POSTING...' : 'POST COMMENT'}
+					POST COMMENT
 				</button>
 			</div>
 		</form>
 	{/if}
 
-	{#if topComments.length === 0}
+	{#if topCommentsWithReplies.length === 0}
 		{#if user || hasProviders}
 			<p class="comment-empty">No comments yet. Start the thread above.</p>
 		{/if}
 	{:else}
 		<div class="comment-list">
-			{#each topComments as comment (comment.id)}
-				{@const replies = repliesByParent[comment.id] ?? []}
-				<article class="comment-card">
+			{#each topCommentsWithReplies as row (row.comment.id)}
+				<article
+					class={[
+						'comment-card',
+						{ 'opacity-75': row.comment._optimistic === 'pending' },
+						{ 'border-[var(--status-danger)]': row.comment._optimistic === 'failed' }
+					]}
+				>
 					<div class="comment-card-header">
 						<div class="comment-author-row">
-							{#if comment.authorAvatar}
+							{#if row.comment.authorAvatar}
 								<img
-									src={comment.authorAvatar}
-									alt={comment.authorName}
+									src={row.comment.authorAvatar}
+									alt={row.comment.authorName}
 									class="comment-avatar-sm"
 									width="26"
 									height="26"
 									loading="lazy"
 								/>
 							{/if}
-							<span class="comment-author-name">{comment.authorName}</span>
-							{#if comment.isOwner}
+							<span class="comment-author-name">{row.comment.authorName}</span>
+							{#if row.comment.isOwner}
 								<span class="owner-badge">Author</span>
 							{/if}
-							{#if comment.authorHandle}
-								<span class="comment-author-meta">{comment.authorHandle}</span>
+							{#if row.comment.authorHandle}
+								<span class="comment-author-meta">{row.comment.authorHandle}</span>
 							{/if}
 						</div>
-						<span class="comment-date">{formatTimestamp(comment.createdAt)}</span>
+						<span class="comment-date">
+							{#if row.comment._optimistic === 'pending'}
+								SENDING…
+							{:else if row.comment._optimistic === 'failed'}
+								FAILED TO POST
+							{:else}
+								{formatTimestamp(row.comment.createdAt)}
+							{/if}
+						</span>
 					</div>
 
-					<p class="comment-body">{comment.body}</p>
+					<p class="comment-body">{row.comment.body}</p>
 
-					<div class="comment-actions">
-						{#if user}
+					{#if row.comment._optimistic === 'failed'}
+						<div class="comment-actions">
+							<span class="font-mono text-xs text-[var(--status-danger)]">
+								{row.comment._error ?? 'Could not save comment.'}
+							</span>
 							<button
 								type="button"
 								class="comment-action-btn"
-								onclick={() => {
-									replyTargetId = replyTargetId === comment.id ? null : comment.id;
-									replyBody = '';
-								}}
+								onclick={() =>
+									void sendOptimisticComment(
+										row.comment.body,
+										row.comment.parentId,
+										row.comment.id
+									)}
 							>
-								{replyTargetId === comment.id ? 'Cancel' : 'Reply'}
+								Retry
 							</button>
-						{/if}
-						{#if user && (user.isOwner || user.id === comment.authorId)}
 							<button
 								type="button"
-								class="comment-action-btn comment-delete-btn"
-								disabled={deletingId === comment.id}
-								onclick={() => void handleDelete(comment.id)}
+								class="comment-action-btn"
+								onclick={() => restoreDraft(row.comment)}
 							>
-								{deletingId === comment.id ? 'Deleting...' : 'Delete'}
+								Edit draft
 							</button>
-						{/if}
-					</div>
+						</div>
+					{:else if !row.comment._optimistic}
+						<div class="comment-actions">
+							{#if user}
+								<button
+									type="button"
+									class="comment-action-btn"
+									onclick={() => {
+										replyTargetId = replyTargetId === row.comment.id ? null : row.comment.id;
+										replyBody = '';
+									}}
+								>
+									{replyTargetId === row.comment.id ? 'Cancel' : 'Reply'}
+								</button>
+							{/if}
+							{#if user && (user.isOwner || user.id === row.comment.authorId)}
+								<button
+									type="button"
+									class="comment-action-btn comment-delete-btn"
+									onclick={() => handleOptimisticDelete(row.comment.id)}
+								>
+									Delete
+								</button>
+							{/if}
+						</div>
+					{/if}
 
-					{#if user && replyTargetId === comment.id}
+					{#if user && replyTargetId === row.comment.id}
 						<form
 							class="comment-reply-composer"
-							onsubmit={(e) => void handleReplySubmit(e, comment.id)}
+							onsubmit={(e) => handleReplySubmit(e, row.comment.id)}
 						>
 							<textarea
 								bind:value={replyBody}
 								rows="2"
 								maxlength="2000"
-								placeholder={`Reply to ${comment.authorName}...`}
-								aria-label={`Reply to ${comment.authorName}`}
-								class="comment-textarea"></textarea>
+								placeholder={`Reply to ${row.comment.authorName}...`}
+								aria-label={`Reply to ${row.comment.authorName}`}
+								class="comment-textarea"
+								onkeydown={(e) => {
+									if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && replyBody.trim()) {
+										e.preventDefault();
+										const text = replyBody;
+										replyBody = '';
+										replyTargetId = null;
+										void sendOptimisticComment(text, row.comment.id);
+									}
+								}}></textarea>
 							<div class="comment-composer-footer">
 								<span class="comment-char-count">{replyBody.length} / 2000</span>
 								<button
 									type="submit"
-									disabled={replySubmitting || !replyBody.trim()}
-									class="factory-btn factory-btn-primary"
+									disabled={!replyBody.trim()}
+									class="factory-btn factory-btn-primary min-h-10"
 								>
-									{replySubmitting ? 'POSTING...' : 'POST REPLY'}
+									POST REPLY
 								</button>
 							</div>
 						</form>
 					{/if}
 
-					{#if replies.length > 0}
+					{#if row.replies.length > 0}
 						<div class="comment-replies">
-							{#each replies as reply (reply.id)}
-								<div class="comment-reply-card">
+							{#each row.replies as reply (reply.id)}
+								<div
+									class={[
+										'comment-reply-card',
+										{ 'opacity-75': reply._optimistic === 'pending' },
+										{ 'border-[var(--status-danger)]': reply._optimistic === 'failed' }
+									]}
+								>
 									<div class="comment-card-header">
 										<div class="comment-author-row">
 											{#if reply.authorAvatar}
@@ -337,18 +506,43 @@
 												<span class="owner-badge">Author</span>
 											{/if}
 										</div>
-										<span class="comment-date">{formatTimestamp(reply.createdAt)}</span>
+										<span class="comment-date">
+											{#if reply._optimistic === 'pending'}
+												SENDING…
+											{:else if reply._optimistic === 'failed'}
+												FAILED
+											{:else}
+												{formatTimestamp(reply.createdAt)}
+											{/if}
+										</span>
 									</div>
 									<p class="comment-body">{reply.body}</p>
-									{#if user && (user.isOwner || user.id === reply.authorId)}
+									{#if reply._optimistic === 'failed'}
+										<div class="comment-actions">
+											<button
+												type="button"
+												class="comment-action-btn"
+												onclick={() =>
+													void sendOptimisticComment(reply.body, reply.parentId, reply.id)}
+											>
+												Retry
+											</button>
+											<button
+												type="button"
+												class="comment-action-btn"
+												onclick={() => restoreDraft(reply)}
+											>
+												Edit draft
+											</button>
+										</div>
+									{:else if !reply._optimistic && user && (user.isOwner || user.id === reply.authorId)}
 										<div class="comment-actions">
 											<button
 												type="button"
 												class="comment-action-btn comment-delete-btn"
-												disabled={deletingId === reply.id}
-												onclick={() => void handleDelete(reply.id)}
+												onclick={() => handleOptimisticDelete(reply.id)}
 											>
-												{deletingId === reply.id ? 'Deleting...' : 'Delete'}
+												Delete
 											</button>
 										</div>
 									{/if}

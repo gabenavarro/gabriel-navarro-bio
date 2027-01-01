@@ -8,10 +8,12 @@
 		type ProjectCategory
 	} from '#lib/data/projects.js';
 	import { SITE_URL } from '#lib/data/site.js';
+	import { uiModalStore } from '#lib/stores/ui-modals.svelte.js';
 
 	type CategoryTab = 'all' | ProjectCategory;
 
 	let selectedCategory: CategoryTab = $state('all');
+	let archSvgEl: SVGSVGElement | undefined = $state();
 
 	const visibleRepos = $derived(
 		selectedCategory === 'all'
@@ -23,6 +25,22 @@
 	const compBioCount = $derived(
 		OPEN_SOURCE_PROJECTS.filter((p) => p.category === 'comp-bio').length
 	);
+
+	function inspectArchSvg() {
+		if (!archSvgEl) return;
+		uiModalStore.openLightbox(
+			[
+				{
+					kind: 'svg',
+					svgHtml: archSvgEl.outerHTML,
+					alt: 'Mnemos Air-Gapped Pipeline Architecture',
+					caption:
+						'Hermes Agent -> Docling + Local vLLM (Qwen3.6) -> Memgraph + SQLite WAL/FSRS-6 -> SvelteKit UI'
+				}
+			],
+			0
+		);
+	}
 
 	const projectsDescription =
 		'Mnemos (air-gapped, auditable scientific literature intelligence on local Qwen3.6-35B-A3B, Memgraph, Hermes Agent MCP, and FSRS-6) plus 8 open-source GPU genomics and agent tooling repos.';
@@ -100,8 +118,14 @@
 
 	<!-- Inline Theme-Aware Pipeline Architecture SVG -->
 	<section class="projects-arch-panel" aria-label="Mnemos architecture diagram">
-		<div class="factory-label">SYSTEM ARCHITECTURE · AIR-GAPPED PIPELINE</div>
+		<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+			<div class="factory-label mb-0">SYSTEM ARCHITECTURE · AIR-GAPPED PIPELINE</div>
+			<button type="button" class="share-btn min-h-9" onclick={inspectArchSvg}>
+				INSPECT DIAGRAM ⤢
+			</button>
+		</div>
 		<svg
+			bind:this={archSvgEl}
 			viewBox="0 0 900 200"
 			class="projects-arch-svg"
 			role="img"
@@ -122,7 +146,6 @@
 				</marker>
 			</defs>
 
-			<!-- Box 1: Hermes + Sources -->
 			<rect x="12" y="34" width="154" height="118" rx="8" class="arch-box" />
 			<text x="89" y="66" text-anchor="middle" class="arch-title">Hermes Agent</text>
 			<text x="89" y="88" text-anchor="middle" class="arch-meta">PDFs · Audio · URLs</text>
@@ -131,7 +154,6 @@
 
 			<line x1="166" y1="93" x2="196" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
 
-			<!-- Box 2: Parse + Local Qwen -->
 			<rect x="202" y="34" width="194" height="118" rx="8" class="arch-box arch-box-accent" />
 			<text x="299" y="66" text-anchor="middle" class="arch-title">Docling + Local vLLM</text>
 			<text x="299" y="88" text-anchor="middle" class="arch-accent">Qwen3.6-35B-A3B-FP8</text>
@@ -140,7 +162,6 @@
 
 			<line x1="396" y1="93" x2="426" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
 
-			<!-- Box 3: Memgraph + SQLite -->
 			<rect x="432" y="34" width="212" height="118" rx="8" class="arch-box" />
 			<text x="538" y="66" text-anchor="middle" class="arch-title">Memgraph + SQLite</text>
 			<text x="538" y="88" text-anchor="middle" class="arch-meta">
@@ -151,7 +172,6 @@
 
 			<line x1="644" y1="93" x2="674" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
 
-			<!-- Box 4: SvelteKit + FSRS-6 -->
 			<rect x="680" y="34" width="208" height="118" rx="8" class="arch-box" />
 			<text x="784" y="66" text-anchor="middle" class="arch-title">SvelteKit Review UI</text>
 			<text x="784" y="88" text-anchor="middle" class="arch-accent">FSRS-6 · 4-Grade Loop</text>
@@ -189,11 +209,14 @@
 				<h2 class="home-band-title">Tools &amp; Genomics Pipelines</h2>
 			</div>
 
-			<div class="tag-chip-row" role="group" aria-label="Filter open-source repositories">
+			<div
+				class="tag-chip-row chip-scroll-row"
+				role="group"
+				aria-label="Filter open-source repositories"
+			>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'all'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'all' }]}
 					aria-pressed={selectedCategory === 'all'}
 					onclick={() => (selectedCategory = 'all')}
 				>
@@ -201,8 +224,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'comp-bio'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'comp-bio' }]}
 					aria-pressed={selectedCategory === 'comp-bio'}
 					onclick={() => (selectedCategory = 'comp-bio')}
 				>
@@ -210,8 +232,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'ai-systems'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'ai-systems' }]}
 					aria-pressed={selectedCategory === 'ai-systems'}
 					onclick={() => (selectedCategory = 'ai-systems')}
 				>
@@ -222,7 +243,7 @@
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			{#each visibleRepos as repo (repo.id)}
-				<Card href={repo.repoUrl} interactive padding="md">
+				<Card href={repo.repoUrl} target="_blank" interactive padding="md">
 					<div class="cv-record-meta">
 						<span class="factory-label projects-card-eyebrow">
 							{repo.category === 'ai-systems' ? 'AI SYSTEMS' : 'COMPUTATIONAL BIOLOGY'}

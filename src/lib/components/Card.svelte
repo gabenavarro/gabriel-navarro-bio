@@ -4,6 +4,8 @@
 	interface Props {
 		padding?: 'sm' | 'md' | 'lg';
 		href?: string;
+		target?: string;
+		rel?: string;
 		interactive?: boolean;
 		class?: string;
 		header?: Snippet;
@@ -14,6 +16,8 @@
 	let {
 		padding = 'md',
 		href = undefined,
+		target = undefined,
+		rel = undefined,
 		interactive = false,
 		class: extraClass = '',
 		header = undefined,
@@ -37,10 +41,11 @@
 			.filter(Boolean)
 			.join(' ')
 	);
+	const resolvedRel = $derived(rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined));
 </script>
 
 {#if href}
-	<a {href} class={cardClass}>
+	<a {href} {target} rel={resolvedRel} class={cardClass}>
 		{#if header}
 			<div class="factory-card-header">{@render header()}</div>
 		{/if}

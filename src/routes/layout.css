@@ -14,4 +14,29 @@
 @import '../lib/styles/base.css';
 @import '../lib/styles/layout.css';
 @import '../lib/styles/components.css';
-@import '../lib/styles/pages.css';
+@import '../lib/styles/home.css';
+@import '../lib/styles/blogs.css';
+@import '../lib/styles/cv.css';
+@import '../lib/styles/projects.css';
+@import '../lib/styles/ui.css';
+@import '../lib/styles/print.css';
+
+@theme inline {
+	--color-canvas: var(--surface-canvas);
+	--color-card: var(--surface-card);
+	--color-elevated: var(--surface-elevated);
+	--color-subtle: var(--surface-subtle);
+	--color-border-subtle: var(--border-subtle);
+	--color-border-strong: var(--border-strong);
+	--color-border-control: var(--border-control);
+	--color-ink: var(--ink-primary);
+	--color-ink-secondary: var(--ink-secondary);
+	--color-ink-muted: var(--ink-muted);
+	--color-accent: var(--accent-primary);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-soft: var(--accent-soft);
+	--color-danger: var(--status-danger);
+	--font-editorial: var(--font-editorial);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}

@@ -12,6 +12,7 @@ html[data-theme='light'] {
 	--default-mono-font-family: var(--font-geist-mono);
 
 	/* Warm Editorial Paper (Light) */
+	--nav-height: 4.1rem;
 	--surface-canvas: #f7f5f2;
 	--surface-card: #fdfcfb;
 	--surface-elevated: #f1ede7;
@@ -37,13 +38,6 @@ html[data-theme='light'] {
 	--dot-grid-color: rgba(23, 22, 20, 0.065);
 	--selection-bg: rgba(168, 71, 21, 0.22);
 	--scrollbar-thumb: #d3ccc2;
-
-	/* Category colors */
-	--cat-omics: #0064b6;
-	--cat-ml: #c70445;
-	--cat-infra: #7d6200;
-	--cat-viz: #007a04;
-	--cat-neutral: #5c5855;
 
 	color-scheme: light;
 	-webkit-text-size-adjust: 100%;
@@ -148,6 +142,7 @@ html {
 	overflow-x: hidden;
 	overflow-x: clip;
 	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
 	scrollbar-width: thin;
 	scrollbar-color: var(--scrollbar-thumb) var(--surface-canvas);
 }

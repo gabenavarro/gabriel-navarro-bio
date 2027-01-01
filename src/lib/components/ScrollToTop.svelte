@@ -1,9 +1,17 @@
 <script lang="ts">
-	let visible = $state(false);
+	import { observeSentinel } from '#lib/utils/sticky-sentinel.js';
 
-	function handleScroll() {
-		visible = window.scrollY > 500;
-	}
+	let visible = $state(false);
+	let sentinelEl: HTMLDivElement | undefined = $state();
+
+	$effect(() => {
+		if (!sentinelEl) return;
+		return observeSentinel(sentinelEl, {
+			onChange: (isIntersecting) => {
+				visible = !isIntersecting;
+			}
+		});
+	});
 
 	function scrollToTop() {
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,10 +22,19 @@
 	}
 </script>
 
-<svelte:window onscroll={handleScroll} />
+<div
+	bind:this={sentinelEl}
+	aria-hidden="true"
+	class="pointer-events-none absolute top-[500px] left-0 h-px w-px"
+></div>
 
 {#if visible}
-	<button type="button" class="scroll-top-btn" aria-label="Scroll to top" onclick={scrollToTop}>
+	<button
+		type="button"
+		class="scroll-top-btn min-h-11 print:hidden"
+		aria-label="Scroll to top"
+		onclick={scrollToTop}
+	>
 		↑ TOP
 	</button>
 {/if}

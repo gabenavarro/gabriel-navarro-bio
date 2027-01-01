@@ -13,8 +13,7 @@
 	{#each MODES as mode (mode.id)}
 		<button
 			type="button"
-			class="theme-toggle-btn"
-			class:active={themeState.preference === mode.id}
+			class={['theme-toggle-btn', { active: themeState.preference === mode.id }]}
 			aria-label={mode.label}
 			title={mode.label}
 			aria-pressed={themeState.preference === mode.id}

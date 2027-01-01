@@ -22,7 +22,7 @@ Personal biography, CV, technical blog, and Spotlight portal built with **Svelte
 
 - **Install**: `npm ci` (or `npm install`)
 - **Dev**: `npm run dev`
-- **Check**: `npm run check` (`svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`)
+- **Check**: `npm run check` (`svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings`)
 - **Lint**: `npm run lint` (`prettier --check . && eslint .`)
 - **Test**: `npm test` (`vitest --run`)
 - **Build**: `npm run build` (outputs Node server + client assets to `build/`)

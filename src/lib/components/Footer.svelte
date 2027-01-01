@@ -2,9 +2,13 @@
 	import { NAV_LINKS, SOCIAL_LINKS } from '#lib/data/site.js';
 
 	const year = new Date().getUTCFullYear();
+	const formattedSocials = SOCIAL_LINKS.map((link) => ({
+		...link,
+		external: link.href.startsWith('http')
+	}));
 </script>
 
-<footer class="factory-footer">
+<footer class="factory-footer print:hidden">
 	<div class="factory-container">
 		<div class="factory-footer-row">
 			<div class="factory-footer-col">
@@ -13,13 +17,12 @@
 			</div>
 
 			<nav class="factory-footer-row" aria-label="Social links">
-				{#each SOCIAL_LINKS as link (link.href)}
-					{@const external = link.href.startsWith('http')}
+				{#each formattedSocials as link (link.href)}
 					<a
 						href={link.href}
 						class="factory-footer-link"
-						target={external ? '_blank' : undefined}
-						rel={external ? 'noopener noreferrer' : undefined}
+						target={link.external ? '_blank' : undefined}
+						rel={link.external ? 'noopener noreferrer' : undefined}
 					>
 						{link.label}
 					</a>

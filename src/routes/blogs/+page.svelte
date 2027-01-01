@@ -7,12 +7,18 @@
 	import Button from '#lib/components/Button.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
+	import InfiniteSentinel from '#lib/components/ui/InfiniteSentinel.svelte';
 	import { SITE_URL } from '#lib/data/site.js';
 	import type { PostStats } from '#lib/types/engagement.js';
+	import { useDebounced } from '#lib/utils/debounce.svelte.js';
+	import { parseShowParam } from '#lib/utils/pagination.js';
+	import { createProgressiveList } from '#lib/utils/pagination.svelte.js';
 
 	type CategoryFilter = 'all' | 'paper-note' | 'guides-essays';
 	type SortMode = 'newest' | 'most-liked' | 'most-viewed';
 	type ReadingTrack = 'all' | 'protein-structural' | 'genomics-gpu' | 'llm-systems';
+
+	const PAGE_SIZE = 12;
 
 	const READING_TRACK_SLUGS: Record<Exclude<ReadingTrack, 'all'>, ReadonlySet<string>> = {
 		'protein-structural': new Set([
@@ -52,8 +58,17 @@
 	let showAllTags = $state(false);
 	let searchInputEl: HTMLInputElement | undefined = $state();
 	let statsById: Record<string, PostStats> = $state({});
+	let mounted = $state(false);
+
+	const debouncedSearch = useDebounced(() => searchQuery, 220);
 
 	onMount(() => {
+		const initialQ = page.url.searchParams.get('q');
+		if (initialQ) {
+			searchQuery = initialQ;
+			debouncedSearch.flush();
+		}
+
 		const initialTag = page.url.searchParams.get('tag');
 		if (initialTag) selectedTag = initialTag;
 
@@ -75,6 +90,13 @@
 		if (initialSort === 'most-liked' || initialSort === 'most-viewed') {
 			sortMode = initialSort;
 		}
+
+		const initialShow = parseShowParam(page.url.searchParams.get('show'), PAGE_SIZE);
+		if (initialShow > PAGE_SIZE) {
+			pager.setInitialVisible(initialShow);
+		}
+
+		mounted = true;
 
 		async function fetchSummary() {
 			try {
@@ -112,19 +134,25 @@
 			.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 	});
 
-	const visibleTags = $derived(showAllTags ? tagStats : tagStats.slice(0, 8));
+	const visibleTagRows = $derived(
+		(showAllTags ? tagStats : tagStats.slice(0, 8)).map((item) => ({
+			...item,
+			active: selectedTag?.toLowerCase() === item.tag.toLowerCase()
+		}))
+	);
 	const hiddenTagCount = $derived(Math.max(0, tagStats.length - 8));
 
 	const featuredPost = $derived(data.posts.find((p) => p.featured) ?? data.posts[0] ?? null);
+	const featuredStats = $derived(featuredPost ? statsById[featuredPost.id] : undefined);
 	const hasActiveFilters = $derived(
 		selectedCategory !== 'all' ||
 			selectedTrack !== 'all' ||
 			selectedTag !== null ||
-			searchQuery.trim().length > 0
+			debouncedSearch.value.trim().length > 0
 	);
 
 	const filteredPosts = $derived.by(() => {
-		const q = searchQuery.trim().toLowerCase();
+		const q = debouncedSearch.value.trim().toLowerCase();
 		const list = data.posts.filter((post) => {
 			if (selectedCategory === 'paper-note' && post.category !== 'paper-note') return false;
 			if (selectedCategory === 'guides-essays' && post.category === 'paper-note') return false;
@@ -170,8 +198,18 @@
 			: filteredPosts
 	);
 
+	const pager = createProgressiveList({
+		getItems: () => gridPosts,
+		pageSize: PAGE_SIZE
+	});
+
 	function syncUrlParams() {
+		if (!mounted) return;
 		const url = new URL(window.location.href);
+		const q = debouncedSearch.value.trim();
+		if (q) url.searchParams.set('q', q);
+		else url.searchParams.delete('q');
+
 		if (selectedTag) url.searchParams.set('tag', selectedTag);
 		else url.searchParams.delete('tag');
 
@@ -184,25 +222,39 @@
 		if (sortMode !== 'newest') url.searchParams.set('sort', sortMode);
 		else url.searchParams.delete('sort');
 
+		if (pager.visibleCount > PAGE_SIZE) url.searchParams.set('show', String(pager.visibleCount));
+		else url.searchParams.delete('show');
+
 		void replaceState(url, {});
 	}
 
+	// Keep ?q= synced calmly after debounce settles.
+	$effect(() => {
+		void debouncedSearch.value;
+		if (!mounted) return;
+		syncUrlParams();
+	});
+
 	function selectCategory(cat: CategoryFilter) {
 		selectedCategory = cat;
+		pager.reset();
 		syncUrlParams();
 	}
 
 	function selectTrack(track: ReadingTrack) {
 		selectedTrack = selectedTrack === track ? 'all' : track;
+		pager.reset();
 		syncUrlParams();
 	}
 
 	function selectSort(mode: SortMode) {
 		sortMode = mode;
+		pager.reset();
 		syncUrlParams();
 	}
 
 	function selectTag(tag: string | null) {
+		pager.reset();
 		if (tag !== null && selectedTag?.toLowerCase() === tag.toLowerCase()) {
 			selectedTag = null;
 			syncUrlParams();
@@ -212,12 +264,19 @@
 		syncUrlParams();
 	}
 
+	function handleLoadMore(source: 'auto' | 'manual') {
+		pager.loadNext(source);
+		syncUrlParams();
+	}
+
 	function resetFilters() {
 		searchQuery = '';
+		debouncedSearch.flush();
 		selectedCategory = 'all';
 		selectedTrack = 'all';
 		selectedTag = null;
 		sortMode = 'newest';
+		pager.reset();
 		syncUrlParams();
 	}
 
@@ -231,6 +290,7 @@
 			searchInputEl?.focus();
 		} else if (event.key === 'Escape' && document.activeElement === searchInputEl) {
 			searchQuery = '';
+			debouncedSearch.flush();
 			searchInputEl?.blur();
 		}
 	}
@@ -270,40 +330,47 @@
 	<h1 class="factory-title factory-title-tight-bottom">Blogs &amp; Notes</h1>
 
 	<div class="blog-controls">
-		<div class="blog-search-row">
+		<div class="blog-sticky-toolbar blog-search-row">
 			<div class="blog-search-wrap">
 				<span class="blog-search-prompt" aria-hidden="true">&gt;</span>
 				<input
 					bind:this={searchInputEl}
 					bind:value={searchQuery}
 					type="search"
-					class="blog-search-input"
+					class="blog-search-input min-h-11"
 					placeholder="SEARCH POSTS... (PRESS /)"
 					aria-label="Search blog posts"
 				/>
 				{#if searchQuery}
 					<button
 						type="button"
-						class="blog-search-clear"
+						class="blog-search-clear min-h-10 min-w-10"
 						aria-label="Clear search"
-						onclick={() => (searchQuery = '')}
+						onclick={() => {
+							searchQuery = '';
+							debouncedSearch.flush();
+							pager.reset();
+							syncUrlParams();
+						}}
 					>
 						×
 					</button>
 				{/if}
 			</div>
 
-			<div class="blog-count-readout" aria-live="polite">
+			<div
+				class={['blog-count-readout', { 'opacity-60': debouncedSearch.isPending }]}
+				aria-live="polite"
+			>
 				SHOWING {filteredPosts.length} OF {data.posts.length}
 			</div>
 		</div>
 
 		<div class="blog-filter-bar">
-			<div class="blog-category-tabs" role="group" aria-label="Filter by format">
+			<div class="blog-category-tabs chip-scroll-row" role="group" aria-label="Filter by format">
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'all'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'all' }]}
 					aria-pressed={selectedCategory === 'all'}
 					onclick={() => selectCategory('all')}
 				>
@@ -311,8 +378,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'paper-note'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'paper-note' }]}
 					aria-pressed={selectedCategory === 'paper-note'}
 					onclick={() => selectCategory('paper-note')}
 				>
@@ -320,8 +386,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={selectedCategory === 'guides-essays'}
+					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'guides-essays' }]}
 					aria-pressed={selectedCategory === 'guides-essays'}
 					onclick={() => selectCategory('guides-essays')}
 				>
@@ -329,12 +394,11 @@
 				</button>
 			</div>
 
-			<div class="blog-sort-group" role="group" aria-label="Sort posts">
-				<span class="blog-sort-label">SORT:</span>
+			<div class="blog-sort-group chip-scroll-row" role="group" aria-label="Sort posts">
+				<span class="blog-sort-label shrink-0">SORT:</span>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={sortMode === 'newest'}
+					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'newest' }]}
 					aria-pressed={sortMode === 'newest'}
 					onclick={() => selectSort('newest')}
 				>
@@ -342,8 +406,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={sortMode === 'most-liked'}
+					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'most-liked' }]}
 					aria-pressed={sortMode === 'most-liked'}
 					onclick={() => selectSort('most-liked')}
 				>
@@ -351,8 +414,7 @@
 				</button>
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={sortMode === 'most-viewed'}
+					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'most-viewed' }]}
 					aria-pressed={sortMode === 'most-viewed'}
 					onclick={() => selectSort('most-viewed')}
 				>
@@ -361,24 +423,21 @@
 			</div>
 		</div>
 
-		<div class="tag-chip-row" role="group" aria-label="Filter posts by tag">
+		<div class="tag-chip-row chip-scroll-row" role="group" aria-label="Filter posts by tag">
 			<button
 				type="button"
-				class="tag-chip"
-				class:active={selectedTag === null}
+				class={['tag-chip min-h-10 shrink-0', { active: selectedTag === null }]}
 				aria-pressed={selectedTag === null}
 				onclick={() => selectTag(null)}
 			>
 				ALL TAGS ({data.posts.length})
 			</button>
 
-			{#each visibleTags as item (item.tag)}
-				{@const tagActive = selectedTag?.toLowerCase() === item.tag.toLowerCase()}
+			{#each visibleTagRows as item (item.tag)}
 				<button
 					type="button"
-					class="tag-chip"
-					class:active={tagActive}
-					aria-pressed={tagActive}
+					class={['tag-chip min-h-10 shrink-0', { active: item.active }]}
+					aria-pressed={item.active}
 					onclick={() => selectTag(item.tag)}
 				>
 					{item.tag.toUpperCase()} ({item.count})
@@ -388,7 +447,7 @@
 			{#if hiddenTagCount > 0}
 				<button
 					type="button"
-					class="tag-chip tag-chip-more"
+					class="tag-chip tag-chip-more min-h-10 shrink-0"
 					aria-expanded={showAllTags}
 					onclick={() => (showAllTags = !showAllTags)}
 				>
@@ -397,12 +456,11 @@
 			{/if}
 		</div>
 
-		<div class="blog-tracks-row" role="group" aria-label="Curated reading tracks">
-			<span class="blog-sort-label">TRACKS:</span>
+		<div class="blog-tracks-row chip-scroll-row" role="group" aria-label="Curated reading tracks">
+			<span class="blog-sort-label shrink-0">TRACKS:</span>
 			<button
 				type="button"
-				class="tag-chip"
-				class:active={selectedTrack === 'protein-structural'}
+				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'protein-structural' }]}
 				aria-pressed={selectedTrack === 'protein-structural'}
 				onclick={() => selectTrack('protein-structural')}
 			>
@@ -410,8 +468,7 @@
 			</button>
 			<button
 				type="button"
-				class="tag-chip"
-				class:active={selectedTrack === 'genomics-gpu'}
+				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'genomics-gpu' }]}
 				aria-pressed={selectedTrack === 'genomics-gpu'}
 				onclick={() => selectTrack('genomics-gpu')}
 			>
@@ -419,8 +476,7 @@
 			</button>
 			<button
 				type="button"
-				class="tag-chip"
-				class:active={selectedTrack === 'llm-systems'}
+				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'llm-systems' }]}
 				aria-pressed={selectedTrack === 'llm-systems'}
 				onclick={() => selectTrack('llm-systems')}
 			>
@@ -432,7 +488,6 @@
 	<div class="projects-grid-spacer"></div>
 
 	{#if showFeaturedSpotlight && featuredPost}
-		{@const featuredStats = statsById[featuredPost.id]}
 		<a
 			href={`/blogs/slug/${featuredPost.slug}`}
 			class="factory-card factory-card-interactive blog-featured-card"
@@ -494,11 +549,20 @@
 		{#if !showFeaturedSpotlight}
 			<h2 class="sr-only">Articles</h2>
 		{/if}
-		<div class="masonry-columns">
-			{#each gridPosts as post, i (post.id)}
-				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} masonry />
+		<div class="blog-grid">
+			{#each pager.visibleItems as post, i (post.id)}
+				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />
 			{/each}
 		</div>
+
+		<InfiniteSentinel
+			hasMore={pager.hasMore}
+			remainingCount={pager.remainingCount}
+			itemLabel="posts"
+			maxAutoLoads={1}
+			autoLoadsUsed={pager.autoLoadsUsed}
+			onLoadMore={handleLoadMore}
+		/>
 	{/if}
 
 	<div class="page-spacer-sm"></div>
