@@ -17,9 +17,14 @@ function formatLastMod(dateStr: string): string | null {
 }
 
 /**
- * Render a standard XML sitemap for static routes and active blog posts.
+ * Render a standard XML sitemap for public static routes, active blog posts,
+ * and optional promoted public project slugs.
  */
-export function buildSitemapXml(posts: BlogPost[], siteUrl = SITE_URL): string {
+export function buildSitemapXml(
+	posts: BlogPost[],
+	siteUrl = SITE_URL,
+	publicProjectSlugs: string[] = []
+): string {
 	const staticRoutes = [
 		{ path: '/', priority: '1.0', changefreq: 'monthly' },
 		{ path: '/blogs', priority: '0.9', changefreq: 'weekly' },
@@ -33,6 +38,13 @@ export function buildSitemapXml(posts: BlogPost[], siteUrl = SITE_URL): string {
     <loc>${escapeXml(`${siteUrl}${route.path === '/' ? '/' : route.path}`)}</loc>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
+  </url>`
+		),
+		...publicProjectSlugs.map(
+			(slug) => `  <url>
+    <loc>${escapeXml(`${siteUrl}/projects/${slug}`)}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>`
 		),
 		...posts.map((post) => {
@@ -53,14 +65,38 @@ ${urls.join('\n')}
 `;
 }
 
+export function isRobotsDisallowAll(env: NodeJS.ProcessEnv = process.env): boolean {
+	const appMode = (env.APP_MODE ?? 'web').trim().toLowerCase();
+	const requireOwner = ['1', 'true', 'yes'].includes(
+		(env.SITE_REQUIRE_OWNER_AUTH ?? '').trim().toLowerCase()
+	);
+	const rawAppEnv = (env.APP_ENV ?? '').trim().toLowerCase();
+	const nonProdEnv = Boolean(rawAppEnv) && rawAppEnv !== 'production';
+	return appMode === 'studio' || requireOwner || nonProdEnv;
+}
+
 /**
- * Render robots.txt pointing crawlers to sitemap.xml.
+ * Render dynamic robots.txt so staging/studio disallow all crawlers while
+ * production allows public content and hides generic internal route prefixes.
  */
-export function buildRobotsTxt(siteUrl = SITE_URL): string {
+export function buildRobotsTxt(
+	options: string | { siteUrl?: string; disallowAll?: boolean } = SITE_URL
+): string {
+	const siteUrl = typeof options === 'string' ? options : (options.siteUrl ?? SITE_URL);
+	const disallowAll = typeof options === 'string' ? false : Boolean(options.disallowAll);
+
+	if (disallowAll) {
+		return `User-agent: *
+Disallow: /
+`;
+	}
+
 	return `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /auth/
+Disallow: /studio/
+Disallow: /private/
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;

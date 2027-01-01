@@ -230,10 +230,24 @@ async function getHighlighter(): Promise<HighlighterCore> {
 	return highlighterPromise;
 }
 
+const INLINE_CODE_PATTERN = /`[^`\n]+`/g;
+const INLINE_MATH_PATTERN = /(?<![\\$\w])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g;
+
+function looksLikeCurrency(expr: string): boolean {
+	const trimmed = expr.trim();
+	// Reject obvious currency / prose spans like "18 + 100 samples beats " or "0.50 = ~"
+	if (/\*\*|__|\sbeats\s|\svs\.?\s|=\s*~/i.test(trimmed)) return true;
+	if (/^\d/.test(trimmed) && !/\\[a-zA-Z]+|[_^{}]/.test(trimmed)) return true;
+	const wordRuns = trimmed.match(/\b[a-zA-Z]{3,}\b/g) ?? [];
+	const hasLatex = /\\[a-zA-Z]+|[_^{}=]/.test(trimmed);
+	if (wordRuns.length >= 2 && !hasLatex) return true;
+	return false;
+}
+
 function renderDisplayMathOutsideFences(markdown: string): { markdown: string; hasMath: boolean } {
 	const { text: stashed, stash } = stashFencedCode(markdown);
 	let hasMath = false;
-	const withMath = stashed.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr: string) => {
+	const withDisplay = stashed.replace(/\$\$([\s\S]+?)\$\$/g, (_m, expr: string) => {
 		hasMath = true;
 		try {
 			return `<div class="math-display my-6 overflow-x-auto">${katex.renderToString(expr.trim(), {
@@ -244,8 +258,39 @@ function renderDisplayMathOutsideFences(markdown: string): { markdown: string; h
 			return `<pre><code>${escapeHtml(expr.trim())}</code></pre>`;
 		}
 	});
+
+	// Protect inline code spans and SVG blocks before inline $...$ parsing.
+	const protectedTokens: string[] = [];
+	const protect = (src: string, pattern: RegExp) =>
+		src.replace(pattern, (match) => {
+			const idx = protectedTokens.length;
+			protectedTokens.push(match);
+			return `__BLOG_INLINE_PROTECT_${idx}__`;
+		});
+
+	let safe = protect(withDisplay, SVG_BLOCK_PATTERN);
+	safe = protect(safe, INLINE_CODE_PATTERN);
+
+	const withInline = safe.replace(INLINE_MATH_PATTERN, (full, expr: string) => {
+		if (looksLikeCurrency(expr)) return full;
+		hasMath = true;
+		try {
+			return katex.renderToString(expr.trim(), {
+				displayMode: false,
+				throwOnError: false
+			});
+		} catch {
+			return full;
+		}
+	});
+
+	let restored = withInline;
+	for (let i = protectedTokens.length - 1; i >= 0; i--) {
+		restored = restored.replace(`__BLOG_INLINE_PROTECT_${i}__`, () => protectedTokens[i]);
+	}
+
 	return {
-		markdown: restoreFencedCode(withMath, stash),
+		markdown: restoreFencedCode(restored, stash),
 		hasMath
 	};
 }

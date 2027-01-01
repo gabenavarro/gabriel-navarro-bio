@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { getAllPostSummaries } from '#lib/server/blogs.js';
+import { getEffectivePublicPostSummaries } from '#lib/server/blogs.js';
 
 export const load: PageServerLoad = async () => {
-	const posts = await getAllPostSummaries();
+	const posts = await getEffectivePublicPostSummaries();
 	return { posts };
 };
