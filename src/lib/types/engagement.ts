@@ -7,6 +7,7 @@ export interface AuthUser {
 	handle: string;
 	avatarUrl: string;
 	isOwner: boolean;
+	isVaultOwner?: boolean;
 }
 
 export interface AuthProviders {

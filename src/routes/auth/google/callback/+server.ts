@@ -25,7 +25,9 @@ function redirectWithAuthError(returnTo: string, code: string): never {
 	redirect(302, appendQueryParamPreservingHash(returnTo, 'auth_error', code));
 }
 
-export const GET: RequestHandler = async ({ url, cookies }) => {
+export const GET: RequestHandler = async ({ url, cookies, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'no-store' });
+
 	const state = url.searchParams.get('state');
 	const code = url.searchParams.get('code');
 	const secure = url.protocol === 'https:';
@@ -33,7 +35,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 	const verified = consumeOAuthStateCookie(cookies, state, secure);
 	const returnTo = verified?.returnTo ?? '/blogs';
 
-	if (!verified || !code) {
+	if (!verified || !code || !verified.codeVerifier) {
 		redirectWithAuthError(returnTo, 'google_state');
 	}
 
@@ -55,6 +57,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 				client_id: clientId,
 				client_secret: clientSecret,
 				redirect_uri: `${url.origin}/auth/google/callback`,
+				code_verifier: verified.codeVerifier,
 				grant_type: 'authorization_code'
 			})
 		});
@@ -99,7 +102,12 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 				avatarUrl: profile.picture ?? '',
 				isOwner
 			},
-			secure
+			secure,
+			{
+				sub: profile.sub,
+				email: verifiedEmail || undefined,
+				emailVerified: profile.email_verified === true
+			}
 		);
 		if (!stored) {
 			redirectWithAuthError(returnTo, 'session_secret');

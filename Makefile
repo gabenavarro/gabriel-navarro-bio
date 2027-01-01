@@ -1,7 +1,7 @@
 .PHONY: dev build preview check lint format test docker-prod docker-run help
 
 PORT ?= 8080
-IMAGE ?= us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren/gnbio:prod
+IMAGE ?= spotlight-web:local
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -9,7 +9,7 @@ help:  ## Show this help
 dev:  ## Run the Vite dev server on port 5173
 	npm run dev
 
-build:  ## Build the static SvelteKit site into build/
+build:  ## Build the SvelteKit Node server and assets into build/
 	npm run build
 
 preview:  ## Preview the built site locally
@@ -27,8 +27,8 @@ format:  ## Format code with Prettier
 test:  ## Run Vitest suite
 	npm test
 
-docker-prod:  ## Build the production Nginx Docker image
+docker-prod:  ## Build the production Node 24 Docker image
 	docker build -f assets/build/Dockerfile.prod -t $(IMAGE) .
 
-docker-run:  ## Run the production Nginx Docker image locally on $(PORT)
-	docker run --rm -p $(PORT):8080 -e PORT=8080 $(IMAGE)
+docker-run:  ## Run the production Node 24 Docker image locally on $(PORT)
+	docker run --rm -p $(PORT):8080 -e PORT=8080 -e ORIGIN=http://localhost:$(PORT) $(IMAGE)

@@ -1,25 +1,60 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import type { AuthProvider, AuthProviders, AuthUser } from '#lib/types/engagement.js';
 
 export const SESSION_COOKIE_NAME = 'gnbio_session';
+export const HOST_SESSION_COOKIE_NAME = '__Host-gnbio_session';
 export const VISITOR_COOKIE_NAME = 'gnbio_vid';
 export const OAUTH_STATE_COOKIE_NAME = 'gnbio_oauth_state';
 
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days
+const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days (public readers)
+const VAULT_SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days max (Google vault owner)
 const OAUTH_STATE_TTL_MS = 1000 * 60 * 10; // 10 minutes
 const VISITOR_TTL_SECONDS = 60 * 60 * 24 * 365; // 1 year
 const DEV_FALLBACK_SECRET = 'gnbio-local-dev-session-secret-do-not-use-in-prod';
 
-interface SessionPayload {
+export const DEFAULT_FRESH_VAULT_MAX_AGE_MS = 15 * 60_000;
+
+export interface SessionMeta {
+	sub?: string;
+	email?: string;
+	emailVerified?: boolean;
+}
+
+export interface SessionPayload {
 	user: AuthUser;
+	sub?: string;
+	email?: string;
+	emailVerified?: boolean;
+	iat?: number;
+	ver?: number;
 	exp: number;
+}
+
+export interface VerifiedSession {
+	user: AuthUser;
+	isVaultOwner: boolean;
+	sessionIat: number;
+	ver: number;
+	sub?: string;
+	email?: string;
+	emailVerified: boolean;
 }
 
 interface OAuthStatePayload {
 	nonce: string;
 	returnTo: string;
+	codeVerifier?: string;
 	exp: number;
+}
+
+export function getSessionCookieName(secure: boolean): string {
+	return secure ? HOST_SESSION_COOKIE_NAME : SESSION_COOKIE_NAME;
+}
+
+export function getCurrentSessionEpoch(): number {
+	const parsed = Number.parseInt((process.env.SESSION_EPOCH ?? '1').trim(), 10);
+	return Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
 }
 
 export function resolveSessionSecret(overrideSecret?: string): string | null {
@@ -65,20 +100,68 @@ export function verifySignedPayload<T>(token: string | undefined, secret: string
 	}
 }
 
+export function evaluateVaultOwner(
+	user: Pick<AuthUser, 'provider'>,
+	meta: { sub?: string; email?: string; emailVerified?: boolean; ver?: number }
+): boolean {
+	if (user.provider !== 'google') return false;
+	if (meta.emailVerified !== true) return false;
+
+	const expectedEmail = (process.env.OWNER_EMAIL ?? 'gchinonavarro@gmail.com').trim().toLowerCase();
+	const actualEmail = (meta.email ?? '').trim().toLowerCase();
+	if (!expectedEmail || !actualEmail || actualEmail !== expectedEmail) return false;
+
+	const pinnedSub = (process.env.OWNER_GOOGLE_SUB ?? '').trim();
+	if (pinnedSub && meta.sub !== pinnedSub) return false;
+
+	const tokenVer = typeof meta.ver === 'number' && Number.isFinite(meta.ver) ? meta.ver : 0;
+	return tokenVer >= getCurrentSessionEpoch();
+}
+
+export function isFreshVaultSession(
+	sessionIat: number | null | undefined,
+	maxAgeMs = DEFAULT_FRESH_VAULT_MAX_AGE_MS,
+	nowMs = Date.now()
+): boolean {
+	if (typeof sessionIat !== 'number' || !Number.isFinite(sessionIat)) return false;
+	const age = nowMs - sessionIat;
+	return age >= 0 && age <= maxAgeMs;
+}
+
 export function createSessionToken(
 	user: AuthUser,
 	overrideSecret?: string,
-	nowMs = Date.now()
+	nowMs = Date.now(),
+	meta: SessionMeta = {}
 ): string | null {
-	const payload: SessionPayload = { user, exp: nowMs + SESSION_TTL_MS };
+	const ver = getCurrentSessionEpoch();
+	const cleanUser: AuthUser = {
+		id: user.id,
+		provider: user.provider,
+		name: user.name,
+		handle: user.handle,
+		avatarUrl: user.avatarUrl,
+		isOwner: user.isOwner
+	};
+	const ttl = cleanUser.provider === 'google' ? VAULT_SESSION_TTL_MS : SESSION_TTL_MS;
+	const payload: SessionPayload = {
+		user: cleanUser,
+		sub: meta.sub,
+		email: meta.email ? meta.email.trim().toLowerCase() : undefined,
+		emailVerified: meta.emailVerified === true ? true : undefined,
+		iat: nowMs,
+		ver,
+		exp: nowMs + ttl
+	};
 	return createSignedToken(payload, overrideSecret);
 }
 
-export function verifySessionToken(
+export function verifySession(
 	token: string | undefined,
 	overrideSecret?: string,
-	nowMs = Date.now()
-): AuthUser | null {
+	nowMs = Date.now(),
+	allowVault = true
+): VerifiedSession | null {
 	const secret = resolveSessionSecret(overrideSecret);
 	const payload = verifySignedPayload<SessionPayload>(token, secret);
 	if (!payload || typeof payload.exp !== 'number' || payload.exp <= nowMs) {
@@ -87,23 +170,95 @@ export function verifySessionToken(
 	if (!payload.user?.id || !payload.user?.provider || !payload.user?.name) {
 		return null;
 	}
-	return payload.user;
+
+	const ver = typeof payload.ver === 'number' && Number.isFinite(payload.ver) ? payload.ver : 1;
+	const sessionIat =
+		typeof payload.iat === 'number' && Number.isFinite(payload.iat) ? payload.iat : 0;
+
+	// Enforce revocation epoch across all sessions.
+	if (ver < getCurrentSessionEpoch()) {
+		return null;
+	}
+
+	const isVaultOwner =
+		allowVault &&
+		evaluateVaultOwner(payload.user, {
+			sub: payload.sub,
+			email: payload.email,
+			emailVerified: payload.emailVerified,
+			ver
+		});
+
+	const user: AuthUser = {
+		id: payload.user.id,
+		provider: payload.user.provider,
+		name: payload.user.name,
+		handle: payload.user.handle,
+		avatarUrl: payload.user.avatarUrl,
+		isOwner: Boolean(payload.user.isOwner),
+		...(isVaultOwner ? { isVaultOwner: true } : {})
+	};
+
+	return {
+		user,
+		isVaultOwner,
+		sessionIat,
+		ver,
+		sub: payload.sub,
+		email: payload.email,
+		emailVerified: payload.emailVerified === true
+	};
+}
+
+export function verifySessionToken(
+	token: string | undefined,
+	overrideSecret?: string,
+	nowMs = Date.now()
+): AuthUser | null {
+	return verifySession(token, overrideSecret, nowMs)?.user ?? null;
+}
+
+export function readVerifiedSessionFromCookies(
+	cookies: Cookies,
+	overrideSecret?: string,
+	nowMs = Date.now()
+): VerifiedSession | null {
+	const hostToken = cookies.get(HOST_SESSION_COOKIE_NAME);
+	if (hostToken) {
+		return verifySession(hostToken, overrideSecret, nowMs, true);
+	}
+	const legacyToken = cookies.get(SESSION_COOKIE_NAME);
+	if (!legacyToken) return null;
+	// Legacy non-__Host- cookie works for non-HTTPS local dev, or non-vault public reader migration in prod.
+	const allowVault = process.env.NODE_ENV !== 'production';
+	return verifySession(legacyToken, overrideSecret, nowMs, allowVault);
+}
+
+export function createCodeChallengeS256(codeVerifier: string): string {
+	return createHash('sha256').update(codeVerifier).digest('base64url');
 }
 
 export function createOAuthStateToken(
 	returnTo: string,
 	overrideSecret?: string,
-	nowMs = Date.now()
-): { nonce: string; token: string } | null {
+	nowMs = Date.now(),
+	options: { pkce?: boolean } = {}
+): { nonce: string; token: string; codeVerifier?: string; codeChallenge?: string } | null {
 	const nonce = randomBytes(16).toString('hex');
+	const codeVerifier = options.pkce ? randomBytes(32).toString('base64url') : undefined;
 	const payload: OAuthStatePayload = {
 		nonce,
 		returnTo: sanitizeReturnTo(returnTo),
+		...(codeVerifier ? { codeVerifier } : {}),
 		exp: nowMs + OAUTH_STATE_TTL_MS
 	};
 	const token = createSignedToken(payload, overrideSecret);
 	if (!token) return null;
-	return { nonce, token };
+	return {
+		nonce,
+		token,
+		...(codeVerifier ? { codeVerifier, codeChallenge: createCodeChallengeS256(codeVerifier) } : {})
+	};
 }
 
 export function verifyOAuthStateToken(
@@ -111,7 +266,7 @@ export function verifyOAuthStateToken(
 	expectedState: string | null,
 	overrideSecret?: string,
 	nowMs = Date.now()
-): { returnTo: string } | null {
+): { returnTo: string; codeVerifier?: string } | null {
 	if (!expectedState) return null;
 	const secret = resolveSessionSecret(overrideSecret);
 	const payload = verifySignedPayload<OAuthStatePayload>(token, secret);
@@ -123,7 +278,10 @@ export function verifyOAuthStateToken(
 	if (a.length !== b.length || !timingSafeEqual(a, b)) {
 		return null;
 	}
-	return { returnTo: sanitizeReturnTo(payload.returnTo) };
+	return {
+		returnTo: sanitizeReturnTo(payload.returnTo),
+		...(payload.codeVerifier ? { codeVerifier: payload.codeVerifier } : {})
+	};
 }
 
 /**
@@ -177,20 +335,46 @@ export function getConfiguredProviders(): AuthProviders {
 	};
 }
 
-export function setSessionCookie(cookies: Cookies, user: AuthUser, secure: boolean): boolean {
-	const token = createSessionToken(user);
+export function setSessionCookie(
+	cookies: Cookies,
+	user: AuthUser,
+	secure: boolean,
+	meta: SessionMeta = {}
+): boolean {
+	const token = createSessionToken(user, undefined, Date.now(), meta);
 	if (!token) return false;
-	cookies.set(SESSION_COOKIE_NAME, token, {
+	const ttlSeconds = Math.floor(
+		(user.provider === 'google' ? VAULT_SESSION_TTL_MS : SESSION_TTL_MS) / 1000
+	);
+	const cookieName = getSessionCookieName(secure);
+	cookies.set(cookieName, token, {
 		path: '/',
 		httpOnly: true,
 		sameSite: 'lax',
 		secure,
-		maxAge: Math.floor(SESSION_TTL_MS / 1000)
+		maxAge: ttlSeconds
 	});
+	// Remove legacy cookie when issuing __Host- cookie so stale tokens never linger.
+	if (secure) {
+		cookies.delete(SESSION_COOKIE_NAME, {
+			path: '/',
+			httpOnly: true,
+			sameSite: 'lax',
+			secure: true
+		});
+	}
 	return true;
 }
 
 export function clearSessionCookie(cookies: Cookies, secure: boolean): void {
+	if (secure) {
+		cookies.delete(HOST_SESSION_COOKIE_NAME, {
+			path: '/',
+			httpOnly: true,
+			sameSite: 'lax',
+			secure: true
+		});
+	}
 	cookies.delete(SESSION_COOKIE_NAME, {
 		path: '/',
 		httpOnly: true,
@@ -213,7 +397,7 @@ export function consumeOAuthStateCookie(
 	cookies: Cookies,
 	expectedState: string | null,
 	secure: boolean
-): { returnTo: string } | null {
+): { returnTo: string; codeVerifier?: string } | null {
 	const raw = cookies.get(OAUTH_STATE_COOKIE_NAME);
 	cookies.delete(OAUTH_STATE_COOKIE_NAME, {
 		path: '/',

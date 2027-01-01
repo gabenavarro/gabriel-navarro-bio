@@ -281,8 +281,8 @@ describe('subscription tokens, mailer, routes, and CSRF guard', () => {
 		).toEqual({ state: 'unsubscribed', email: 'oneclick@example.com' });
 	});
 
-	it('preserves production CSRF protection while allowing token-authenticated RFC 8058 unsubscribe', () => {
-		const logoutUrl = new URL('https://gabriel.navarro.bio/api/auth/logout');
+	it('enforces strict production CSRF protection across all mutating methods while allowing RFC 8058 unsubscribe', () => {
+		const logoutUrl = new URL('https://gabriel.navarro.bio/auth/logout');
 		const missingOriginLogout = new Request(logoutUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
@@ -301,18 +301,35 @@ describe('subscription tokens, mailer, routes, and CSRF guard', () => {
 				'Content-Type': 'application/x-www-form-urlencoded'
 			}
 		});
+		const crossSiteFetch = new Request(logoutUrl, {
+			method: 'POST',
+			headers: {
+				Origin: 'https://gabriel.navarro.bio',
+				'Sec-Fetch-Site': 'cross-site',
+				'Content-Type': 'application/json'
+			}
+		});
 
 		expect(isCsrfRequestForbidden(missingOriginLogout, logoutUrl, true)).toBe(true);
 		expect(isCsrfRequestForbidden(crossOriginLogout, logoutUrl, true)).toBe(true);
+		expect(isCsrfRequestForbidden(crossSiteFetch, logoutUrl, true)).toBe(true);
 		expect(isCsrfRequestForbidden(sameOriginLogout, logoutUrl, true)).toBe(false);
 		expect(isCsrfRequestForbidden(missingOriginLogout, logoutUrl, false)).toBe(false);
 
 		const subUrl = new URL('https://gabriel.navarro.bio/api/subscribe');
-		const jsonSubscribe = new Request(subUrl, {
+		const jsonSubscribeNoOrigin = new Request(subUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' }
 		});
-		expect(isCsrfRequestForbidden(jsonSubscribe, subUrl, true)).toBe(false);
+		const jsonSubscribeSameOrigin = new Request(subUrl, {
+			method: 'POST',
+			headers: {
+				Origin: 'https://gabriel.navarro.bio',
+				'Content-Type': 'application/json'
+			}
+		});
+		expect(isCsrfRequestForbidden(jsonSubscribeNoOrigin, subUrl, true)).toBe(true);
+		expect(isCsrfRequestForbidden(jsonSubscribeSameOrigin, subUrl, true)).toBe(false);
 
 		const unsubUrl = new URL('https://gabriel.navarro.bio/subscribe/unsubscribe?token=abc');
 		const rfc8058Unsub = new Request(unsubUrl, {

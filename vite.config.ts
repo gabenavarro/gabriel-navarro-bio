@@ -19,6 +19,21 @@ export default defineConfig({
 			prerender: {
 				handleMissingId: 'warn'
 			},
+			csp: {
+				mode: 'auto',
+				directives: {
+					'default-src': ['self'],
+					'script-src': ['self'],
+					'style-src': ['self', 'unsafe-inline'],
+					'img-src': ['self', 'data:', 'https:'],
+					'font-src': ['self', 'data:'],
+					'connect-src': ['self'],
+					'frame-ancestors': ['none'],
+					'object-src': ['none'],
+					'base-uri': ['self'],
+					'form-action': ['self', 'https://accounts.google.com', 'https://github.com']
+				}
+			},
 			csrf: {
 				trustedOrigins: ['*']
 			}
