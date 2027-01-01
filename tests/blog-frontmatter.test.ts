@@ -69,6 +69,24 @@ Some body text.
 		expect(parsed.meta.tags).toEqual(['ml', 'genomics']);
 	});
 
+	it('parses optional layout field for editorial posts', () => {
+		const raw = `---
+id: ed-1
+title: Editorial Post
+date: 2026-02-01T00:00:00Z
+layout: editorial
+tags: [essay]
+description: Editorial layout test
+image: https://example.com/ed.svg
+type: article
+---
+
+Body content.
+`;
+		const parsed = parseBlogMarkdown(raw, 'editorial.md');
+		expect(parsed.meta.layout).toBe('editorial');
+	});
+
 	it('throws on missing required fields, invalid category, or empty body', () => {
 		expect(() => parseBlogMarkdown('no frontmatter', 'bad.md')).toThrow();
 		expect(() =>

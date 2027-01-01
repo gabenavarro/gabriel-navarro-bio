@@ -70,6 +70,14 @@
 		return map;
 	}
 
+	interface Props {
+		guidedNodeId?: string | null;
+		guidedEdgeId?: string | null;
+		guidedCardType?: CardTypeFilter;
+	}
+
+	let { guidedNodeId = null, guidedEdgeId = null, guidedCardType = undefined }: Props = $props();
+
 	let explorerEl: HTMLDivElement | undefined = $state();
 	let graphSvgEl: SVGSVGElement | undefined = $state();
 	let inspectorMode: InspectorMode = $state('edge');
@@ -84,6 +92,22 @@
 	let liveStatus = $state('');
 	let fsrsStates: Record<string, FsrsCardState> = $state(buildInitialStates());
 	const debouncedSearch = useDebounced(() => searchQuery, 200);
+
+	$effect(() => {
+		if (guidedEdgeId) {
+			selectedEdgeId = guidedEdgeId;
+			inspectorMode = 'edge';
+		}
+		if (guidedNodeId) {
+			selectedNodeId = guidedNodeId;
+			if (!guidedEdgeId) inspectorMode = 'node';
+		}
+		if (guidedCardType) {
+			cardTypeFilter = guidedCardType;
+			activeCardIndex = 0;
+			revealed = false;
+		}
+	});
 
 	const nodeLookup = $derived.by(() => {
 		const out: Record<string, MnemosGraphNode> = {};

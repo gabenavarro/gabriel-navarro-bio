@@ -5,6 +5,7 @@
 	import type { PageProps } from './$types';
 	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import EditorialSpread from '#lib/components/editorial/EditorialSpread.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import InfiniteSentinel from '#lib/components/ui/InfiniteSentinel.svelte';
@@ -490,48 +491,52 @@
 	{#if showFeaturedSpotlight && featuredPost}
 		<a
 			href={`/blogs/slug/${featuredPost.slug}`}
-			class="factory-card factory-card-interactive blog-featured-card"
+			class="mb-10 block no-underline transition-opacity hover:opacity-95"
 		>
-			<div class="blog-featured-grid">
-				{#if featuredPost.image}
-					<div class="blog-featured-media">
-						<img
-							src={featuredPost.image}
-							alt={featuredPost.title}
-							width="800"
-							height="500"
-							fetchpriority="high"
-							decoding="async"
-							class="blog-featured-img"
-						/>
+			<EditorialSpread variant="magazine-50-50" hairline={true}>
+				{#snippet primary()}
+					{#if featuredPost.image}
+						<div class="plate-media">
+							<img
+								src={featuredPost.image}
+								alt={featuredPost.title}
+								width="800"
+								height="500"
+								fetchpriority="high"
+								decoding="async"
+								class="plate-img aspect-[16/10]"
+							/>
+						</div>
+					{/if}
+				{/snippet}
+				{#snippet secondary()}
+					<div class="py-2">
+						<div class="factory-label">LEAD ESSAY · {featuredPost.category.toUpperCase()}</div>
+						<h2 class="blog-featured-title">{featuredPost.title}</h2>
+						<p class="blog-featured-desc">{featuredPost.description}</p>
+						<div class="factory-card-meta">
+							<span>
+								{new Date(featuredPost.date)
+									.toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'short',
+										day: 'numeric',
+										timeZone: 'UTC'
+									})
+									.toUpperCase()} · {featuredPost.readingTimeMinutes} MIN READ
+							</span>
+							<span class="factory-card-meta-right">
+								{#if featuredStats && (featuredStats.likes > 0 || featuredStats.commentsCount > 0)}
+									<span class="blog-card-stats">
+										♥ {featuredStats.likes} · {featuredStats.commentsCount} comments
+									</span>
+								{/if}
+								<span class="factory-card-read" aria-hidden="true">↗</span>
+							</span>
+						</div>
 					</div>
-				{/if}
-				<div class="blog-featured-body">
-					<div class="factory-label">FEATURED · {featuredPost.category.toUpperCase()}</div>
-					<h2 class="blog-featured-title">{featuredPost.title}</h2>
-					<p class="blog-featured-desc">{featuredPost.description}</p>
-					<div class="factory-card-meta">
-						<span>
-							{new Date(featuredPost.date)
-								.toLocaleDateString('en-US', {
-									year: 'numeric',
-									month: 'short',
-									day: 'numeric',
-									timeZone: 'UTC'
-								})
-								.toUpperCase()} · {featuredPost.readingTimeMinutes} MIN READ
-						</span>
-						<span class="factory-card-meta-right">
-							{#if featuredStats && (featuredStats.likes > 0 || featuredStats.commentsCount > 0)}
-								<span class="blog-card-stats">
-									♥ {featuredStats.likes} · {featuredStats.commentsCount} comments
-								</span>
-							{/if}
-							<span class="factory-card-read" aria-hidden="true">↗</span>
-						</span>
-					</div>
-				</div>
-			</div>
+				{/snippet}
+			</EditorialSpread>
 		</a>
 	{/if}
 

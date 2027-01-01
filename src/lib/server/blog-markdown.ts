@@ -358,6 +358,26 @@ export interface RenderedBlogDocument {
 	hasMath: boolean;
 }
 
+function transformScrollyDirectives(markdown: string): string {
+	const { text: stashed, stash } = stashFencedCode(markdown);
+	const pattern = /^:::scrolly[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm;
+	const transformed = stashed.replace(pattern, (_m, inner: string) => {
+		const chunks = inner
+			.split(/\r?\n---\r?\n/)
+			.map((part) => part.trim())
+			.filter(Boolean);
+		if (chunks.length === 0) return '';
+		const stepBlocks = chunks
+			.map(
+				(chunk, idx) =>
+					`<div class="md-scrolly-step" data-scrolly-step data-active="${idx === 0 ? 'true' : 'false'}">\n\n${chunk}\n\n</div>`
+			)
+			.join('\n\n');
+		return `<section class="md-scrolly" data-scrolly>\n\n${stepBlocks}\n\n</section>`;
+	});
+	return restoreFencedCode(transformed, stash);
+}
+
 /**
  * Render blog markdown into validated HTML plus extracted TOC entries and
  * estimated reading time.
@@ -369,7 +389,8 @@ export async function renderBlogDocument(
 	const { body: linted } = lintBlogBody(rawBody);
 	const withoutH1 = options.stripLeadingH1 ? stripLeadingH1(linted) : linted;
 	const withoutInlineToc = stripInlineToc(withoutH1);
-	const { markdown: withMath, hasMath } = renderDisplayMathOutsideFences(withoutInlineToc);
+	const withScrolly = transformScrollyDirectives(withoutInlineToc);
+	const { markdown: withMath, hasMath } = renderDisplayMathOutsideFences(withScrolly);
 	const highlighter = await getHighlighter();
 
 	const markedInstance = new Marked({

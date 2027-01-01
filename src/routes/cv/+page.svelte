@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
+	import EditorialSpread from '#lib/components/editorial/EditorialSpread.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import { GOOGLE_SCHOLAR_URL, PERSON_SAME_AS, SITE_URL } from '#lib/data/site.js';
 	import {
@@ -176,9 +177,9 @@
 		</div>
 
 		{#each EXPERIENCES as exp, expIdx (exp.company)}
-			<Card padding="lg" class="cv-experience-card">
-				<div class="grid grid-cols-12 items-start gap-6 md:gap-8">
-					<div class="col-span-12 md:col-span-4">
+			<div class="cv-experience-card">
+				<EditorialSpread variant="asymmetric-35-65" hairline={true} stickyPrimary={true}>
+					{#snippet primary()}
 						<div class="cv-exp-media">
 							<img
 								src={exp.image}
@@ -190,25 +191,27 @@
 								class="cv-exp-img"
 							/>
 						</div>
-					</div>
+					{/snippet}
 
-					<div class="cv-exp-details col-span-12 md:col-span-8">
-						<div class="cv-role-meta">
-							<span class="cv-company">{exp.company.toUpperCase()}</span>
-							<span class="cv-period-tag">{exp.period}</span>
+					{#snippet secondary()}
+						<div class="cv-exp-details">
+							<div class="cv-role-meta">
+								<span class="cv-company">{exp.company.toUpperCase()}</span>
+								<span class="cv-period-tag">{exp.period}</span>
+							</div>
+							<h3 class="cv-role-title">{exp.title}</h3>
+							{#if exp.scope}
+								<p class="cv-role-scope">{exp.scope}</p>
+							{/if}
+							<ul class="cv-bullets">
+								{#each exp.bullets as bullet, idx (idx)}
+									<li class="cv-bullet">{bullet}</li>
+								{/each}
+							</ul>
 						</div>
-						<h3 class="cv-role-title">{exp.title}</h3>
-						{#if exp.scope}
-							<p class="cv-role-scope">{exp.scope}</p>
-						{/if}
-						<ul class="cv-bullets">
-							{#each exp.bullets as bullet, idx (idx)}
-								<li class="cv-bullet">{bullet}</li>
-							{/each}
-						</ul>
-					</div>
-				</div>
-			</Card>
+					{/snippet}
+				</EditorialSpread>
+			</div>
 		{/each}
 	</section>
 
