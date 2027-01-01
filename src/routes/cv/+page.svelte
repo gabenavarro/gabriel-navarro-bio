@@ -13,9 +13,42 @@
 		resolveEntryUrl,
 		type PublicationEntry
 	} from '#lib/data/cv.js';
+	import { attachScrollSpy } from '#lib/utils/scroll-spy.svelte.js';
 
-	const peerReviewedArticles = PUBLICATIONS.filter((p) => (p.kind ?? 'article') === 'article');
-	const conferenceAbstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract');
+	const peerReviewedArticles = PUBLICATIONS.filter((p) => (p.kind ?? 'article') === 'article').map(
+		(pub) => ({ pub, href: resolveEntryUrl(pub) })
+	);
+	const conferenceAbstracts = PUBLICATIONS.filter((p) => p.kind === 'abstract').map((pub) => ({
+		pub,
+		href: resolveEntryUrl(pub)
+	}));
+	const patentRows = PATENTS.map((patent) => ({
+		patent,
+		href: resolveEntryUrl(patent)
+	}));
+
+	const CV_SECTIONS = [
+		{ id: 'experience', label: `Experience (${EXPERIENCES.length})` },
+		{ id: 'education', label: `Education (${EDUCATION.length})` },
+		{ id: 'skills', label: `Skills (${SKILLS.length})` },
+		{ id: 'patents', label: `Patents (${PATENTS.length} Granted)` },
+		{
+			id: 'publications',
+			label: `Publications (${peerReviewedArticles.length} Articles · ${conferenceAbstracts.length} Abstracts)`
+		}
+	];
+
+	let activeSection = $state('experience');
+
+	$effect(() => {
+		return attachScrollSpy(
+			CV_SECTIONS.map((s) => ({ id: s.id, text: s.label })),
+			(target) => {
+				activeSection = target.id;
+			},
+			140
+		);
+	});
 
 	const cvDescription =
 		'Curriculum Vitae for Gabriel Navarro, PhD: Head of Bioinformatics & Machine Learning, 2B–8B genomic and protein foundation models, 3 granted US patents, and 600+ citations.';
@@ -119,14 +152,21 @@
 		{/each}
 	</div>
 
-	<nav class="cv-jump-nav" aria-label="CV sections">
-		<a href="#experience" class="cv-jump-link">Experience ({EXPERIENCES.length})</a>
-		<a href="#education" class="cv-jump-link">Education ({EDUCATION.length})</a>
-		<a href="#skills" class="cv-jump-link">Skills ({SKILLS.length})</a>
-		<a href="#patents" class="cv-jump-link">Patents ({PATENTS.length} Granted)</a>
-		<a href="#publications" class="cv-jump-link">
-			Publications ({peerReviewedArticles.length} Articles · {conferenceAbstracts.length} Abstracts)
-		</a>
+	<nav class="cv-jump-nav cv-sticky-rail chip-scroll-row print:hidden" aria-label="CV sections">
+		{#each CV_SECTIONS as sec (sec.id)}
+			<a
+				href={`#${sec.id}`}
+				class={[
+					'cv-jump-link shrink-0',
+					{
+						'border-[var(--accent-primary)] text-[var(--accent-primary)]': activeSection === sec.id
+					}
+				]}
+				aria-current={activeSection === sec.id ? 'location' : undefined}
+			>
+				{sec.label}
+			</a>
+		{/each}
 	</nav>
 
 	<!-- Work Experience -->
@@ -234,29 +274,28 @@
 		</div>
 
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-			{#each PATENTS as patent (patent.patentNumber ?? patent.title)}
-				{@const href = resolveEntryUrl(patent)}
+			{#each patentRows as row (row.patent.patentNumber ?? row.patent.title)}
 				<Card padding="md" class="cv-patent-card">
 					<div class="cv-record-meta">
 						<span class="cv-period-tight">
-							{patent.year}{#if patent.patentNumber}
-								· <span class="cv-patent-number">{patent.patentNumber}</span>
+							{row.patent.year}{#if row.patent.patentNumber}
+								· <span class="cv-patent-number">{row.patent.patentNumber}</span>
 							{/if}
 						</span>
-						{#if patent.status}
-							<span class="cv-status-badge" data-status={patent.status.toLowerCase()}>
-								{patent.status}
+						{#if row.patent.status}
+							<span class="cv-status-badge" data-status={row.patent.status.toLowerCase()}>
+								{row.patent.status}
 							</span>
 						{/if}
 					</div>
-					{#if patent.assignee}
-						<p class="cv-patent-assignee">{patent.assignee}</p>
+					{#if row.patent.assignee}
+						<p class="cv-patent-assignee">{row.patent.assignee}</p>
 					{/if}
-					<h3 class="cv-patent-title">{patent.title}</h3>
-					<p class="cv-patent-authors">{patent.authors}</p>
-					{#if patent.relatedFilings && patent.relatedFilings.length > 0}
+					<h3 class="cv-patent-title">{row.patent.title}</h3>
+					<p class="cv-patent-authors">{row.patent.authors}</p>
+					{#if row.patent.relatedFilings && row.patent.relatedFilings.length > 0}
 						<ul class="cv-patent-related">
-							{#each patent.relatedFilings as filing (filing.number)}
+							{#each row.patent.relatedFilings as filing (filing.number)}
 								<li>
 									<span class="cv-patent-related-label">{filing.label}:</span>
 									{#if filing.url}
@@ -278,8 +317,8 @@
 							{/each}
 						</ul>
 					{/if}
-					{#if href}
-						<a {href} target="_blank" rel="noopener noreferrer" class="cv-patent-link">
+					{#if row.href}
+						<a href={row.href} target="_blank" rel="noopener noreferrer" class="cv-patent-link">
 							VIEW PATENT ↗
 						</a>
 					{:else}
@@ -292,8 +331,7 @@
 
 	<div class="page-spacer-md"></div>
 
-	{#snippet publicationRow(pub: PublicationEntry)}
-		{@const href = resolveEntryUrl(pub)}
+	{#snippet publicationRow(pub: PublicationEntry, href: string | undefined)}
 		<div class="cv-publication-entry">
 			<h4 class="cv-publication-title">
 				{#if href}
@@ -351,15 +389,15 @@
 
 		<h3 class="cv-subsection-label">Peer-Reviewed Articles ({peerReviewedArticles.length})</h3>
 		<div class="grid grid-cols-1 gap-4">
-			{#each peerReviewedArticles as pub (pub.doi ?? pub.title)}
-				{@render publicationRow(pub)}
+			{#each peerReviewedArticles as row (row.pub.doi ?? row.pub.title)}
+				{@render publicationRow(row.pub, row.href)}
 			{/each}
 		</div>
 
 		<h3 class="cv-subsection-label">Conference Abstracts ({conferenceAbstracts.length})</h3>
 		<div class="grid grid-cols-1 gap-4">
-			{#each conferenceAbstracts as pub (pub.doi ?? pub.title)}
-				{@render publicationRow(pub)}
+			{#each conferenceAbstracts as row (row.pub.doi ?? row.pub.title)}
+				{@render publicationRow(row.pub, row.href)}
 			{/each}
 		</div>
 	</section>

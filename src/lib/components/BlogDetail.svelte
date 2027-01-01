@@ -7,10 +7,17 @@
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
+	import SkeletonEngagement from '#lib/components/ui/skeleton/SkeletonEngagement.svelte';
 	import { PERSON_SAME_AS, SITE_URL } from '#lib/data/site.js';
-	import type { BlogCategory, BlogPost } from '#lib/server/blog-frontmatter.js';
+	import type { BlogCategory, BlogPost, TocEntry } from '#lib/server/blog-frontmatter.js';
 	import type { BlogSummary } from '#lib/server/blogs.js';
+	import { readingContext } from '#lib/stores/reading-context.svelte.js';
+	import { toastStore } from '#lib/stores/toast.svelte.js';
+	import { uiModalStore, type LightboxFigure } from '#lib/stores/ui-modals.svelte.js';
 	import type { PostComment, PostEngagement, SessionResponse } from '#lib/types/engagement.js';
+	import { OptimisticQueue } from '#lib/utils/optimistic.svelte.js';
+	import { observeSentinel } from '#lib/utils/sticky-sentinel.js';
+	import { createRafThrottle } from '#lib/utils/timing.js';
 
 	interface Props {
 		post: Omit<BlogPost, 'body'>;
@@ -63,15 +70,17 @@
 	const hasToc = $derived(post.toc.length >= 3);
 
 	let articleEl: HTMLElement | undefined = $state();
+	let headingEl: HTMLHeadingElement | undefined = $state();
 	let progress = $state(0);
 
+	let engagementLoading = $state(true);
 	let likes = $state(0);
 	let views = $state(0);
 	let commentsCount = $state(0);
 	let liked = $state(false);
-	let likePending = $state(false);
 	let comments = $state<PostComment[]>([]);
 	let session = $state<SessionResponse | null>(null);
+	const likeQueue = new OptimisticQueue();
 
 	const hasOAuthProviders = $derived(
 		Boolean(session?.providers.github || session?.providers.google)
@@ -80,26 +89,50 @@
 		session !== null && (hasOAuthProviders || comments.length > 0)
 	);
 
-	function updateScrollProgress() {
-		if (!articleEl) return;
-		const rect = articleEl.getBoundingClientRect();
-		const total = rect.height - window.innerHeight * 0.65;
-		if (total <= 0) {
-			progress = 100;
-			return;
-		}
-		const pct = Math.round(((-rect.top + window.innerHeight * 0.15) / total) * 100);
-		progress = Math.max(0, Math.min(100, pct));
-	}
+	// Register article title in Navbar contextual reading bar.
+	$effect(() => {
+		readingContext.setArticle(post.title);
+		return () => readingContext.reset();
+	});
 
 	$effect(() => {
-		updateScrollProgress();
+		if (!headingEl) return;
+		return observeSentinel(headingEl, {
+			onChange: (isIntersecting) => {
+				readingContext.setShowHeaderContext(!isIntersecting);
+			}
+		});
+	});
+
+	$effect(() => {
+		const updateProgress = () => {
+			if (!articleEl) return;
+			const rect = articleEl.getBoundingClientRect();
+			const total = rect.height - window.innerHeight * 0.65;
+			if (total <= 0) {
+				progress = 100;
+			} else {
+				const pct = Math.round(((-rect.top + window.innerHeight * 0.15) / total) * 100);
+				progress = Math.max(0, Math.min(100, pct));
+			}
+			readingContext.setProgress(progress);
+		};
+		const throttled = createRafThrottle(updateProgress);
+		updateProgress();
+		window.addEventListener('scroll', throttled, { passive: true });
+		window.addEventListener('resize', throttled, { passive: true });
+		return () => {
+			throttled.cancel();
+			window.removeEventListener('scroll', throttled);
+			window.removeEventListener('resize', throttled);
+		};
 	});
 
 	$effect(() => {
 		const postId = post.id;
 		let cancelled = false;
 
+		engagementLoading = true;
 		likes = 0;
 		views = 0;
 		commentsCount = 0;
@@ -143,6 +176,8 @@
 				}
 			} catch {
 				// Graceful fallback: article content remains readable even offline
+			} finally {
+				if (!cancelled) engagementLoading = false;
 			}
 		}
 
@@ -152,35 +187,36 @@
 		};
 	});
 
-	async function toggleLike() {
-		if (likePending) return;
-		likePending = true;
-		const prevLiked = liked;
-		const prevLikes = likes;
-
-		liked = !prevLiked;
-		likes = Math.max(0, prevLikes + (liked ? 1 : -1));
-
-		try {
-			const resp = await fetch(`/api/posts/${post.id}/like`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: '{}'
-			});
-			if (!resp.ok) {
-				liked = prevLiked;
-				likes = prevLikes;
-				return;
+	function toggleLike() {
+		void likeQueue.run(`like:${post.id}`, {
+			apply: () => {
+				const snap = { liked, likes };
+				liked = !liked;
+				likes = Math.max(0, likes + (liked ? 1 : -1));
+				return snap;
+			},
+			commit: async (signal) => {
+				const resp = await fetch(`/api/posts/${post.id}/like`, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: '{}',
+					signal
+				});
+				if (!resp.ok) throw new Error('Could not save like right now.');
+				return (await resp.json()) as { likes: number; liked: boolean };
+			},
+			reconcile: (data) => {
+				likes = data.likes;
+				liked = data.liked;
+			},
+			rollback: (snap) => {
+				liked = snap.liked;
+				likes = snap.likes;
+			},
+			onError: () => {
+				toastStore.error('Could not save like — try again in a moment.');
 			}
-			const data = (await resp.json()) as { likes: number; liked: boolean };
-			likes = data.likes;
-			liked = data.liked;
-		} catch {
-			liked = prevLiked;
-			likes = prevLikes;
-		} finally {
-			likePending = false;
-		}
+		});
 	}
 
 	function handleCommentAdded(comment: PostComment) {
@@ -199,6 +235,7 @@
 		}
 	}
 
+	// Code copy + click-to-lightbox for article images & inline SVG diagrams.
 	$effect(() => {
 		if (!articleEl) return;
 		const el = articleEl;
@@ -206,30 +243,58 @@
 		const handleClick = (event: MouseEvent) => {
 			const target = event.target;
 			if (!(target instanceof Element)) return;
-			const btn = target.closest<HTMLButtonElement>('.code-copy-btn');
-			if (!btn || !el.contains(btn)) return;
 
-			const block = btn.closest('.code-block');
-			const codeText = block?.querySelector('pre code')?.textContent ?? '';
-			if (!codeText) return;
-			void navigator.clipboard
-				.writeText(codeText)
-				.then(() => {
-					btn.textContent = 'COPIED';
-					btn.setAttribute('aria-label', 'Copied code to clipboard');
-					setTimeout(() => {
-						btn.textContent = 'COPY';
-						btn.setAttribute('aria-label', 'Copy code');
-					}, 1500);
-				})
-				.catch(() => {
-					btn.textContent = 'ERROR';
-					btn.setAttribute('aria-label', 'Failed to copy code');
-					setTimeout(() => {
-						btn.textContent = 'COPY';
-						btn.setAttribute('aria-label', 'Copy code');
-					}, 1500);
+			const btn = target.closest<HTMLButtonElement>('.code-copy-btn');
+			if (btn && el.contains(btn)) {
+				const block = btn.closest('.code-block');
+				const codeText = block?.querySelector('pre code')?.textContent ?? '';
+				if (!codeText) return;
+				void navigator.clipboard
+					.writeText(codeText)
+					.then(() => {
+						btn.textContent = 'COPIED';
+						btn.setAttribute('aria-label', 'Copied code to clipboard');
+						setTimeout(() => {
+							btn.textContent = 'COPY';
+							btn.setAttribute('aria-label', 'Copy code');
+						}, 1500);
+					})
+					.catch(() => {
+						btn.textContent = 'ERROR';
+						btn.setAttribute('aria-label', 'Failed to copy code');
+						setTimeout(() => {
+							btn.textContent = 'COPY';
+							btn.setAttribute('aria-label', 'Copy code');
+						}, 1500);
+					});
+				return;
+			}
+
+			const figureEl = target.closest('img, svg');
+			if (figureEl && el.contains(figureEl)) {
+				if (figureEl.closest('button, a, .code-block, .katex')) return;
+				const nodes = Array.from(el.querySelectorAll('img, svg')).filter(
+					(n) => !n.closest('button, a, .code-block, .katex')
+				);
+				const idx = nodes.indexOf(figureEl);
+				if (idx === -1) return;
+				const figures: LightboxFigure[] = nodes.map((node) => {
+					if (node instanceof HTMLImageElement) {
+						return {
+							kind: 'image',
+							src: node.src,
+							alt: node.alt || post.title
+						};
+					}
+					const titleText = node.querySelector('title')?.textContent?.trim();
+					return {
+						kind: 'svg',
+						svgHtml: node.outerHTML,
+						alt: titleText || 'Article diagram'
+					};
 				});
+				uiModalStore.openLightbox(figures, idx);
+			}
 		};
 
 		el.addEventListener('click', handleClick);
@@ -238,8 +303,6 @@
 		};
 	});
 </script>
-
-<svelte:window onscroll={updateScrollProgress} />
 
 <SeoHead
 	title={`${post.title} | Gabriel Navarro, PhD`}
@@ -259,13 +322,9 @@
 	{/if}
 </svelte:head>
 
-<div class="reading-progress-track" aria-hidden="true">
-	<div class="reading-progress-bar" style="width: {progress}%"></div>
-</div>
-
 <article class="pt-6">
 	<div class="factory-label">{categoryLabel}</div>
-	<h1 class="factory-title">{post.title}</h1>
+	<h1 bind:this={headingEl} class="factory-title">{post.title}</h1>
 	<div class="blog-detail-meta">
 		<div class="blog-detail-meta-row">
 			<span>
@@ -282,34 +341,40 @@
 		</div>
 	</div>
 
-	<div class:blog-detail-layout={hasToc}>
+	<div class={[{ 'blog-detail-layout': hasToc }]}>
 		{#if hasToc}
-			<TableOfContents entries={post.toc} {progress} />
+			<TableOfContents
+				entries={post.toc}
+				{progress}
+				onActiveChange={(entry: TocEntry) => readingContext.setSection(entry.id, entry.text)}
+			/>
 		{/if}
 
 		<div
 			bind:this={articleEl}
-			class="factory-markdown-content blog-detail-body"
-			class:blog-detail-main={hasToc}
+			class={['factory-markdown-content blog-detail-body', { 'blog-detail-main': hasToc }]}
 		>
 			{@html post.bodyHtml}
 		</div>
 	</div>
 
-	<PostEngagementBar
-		{likes}
-		{views}
-		{commentsCount}
-		{liked}
-		{likePending}
-		showCommentsLink={showCommentsSection}
-		shareUrl={canonicalUrl}
-		onToggleLike={() => void toggleLike()}
-	/>
+	{#if engagementLoading}
+		<SkeletonEngagement />
+	{:else}
+		<PostEngagementBar
+			{likes}
+			{views}
+			{commentsCount}
+			{liked}
+			showCommentsLink={showCommentsSection}
+			shareUrl={canonicalUrl}
+			onToggleLike={toggleLike}
+		/>
+	{/if}
 
 	<BlogRecallDeck slug={post.slug} />
 
-	{#if showCommentsSection}
+	{#if !engagementLoading && showCommentsSection}
 		<CommentSection
 			postId={post.id}
 			{comments}
@@ -359,7 +424,7 @@
 		</nav>
 	{/if}
 
-	<div class="mt-10">
+	<div class="mt-10 print:hidden">
 		<Button variant="ghost" href="/blogs">← RETURN TO BLOGS</Button>
 	</div>
 </article>

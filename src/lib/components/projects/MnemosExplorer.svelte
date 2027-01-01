@@ -18,6 +18,9 @@
 		type FsrsGrade
 	} from '#lib/fsrs.js';
 
+	import { uiModalStore } from '#lib/stores/ui-modals.svelte.js';
+	import { useDebounced } from '#lib/utils/debounce.svelte.js';
+
 	type CardTypeFilter = 'all' | MnemosCardType;
 	type InspectorMode = 'node' | 'edge';
 
@@ -68,6 +71,7 @@
 	}
 
 	let explorerEl: HTMLDivElement | undefined = $state();
+	let graphSvgEl: SVGSVGElement | undefined = $state();
 	let inspectorMode: InspectorMode = $state('edge');
 	let selectedNodeId: string | null = $state('mnemos');
 	let selectedEdgeId: string | null = $state('e-mnemos-qwen');
@@ -77,7 +81,9 @@
 	let activeCardIndex = $state(0);
 	let revealed = $state(false);
 	let reviewsCompleted = $state(0);
+	let liveStatus = $state('');
 	let fsrsStates: Record<string, FsrsCardState> = $state(buildInitialStates());
+	const debouncedSearch = useDebounced(() => searchQuery, 200);
 
 	const nodeLookup = $derived.by(() => {
 		const out: Record<string, MnemosGraphNode> = {};
@@ -96,11 +102,60 @@
 
 	const selectedNodeEdges = $derived.by(() => {
 		if (!selectedNodeId) return [];
-		return MNEMOS_CORPUS_EDGES.filter((e) => e.from === selectedNodeId || e.to === selectedNodeId);
+		return MNEMOS_CORPUS_EDGES.filter(
+			(e) => e.from === selectedNodeId || e.to === selectedNodeId
+		).map((connEdge) => {
+			const otherId = connEdge.from === selectedNodeId ? connEdge.to : connEdge.from;
+			const dir = connEdge.from === selectedNodeId ? '→' : '←';
+			return {
+				edge: connEdge,
+				dir,
+				otherLabel: nodeLookup[otherId]?.label ?? otherId
+			};
+		});
 	});
 
+	const renderedEdges = $derived(
+		MNEMOS_CORPUS_EDGES.map((edge) => {
+			const fromNode = nodeLookup[edge.from];
+			const toNode = nodeLookup[edge.to];
+			const active = isEdgeHighlighted(edge);
+			const mid = edgeMidpoint(edge);
+			const pillW = edgePillWidth(edge.type);
+			return { edge, fromNode, toNode, active, mid, pillW };
+		}).filter(
+			(
+				item
+			): item is {
+				edge: MnemosGraphEdge;
+				fromNode: MnemosGraphNode;
+				toNode: MnemosGraphNode;
+				active: boolean;
+				mid: { x: number; y: number };
+				pillW: number;
+			} => Boolean(item.fromNode && item.toNode)
+		)
+	);
+
+	const renderedNodes = $derived(
+		MNEMOS_CORPUS_NODES.map((node) => ({
+			node,
+			selected: selectedNodeId === node.id,
+			connected: isNodeConnected(node.id)
+		}))
+	);
+
+	const selectedEdgeNodes = $derived(
+		selectedEdge
+			? {
+					srcLabel: nodeLookup[selectedEdge.from]?.label ?? selectedEdge.from,
+					dstLabel: nodeLookup[selectedEdge.to]?.label ?? selectedEdge.to
+				}
+			: null
+	);
+
 	const filteredCards = $derived.by(() => {
-		const q = searchQuery.trim().toLowerCase();
+		const q = debouncedSearch.value.trim().toLowerCase();
 		return MNEMOS_CORPUS_CARDS.filter((card) => {
 			if (cardTypeFilter !== 'all' && card.cardType !== cardTypeFilter) return false;
 			if (filterByGraphSelection && selectedNodeId) {
@@ -260,6 +315,8 @@
 		};
 		reviewsCompleted += 1;
 		revealed = false;
+		const gradeLabel = GRADE_OPTIONS.find((g) => g.grade === grade)?.label ?? 'Good';
+		liveStatus = `Graded ${gradeLabel}. Reviews completed: ${reviewsCompleted}.`;
 		if (filteredCards.length > 1) {
 			const nextIdx = (clampedIndex + 1) % filteredCards.length;
 			activeCardIndex = nextIdx;
@@ -282,8 +339,25 @@
 		filterByGraphSelection = false;
 		cardTypeFilter = 'all';
 		searchQuery = '';
+		debouncedSearch.flush();
 		activeCardIndex = 0;
+		liveStatus = 'Sandbox reset.';
 		syncGraphHighlightFromCard(MNEMOS_CORPUS_CARDS[0] ?? null);
+	}
+
+	function inspectGraphSvg() {
+		if (!graphSvgEl) return;
+		uiModalStore.openLightbox(
+			[
+				{
+					kind: 'svg',
+					svgHtml: graphSvgEl.outerHTML,
+					alt: 'Mnemos live blog corpus knowledge graph',
+					caption: `${MNEMOS_CORPUS_NODES.length} curated nodes · ${MNEMOS_CORPUS_EDGES.length} provenance edges`
+				}
+			],
+			0
+		);
 	}
 
 	function edgeMidpoint(edge: MnemosGraphEdge): { x: number; y: number } {
@@ -307,9 +381,8 @@
 		) {
 			return;
 		}
-		if (!explorerEl || !currentCard) return;
-		const rect = explorerEl.getBoundingClientRect();
-		if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+		// Only intercept Space / 1-4 when keyboard focus is actually inside the explorer (never hijack page scroll).
+		if (!explorerEl || !currentCard || !explorerEl.contains(document.activeElement)) return;
 
 		if (event.key === ' ' && !revealed) {
 			if (target?.closest('button, a, [role="button"]')) return;
@@ -331,6 +404,7 @@
 <svelte:window onkeydown={handleExplorerKeydown} />
 
 <div class="mnemos-explorer" bind:this={explorerEl}>
+	<span class="sr-only" aria-live="polite">{liveStatus}</span>
 	<div class="mnemos-explorer-topbar">
 		<div>
 			<div class="factory-label">LIVING RESEARCH GRAPH · REAL CORPUS EXTRACTION &amp; FSRS-6</div>
@@ -367,13 +441,14 @@
 					<span class="mnemos-panel-label">
 						MEMGRAPH SUBGRAPH ({MNEMOS_CORPUS_NODES.length} NODES · {MNEMOS_CORPUS_EDGES.length} EDGES)
 					</span>
-					<span class="mnemos-panel-hint">
-						Click any node or edge to inspect source chunk provenance
-					</span>
+					<button type="button" class="share-btn min-h-9" onclick={inspectGraphSvg}>
+						ZOOM GRAPH ⤢
+					</button>
 				</div>
 
 				<div class="mnemos-graph-wrap">
 					<svg
+						bind:this={graphSvgEl}
 						viewBox="0 0 640 400"
 						class="mnemos-graph-svg"
 						role="region"
@@ -409,82 +484,87 @@
 						</defs>
 
 						<!-- Edges -->
-						{#each MNEMOS_CORPUS_EDGES as edge (edge.id)}
-							{@const fromNode = nodeLookup[edge.from]}
-							{@const toNode = nodeLookup[edge.to]}
-							{@const active = isEdgeHighlighted(edge)}
-							{@const mid = edgeMidpoint(edge)}
-							{@const pillW = edgePillWidth(edge.type)}
-							{#if fromNode && toNode}
-								<g
-									class="mnemos-edge"
-									class:active
-									role="button"
-									tabindex="0"
-									aria-label={`Inspect edge ${fromNode.label} ${edge.type} ${toNode.label}`}
-									onclick={() => selectEdge(edge)}
-									onkeydown={(e) => {
-										if (e.key === 'Enter' || e.key === ' ') {
-											e.preventDefault();
-											selectEdge(edge);
-										}
-									}}
-								>
-									<line
-										x1={fromNode.x}
-										y1={fromNode.y}
-										x2={toNode.x}
-										y2={toNode.y}
-										class="mnemos-edge-line"
-										marker-end={active ? 'url(#mnemos-arrow-active)' : 'url(#mnemos-arrow-muted)'}
-									/>
-									<line
-										x1={fromNode.x}
-										y1={fromNode.y}
-										x2={toNode.x}
-										y2={toNode.y}
-										class="mnemos-edge-hit"
-									/>
-									{#if active && (inspectorMode === 'edge' ? selectedEdgeId === edge.id : true)}
-										<rect
-											x={mid.x - pillW / 2}
-											y={mid.y - 10}
-											width={pillW}
-											height="18"
-											rx="4"
-											class="mnemos-edge-tag-bg"
-										/>
-										<text x={mid.x} y={mid.y + 3} text-anchor="middle" class="mnemos-edge-tag-text">
-											{edge.type}
-										</text>
-									{/if}
-								</g>
-							{/if}
-						{/each}
-
-						<!-- Nodes -->
-						{#each MNEMOS_CORPUS_NODES as node (node.id)}
-							{@const selected = selectedNodeId === node.id}
-							{@const connected = isNodeConnected(node.id)}
+						{#each renderedEdges as item (item.edge.id)}
 							<g
-								class="mnemos-node"
-								class:selected
-								class:connected
-								data-type={node.type}
+								class={['mnemos-edge', { active: item.active }]}
 								role="button"
 								tabindex="0"
-								aria-label={`Select node ${node.label} (${node.type})`}
-								onclick={() => selectNode(node.id)}
+								aria-label={`Inspect edge ${item.fromNode.label} ${item.edge.type} ${item.toNode.label}`}
+								onclick={() => selectEdge(item.edge)}
 								onkeydown={(e) => {
 									if (e.key === 'Enter' || e.key === ' ') {
 										e.preventDefault();
-										selectNode(node.id);
+										selectEdge(item.edge);
 									}
 								}}
 							>
-								<circle cx={node.x} cy={node.y} r={selected ? 20 : 16} class="mnemos-node-circle" />
-								<text x={node.x} y={node.y + 32} text-anchor="middle" class="mnemos-node-label">
-									{node.label}
+								<line
+									x1={item.fromNode.x}
+									y1={item.fromNode.y}
+									x2={item.toNode.x}
+									y2={item.toNode.y}
+									class="mnemos-edge-line"
+									marker-end={item.active
+										? 'url(#mnemos-arrow-active)'
+										: 'url(#mnemos-arrow-muted)'}
+								/>
+								<line
+									x1={item.fromNode.x}
+									y1={item.fromNode.y}
+									x2={item.toNode.x}
+									y2={item.toNode.y}
+									class="mnemos-edge-hit"
+								/>
+								{#if item.active && (inspectorMode === 'edge' ? selectedEdgeId === item.edge.id : true)}
+									<rect
+										x={item.mid.x - item.pillW / 2}
+										y={item.mid.y - 10}
+										width={item.pillW}
+										height="18"
+										rx="4"
+										class="mnemos-edge-tag-bg"
+									/>
+									<text
+										x={item.mid.x}
+										y={item.mid.y + 3}
+										text-anchor="middle"
+										class="mnemos-edge-tag-text"
+									>
+										{item.edge.type}
+									</text>
+								{/if}
+							</g>
+						{/each}
+
+						<!-- Nodes -->
+						{#each renderedNodes as item (item.node.id)}
+							<g
+								class={['mnemos-node', { selected: item.selected, connected: item.connected }]}
+								data-type={item.node.type}
+								role="button"
+								tabindex="0"
+								aria-label={`Select node ${item.node.label} (${item.node.type})`}
+								onclick={() => selectNode(item.node.id)}
+								onkeydown={(e) => {
+									if (e.key === 'Enter' || e.key === ' ') {
+										e.preventDefault();
+										selectNode(item.node.id);
+									}
+								}}
+							>
+								<circle
+									cx={item.node.x}
+									cy={item.node.y}
+									r={item.selected ? 20 : 16}
+									class="mnemos-node-circle"
+								/>
+								<text
+									x={item.node.x}
+									y={item.node.y + 32}
+									text-anchor="middle"
+									class="mnemos-node-label"
+								>
+									{item.node.label}
 								</text>
 							</g>
 						{/each}
@@ -493,9 +573,7 @@
 
 				<!-- Provenance & Node Inspector -->
 				<div class="mnemos-inspector">
-					{#if inspectorMode === 'edge' && selectedEdge}
-						{@const src = nodeLookup[selectedEdge.from]}
-						{@const dst = nodeLookup[selectedEdge.to]}
+					{#if inspectorMode === 'edge' && selectedEdge && selectedEdgeNodes}
 						<div class="mnemos-inspector-row">
 							<span class="cv-status-badge" data-status="published">EDGE PROVENANCE</span>
 							<span class="mnemos-confidence">
@@ -503,9 +581,9 @@
 							</span>
 						</div>
 						<div class="mnemos-triple">
-							<span>{src?.label ?? selectedEdge.from}</span>
+							<span>{selectedEdgeNodes.srcLabel}</span>
 							<span class="mnemos-triple-rel">· {selectedEdge.type} →</span>
-							<span>{dst?.label ?? selectedEdge.to}</span>
+							<span>{selectedEdgeNodes.dstLabel}</span>
 						</div>
 						<p class="mnemos-inspector-rationale">{selectedEdge.rationale}</p>
 						<div class="mnemos-provenance-meta">
@@ -534,17 +612,15 @@
 						<p class="mnemos-inspector-rationale">{selectedNode.definition}</p>
 						{#if selectedNodeEdges.length > 0}
 							<div class="mnemos-node-edges" role="group" aria-label="Connected provenance edges">
-								{#each selectedNodeEdges as connEdge (connEdge.id)}
-									{@const otherId = connEdge.from === selectedNode.id ? connEdge.to : connEdge.from}
-									{@const dir = connEdge.from === selectedNode.id ? '→' : '←'}
+								{#each selectedNodeEdges as conn (conn.edge.id)}
 									<button
 										type="button"
 										class="mnemos-edge-chip"
-										onclick={() => selectEdge(connEdge)}
+										onclick={() => selectEdge(conn.edge)}
 									>
-										{connEdge.type}
-										{dir}
-										{nodeLookup[otherId]?.label ?? otherId}
+										{conn.edge.type}
+										{conn.dir}
+										{conn.otherLabel}
 									</button>
 								{/each}
 							</div>
@@ -594,12 +670,16 @@
 						{/if}
 					</div>
 
-					<div class="tag-chip-row" role="group" aria-label="Filter flashcards by card type">
+					<div
+						class="tag-chip-row chip-scroll-row"
+						role="group"
+						aria-label="Filter flashcards by card type"
+					>
 						{#each CARD_TYPE_META as item (item.key)}
 							<button
 								type="button"
-								class="tag-chip"
-								class:active={cardTypeFilter === item.key}
+								class={['tag-chip min-h-10 shrink-0', { active: cardTypeFilter === item.key }]}
+								aria-pressed={cardTypeFilter === item.key}
 								onclick={() => {
 									cardTypeFilter = item.key;
 									activeCardIndex = 0;
@@ -721,8 +801,7 @@
 								/>
 								<polyline
 									points={curveVisual.points}
-									class="mnemos-curve-line"
-									class:preview={curveVisual.isPreview}
+									class={['mnemos-curve-line', { preview: curveVisual.isPreview }]}
 								/>
 								<circle
 									cx={curveVisual.dotX}
@@ -752,7 +831,7 @@
 								<span>Reps: {currentState.reps}</span>
 								<span>Lapses: {currentState.lapses}</span>
 							</div>
-							<span class="mnemos-kbd-hint">SPACE REVEAL · 1–4 GRADE</span>
+							<span class="mnemos-kbd-hint kbd-hint">SPACE REVEAL · 1–4 GRADE</span>
 							<div class="mnemos-nav-btns">
 								<button
 									type="button"

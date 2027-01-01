@@ -1,45 +1,39 @@
 <script lang="ts">
 	import type { TocEntry } from '#lib/server/blog-frontmatter.js';
+	import { attachScrollSpy } from '#lib/utils/scroll-spy.svelte.js';
 
 	interface Props {
 		entries: TocEntry[];
 		progress: number;
+		onActiveChange?: (entry: TocEntry) => void;
 	}
 
-	let { entries, progress }: Props = $props();
+	let { entries, progress, onActiveChange = undefined }: Props = $props();
 	let activeId = $state('');
 	let mobileDetails: HTMLDetailsElement | undefined = $state();
+	let sidebarEl: HTMLElement | undefined = $state();
+
+	const activeEntry = $derived(entries.find((e) => e.id === activeId) ?? entries[0]);
 
 	$effect(() => {
 		if (entries.length === 0) return;
 		activeId = entries[0].id;
+		onActiveChange?.(entries[0]);
 
-		const headings = entries
-			.map((entry) => document.getElementById(entry.id))
-			.filter((el): el is HTMLElement => el !== null);
-
-		if (headings.length === 0) return;
-
-		const observer = new IntersectionObserver(
-			(intersections) => {
-				const visible = intersections
-					.filter((item) => item.isIntersecting)
-					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-				if (visible.length > 0) {
-					activeId = visible[0].target.id;
+		return attachScrollSpy(
+			entries.map((e) => ({ id: e.id, text: e.text })),
+			(target) => {
+				activeId = target.id;
+				const match = entries.find((e) => e.id === target.id);
+				if (match) onActiveChange?.(match);
+				// Gently keep active item visible inside the sticky TOC rail only.
+				if (sidebarEl) {
+					const link = sidebarEl.querySelector<HTMLElement>(`a[href="#${target.id}"]`);
+					link?.scrollIntoView({ block: 'nearest' });
 				}
 			},
-			{
-				rootMargin: '-96px 0px -65% 0px',
-				threshold: 0
-			}
+			128
 		);
-
-		for (const heading of headings) {
-			observer.observe(heading);
-		}
-
-		return () => observer.disconnect();
 	});
 
 	function handleMobileLinkClick() {
@@ -47,21 +41,30 @@
 			mobileDetails.open = false;
 		}
 	}
+
+	function handleMobileKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape' && mobileDetails?.open) {
+			mobileDetails.open = false;
+		}
+	}
 </script>
 
-<!-- Mobile collapsible TOC (shown below 1100px) -->
-<details bind:this={mobileDetails} class="toc-mobile">
+<!-- Mobile collapsible TOC (shown below 1024px) -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<details bind:this={mobileDetails} class="toc-mobile print:hidden" onkeydown={handleMobileKeydown}>
 	<summary class="toc-mobile-summary">
-		<span>ON THIS PAGE · {entries.length} SECTIONS</span>
-		<span class="toc-progress-num">{progress}%</span>
+		<span class="truncate">
+			ON THIS PAGE{activeEntry ? ` · ${activeEntry.text}` : ''}
+		</span>
+		<span class="toc-progress-num shrink-0">{progress}%</span>
 	</summary>
 	<ul class="toc-list mt-3">
 		{#each entries as entry (entry.id)}
-			<li class="toc-item" class:toc-item-sub={entry.depth === 3}>
+			<li class={['toc-item', { 'toc-item-sub': entry.depth === 3 }]}>
 				<a
 					href="#{entry.id}"
-					class="toc-link"
-					class:active={activeId === entry.id}
+					class={['toc-link', { active: activeId === entry.id }]}
+					aria-current={activeId === entry.id ? 'location' : undefined}
 					onclick={handleMobileLinkClick}
 				>
 					{entry.text}
@@ -71,8 +74,8 @@
 	</ul>
 </details>
 
-<!-- Desktop sticky sidebar TOC (shown >= 1100px) -->
-<aside class="toc-sidebar" aria-label="Table of contents">
+<!-- Desktop sticky sidebar TOC (shown >= 1024px) -->
+<aside bind:this={sidebarEl} class="toc-sidebar print:hidden" aria-label="Table of contents">
 	<div class="toc-header">
 		<span class="toc-title">ON THIS PAGE</span>
 		<span class="toc-progress-num">{progress}%</span>
@@ -80,8 +83,12 @@
 	<nav aria-label="Article sections">
 		<ul class="toc-list">
 			{#each entries as entry (entry.id)}
-				<li class="toc-item" class:toc-item-sub={entry.depth === 3}>
-					<a href="#{entry.id}" class="toc-link" class:active={activeId === entry.id}>
+				<li class={['toc-item', { 'toc-item-sub': entry.depth === 3 }]}>
+					<a
+						href="#{entry.id}"
+						class={['toc-link', { active: activeId === entry.id }]}
+						aria-current={activeId === entry.id ? 'location' : undefined}
+					>
 						{entry.text}
 					</a>
 				</li>

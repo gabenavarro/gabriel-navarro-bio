@@ -44,27 +44,3 @@ export const HERO_CONTENT = {
 	primaryCta: { label: 'View CV', href: '/cv' },
 	secondaryCta: { label: 'Read Writing', href: '/blogs' }
 } as const;
-
-const CATEGORY_TAG_TO_CLASS: Record<string, string> = {
-	omics: 'cat-omics',
-	genomics: 'cat-omics',
-	bioinformatics: 'cat-omics',
-	ml: 'cat-ml',
-	'machine-learning': 'cat-ml',
-	'machine learning': 'cat-ml',
-	ai: 'cat-ml',
-	infrastructure: 'cat-infra',
-	infra: 'cat-infra',
-	docker: 'cat-infra',
-	devops: 'cat-infra',
-	visualization: 'cat-viz',
-	viz: 'cat-viz',
-	ui: 'cat-viz'
-};
-
-/**
- * Map a tag to its CSS category class. Falls back to 'cat-neutral' for unknowns.
- */
-export function categoryClass(tag: string): string {
-	return CATEGORY_TAG_TO_CLASS[tag.toLowerCase().trim()] ?? 'cat-neutral';
-}

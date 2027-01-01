@@ -4,7 +4,6 @@
 		views: number;
 		commentsCount: number;
 		liked: boolean;
-		likePending?: boolean;
 		showCommentsLink?: boolean;
 		shareUrl: string;
 		onToggleLike: () => void;
@@ -15,7 +14,6 @@
 		views,
 		commentsCount,
 		liked,
-		likePending = false,
 		showCommentsLink = true,
 		shareUrl,
 		onToggleLike
@@ -38,14 +36,12 @@
 	}
 </script>
 
-<div class="engagement-bar" role="region" aria-label="Post engagement">
+<div class="engagement-bar print:hidden" role="region" aria-label="Post engagement">
 	<div class="engagement-left">
 		<button
 			type="button"
-			class="like-btn"
-			class:liked
+			class={['like-btn min-h-10 active:scale-95', { liked }]}
 			aria-pressed={liked}
-			disabled={likePending}
 			onclick={onToggleLike}
 		>
 			<svg
@@ -77,7 +73,7 @@
 		{/if}
 	</div>
 
-	<button type="button" class="share-btn" onclick={copyShareUrl}>
+	<button type="button" class="share-btn min-h-10" onclick={copyShareUrl}>
 		{copied ? 'COPIED LINK ✓' : 'SHARE LINK'}
 	</button>
 	<span class="sr-only" aria-live="polite">{copied ? 'Article link copied to clipboard' : ''}</span>

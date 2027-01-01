@@ -1,0 +1,144 @@
+@layer components {
+	/* Generic vertical spacers */
+	.page-spacer-sm {
+		height: 1.5rem;
+	}
+	.page-spacer-md {
+		height: 3rem;
+	}
+	.page-spacer-lg {
+		height: 4rem;
+	}
+
+	/* Hero surface & portrait (landing page) */
+	.hero-surface {
+		position: relative;
+	}
+
+	.hero-surface::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 0;
+		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+		background-size: 24px 24px;
+		mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
+		-webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 55%, transparent 100%);
+	}
+
+	.hero-surface > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Hero editorial still-life centerpiece & CTA row */
+	.hero-cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.85rem;
+		margin-top: 1.75rem;
+	}
+
+	.hero-visual-frame {
+		position: relative;
+		margin: 0;
+		padding: 0.85rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border-subtle);
+		background: var(--surface-card);
+		transition:
+			border-color 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+
+	.hero-visual-frame:hover {
+		border-color: var(--accent-border);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.hero-visual-media {
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-subtle);
+		background: var(--surface-elevated);
+	}
+
+	.hero-visual-img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	html[data-theme='dark'] .hero-visual-img,
+	html[data-theme='dark'] .cv-exp-img {
+		filter: brightness(0.93) contrast(1.03);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) .hero-visual-img,
+		:root:not([data-theme='light']) .cv-exp-img {
+			filter: brightness(0.93) contrast(1.03);
+		}
+	}
+
+	.hero-visual-frame:hover .hero-visual-img {
+		transform: scale(1.02);
+	}
+
+	.hero-visual-caption {
+		margin-top: 0.7rem;
+		font-family: var(--font-geist-mono), monospace;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: var(--ink-muted);
+	}
+
+	/* Home Living Hub bands */
+	.home-band {
+		padding: 3.5rem 0;
+		border-top: 1px solid var(--border-subtle);
+	}
+
+	.home-band-last {
+		padding-bottom: 1.5rem;
+	}
+
+	.home-band-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+	}
+
+	.home-band-title {
+		margin: 0;
+		font-family: var(--font-editorial);
+		font-size: clamp(1.5rem, 2.75vw, 2.1rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--ink-primary);
+	}
+
+	.home-band-link {
+		font-family: var(--font-geist-mono), monospace;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--accent-primary);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.home-band-link:hover {
+		color: var(--accent-hover);
+	}
+}
