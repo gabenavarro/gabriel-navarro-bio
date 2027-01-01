@@ -1,7 +1,6 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 const optionalString = (value: string | undefined): string => (value ?? '').trim();
-const optionalUrl = (value: string | undefined): string => (value ?? '').trim().replace(/\/+$/, '');
 const optionalBool = (value: string | undefined): boolean =>
 	['1', 'true', 'yes'].includes((value ?? '').trim().toLowerCase());
 const optionalAppMode = (value: string | undefined): 'web' | 'studio' =>
@@ -24,6 +23,5 @@ export const variables = defineEnvVars({
 	PUBLIC_ARTIFACTS_BUCKET: { schema: optionalString },
 	PRIVATE_ARTIFACTS_BUCKET: { schema: optionalString },
 	FIRESTORE_DATABASE_ID: { schema: optionalString },
-	MATH_FUN_API_URL: { schema: optionalUrl },
-	SHINING_FORCE_API_URL: { schema: optionalUrl }
+	UPSTREAM_PROJECT_APIS: { schema: optionalString }
 });

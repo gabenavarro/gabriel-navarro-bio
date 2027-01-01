@@ -11,6 +11,7 @@ export interface BlogPostMeta {
 	description: string;
 	image: string;
 	coverAspect?: BlogCoverAspect;
+	layout?: 'standard' | 'editorial';
 	type: 'note' | 'article';
 	category: BlogCategory;
 	featured: boolean;
@@ -263,6 +264,15 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			);
 		}
 	}
+	let layout: 'standard' | 'editorial' | undefined;
+	if (typeof rawData.layout === 'string' && rawData.layout.trim()) {
+		const norm = rawData.layout.trim().toLowerCase();
+		if (norm === 'standard' || norm === 'editorial') {
+			layout = norm;
+		} else {
+			throw new Error(`Invalid layout '${norm}' in ${source}; expected 'standard' or 'editorial'`);
+		}
+	}
 	const featured = parseBool(rawData.featured ?? false, 'featured', source);
 	const draft = parseBool(rawData.draft ?? rawData.disabled ?? false, 'draft', source);
 	const views = parseNumber(rawData.views, 0);
@@ -279,6 +289,7 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			description,
 			image,
 			coverAspect,
+			layout,
 			type: rawType,
 			category,
 			featured,

@@ -3,6 +3,10 @@
 	import type { PageProps } from './$types';
 	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Card from '#lib/components/Card.svelte';
+	import EditorialSpread from '#lib/components/editorial/EditorialSpread.svelte';
+	import PlateFrame from '#lib/components/editorial/PlateFrame.svelte';
+	import type { ScrollyStepMeta } from '#lib/components/editorial/scrolly.js';
+	import ScrollySection from '#lib/components/editorial/ScrollySection.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import { ADVISORY_ENGAGEMENT } from '#lib/data/cv.js';
@@ -17,6 +21,52 @@
 
 	let { data }: PageProps = $props();
 	let statsById: Record<string, PostStats> = $state({});
+	let arcStepIndex = $state(0);
+
+	const BENCH_TO_MODEL_STEPS: Array<
+		ScrollyStepMeta & { image: string; alt: string; caption: string; plate: string }
+	> = [
+		{
+			id: 'metabolomics',
+			eyebrow: 'PHASE 01 · BRIGHTSEED',
+			title: 'Grounding discovery in wet-lab chemistry',
+			body: 'Starting from LC-MS/MS metabolomics and natural-products chemistry to build Forager AI — linking molecular spectra directly to validated bioactives.',
+			image: '/images/cv/brightseed.webp',
+			alt: 'Editorial plate representing natural-products metabolomics and AI discovery at Brightseed',
+			caption: 'Brightseed · Forager AI & LC-MS/MS Metabolomics',
+			plate: 'PLATE 01 / 04'
+		},
+		{
+			id: 'genomics',
+			eyebrow: 'PHASE 02 · HEXAGON BIO',
+			title: 'Mining fungal genomes at cloud scale',
+			body: 'Operating production multi-omics pipelines and biosynthetic gene cluster discovery systems turning raw sequencing reads into therapeutic leads.',
+			image: '/images/cv/hexagon-bio.webp',
+			alt: 'Editorial plate representing fungal genomics and biosynthetic gene clusters at Hexagon Bio',
+			caption: 'Hexagon Bio · Cloud Multi-Omics & BGC Discovery',
+			plate: 'PLATE 02 / 04'
+		},
+		{
+			id: 'foundation-models',
+			eyebrow: 'PHASE 03 · TRIPLEBAR',
+			title: 'Closing the wet-lab loop with 2B–8B models',
+			body: 'Training fungal genomic language models and pairing Boltz, ESM, and RFDiffusion protein design with directed-evolution screening cycles.',
+			image: '/images/cv/triplebar.webp',
+			alt: 'Editorial plate representing genomic foundation models and antibody design at Triplebar',
+			caption: 'Triplebar · 2B–8B Genome LMs & Antibody Triage',
+			plate: 'PLATE 03 / 04'
+		},
+		{
+			id: 'local-systems',
+			eyebrow: 'PHASE 04 · SYSTEMS & WRITING',
+			title: 'Local-first scientific intelligence',
+			body: 'Building air-gapped R&D tooling, GPU bioinformatics workflows, and reproducible benchmarks documented openly across essays and paper audits.',
+			image: '/images/hero/hero-centerpiece.webp',
+			alt: 'Editorial still-life centerpiece representing computational biology and local AI systems',
+			caption: 'Spotlight · Air-Gapped Systems & Field Notes',
+			plate: 'PLATE 04 / 04'
+		}
+	];
 
 	const homeJsonLd = [
 		{
@@ -130,6 +180,29 @@
 	</div>
 </section>
 
+<!-- Living Hub Band 1.5: From Bench to Model Scrollytelling -->
+<section class="home-band" aria-label="From bench to model">
+	<ScrollySection
+		eyebrow="CAREER ARC"
+		title="From bench to model"
+		ratio="40-60"
+		steps={BENCH_TO_MODEL_STEPS}
+		bind:activeIndex={arcStepIndex}
+		trackProgress={true}
+	>
+		{#snippet visual(activeIdx: number)}
+			<PlateFrame
+				src={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).image}
+				alt={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).alt}
+				caption={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).caption}
+				plateLabel={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).plate}
+				aspect="4 / 3"
+				zoomable={true}
+			/>
+		{/snippet}
+	</ScrollySection>
+</section>
+
 <!-- Living Hub Band 2: Focus & Craft -->
 <section class="home-band" aria-label="Focus and current work">
 	<div class="home-band-header">
@@ -171,19 +244,26 @@
 
 <!-- Living Hub Band 3: Advisory, Leadership & Speaking -->
 <section class="home-band" aria-label="Advisory and leadership">
-	<div class="home-advisory-banner">
-		<div class="home-advisory-copy">
+	<EditorialSpread variant="asymmetric-65-35" hairline={true}>
+		{#snippet primary()}
 			<div class="factory-label">{ADVISORY_ENGAGEMENT.eyebrow}</div>
 			<h2 class="home-band-title">{ADVISORY_ENGAGEMENT.title}</h2>
 			<p class="home-advisory-desc">{ADVISORY_ENGAGEMENT.description}</p>
-		</div>
-		<div class="home-advisory-actions">
-			<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
-				GET IN TOUCH →
-			</a>
-			<a href="/cv" class="factory-btn factory-btn-outline">EXECUTIVE CV</a>
-		</div>
-	</div>
+		{/snippet}
+		{#snippet secondary()}
+			<div class="flex h-full flex-col justify-center gap-3 md:items-end">
+				<div class="home-advisory-actions">
+					<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
+						GET IN TOUCH →
+					</a>
+					<a href="/cv" class="factory-btn factory-btn-outline">EXECUTIVE CV</a>
+				</div>
+				<p class="font-mono text-xs text-[var(--ink-muted)] md:text-right">
+					San Francisco Bay Area · Global advisory &amp; invited talks
+				</p>
+			</div>
+		{/snippet}
+	</EditorialSpread>
 </section>
 
 <!-- Living Hub Band 4: Subscribe & RSS -->

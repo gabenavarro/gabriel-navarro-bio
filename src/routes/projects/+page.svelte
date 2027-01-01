@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Card from '#lib/components/Card.svelte';
+	import type { ScrollyStepMeta } from '#lib/components/editorial/scrolly.js';
+	import ScrollySection from '#lib/components/editorial/ScrollySection.svelte';
 	import MnemosExplorer from '#lib/components/projects/MnemosExplorer.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import {
@@ -14,6 +16,58 @@
 
 	let selectedCategory: CategoryTab = $state('all');
 	let archSvgEl: SVGSVGElement | undefined = $state();
+	let guideStepIndex = $state(0);
+
+	const MNEMOS_GUIDE_STEPS: Array<
+		ScrollyStepMeta & {
+			nodeId: string;
+			edgeId: string | null;
+			cardType: 'all' | 'atomic' | 'edge_forward' | 'provenance' | 'neighborhood';
+			summary: string;
+		}
+	> = [
+		{
+			id: 'ingest',
+			eyebrow: '01 · INGEST & PARSE',
+			title: 'Local multimodal capture without cloud egress',
+			body: 'Confidential PDFs, decks, and audio enter through Hermes Agent, parse with Docling and Parakeet ASR, and stay strictly on host hardware.',
+			nodeId: 'mnemos',
+			edgeId: 'e-mnemos-qwen',
+			cardType: 'all',
+			summary: 'Active Focus: Mnemos -> Qwen3.6-35B-A3B extraction boundary'
+		},
+		{
+			id: 'graph',
+			eyebrow: '02 · KNOWLEDGE GRAPH',
+			title: 'Typed entities and auditable edge rationales',
+			body: 'Local Qwen3.6 extracts claims against a closed ontology into Memgraph, storing chunk provenance, confidence scores, and candidate edge proposals.',
+			nodeId: 'mnemos',
+			edgeId: 'e-mnemos-qwen',
+			cardType: 'edge_forward',
+			summary: 'Active Focus: Forward-edge mechanistic claims'
+		},
+		{
+			id: 'provenance',
+			eyebrow: '03 · PROVENANCE',
+			title: 'Every claim anchored to source chunk IDs',
+			body: 'SQLite WAL and FTS5 maintain exact chunk lookups so reviewers can trace any node or edge directly back to the underlying paper passage.',
+			nodeId: 'mnemos',
+			edgeId: null,
+			cardType: 'provenance',
+			summary: 'Active Focus: Provenance-backed verification cards'
+		},
+		{
+			id: 'fsrs',
+			eyebrow: '04 · RECALL LOOP',
+			title: 'FSRS-6 spaced repetition compiled from the graph',
+			body: 'Five card types schedule long-term retention across atomic concepts, directed edges, provenance audits, and 1-hop neighborhood subgraphs.',
+			nodeId: 'mnemos',
+			edgeId: null,
+			cardType: 'neighborhood',
+			summary: 'Active Focus: Neighborhood synthesis cards in the FSRS-6 sandbox'
+		}
+	];
+	const activeGuideStep = $derived(MNEMOS_GUIDE_STEPS[guideStepIndex] ?? MNEMOS_GUIDE_STEPS[0]);
 
 	const visibleRepos = $derived(
 		selectedCategory === 'all'
@@ -182,9 +236,44 @@
 		</svg>
 	</section>
 
+	<!-- Guided Walkthrough -->
+	<section class="cv-section mb-12" aria-label="Guided tour of Mnemos">
+		<ScrollySection
+			eyebrow="GUIDED TOUR"
+			title="How an air-gapped claim flows"
+			ratio="40-60"
+			steps={MNEMOS_GUIDE_STEPS}
+			bind:activeIndex={guideStepIndex}
+		>
+			{#snippet visual(idx: number)}
+				<div class="p-4">
+					<div class="factory-label">
+						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).eyebrow}
+					</div>
+					<h3 class="mt-1 font-serif text-xl font-semibold text-[var(--ink-primary)]">
+						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).title}
+					</h3>
+					<p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).summary}
+					</p>
+					<div
+						class="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3"
+					>
+						<span class="cv-status-badge">STEP {String(idx + 1).padStart(2, '0')} / 04</span>
+						<a href="#explorer" class="home-band-link">Inspect in live graph ↓</a>
+					</div>
+				</div>
+			{/snippet}
+		</ScrollySection>
+	</section>
+
 	<!-- Interactive Explorer -->
 	<section id="explorer" class="cv-section">
-		<MnemosExplorer />
+		<MnemosExplorer
+			guidedNodeId={activeGuideStep.nodeId}
+			guidedEdgeId={activeGuideStep.edgeId}
+			guidedCardType={activeGuideStep.cardType}
+		/>
 	</section>
 
 	<!-- Architectural Pillars -->

@@ -113,6 +113,15 @@ Done.`;
 		expect(await renderBlogMarkdown(md)).toBe(doc.html);
 	});
 
+	it('transforms :::scrolly directives into progressive data-scrolly steps', async () => {
+		const md = `:::scrolly\nFirst step copy.\n---\nSecond step copy.\n:::\n`;
+		const doc = await renderBlogDocument(md);
+		expect(doc.html).toContain('data-scrolly');
+		expect(doc.html).toContain('data-scrolly-step');
+		expect(doc.html).toContain('First step copy.');
+		expect(doc.html).toContain('Second step copy.');
+	});
+
 	it('renders all 19 active real blog posts with zero SVG validation issues, accurate reading time, and floating TOC', async () => {
 		const posts = await getAllPosts({ includeDisabled: false });
 		expect(posts.length).toBe(19);

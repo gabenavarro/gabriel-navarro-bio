@@ -14,6 +14,7 @@
 	import { readingContext } from '#lib/stores/reading-context.svelte.js';
 	import { toastStore } from '#lib/stores/toast.svelte.js';
 	import { uiModalStore, type LightboxFigure } from '#lib/stores/ui-modals.svelte.js';
+	import { attachScrollyObserver } from '#lib/components/editorial/scrolly.js';
 	import type { PostComment, PostEngagement, SessionResponse } from '#lib/types/engagement.js';
 	import { OptimisticQueue } from '#lib/utils/optimistic.svelte.js';
 	import { observeSentinel } from '#lib/utils/sticky-sentinel.js';
@@ -300,6 +301,29 @@
 		el.addEventListener('click', handleClick);
 		return () => {
 			el.removeEventListener('click', handleClick);
+		};
+	});
+
+	// Activate progressive :::scrolly blocks inside rendered markdown articles.
+	$effect(() => {
+		if (!articleEl) return;
+		const cleanups: Array<() => void> = [];
+		const sections = articleEl.querySelectorAll<HTMLElement>('[data-scrolly]');
+		for (const section of sections) {
+			const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-scrolly-step]'));
+			if (steps.length === 0) continue;
+			cleanups.push(
+				attachScrollyObserver(section, steps, {
+					onStepChange: (activeIdx) => {
+						steps.forEach((stepEl, i) => {
+							stepEl.dataset.active = i === activeIdx ? 'true' : 'false';
+						});
+					}
+				})
+			);
+		}
+		return () => {
+			cleanups.forEach((fn) => fn());
 		};
 	});
 </script>
