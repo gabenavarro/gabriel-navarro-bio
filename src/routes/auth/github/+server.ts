@@ -9,7 +9,9 @@ import {
 
 export const prerender = false;
 
-export const GET: RequestHandler = ({ url, cookies }) => {
+export const GET: RequestHandler = ({ url, cookies, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'no-store' });
+
 	const providers = getConfiguredProviders();
 	const clientId = process.env.GITHUB_CLIENT_ID?.trim();
 	if (!providers.github || !clientId) {

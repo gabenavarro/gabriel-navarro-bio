@@ -1,11 +1,11 @@
 # -------------------------------------------------------------
-# STAGE 1: Build SvelteKit 3.0 hybrid Node + precompressed static site
+# STAGE 1: Build SvelteKit 3.x hybrid Node + precompressed assets
 # -------------------------------------------------------------
 FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
 COPY vite.config.ts tsconfig.json ./
@@ -13,7 +13,9 @@ COPY src ./src
 COPY static ./static
 COPY assets/blogs ./assets/blogs
 
-RUN npm run build
+RUN npm run build \
+	&& rm -rf build/server/_app \
+	&& find build -name '*.map' -delete
 
 # -------------------------------------------------------------
 # STAGE 2: Minimal Node 24 runtime with Firestore and SMTP clients
@@ -26,9 +28,12 @@ ENV NODE_ENV=production \
     PORT=8080 \
     HOST=0.0.0.0 \
     PROTOCOL_HEADER=x-forwarded-proto \
-    HOST_HEADER=x-forwarded-host
+    ADDRESS_HEADER=x-forwarded-for \
+    XFF_DEPTH=1 \
+    SHUTDOWN_TIMEOUT=8 \
+    BODY_SIZE_LIMIT=2M
 
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/build ./build

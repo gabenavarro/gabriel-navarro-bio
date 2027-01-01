@@ -4,6 +4,9 @@ import { handler } from './build/handler.js';
 
 const host = process.env.HOST || '0.0.0.0';
 const port = Number(process.env.PORT || '8080');
+const shutdownSeconds = Number(process.env.SHUTDOWN_TIMEOUT || '8');
+const shutdownTimeoutMs =
+	Number.isFinite(shutdownSeconds) && shutdownSeconds > 0 ? shutdownSeconds * 1000 : 8_000;
 
 const SECURITY_HEADERS = {
 	'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
@@ -13,10 +16,19 @@ const SECURITY_HEADERS = {
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
+let shuttingDown = false;
+
 const server = http.createServer((req, res) => {
 	for (const [header, value] of Object.entries(SECURITY_HEADERS)) {
-		res.setHeader(header, value);
+		if (!res.hasHeader(header)) {
+			res.setHeader(header, value);
+		}
 	}
+	req.on('close', () => {
+		if (shuttingDown) {
+			server.closeIdleConnections();
+		}
+	});
 	handler(req, res, () => {
 		res.statusCode = 404;
 		res.end();
@@ -27,7 +39,6 @@ server.listen(port, host, () => {
 	console.log(`Listening on http://${host}:${port}`);
 });
 
-let shuttingDown = false;
 function shutdown() {
 	if (shuttingDown) return;
 	shuttingDown = true;
@@ -38,7 +49,7 @@ function shutdown() {
 	setTimeout(() => {
 		server.closeAllConnections();
 		process.exit(0);
-	}, 25_000).unref();
+	}, shutdownTimeoutMs).unref();
 }
 
 process.on('SIGTERM', shutdown);

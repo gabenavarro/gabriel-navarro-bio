@@ -7,6 +7,8 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			user: AuthUser | null;
+			isVaultOwner: boolean;
+			sessionIat: number | null;
 		}
 		// interface PageData {}
 		// interface PageState {}

@@ -9,7 +9,9 @@ import {
 
 export const prerender = false;
 
-export const GET: RequestHandler = ({ url, cookies }) => {
+export const GET: RequestHandler = ({ url, cookies, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'no-store' });
+
 	const providers = getConfiguredProviders();
 	const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
 	if (!providers.google || !clientId) {
@@ -17,8 +19,8 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 	}
 
 	const returnTo = sanitizeReturnTo(url.searchParams.get('returnTo'), '/blogs');
-	const stateObj = createOAuthStateToken(returnTo);
-	if (!stateObj) {
+	const stateObj = createOAuthStateToken(returnTo, undefined, Date.now(), { pkce: true });
+	if (!stateObj || !stateObj.codeChallenge) {
 		error(503, 'Session signing is not configured');
 	}
 
@@ -30,6 +32,8 @@ export const GET: RequestHandler = ({ url, cookies }) => {
 		response_type: 'code',
 		scope: 'openid email profile',
 		state: stateObj.nonce,
+		code_challenge: stateObj.codeChallenge,
+		code_challenge_method: 'S256',
 		prompt: 'select_account'
 	});
 

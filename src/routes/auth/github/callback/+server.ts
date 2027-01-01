@@ -25,7 +25,9 @@ function redirectWithAuthError(returnTo: string, code: string): never {
 	redirect(302, appendQueryParamPreservingHash(returnTo, 'auth_error', code));
 }
 
-export const GET: RequestHandler = async ({ url, cookies }) => {
+export const GET: RequestHandler = async ({ url, cookies, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'no-store' });
+
 	const state = url.searchParams.get('state');
 	const code = url.searchParams.get('code');
 	const secure = url.protocol === 'https:';
