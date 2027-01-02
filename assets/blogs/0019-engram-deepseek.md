@@ -14,14 +14,9 @@ tags:
 description: DeepSeek's Engram pairs MoE computation with O(1) multi-head hashed N-gram memory lookups and context-aware gating, uncovering a U-shaped 75–80% MoE allocation optimum and lifting Engram-27B across BBH (+5.0), MMLU (+3.4), and HumanEval (+3.0).
 image: /images/blogs/understanding-engram-a-new-memory-primitive-for-large-language-models.webp
 coverAspect: wide
+coverCaption: 'ARXIV:2601.07372 FIG. 3 · U-SHAPED SPARSITY ALLOCATION & MEMORY SCALING'
 type: note
 ---
-
-<p align="center">
-  <img src="/images/blogs/engram-deepseek-cover.svg" alt="DeepSeek Engram conditional memory architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Understanding Engram: A New Memory Primitive for Large Language Models
 
 ---

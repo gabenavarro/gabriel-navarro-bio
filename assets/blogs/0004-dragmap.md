@@ -12,6 +12,7 @@ tags:
 description: Dockerized DRAGMAP and GATK4 4.6.1.0 germline variant calling on Bacillus subtilis reads against ASM904v1, running STR table prep, dragen-os hash-table mapping, MarkDuplicatesSpark, DragStr calibration, and HaplotypeCaller in DRAGEN mode.
 image: /images/blogs/dragen-gatk-high-performance-variant-calling.webp
 coverAspect: portrait
+coverCaption: 'DRAGEN-GATK · GERMLINE READ PILEUP & DRAGSTR INDEL CALIBRATION CURVE'
 type: note
 ---
 # High-Performance Variant Calling with Dragen-GATK

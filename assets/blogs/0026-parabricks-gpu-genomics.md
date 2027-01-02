@@ -14,6 +14,7 @@ tags:
 description: Moving high-throughput whole-genome alignment and GATK variant calling from 72-hour CPU runs to 2-hour GPU jobs with NVIDIA Parabricks, Docker parity, GIAB concordance checks, and GCP Vertex AI workers.
 image: /images/blogs/from-72-hours-to-2-production-gpu-genomics-with-nvidia-parabricks-and-vertex-ai.webp
 coverAspect: portrait
+coverCaption: 'PARABRICKS · 72H CPU VS 2H GPU RUNTIME (36X) & GIAB F1 CONCORDANCE'
 type: article
 ---
 # From 72 Hours to 2: Production GPU Genomics with NVIDIA Parabricks and Vertex AI

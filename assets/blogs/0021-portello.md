@@ -14,14 +14,9 @@ tags:
 description: Portello composes HiFi read-to-contig and contig-to-GRCh38 alignments so unchanged DeepVariant cuts HG002 small-variant errors by 47%, adds HP/PS phasing, and untangles segmental-duplication CNVs.
 image: /images/blogs/portello-making-global-assembly-more-effective-for-rare-disease-whole-genome-sequencing.webp
 coverAspect: square
+coverCaption: 'PORTELLO (PACBIO 2026) · VNTR PILEUP CONSENSUS & HG002 ERROR DROP (-47%)'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/portello-thumb.svg" alt="Portello de novo contig alignment transfer workflow diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Portello: Making Global Assembly More Effective for Rare-Disease Whole Genome Sequencing
 
 *Analysis of Saunders, Kronenberg, Holt, Rowell, Eberle (2026), PacBio — bioRxiv preprint*

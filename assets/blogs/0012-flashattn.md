@@ -12,6 +12,7 @@ tags:
 description: Packaging FlashAttention in a CUDA 12.8 container to train a 4-layer causal Transformer on 2048-step minute-level Bitcoin bars, hitting 0.8242 average R² (~0.99 on prices).
 image: /images/blogs/flashattention-accelerating-deep-learning-with-docker.webp
 coverAspect: square
+coverCaption: 'FLASHATTENTION · TENSORBOARD TRAIN/VAL LOSS & SRAM VS HBM SCALING'
 type: note
 ---
 # Accelerating Deep Learning with FlashAttention and Docker

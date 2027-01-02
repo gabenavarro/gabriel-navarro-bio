@@ -13,13 +13,9 @@ tags:
 description: Marek et al. (NeurIPS 2025) show 30M–1.3B language models train cleanly down to batch size 1 by scaling Adam's β₂ to preserve constant token half-life, letting state-free vanilla SGD match Adam with roughly half the memory.
 image: /images/blogs/small-batch-training-for-language-models-why-simple-sgd-works.webp
 coverAspect: portrait
+coverCaption: 'MAREK ET AL. (NEURIPS 2025) · VALIDATION LOSS VS BATCH SIZE (FIXED VS SCALED B2)'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/marek-simple-sgd-neuroips-thumb.svg" alt="Small batch training for language models illustration" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
 # Small Batch Training for Language Models: Why Simple SGD Works
 
 **From NeurIPS 2025 Research by Marek et al.**

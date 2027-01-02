@@ -15,14 +15,9 @@ tags:
 description: Tencent Youtu-Agent swaps GRPO gradients for a prompt experience buffer, lifting frozen DeepSeek-V3.1-Terminus to 82.7% on AIME24 for ~$18.
 image: /images/blogs/training-free-grpo-doing-rl-on-the-prompt-not-the-weights.webp
 coverAspect: wide
+coverCaption: 'ARXIV:2510.08191 FIG. 4 · AIME24/25 ACCURACY UP & TOOL CALLS DOWN'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/training-free-grpo-thumb.svg" alt="Training-Free GRPO prompt experience buffer diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Training-Free GRPO: Doing RL on the Prompt, Not the Weights
 
 *Analysis of Youtu-Agent Team (2025), arXiv:2510.08191 — preprint*

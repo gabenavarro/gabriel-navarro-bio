@@ -12,6 +12,7 @@ tags:
 description: Boltz-1x pairs an AlphaFold3-style biomolecular diffusion backbone with Boltzmann inference-time steering potentials. Includes CUDA 12.6 Docker setup and YAML inference predicting the GSK3B-FRAT1 complex (PDB 1GNG) at 0.71 Å RMSD in PyMOL.
 image: /images/blogs/boltz-1x-a-comprehensive-guide-to-next-generation-protein-structure-prediction-using-boltzmann-inspired-deep-learning.webp
 coverAspect: landscape
+coverCaption: 'PDB 1GNG · GSK3B-FRAT1 COMPLEX & BOLTZ-1X DIFFUSION STEERING BENCHMARK'
 type: article
 ---
 # Boltz-1x: A Comprehensive Guide to Next-Generation Protein Structure Prediction Using Boltzmann-Inspired Deep Learning

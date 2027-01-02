@@ -14,6 +14,7 @@ tags:
 description: Lessons from pre-training a 2B fungal genome language model on 4,000 genomes, fine-tuning 8B foundation models, and coupling RFDiffusion, ESM, and Boltz to cut wet-lab antibody screening cost by 40%.
 image: /images/blogs/training-a-2b-fungal-genome-lm-and-closing-the-wet-lab-antibody-loop.webp
 coverAspect: landscape
+coverCaption: 'PDB 3HFM · ANTIBODY FAB-ANTIGEN INTERFACE & 2B/8B GENOME LM TRIAGE'
 type: article
 ---
 # Training a 2B Fungal Genome LM and Closing the Wet-Lab Antibody Loop

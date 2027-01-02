@@ -13,14 +13,9 @@ tags:
 description: Across 600+ foundation models on Essential and Tahoe-100M perturbations, Cole et al. find interactome embeddings beat sequence FMs, kNN outperforms costly generative decoders, and attention fusion hits the noise floor on K562 and Jurkat cells.
 image: /images/blogs/foundation-models-improve-perturbation-response-prediction.webp
 coverAspect: portrait
+coverCaption: 'BIORXIV:10.64898/2026.02.18.706454 · K562 L2 ERROR RANKING & SHIFT VECTORS'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/cover_art_0020.svg" alt="Foundation models for perturbation response prediction overview diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Foundation Models Improve Perturbation Response Prediction
 
 *Analysis of Cole et al. (2026), GenBio AI — bioRxiv preprint*

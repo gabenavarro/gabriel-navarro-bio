@@ -13,14 +13,9 @@ tags:
 description: Zhang, Kraska, and Khattab store 10M-token prompts inside a Python REPL so an LLM can filter, chunk, and issue recursive sub-calls, beating base GPT-5 across BrowseComp+ and OOLONG-Pairs.
 image: /images/blogs/breaking-free-from-context-limits-recursive-language-models-explained.webp
 coverAspect: square
+coverCaption: 'ARXIV:2512.24601 FIG. 1 · GPT-5 VS RLM(GPT-5) ACCURACY (8K-1M TOKENS)'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/zhang-kraska-khattab-rlm.svg" alt="Recursive Language Models context management diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Breaking Free from Context Limits: Recursive Language Models Explained
 
 **How MIT researchers taught AI to handle million-token prompts by treating them as external data**
