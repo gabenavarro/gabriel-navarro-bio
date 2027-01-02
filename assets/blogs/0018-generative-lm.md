@@ -36,50 +36,45 @@ But what if we could fundamentally rethink how AI handles long documents? That's
 
 Instead of cramming everything into the AI's limited memory, RLMs treat long prompts as **external data**—like files on a hard drive that can be programmatically examined, chunked, and processed piece by piece through recursive calls.
 
-```txt
-┌───────────────────────────────────────────────────────────┐
-│  Traditional LLM Approach                                 │
-├───────────────────────────────────────────────────────────┤
-│                                                           │
-│  ┌────────────┐      ┌──────────────────┐                 │
-│  │   Entire   │ ───> │  Neural Network  │ ───> Answer     │
-│  │   Prompt   │      │  (Limited Memory)│   ❌ Fails at   │
-│  │ (Too Big!) │      │    Overloaded    │      scale      │
-│  └────────────┘      └──────────────────┘                 │
-│                                                           │
-└───────────────────────────────────────────────────────────┘
-
-┌───────────────────────────────────────────────────────────┐
-│  RLM Approach: Prompt as External Environment             │
-├───────────────────────────────────────────────────────────┤
-│                                                           │
-│  ┌────────────┐    ┌──────────────────┐                   │
-│  │   Prompt   │    │   Python REPL    │                   │
-│  │ Stored as  │───>│   Environment    │                   │
-│  │  Variable  │    │                  │                   │
-│  └────────────┘    │  • Peek at data  │                   │
-│                    │  • Chunk it      │                   │
-│  10M+ tokens OK!   │  • Filter it     │                   │
-│                    │                  │                   │
-│                    │  When needed:    │                   │
-│                    │  Make sub-query──┼──────┐            │
-│                    │                  │      │            │
-│                    │  Get result<───┐ │      │            │
-│                    └────────────────┼─┘      │            │
-│                           │         │        │            │
-│                           │         │        ▼            │
-│                           │         │ ┌─────────────┐     │
-│                           │         │ │  Sub-LLM    │     │
-│                           │         │ │             │     │
-│                           │         └─│  Processes  │     │
-│                           │           │  One Chunk  │     │
-│                           │           └─────────────┘     │
-│                           │                               │
-│                           └────> Final Answer ✅          │
-│                                                           │
-└───────────────────────────────────────────────────────────┘
-
-```
+<svg class="iso-svg" viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f1-title">
+  <title id="b18-f1-title">Traditional LLM context window bottleneck versus RLM external environment</title>
+  <defs>
+    <marker id="b18-f1-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="b18-f1-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Traditional Context Window vs Recursive Language Model</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Zhang, Kraska &amp; Khattab (MIT CSAIL, arXiv:2512.24601)</text>
+  <rect x="32.0" y="62.0" width="656.0" height="86.0" rx="8.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="48.0" y="82.0" text-anchor="start" font-size="11" font-weight="600" fill="var(--fig-coral)">Traditional LLM (Direct Prompt)</text>
+  <rect x="48.0" y="92.0" width="170.0" height="44.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="133.0" y="111.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Entire Prompt</text>
+  <text x="133.0" y="126.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">10M tokens stuffed in</text>
+  <rect x="260.0" y="92.0" width="194.0" height="44.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="357.0" y="111.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Neural Network</text>
+  <text x="357.0" y="126.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">272K context overloaded</text>
+  <rect x="496.0" y="92.0" width="174.0" height="44.0" rx="6.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="583.0" y="111.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Answer</text>
+  <text x="583.0" y="126.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">Context rot / truncation</text>
+  <line x1="218.0" y1="114.0" x2="258.0" y2="114.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f1-a)"/>
+  <line x1="454.0" y1="114.0" x2="494.0" y2="114.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f1-a)"/>
+  <rect x="32.0" y="166.0" width="656.0" height="108.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="48.0" y="186.0" text-anchor="start" font-size="11" font-weight="600" fill="var(--fig-teal)">Recursive Language Model (External Environment)</text>
+  <rect x="48.0" y="198.0" width="148.0" height="58.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="122.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">REPL Context</text>
+  <text x="122.0" y="238.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">prompt stored as var</text>
+  <rect x="224.0" y="198.0" width="148.0" height="58.0" rx="6.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="298.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Root LLM</text>
+  <text x="298.0" y="238.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">writes slice code</text>
+  <rect x="400.0" y="198.0" width="148.0" height="58.0" rx="6.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="474.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Sub-LLM Calls</text>
+  <text x="474.0" y="238.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">recursive on chunks</text>
+  <rect x="576.0" y="198.0" width="98.0" height="58.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="625.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Synthesize</text>
+  <text x="625.0" y="238.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">full fidelity</text>
+  <line x1="196.0" y1="227.0" x2="222.0" y2="227.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b18-f1-t)"/>
+  <line x1="372.0" y1="227.0" x2="398.0" y2="227.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b18-f1-t)"/>
+  <line x1="548.0" y1="227.0" x2="574.0" y2="227.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b18-f1-t)"/>
+</svg>
 
 ### Key Takeaways
 
@@ -101,66 +96,34 @@ The brilliance of RLMs lies in their simplicity. Instead of feeding a massive pr
 
 ### The REPL-Based Architecture
 
-```txt
-┌──────────────────────────────────────────────────────────────┐
-│                    RLM Execution Flow                        │
-└──────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-              ┌───────────────────────────┐
-              │  1. Initialize REPL       │
-              │  context = load_prompt()  │
-              │  len(context) = 10M chars │
-              └───────────┬───────────────┘
-                          │
-                          ▼
-              ┌───────────────────────────┐
-              │  2. Root LLM Examines     │
-              │  "I see 10M chars.        │
-              │   Let me peek at first    │
-              │   1000 lines..."          │
-              └───────────┬───────────────┘
-                          │
-                          ▼
-              ┌───────────────────────────┐
-              │  3. Execute Python Code   │
-              │  chunk = context[:5000]   │
-              │  print(chunk)             │
-              └───────────┬───────────────┘
-                          │
-                          ▼
-              ┌───────────────────────────┐
-              │  4. Recursive Sub-Query   │
-              │  answer = llm_query(      │
-              │    "Find X in: " + chunk  │
-              │  )                        │──┐
-              └───────────┬───────────────┘  │
-                          │                  │
-                     ┌────┘                  │
-                     │                       │
-                     ▼                       │
-          ┌────────────────────┐             │
-          │  Sub-LLM Call      │             │
-          │  (smaller context) │             │
-          │  Processes chunk   │             │
-          │  Returns result ───│─────────────┘
-          └────────────────────┘
-                     │
-                     ▼
-          ┌────────────────────┐
-          │  5. Aggregate      │
-          │  Combine results   │
-          │  from all chunks   │
-          │  Build final       │
-          │  answer            │
-          └────────┬───────────┘
-                   │
-                   ▼
-          ┌────────────────────┐
-          │  6. Return Result  │
-          │  FINAL(answer)     │
-          └────────────────────┘
-```
+<svg class="iso-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f2-title">
+  <title id="b18-f2-title">RLM four-step execution loop with iterative REPL sub-calls</title>
+  <defs>
+    <marker id="b18-f2-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="b18-f2-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">RLM Execution Loop</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Programmatic inspection, chunk decomposition, recursive sub-calls, and final synthesis</text>
+  <rect x="36.0" y="94.0" width="134.0" height="72.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="103.0" y="123.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">1. Load REPL</text>
+  <text x="103.0" y="142.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">context = load_prompt()</text>
+  <rect x="208.0" y="94.0" width="134.0" height="72.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="275.0" y="123.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">2. Probe / Slice</text>
+  <text x="275.0" y="142.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">regex · chunks · peek()</text>
+  <rect x="380.0" y="94.0" width="134.0" height="72.0" rx="8.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="447.0" y="123.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">3. Recurse</text>
+  <text x="447.0" y="142.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">llm_query(chunk_i)</text>
+  <rect x="552.0" y="94.0" width="134.0" height="72.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="619.0" y="123.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">4. Return Final</text>
+  <text x="619.0" y="142.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">FINAL_VAR(answer)</text>
+  <line x1="170.0" y1="130.0" x2="206.0" y2="130.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f2-t)"/>
+  <line x1="302.0" y1="130.0" x2="378.0" y2="130.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f2-t)"/>
+  <line x1="474.0" y1="130.0" x2="550.0" y2="130.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f2-t)"/>
+  <path d="M 447 166 L 447 210 L 275 210 L 275 168" fill="none" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#b18-f2-a)"/>
+  <rect x="294.0" y="198.0" width="134.0" height="24.0" rx="12.0" fill="var(--fig-peach-soft)" stroke="var(--fig-peach-border)" stroke-width="1.2"/>
+  <text x="361.0" y="213.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-peach)">Iterate until resolved</text>
+  <text x="360.0" y="244.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Only concise intermediate variables enter the root LLM&#x27;s context window</text>
+</svg>
 
 ### Implementation Example
 
@@ -272,51 +235,77 @@ The MIT team tested RLMs on four challenging benchmarks with dramatically differ
 
 ### Performance Across Scales
 
-```txt
-┌────────────────────────────────────────────────────────────┐
-│  Performance vs Context Length (GPT-5 vs RLM)              │
-└────────────────────────────────────────────────────────────┘
-
-Score (%)
-     │                  S-NIAH (RLM ~95-100%)
-100% ├ ●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━●━━
-     │
- 90% ├ ○···○
-     │      ╲           S-NIAH (GPT-5 ~80-90%)
- 80% │       ○···○···○···○···○···○···○···○···○···○··
-     │
- 70% │
-     │                  OOLONG-Pairs (RLM ~58%)
- 60% ├ ■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━■━━
-     │                  OOLONG (RLM ~56.5%)
- 50% │ ▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━▲━━
-     │     △            OOLONG (GPT-5 ~44%)
- 40% │        △···△···△···△···△···△···△···△···△
-     │
- 30% │
-     │
- 20% │
-     │
- 10% │
-     │                  OOLONG-Pairs (GPT-5 ~0.04%)
-  0% ├ □···□···□···□···□···□···□···□···□···□···□···□
-     │
-     └─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────
-          8K   16K  33K  66K  131K 262K 524K  1M
-                    Context Length (tokens)
-
-
-LEGEND:
-━━━  Solid lines = RLM
-···  Dotted lines = Base GPT-5
-
-● / ○  S-NIAH (Simple task)
-▲ / △  OOLONG (Medium complexity)
-■ / □  OOLONG-Pairs (Highest complexity)
-
-Key Insight: RLM performance stays strong as complexity increases
-             while base models catastrophically degrade
-```
+<svg class="iso-svg" viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f3-title">
+  <title id="b18-f3-title">Performance versus context length comparing Base GPT-5 and RLM(GPT-5)</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Performance vs Context Length (GPT-5 vs RLM)</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">arXiv:2512.24601 Fig. 1 · Base GPT-5 hits 272K context wall; RLM scales past 1M tokens</text>
+  <text x="196" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-coral)">Base GPT-5 (272K limit)</text>
+  <line x1="54.0" y1="258.0" x2="340.0" y2="258.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="47.0" y="261.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0%</text>
+  <line x1="54.0" y1="213.7" x2="340.0" y2="213.7" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="47.0" y="217.2" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">25%</text>
+  <line x1="54.0" y1="169.4" x2="340.0" y2="169.4" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="47.0" y="172.9" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">50%</text>
+  <line x1="54.0" y1="125.1" x2="340.0" y2="125.1" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="47.0" y="128.6" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">75%</text>
+  <line x1="54.0" y1="80.9" x2="340.0" y2="80.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="47.0" y="84.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">100%</text>
+  <line x1="54.0" y1="258.0" x2="54.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="54.0" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">8K</text>
+  <line x1="135.7" y1="258.0" x2="135.7" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="135.7" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">32K</text>
+  <line x1="217.4" y1="258.0" x2="217.4" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="217.4" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">128K</text>
+  <line x1="299.1" y1="258.0" x2="299.1" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="299.1" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">512K</text>
+  <line x1="340.0" y1="258.0" x2="340.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="340.0" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1M</text>
+  <line x1="54.0" y1="72.0" x2="54.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="54.0" y1="258.0" x2="340.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="197.0" y="290.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Input context length (log)</text>
+  <rect x="261.6" y="72" width="78.4" height="186" fill="var(--fig-coral-soft)"/>
+  <path d="M54.0,82.6 L94.9,82.6 L135.7,82.6 L176.6,82.6 L217.4,82.6 L258.3,82.6" fill="none" stroke="var(--fig-slate)" stroke-width="2.1" stroke-dasharray="4 3"/>
+  <path d="M54.0,95.0 L94.9,121.6 L135.7,173.0 L176.6,181.8 L217.4,183.6 L258.3,206.6" fill="none" stroke="var(--fig-peach)" stroke-width="2.1"/>
+  <path d="M54.0,114.5 L94.9,160.6 L135.7,250.9 L176.6,254.5 L217.4,257.1 L258.3,257.6" fill="none" stroke="var(--fig-coral)" stroke-width="2.1"/>
+  <text x="296.0" y="134.0" text-anchor="middle" font-size="9" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">Beyond</text>
+  <text x="296.0" y="148.0" text-anchor="middle" font-size="9" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">272K</text>
+  <text x="536" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-teal)">RLM (GPT-5, depth = 1)</text>
+  <line x1="394.0" y1="258.0" x2="680.0" y2="258.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="387.0" y="261.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0%</text>
+  <line x1="394.0" y1="213.7" x2="680.0" y2="213.7" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="387.0" y="217.2" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">25%</text>
+  <line x1="394.0" y1="169.4" x2="680.0" y2="169.4" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="387.0" y="172.9" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">50%</text>
+  <line x1="394.0" y1="125.1" x2="680.0" y2="125.1" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="387.0" y="128.6" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">75%</text>
+  <line x1="394.0" y1="80.9" x2="680.0" y2="80.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="387.0" y="84.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">100%</text>
+  <line x1="394.0" y1="258.0" x2="394.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="394.0" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">8K</text>
+  <line x1="475.7" y1="258.0" x2="475.7" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="475.7" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">32K</text>
+  <line x1="557.4" y1="258.0" x2="557.4" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="557.4" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">128K</text>
+  <line x1="639.1" y1="258.0" x2="639.1" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="639.1" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">512K</text>
+  <line x1="680.0" y1="258.0" x2="680.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="680.0" y="274.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1M</text>
+  <line x1="394.0" y1="72.0" x2="394.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="394.0" y1="258.0" x2="680.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="537.0" y="290.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Input context length (log)</text>
+  <rect x="601.6" y="72" width="78.4" height="186" fill="var(--fig-teal-soft)"/>
+  <path d="M394.0,82.6 L434.9,82.6 L475.7,82.6 L516.6,82.6 L557.4,82.6 L598.3,82.6 L639.1,82.6 L680.0,82.6" fill="none" stroke="var(--fig-slate)" stroke-width="2.1" stroke-dasharray="4 3"/>
+  <path d="M394.0,128.7 L434.9,151.7 L475.7,158.8 L516.6,139.3 L557.4,158.8 L598.3,165.9 L639.1,169.4 L680.0,174.7" fill="none" stroke="var(--fig-teal)" stroke-width="2.1"/>
+  <path d="M394.0,109.2 L434.9,126.9 L475.7,151.7 L516.6,155.3 L557.4,160.6 L598.3,167.7 L639.1,173.0 L680.0,176.5" fill="none" stroke="var(--fig-chartreuse)" stroke-width="2.1"/>
+  <line x1="200" y1="305" x2="216" y2="305" stroke="var(--fig-slate)" stroke-width="2.2"/>
+  <text x="220" y="308.5" font-size="9" fill="var(--fig-ink-muted)">S-NIAH</text>
+  <line x1="290" y1="305" x2="306" y2="305" stroke="var(--fig-teal)" stroke-width="2.2"/>
+  <text x="310" y="308.5" font-size="9" fill="var(--fig-ink-muted)">OOLONG</text>
+  <line x1="385" y1="305" x2="401" y2="305" stroke="var(--fig-chartreuse)" stroke-width="2.2"/>
+  <text x="405" y="308.5" font-size="9" fill="var(--fig-ink-muted)">OOLONG-Pairs (RLM)</text>
+  <line x1="530" y1="305" x2="546" y2="305" stroke="var(--fig-coral)" stroke-width="2.2"/>
+  <text x="550" y="308.5" font-size="9" fill="var(--fig-ink-muted)">OOLONG-Pairs (GPT-5)</text>
+</svg>
 
 ### Benchmark Results
 
@@ -331,77 +320,65 @@ Key Insight: RLM performance stays strong as complexity increases
 
 ### Cost Efficiency
 
-```txt
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  Cost vs Performance Comparison (Mean ± Std Dev)                            │
-│  All costs in USD per query                                                 │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-═══════════════════════════════════════════════════════════════════════════════
-CODEQA (23K-4.2M tokens) - Code repository understanding
-═══════════════════════════════════════════════════════════════════════════════
-Method              Cost/Query          Performance      Cost-Efficiency
-───────────────────────────────────────────────────────────────────────────────
-Base GPT-5          $0.13 ± $0.07          24% *        ★☆☆☆☆ Can't fit all
-CodeAct + BM25      $0.06 ± $0.08          22% *        ★☆☆☆☆ Cheapest but fails
-Summary Agent       $1.31 ± $1.46          58%          ★★★☆☆ Expensive
-RLM(GPT-5)          $0.11 ± $0.10          62%          ★★★★★ Best value
-───────────────────────────────────────────────────────────────────────────────
-                    (* = hit context limits on many tasks)
-
-═══════════════════════════════════════════════════════════════════════════════
-BROWSECOMP+ (6-11M tokens) - Multi-document research
-═══════════════════════════════════════════════════════════════════════════════
-Method              Cost/Query          Performance      Cost-Efficiency
-───────────────────────────────────────────────────────────────────────────────
-Base GPT-5          N/A (fails)            0% *         ☆☆☆☆☆ Cannot run
-CodeAct + BM25      $0.71 ± $1.20          51%          ★★☆☆☆ Works but poor
-Summary Agent       $0.57 ± $0.10          70%          ★★★☆☆ Good but lossy
-RLM(GPT-5)          $0.99 ± $1.22          91%          ★★★★★ Highest quality
-───────────────────────────────────────────────────────────────────────────────
-                    (* = exceeds 272K token context window)
-
-═══════════════════════════════════════════════════════════════════════════════
-OOLONG (131K tokens) - Dense semantic aggregation
-═══════════════════════════════════════════════════════════════════════════════
-Method              Cost/Query          Performance      Cost-Efficiency
-───────────────────────────────────────────────────────────────────────────────
-Base GPT-5          $0.14 ± $0.02          44%          ★★☆☆☆ Baseline
-Summary Agent       $0.13 ± $0.01          46%          ★★☆☆☆ Slightly better
-CodeAct + BM25      $0.61 ± $1.06          38%          ★☆☆☆☆ More cost, worse
-RLM(GPT-5)          $0.43 ± $0.85          56.5%        ★★★★☆ 3x cost, +28% perf
-───────────────────────────────────────────────────────────────────────────────
-
-═══════════════════════════════════════════════════════════════════════════════
-OOLONG-PAIRS (32K tokens) - Quadratic pairwise reasoning
-═══════════════════════════════════════════════════════════════════════════════
-Method              Cost/Query          Performance      Cost-Efficiency
-───────────────────────────────────────────────────────────────────────────────
-Base GPT-5          $0.16 ± $0.10          0.04%        ☆☆☆☆☆ Complete failure
-Summary Agent       $0.13 ± $0.09          0.01%        ☆☆☆☆☆ Complete failure
-CodeAct + BM25      $0.75 ± $0.43          24.67%       ★★☆☆☆ Partial success
-RLM(GPT-5)          $0.33 ± $0.20          58.00%       ★★★★★ Only viable method
-───────────────────────────────────────────────────────────────────────────────
-
-
-KEY INSIGHTS:
-═════════════════════════════════════════════════════════════════════════════
-
-1. SHORT CONTEXTS (32K-131K): RLM costs 2-3x more than base model
-   Trade-off: Pay 2-3x for significantly better quality (+28% to +58% absolute)
-
-2. LONG CONTEXTS (4M+ tokens): RLM cheaper or comparable to alternatives
-   - CodeQA: RLM $0.11 vs Summary $1.31 (88% savings!)
-   - BrowseComp+: RLM $0.99 vs Summary $0.57 (but +30% performance)
-
-3. HIGH VARIANCE: Note the large ± values for RLM
-   - Median costs are good (Figure 3 in paper)
-   - But 95th percentile can be 10x higher due to long trajectories
-
-4. IMPOSSIBLE TASKS: RLM enables tasks that others simply cannot do
-   - BrowseComp+ with 10M tokens: Base model cannot even attempt
-   - OOLONG-Pairs: Base model ~0%, RLM ~58%
-```
+<svg class="iso-svg" viewBox="0 0 720 282" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f4-title">
+  <title id="b18-f4-title">Accuracy and cost per query across CodeQA, BrowseComp+, and OOLONG benchmarks</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Accuracy &amp; Cost/Query Across Long-Context Benchmarks</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Mean ± Std USD per query · RLM achieves highest accuracy across all three tasks</text>
+  <rect x="34.0" y="62.0" width="206.0" height="202.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="137.0" y="82.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">CodeQA (23K–4.2M)</text>
+  <text x="46" y="115" font-size="9.5" fill="var(--fig-ink-secondary)">Base GPT-5</text>
+  <rect x="110" y="105" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="110" y="105" width="27.8" height="14" rx="3" fill="var(--fig-slate-soft)" stroke="var(--fig-slate)" stroke-width="1.2"/>
+  <text x="110" y="130" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">24% · $0.13/q</text>
+  <text x="46" y="153" font-size="9.5" fill="var(--fig-ink-secondary)">CodeAct</text>
+  <rect x="110" y="143" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="110" y="143" width="25.5" height="14" rx="3" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.2"/>
+  <text x="110" y="168" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">22% · $0.06/q</text>
+  <text x="46" y="191" font-size="9.5" fill="var(--fig-ink-secondary)">Summary</text>
+  <rect x="110" y="181" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="110" y="181" width="67.3" height="14" rx="3" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.2"/>
+  <text x="110" y="206" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">58% · $1.31/q</text>
+  <text x="46" y="229" font-size="9.5" fill="var(--fig-ink-secondary)">RLM</text>
+  <rect x="110" y="219" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="110" y="219" width="71.9" height="14" rx="3" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.2"/>
+  <text x="110" y="244" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">62% · $0.11/q</text>
+  <rect x="260.0" y="62.0" width="206.0" height="202.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="363.0" y="82.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">BrowseComp+ (6–11M)</text>
+  <text x="272" y="115" font-size="9.5" fill="var(--fig-ink-secondary)">Base GPT-5</text>
+  <rect x="336" y="105" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="336" y="105" width="3.0" height="14" rx="3" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.2"/>
+  <text x="336" y="130" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">0% · N/A/q</text>
+  <text x="272" y="153" font-size="9.5" fill="var(--fig-ink-secondary)">CodeAct</text>
+  <rect x="336" y="143" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="336" y="143" width="59.2" height="14" rx="3" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.2"/>
+  <text x="336" y="168" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">51% · $0.71/q</text>
+  <text x="272" y="191" font-size="9.5" fill="var(--fig-ink-secondary)">Summary</text>
+  <rect x="336" y="181" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="336" y="181" width="81.2" height="14" rx="3" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.2"/>
+  <text x="336" y="206" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">70% · $0.57/q</text>
+  <text x="272" y="229" font-size="9.5" fill="var(--fig-ink-secondary)">RLM</text>
+  <rect x="336" y="219" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="336" y="219" width="105.6" height="14" rx="3" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.2"/>
+  <text x="336" y="244" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">91% · $0.99/q</text>
+  <rect x="486.0" y="62.0" width="206.0" height="202.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="589.0" y="82.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">OOLONG (131K)</text>
+  <text x="498" y="115" font-size="9.5" fill="var(--fig-ink-secondary)">Base GPT-5</text>
+  <rect x="562" y="105" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="562" y="105" width="51.0" height="14" rx="3" fill="var(--fig-slate-soft)" stroke="var(--fig-slate)" stroke-width="1.2"/>
+  <text x="562" y="130" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">44% · $0.14/q</text>
+  <text x="498" y="153" font-size="9.5" fill="var(--fig-ink-secondary)">CodeAct</text>
+  <rect x="562" y="143" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="562" y="143" width="44.1" height="14" rx="3" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.2"/>
+  <text x="562" y="168" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">38% · $0.61/q</text>
+  <text x="498" y="191" font-size="9.5" fill="var(--fig-ink-secondary)">Summary</text>
+  <rect x="562" y="181" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="562" y="181" width="53.4" height="14" rx="3" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.2"/>
+  <text x="562" y="206" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">46% · $0.13/q</text>
+  <text x="498" y="229" font-size="9.5" fill="var(--fig-ink-secondary)">RLM</text>
+  <rect x="562" y="219" width="116" height="14" rx="3" fill="var(--fig-surface-alt)"/>
+  <rect x="562" y="219" width="65.5" height="14" rx="3" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.2"/>
+  <text x="562" y="244" font-family="Geist Mono, monospace" font-size="8.8" fill="var(--fig-ink-muted)">56.5% · $0.43/q</text>
+</svg>
 
 ### Key Takeaways
 
@@ -446,41 +423,30 @@ answer = llm_query(f"About the festival: {relevant_context}")
 
 For semantically complex tasks, RLMs chunk intelligently:
 
-```txt
-┌────────────────────────────────────────────────────┐
-│  Task: Classify 1000 questions semantically        │
-└────────────────────────────────────────────────────┘
-
-Instead of:
-  ❌ Read all 1000 → Process in one giant prompt
-
-RLM does:
-  ✅ Chunk into 100 groups of 10
-     ↓
-  For each chunk:
-     llm_query("Classify these 10 questions...")
-     Store results in buffer
-     ↓
-  Aggregate all buffers → Final answer
-
-  ┌──────┐  ┌──────┐  ┌──────┐     ┌──────┐
-  │Chunk1│  │Chunk2│  │Chunk3│ ... │Chunk │
-  │ 10Qs │  │ 10Qs │  │ 10Qs │     │100 Qs│
-  └──┬───┘  └──┬───┘  └──┬───┘     └──┬───┘
-     │         │         │            │
-     ▼         ▼         ▼            ▼
-   [LLM]    [LLM]    [LLM]     ... [LLM] ← 100 parallel
-     │         │         │            │    sub-calls
-     ▼         ▼         ▼            ▼
-    Res1     Res2      Res3    ...   Res100
-     └─────────┴─────────┴──── ... ───┘
-                    │
-                    ▼
-             Aggregate Results
-                    │
-                    ▼
-              Final Answer
-```
+<svg class="iso-svg" viewBox="0 0 720 194" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f5-title">
+  <title id="b18-f5-title">RLM semantic classification flow batching 1000 questions</title>
+  <defs>
+    <marker id="b18-f5-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Semantic Batching Example: 1,000 Questions</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">RLM partitions long corpora into programmatic batches and aggregates answers</text>
+  <rect x="36.0" y="82.0" width="140.0" height="64.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="106.0" y="110.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">1,000 Questions</text>
+  <text x="106.0" y="128.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">REPL array context</text>
+  <rect x="212.0" y="82.0" width="134.0" height="64.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="279.0" y="110.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Batch Splitter</text>
+  <text x="279.0" y="128.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">50 items × 20 calls</text>
+  <rect x="382.0" y="82.0" width="134.0" height="64.0" rx="8.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="449.0" y="110.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Sub-LLM Map</text>
+  <text x="449.0" y="128.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">parallel classification</text>
+  <rect x="552.0" y="82.0" width="132.0" height="64.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="618.0" y="110.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Aggregate</text>
+  <text x="618.0" y="128.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">typed JSON counts</text>
+  <line x1="176.0" y1="114.0" x2="210.0" y2="114.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f5-t)"/>
+  <line x1="346.0" y1="114.0" x2="380.0" y2="114.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f5-t)"/>
+  <line x1="516.0" y1="114.0" x2="550.0" y2="114.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b18-f5-t)"/>
+  <text x="360.0" y="174.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Zero truncation · deterministic coverage over every item · auditable per-batch logs</text>
+</svg>
 
 ### 3. Answer Verification Through Sub-Calls
 
@@ -557,67 +523,35 @@ This bypasses the model's output token limit entirely!
 
 ### Cost-Benefit Trade-off
 
-```
-┌────────────────────────────────────────────────────────────────┐
-│  Performance vs Context Length: When Does RLM Win?             │
-└────────────────────────────────────────────────────────────────┘
-
-Performance
-    ▲
-100%│
-    │ ●━━━━━━━━━━━●━━━━━━━━━●━━━━━━━━━●  RLM (stable)
- 80%│ ○╲
-    │   ○╲
- 60%│     ○╲━━━━━━━━━━━━━━━━━━━━━━━━━━━  Base Model (degrades)
-    │       ○╲
- 40%│         ○╲
-    │           ○╲
- 20%│             ○╲
-    │               ○
-  0%│                X  (Base model fails - exceeds 272K limit)
-    └────┬──────┬──────┬──────┬──────┬──────┬──────────►
-        10K   50K   100K  272K  500K   1M    10M+  Context Size
-                           ▲
-                           │
-                  GPT-5 context limit
-
-
-DECISION FRAMEWORK (much simpler):
-
-┌──────────────────┬─────────────────┬──────────────────────────┐
-│ Scenario         │ Use This        │ Reasoning                │
-├──────────────────┼─────────────────┼──────────────────────────┤
-│ Short & Simple   │ BASE MODEL      │ RLM overhead not needed  │
-│ (<10K tokens,    │                 │ Faster, simpler          │
-│ easy task)       │                 │                          │
-├──────────────────┼─────────────────┼──────────────────────────┤
-│ Short & Complex  │ RLM             │ Dense processing needed  │
-│ (<100K tokens,   │                 │ Example: OOLONG-Pairs    │
-│ info-dense)      │                 │ 32K tokens, 58% vs 0%    │
-├──────────────────┼─────────────────┼──────────────────────────┤
-│ Long but Simple  │ BASE MODEL OK   │ If it fits in context    │
-│ (100-272K,       │ (RLM better)    │ RLM ~10-20% better       │
-│ sparse task)     │                 │                          │
-├──────────────────┼─────────────────┼──────────────────────────┤
-│ Long & Complex   │ RLM STRONGLY    │ Base model degrades      │
-│ (100-272K,       │ RECOMMENDED     │ RLM maintains quality    │
-│ dense task)      │                 │                          │
-├──────────────────┼─────────────────┼──────────────────────────┤
-│ Beyond Limit     │ RLM ONLY        │ Base model cannot run    │
-│ (>272K tokens)   │ OPTION          │ No alternative           │
-└──────────────────┴─────────────────┴──────────────────────────┘
-
-
-KEY INSIGHT: Two factors matter:
-
-1. CONTEXT LENGTH
-   ├─ Within limit (< 272K): You have a choice
-   └─ Beyond limit (> 272K): RLM is the only option
-
-2. TASK COMPLEXITY (if within limit)
-   ├─ Simple (find one thing): Base model is fine
-   └─ Dense (process everything): RLM wins by a lot
-```
+<svg class="iso-svg" viewBox="0 0 720 304" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f6-title">
+  <title id="b18-f6-title">Performance crossover showing when RLM outperforms direct context prompting</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">When Does RLM Win? Complexity &amp; Length Crossover</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">RLM avoids quadratic context decay and overtakes direct prompting as input grows</text>
+  <line x1="64.0" y1="254.0" x2="670.0" y2="254.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="257.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0%</text>
+  <line x1="64.0" y1="167.9" x2="670.0" y2="167.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="171.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">50%</text>
+  <line x1="64.0" y1="81.8" x2="670.0" y2="81.8" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="85.3" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">100%</text>
+  <line x1="64.0" y1="254.0" x2="64.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="64.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">4K</text>
+  <line x1="215.5" y1="254.0" x2="215.5" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="215.5" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">32K</text>
+  <line x1="367.0" y1="254.0" x2="367.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="367.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">128K</text>
+  <line x1="518.5" y1="254.0" x2="518.5" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="518.5" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">512K</text>
+  <line x1="670.0" y1="254.0" x2="670.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="670.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">2M+</text>
+  <line x1="64.0" y1="68.0" x2="64.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="64.0" y1="254.0" x2="670.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="367.0" y="286.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Effective context length &amp; reasoning density</text>
+  <rect x="270.0" y="68" width="400.0" height="186" fill="var(--fig-teal-soft)" opacity="0.6"/>
+  <path d="M64.0,95.6 L76.4,95.6 L88.7,95.6 L101.1,95.6 L113.5,95.6 L125.8,95.6 L138.2,95.6 L150.6,95.6 L162.9,95.8 L175.3,98.4 L187.7,102.0 L200.0,106.1 L212.4,110.7 L224.8,115.4 L237.1,120.4 L249.5,125.4 L261.9,130.5 L274.2,135.6 L286.6,140.6 L299.0,145.6 L311.3,150.6 L323.7,155.4 L336.1,160.2 L348.4,164.8 L360.8,169.3 L373.2,173.7 L385.6,177.9 L397.9,182.0 L410.3,185.9 L422.7,189.7 L435.0,193.3 L447.4,196.8 L459.8,200.1 L472.1,203.3 L484.5,206.3 L496.9,209.2 L509.2,211.9 L521.6,214.5 L534.0,217.0 L546.3,219.3 L558.7,221.6 L571.1,223.7 L583.4,225.6 L595.8,227.5 L608.2,229.3 L620.5,230.9 L632.9,232.5 L645.3,234.0 L657.6,235.4 L670.0,236.7" fill="none" stroke="var(--fig-coral)" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <path d="M64.0,102.4 L76.4,102.8 L88.7,103.1 L101.1,103.5 L113.5,103.9 L125.8,104.2 L138.2,104.6 L150.6,104.9 L162.9,105.3 L175.3,105.6 L187.7,106.0 L200.0,106.3 L212.4,106.7 L224.8,107.0 L237.1,107.4 L249.5,107.7 L261.9,108.1 L274.2,108.4 L286.6,108.8 L299.0,109.1 L311.3,109.5 L323.7,109.8 L336.1,110.2 L348.4,110.5 L360.8,110.9 L373.2,111.2 L385.6,111.6 L397.9,111.9 L410.3,112.3 L422.7,112.6 L435.0,113.0 L447.4,113.3 L459.8,113.7 L472.1,114.0 L484.5,114.4 L496.9,114.7 L509.2,115.1 L521.6,115.4 L534.0,115.8 L546.3,116.2 L558.7,116.5 L571.1,116.9 L583.4,117.2 L595.8,117.6 L608.2,117.9 L620.5,118.3 L632.9,118.6 L645.3,119.0 L657.6,119.3 L670.0,119.7" fill="none" stroke="var(--fig-teal)" stroke-width="2.5"/>
+  <text x="472.0" y="102.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">RLM regime (stable accuracy)</text>
+  <text x="275.0" y="232.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">Direct LLM (context rot)</text>
+</svg>
 
 ---
 
@@ -635,15 +569,37 @@ Current models weren't trained for this workflow. Imagine models explicitly trai
 ### 2. Deeper Recursion Trees
 
 The study used only 1 level of recursion (root → sub-LLM). What about:
-```
-Root LLM
-  ├─ Sub-LLM 1
-  │    ├─ Sub-sub-LLM 1.1
-  │    └─ Sub-sub-LLM 1.2
-  ├─ Sub-LLM 2
-  │    └─ Sub-sub-LLM 2.1
-  └─ Sub-LLM 3
-```
+<svg class="iso-svg" viewBox="0 0 720 248" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b18-f7-title">
+  <title id="b18-f7-title">Recursive sub-LLM tree hierarchy</title>
+  <defs>
+    <marker id="b18-f7-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Recursive Sub-LLM Call Hierarchy</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Bounded tree decomposition keeps every individual call well inside peak attention</text>
+  <rect x="285.0" y="62.0" width="150.0" height="36.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="360.0" y="84.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Root LLM (depth 0)</text>
+  <line x1="360.0" y1="98.0" x2="155.0" y2="128.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="80.0" y="130.0" width="150.0" height="34.0" rx="7.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="155.0" y="151.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Sub-LLM 1</text>
+  <line x1="360.0" y1="98.0" x2="360.0" y2="128.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="285.0" y="130.0" width="150.0" height="34.0" rx="7.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="360.0" y="151.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Sub-LLM 2</text>
+  <line x1="360.0" y1="98.0" x2="565.0" y2="128.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="490.0" y="130.0" width="150.0" height="34.0" rx="7.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="565.0" y="151.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Sub-LLM 3</text>
+  <line x1="155.0" y1="164.0" x2="80.0" y2="196.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="32.0" y="198.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="80.0" y="217.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">Leaf 1.1</text>
+  <line x1="155.0" y1="164.0" x2="196.0" y2="196.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="148.0" y="198.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="196.0" y="217.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">Leaf 1.2</text>
+  <line x1="360.0" y1="164.0" x2="306.0" y2="196.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="258.0" y="198.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="306.0" y="217.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">Leaf 2.1</text>
+  <line x1="360.0" y1="164.0" x2="422.0" y2="196.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b18-f7-a)"/>
+  <rect x="374.0" y="198.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="422.0" y="217.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">Leaf 2.2</text>
+</svg>
 
 ### 3. Asynchronous Processing
 

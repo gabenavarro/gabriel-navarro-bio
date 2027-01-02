@@ -55,62 +55,62 @@ This matters because accurate perturbation prediction is foundational for drug d
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-1-title">
+<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-1-title" class="iso-svg">
   <title id="fm-1-title">The central question: can foundation models predict cellular response to perturbations?</title>
   <defs>
-    <marker id="arrow1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
-    <marker id="arrow1g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#22c55e"/></marker>
+    <marker id="arrow1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="arrow1g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">The Central Question</text>
+  <text x="360" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="var(--fig-ink)">The Central Question</text>
   <!-- Perturbation box -->
-  <rect x="40" y="50" width="180" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="130" y="78" text-anchor="middle" font-weight="600" fill="#1e40af">Perturbation</text>
-  <text x="130" y="96" text-anchor="middle" font-size="11" fill="#64748b">(gene KO or drug)</text>
+  <rect x="40" y="50" width="180" height="70" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="130" y="78" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Perturbation</text>
+  <text x="130" y="96" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(gene KO or drug)</text>
   <!-- Arrow with ? -->
-  <line x1="220" y1="85" x2="370" y2="85" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow1)"/>
-  <text x="295" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="#ef4444">?</text>
+  <line x1="220" y1="85" x2="370" y2="85" stroke="var(--fig-axis)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow1)"/>
+  <text x="295" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fig-coral)">?</text>
   <!-- Response box -->
-  <rect x="380" y="50" width="200" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="480" y="78" text-anchor="middle" font-weight="600" fill="#92400e">Cellular Response</text>
-  <text x="480" y="96" text-anchor="middle" font-size="11" fill="#64748b">(gene expression)</text>
+  <rect x="380" y="50" width="200" height="70" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="480" y="78" text-anchor="middle" font-weight="600" fill="var(--fig-peach)">Cellular Response</text>
+  <text x="480" y="96" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(gene expression)</text>
   <!-- Down arrow -->
-  <line x1="130" y1="120" x2="130" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow1)"/>
-  <text x="230" y="152" font-size="11" fill="#64748b">Represented as...</text>
+  <line x1="130" y1="120" x2="130" y2="170" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+  <text x="230" y="152" font-size="11" fill="var(--fig-axis)">Represented as...</text>
   <!-- Embedding box -->
-  <rect x="55" y="178" width="150" height="55" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="130" y="200" text-anchor="middle" font-weight="600" fill="#166534">Embedding</text>
-  <text x="130" y="218" text-anchor="middle" font-size="11" fill="#64748b">from FM</text>
+  <rect x="55" y="178" width="150" height="55" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="130" y="200" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">Embedding</text>
+  <text x="130" y="218" text-anchor="middle" font-size="11" fill="var(--fig-axis)">from FM</text>
   <!-- Branch lines -->
-  <line x1="130" y1="233" x2="130" y2="270" stroke="#22c55e" stroke-width="1.5"/>
-  <line x1="130" y1="270" x2="90" y2="270" stroke="#22c55e" stroke-width="1.5"/>
-  <line x1="130" y1="270" x2="630" y2="270" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="130" y1="233" x2="130" y2="270" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <line x1="130" y1="270" x2="90" y2="270" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <line x1="130" y1="270" x2="630" y2="270" stroke="var(--fig-teal)" stroke-width="1.5"/>
   <!-- DNA -->
-  <line x1="90" y1="270" x2="90" y2="300" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow1g)"/>
-  <rect x="30" y="308" width="120" height="80" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="90" y="332" text-anchor="middle" font-weight="600" fill="#991b1b">DNA FMs</text>
-  <text x="90" y="352" text-anchor="middle" font-size="12" fill="#dc2626">weak</text>
+  <line x1="90" y1="270" x2="90" y2="300" stroke="var(--fig-teal)" stroke-width="1.5" marker-end="url(#arrow1g)"/>
+  <rect x="30" y="308" width="120" height="80" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="90" y="332" text-anchor="middle" font-weight="600" fill="var(--fig-coral)">DNA FMs</text>
+  <text x="90" y="352" text-anchor="middle" font-size="12" fill="var(--fig-coral)">weak</text>
   <text x="90" y="372" text-anchor="middle" font-size="16">✗</text>
   <!-- Protein -->
-  <line x1="270" y1="270" x2="270" y2="300" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow1g)"/>
-  <rect x="210" y="308" width="120" height="80" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="270" y="332" text-anchor="middle" font-weight="600" fill="#991b1b">Protein FMs</text>
-  <text x="270" y="352" text-anchor="middle" font-size="12" fill="#dc2626">weak</text>
+  <line x1="270" y1="270" x2="270" y2="300" stroke="var(--fig-teal)" stroke-width="1.5" marker-end="url(#arrow1g)"/>
+  <rect x="210" y="308" width="120" height="80" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="270" y="332" text-anchor="middle" font-weight="600" fill="var(--fig-coral)">Protein FMs</text>
+  <text x="270" y="352" text-anchor="middle" font-size="12" fill="var(--fig-coral)">weak</text>
   <text x="270" y="372" text-anchor="middle" font-size="16">✗</text>
   <!-- Expression -->
-  <line x1="450" y1="270" x2="450" y2="300" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow1g)"/>
-  <rect x="390" y="308" width="120" height="80" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="450" y="332" text-anchor="middle" font-weight="600" fill="#854d0e">scRNA FMs</text>
-  <text x="450" y="352" text-anchor="middle" font-size="12" fill="#ca8a04">medium</text>
+  <line x1="450" y1="270" x2="450" y2="300" stroke="var(--fig-teal)" stroke-width="1.5" marker-end="url(#arrow1g)"/>
+  <rect x="390" y="308" width="120" height="80" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="450" y="332" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)">scRNA FMs</text>
+  <text x="450" y="352" text-anchor="middle" font-size="12" fill="var(--fig-chartreuse)">medium</text>
   <text x="450" y="372" text-anchor="middle" font-size="16">◐</text>
   <!-- Interactome -->
-  <line x1="630" y1="270" x2="630" y2="300" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow1g)"/>
-  <rect x="560" y="308" width="140" height="80" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="630" y="332" text-anchor="middle" font-weight="700" fill="#166534">Interactome FMs</text>
-  <text x="630" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">STRONG</text>
+  <line x1="630" y1="270" x2="630" y2="300" stroke="var(--fig-teal)" stroke-width="1.5" marker-end="url(#arrow1g)"/>
+  <rect x="560" y="308" width="140" height="80" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="630" y="332" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Interactome FMs</text>
+  <text x="630" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fig-teal)">STRONG</text>
   <text x="630" y="372" text-anchor="middle" font-size="16">✓</text>
   <!-- Side label -->
-  <text x="480" y="148" font-size="11" fill="#475569" font-style="italic">Which FM embeddings actually</text>
-  <text x="480" y="164" font-size="11" fill="#475569" font-style="italic">help predict the response?</text>
+  <text x="480" y="148" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Which FM embeddings actually</text>
+  <text x="480" y="164" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">help predict the response?</text>
 </svg>
 
 ### Key Takeaways
@@ -134,47 +134,47 @@ This paper resolves the contradiction by showing that **the answer depends on wh
 
 ### Concept Diagram
 
-<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-2-title">
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-2-title" class="iso-svg">
   <title id="fm-2-title">Evolution of Perturbation Prediction Methods</title>
   <defs>
-    <marker id="arrow2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
-    <marker id="arrow2b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#3b82f6"/></marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="arrow2b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-petrol)"/></marker>
   </defs>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Evolution of Perturbation Prediction Methods</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Evolution of Perturbation Prediction Methods</text>
   <!-- Row 1: Three eras -->
-  <rect x="20" y="50" width="170" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="105" y="74" text-anchor="middle" font-weight="600" fill="#334155">Differential Eqns</text>
-  <text x="105" y="92" text-anchor="middle" font-size="11" fill="#64748b">(GRNs)</text>
-  <line x1="190" y1="82" x2="240" y2="82" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
-  <rect x="250" y="50" width="170" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="335" y="74" text-anchor="middle" font-weight="600" fill="#334155">Classical ML</text>
-  <text x="335" y="92" text-anchor="middle" font-size="11" fill="#64748b">(ElasticNet, MatFact)</text>
-  <line x1="420" y1="82" x2="470" y2="82" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow2)"/>
-  <rect x="480" y="50" width="190" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="575" y="74" text-anchor="middle" font-weight="600" fill="#334155">Deep Learning</text>
-  <text x="575" y="92" text-anchor="middle" font-size="11" fill="#64748b">(scGen, CPA, GEARS)</text>
+  <rect x="20" y="50" width="170" height="65" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="105" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Differential Eqns</text>
+  <text x="105" y="92" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(GRNs)</text>
+  <line x1="190" y1="82" x2="240" y2="82" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <rect x="250" y="50" width="170" height="65" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="335" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Classical ML</text>
+  <text x="335" y="92" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(ElasticNet, MatFact)</text>
+  <line x1="420" y1="82" x2="470" y2="82" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <rect x="480" y="50" width="190" height="65" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="575" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Deep Learning</text>
+  <text x="575" y="92" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(scGen, CPA, GEARS)</text>
   <!-- Arrow down -->
-  <line x1="575" y1="115" x2="575" y2="155" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow2b)"/>
+  <line x1="575" y1="115" x2="575" y2="155" stroke="var(--fig-petrol)" stroke-width="2" marker-end="url(#arrow2b)"/>
   <!-- Foundation Models box -->
-  <rect x="460" y="162" width="230" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="575" y="187" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Foundation Models</text>
-  <text x="575" y="205" text-anchor="middle" font-size="11" fill="#3b82f6">(This work)</text>
+  <rect x="460" y="162" width="230" height="60" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="575" y="187" text-anchor="middle" font-weight="700" font-size="14" fill="var(--fig-petrol)">Foundation Models</text>
+  <text x="575" y="205" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">(This work)</text>
   <!-- Branch down -->
-  <line x1="575" y1="222" x2="575" y2="255" stroke="#3b82f6" stroke-width="2"/>
-  <line x1="350" y1="255" x2="680" y2="255" stroke="#3b82f6" stroke-width="1.5"/>
+  <line x1="575" y1="222" x2="575" y2="255" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <line x1="350" y1="255" x2="680" y2="255" stroke="var(--fig-petrol)" stroke-width="1.5"/>
   <!-- Three outcomes -->
-  <line x1="350" y1="255" x2="350" y2="275" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow2b)"/>
-  <rect x="280" y="282" width="140" height="45" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="350" y="304" text-anchor="middle" font-size="12" fill="#991b1b">Some FMs fail</text>
-  <text x="350" y="318" text-anchor="middle" font-size="10" fill="#b91c1c">✗ No gain over baselines</text>
-  <line x1="520" y1="255" x2="520" y2="275" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow2b)"/>
-  <rect x="440" y="282" width="160" height="45" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="520" y="304" text-anchor="middle" font-size="12" fill="#166534">Some FMs excel</text>
-  <text x="520" y="318" text-anchor="middle" font-size="10" fill="#16a34a">✓ Interactome-based</text>
-  <line x1="680" y1="255" x2="680" y2="275" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow2b)"/>
-  <rect x="605" y="282" width="150" height="45" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="680" y="304" text-anchor="middle" font-size="12" fill="#6b21a8">Fusion is best</text>
-  <text x="680" y="318" text-anchor="middle" font-size="10" fill="#7c3aed">★ Multi-modal</text>
+  <line x1="350" y1="255" x2="350" y2="275" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#arrow2b)"/>
+  <rect x="280" y="282" width="140" height="45" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="350" y="304" text-anchor="middle" font-size="12" fill="var(--fig-coral)">Some FMs fail</text>
+  <text x="350" y="318" text-anchor="middle" font-size="10" fill="var(--fig-coral)">✗ No gain over baselines</text>
+  <line x1="520" y1="255" x2="520" y2="275" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#arrow2b)"/>
+  <rect x="440" y="282" width="160" height="45" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="520" y="304" text-anchor="middle" font-size="12" fill="var(--fig-teal)">Some FMs excel</text>
+  <text x="520" y="318" text-anchor="middle" font-size="10" fill="var(--fig-teal)">✓ Interactome-based</text>
+  <line x1="680" y1="255" x2="680" y2="275" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#arrow2b)"/>
+  <rect x="605" y="282" width="150" height="45" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="680" y="304" text-anchor="middle" font-size="12" fill="var(--fig-petrol)">Fusion is best</text>
+  <text x="680" y="318" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">★ Multi-modal</text>
 </svg>
 
 ### Key Takeaways
@@ -199,42 +199,42 @@ Remarkably, on the K562 cell line, the best single embedding closes 77% of the g
 
 #### Concept Diagram
 
-<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-3-title">
+<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-3-title" class="iso-svg">
   <title id="fm-3-title">Embedding Performance Ranking (Best to Worst)</title>
-  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Embedding Performance Ranking (Best → Worst)</text>
-  <text x="340" y="42" text-anchor="middle" font-size="11" fill="#64748b">Key insight: Modality matters more than model architecture</text>
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Embedding Performance Ranking (Best → Worst)</text>
+  <text x="340" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Key insight: Modality matters more than model architecture</text>
   <!-- Category 1: Prior Knowledge -->
-  <rect x="30" y="60" width="620" height="115" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="50" y="82" font-weight="700" fill="#166534" font-size="14">★ PRIOR KNOWLEDGE (Interactome)</text>
-  <circle cx="60" cy="100" r="5" fill="#22c55e"/><text x="75" y="105" fill="#334155">STRING WaveGC</text>
-  <rect x="230" y="93" width="160" height="16" rx="3" fill="#22c55e" opacity="0.8"/><text x="400" y="105" font-size="11" fill="#16a34a" font-weight="600">← Best overall</text>
-  <circle cx="60" cy="120" r="5" fill="#22c55e"/><text x="75" y="125" fill="#334155">STRING GNN</text>
-  <rect x="230" y="113" width="148" height="16" rx="3" fill="#22c55e" opacity="0.65"/>
-  <circle cx="60" cy="140" r="5" fill="#22c55e"/><text x="75" y="145" fill="#334155">GenotypeVAE</text>
-  <rect x="230" y="133" width="140" height="16" rx="3" fill="#22c55e" opacity="0.55"/>
-  <circle cx="60" cy="160" r="5" fill="#22c55e"/><text x="75" y="165" fill="#334155">GenePT variants</text>
-  <rect x="230" y="153" width="132" height="16" rx="3" fill="#22c55e" opacity="0.45"/>
+  <rect x="30" y="60" width="620" height="115" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="50" y="82" font-weight="700" fill="var(--fig-teal)" font-size="14">★ PRIOR KNOWLEDGE (Interactome)</text>
+  <circle cx="60" cy="100" r="5" fill="var(--fig-teal)"/><text x="75" y="105" fill="var(--fig-ink-secondary)">STRING WaveGC</text>
+  <rect x="230" y="93" width="160" height="16" rx="3" fill="var(--fig-teal)" opacity="0.8"/><text x="400" y="105" font-size="11" fill="var(--fig-teal)" font-weight="600">← Best overall</text>
+  <circle cx="60" cy="120" r="5" fill="var(--fig-teal)"/><text x="75" y="125" fill="var(--fig-ink-secondary)">STRING GNN</text>
+  <rect x="230" y="113" width="148" height="16" rx="3" fill="var(--fig-teal)" opacity="0.65"/>
+  <circle cx="60" cy="140" r="5" fill="var(--fig-teal)"/><text x="75" y="145" fill="var(--fig-ink-secondary)">GenotypeVAE</text>
+  <rect x="230" y="133" width="140" height="16" rx="3" fill="var(--fig-teal)" opacity="0.55"/>
+  <circle cx="60" cy="160" r="5" fill="var(--fig-teal)"/><text x="75" y="165" fill="var(--fig-ink-secondary)">GenePT variants</text>
+  <rect x="230" y="153" width="132" height="16" rx="3" fill="var(--fig-teal)" opacity="0.45"/>
   <!-- Category 2: Expression -->
-  <rect x="30" y="190" width="620" height="95" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="50" y="212" font-weight="700" fill="#854d0e" font-size="14">● EXPRESSION (scRNA-seq FMs)</text>
-  <circle cx="60" cy="232" r="5" fill="#eab308"/><text x="75" y="237" fill="#334155">scGPT</text>
-  <rect x="230" y="225" width="100" height="16" rx="3" fill="#eab308" opacity="0.6"/>
-  <circle cx="60" cy="252" r="5" fill="#eab308"/><text x="75" y="257" fill="#334155">AIDO.Cell 100M</text>
-  <rect x="230" y="245" width="94" height="16" rx="3" fill="#eab308" opacity="0.5"/>
-  <text x="400" y="257" font-size="11" fill="#ca8a04" font-style="italic">Bigger = better</text>
-  <circle cx="60" cy="272" r="5" fill="#eab308"/><text x="75" y="277" fill="#334155">scPRINT</text>
-  <rect x="230" y="265" width="88" height="16" rx="3" fill="#eab308" opacity="0.4"/>
+  <rect x="30" y="190" width="620" height="95" rx="10" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="50" y="212" font-weight="700" fill="var(--fig-chartreuse)" font-size="14">● EXPRESSION (scRNA-seq FMs)</text>
+  <circle cx="60" cy="232" r="5" fill="var(--fig-chartreuse)"/><text x="75" y="237" fill="var(--fig-ink-secondary)">scGPT</text>
+  <rect x="230" y="225" width="100" height="16" rx="3" fill="var(--fig-chartreuse)" opacity="0.6"/>
+  <circle cx="60" cy="252" r="5" fill="var(--fig-chartreuse)"/><text x="75" y="257" fill="var(--fig-ink-secondary)">AIDO.Cell 100M</text>
+  <rect x="230" y="245" width="94" height="16" rx="3" fill="var(--fig-chartreuse)" opacity="0.5"/>
+  <text x="400" y="257" font-size="11" fill="var(--fig-chartreuse)" font-style="italic">Bigger = better</text>
+  <circle cx="60" cy="272" r="5" fill="var(--fig-chartreuse)"/><text x="75" y="277" fill="var(--fig-ink-secondary)">scPRINT</text>
+  <rect x="230" y="265" width="88" height="16" rx="3" fill="var(--fig-chartreuse)" opacity="0.4"/>
   <!-- Category 3: Protein -->
-  <rect x="30" y="300" width="620" height="75" rx="10" fill="#fff1f2" stroke="#f97316" stroke-width="1.5"/>
-  <text x="50" y="322" font-weight="700" fill="#9a3412" font-size="14">○ PROTEIN SEQUENCE</text>
-  <circle cx="60" cy="342" r="5" fill="#f97316"/><text x="75" y="347" fill="#334155">STRING Sequence / ESM2 / AIDO.ProteinRAG</text>
-  <rect x="330" y="335" width="64" height="16" rx="3" fill="#f97316" opacity="0.4"/>
+  <rect x="30" y="300" width="620" height="75" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="50" y="322" font-weight="700" fill="var(--fig-peach)" font-size="14">○ PROTEIN SEQUENCE</text>
+  <circle cx="60" cy="342" r="5" fill="var(--fig-peach)"/><text x="75" y="347" fill="var(--fig-ink-secondary)">STRING Sequence / ESM2 / AIDO.ProteinRAG</text>
+  <rect x="330" y="335" width="64" height="16" rx="3" fill="var(--fig-peach)" opacity="0.4"/>
   <!-- Category 4: DNA -->
-  <rect x="30" y="390" width="620" height="55" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="50" y="412" font-weight="700" fill="#991b1b" font-size="14">△ DNA SEQUENCE</text>
-  <circle cx="60" cy="432" r="5" fill="#ef4444"/><text x="75" y="437" fill="#334155">AIDO.DNA</text>
-  <rect x="230" y="425" width="42" height="16" rx="3" fill="#ef4444" opacity="0.4"/>
-  <text x="282" y="437" font-size="11" fill="#dc2626" font-style="italic">← Weakest</text>
+  <rect x="30" y="390" width="620" height="55" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="50" y="412" font-weight="700" fill="var(--fig-coral)" font-size="14">△ DNA SEQUENCE</text>
+  <circle cx="60" cy="432" r="5" fill="var(--fig-coral)"/><text x="75" y="437" fill="var(--fig-ink-secondary)">AIDO.DNA</text>
+  <rect x="230" y="425" width="42" height="16" rx="3" fill="var(--fig-coral)" opacity="0.4"/>
+  <text x="282" y="437" font-size="11" fill="var(--fig-coral)" font-style="italic">← Weakest</text>
 </svg>
 
 #### Implementation
@@ -309,45 +309,45 @@ The takeaway is sobering: current perturbation datasets may be too small to reli
 
 #### Concept Diagram
 
-<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-4-title">
+<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-4-title" class="iso-svg">
   <title id="fm-4-title">Fine-Tuning Results on K562</title>
-  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Fine-Tuning Results on K562</text>
+  <text x="340" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Fine-Tuning Results on K562</text>
   <!-- Axis labels -->
-  <text x="100" y="56" font-size="11" fill="#64748b" font-weight="600">Method</text>
-  <text x="630" y="56" font-size="11" fill="#64748b" font-weight="600" text-anchor="end">L2 Error (lower = better)</text>
+  <text x="100" y="56" font-size="11" fill="var(--fig-axis)" font-weight="600">Method</text>
+  <text x="630" y="56" font-size="11" fill="var(--fig-axis)" font-weight="600" text-anchor="end">L2 Error (lower = better)</text>
   <!-- Bars -->
   <!-- STRING GNN Frozen -->
-  <text x="240" y="85" text-anchor="end" fill="#334155" font-size="12">STRING GNN Frozen + kNN</text>
-  <rect x="250" y="72" width="280" height="20" rx="4" fill="#3b82f6" opacity="0.7"/>
-  <text x="538" y="87" font-size="11" fill="#1e40af" font-weight="600">Good</text>
+  <text x="240" y="85" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">STRING GNN Frozen + kNN</text>
+  <rect x="250" y="72" width="280" height="20" rx="4" fill="var(--fig-petrol)" opacity="0.7"/>
+  <text x="538" y="87" font-size="11" fill="var(--fig-petrol)" font-weight="600">Good</text>
   <!-- STRING GNN FT -->
-  <text x="240" y="115" text-anchor="end" fill="#334155" font-size="12">STRING GNN Fine-Tuned</text>
-  <rect x="250" y="102" width="320" height="20" rx="4" fill="#ef4444" opacity="0.6"/>
-  <text x="578" y="117" font-size="11" fill="#dc2626" font-weight="600">Worse ✗</text>
+  <text x="240" y="115" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">STRING GNN Fine-Tuned</text>
+  <rect x="250" y="102" width="320" height="20" rx="4" fill="var(--fig-coral)" opacity="0.6"/>
+  <text x="578" y="117" font-size="11" fill="var(--fig-coral)" font-weight="600">Worse ✗</text>
   <!-- Spacer -->
-  <line x1="30" y1="135" x2="650" y2="135" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="30" y1="135" x2="650" y2="135" stroke="var(--fig-grid)" stroke-width="1"/>
   <!-- AIDO.Cell Frozen kNN -->
-  <text x="240" y="160" text-anchor="end" fill="#334155" font-size="12">AIDO.Cell 3M Frozen + kNN</text>
-  <rect x="250" y="147" width="300" height="20" rx="4" fill="#94a3b8" opacity="0.5"/>
-  <text x="558" y="162" font-size="11" fill="#64748b">Baseline</text>
+  <text x="240" y="160" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">AIDO.Cell 3M Frozen + kNN</text>
+  <rect x="250" y="147" width="300" height="20" rx="4" fill="var(--fig-ink-muted)" opacity="0.5"/>
+  <text x="558" y="162" font-size="11" fill="var(--fig-axis)">Baseline</text>
   <!-- AIDO.Cell Frozen MLP -->
-  <text x="240" y="190" text-anchor="end" fill="#334155" font-size="12">AIDO.Cell 3M Frozen + MLP</text>
-  <rect x="250" y="177" width="274" height="20" rx="4" fill="#3b82f6" opacity="0.55"/>
-  <text x="532" y="192" font-size="11" fill="#1e40af">Better</text>
+  <text x="240" y="190" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">AIDO.Cell 3M Frozen + MLP</text>
+  <rect x="250" y="177" width="274" height="20" rx="4" fill="var(--fig-petrol)" opacity="0.55"/>
+  <text x="532" y="192" font-size="11" fill="var(--fig-petrol)">Better</text>
   <!-- AIDO.Cell FT Indexing -->
-  <text x="240" y="220" text-anchor="end" fill="#334155" font-size="12">AIDO.Cell 3M FT (Indexing)</text>
-  <rect x="250" y="207" width="330" height="20" rx="4" fill="#ef4444" opacity="0.5"/>
-  <text x="588" y="222" font-size="11" fill="#dc2626" font-weight="600">Worse ✗</text>
+  <text x="240" y="220" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">AIDO.Cell 3M FT (Indexing)</text>
+  <rect x="250" y="207" width="330" height="20" rx="4" fill="var(--fig-coral)" opacity="0.5"/>
+  <text x="588" y="222" font-size="11" fill="var(--fig-coral)" font-weight="600">Worse ✗</text>
   <!-- AIDO.Cell FT In-Silico KO -->
-  <text x="240" y="250" text-anchor="end" fill="#334155" font-size="12">AIDO.Cell 3M FT (In-Silico KO)</text>
-  <rect x="250" y="237" width="248" height="20" rx="4" fill="#22c55e" opacity="0.7"/>
-  <text x="506" y="252" font-size="11" fill="#166534" font-weight="700">Best ✓</text>
+  <text x="240" y="250" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">AIDO.Cell 3M FT (In-Silico KO)</text>
+  <rect x="250" y="237" width="248" height="20" rx="4" fill="var(--fig-teal)" opacity="0.7"/>
+  <text x="506" y="252" font-size="11" fill="var(--fig-teal)" font-weight="700">Best ✓</text>
   <!-- Experimental Error line -->
-  <line x1="470" y1="62" x2="470" y2="270" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="475" y="280" font-size="10" fill="#7c3aed">Exptl. Error Limit</text>
+  <line x1="470" y1="62" x2="470" y2="270" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="475" y="280" font-size="10" fill="var(--fig-petrol)">Exptl. Error Limit</text>
   <!-- Legend box -->
-  <rect x="30" y="298" width="620" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="50" y="318" font-size="11" fill="#475569" font-style="italic">Lesson: Fine-tuning can help OR hurt depending on method and architecture. Data scarcity makes overfitting a major risk.</text>
+  <rect x="30" y="298" width="620" height="32" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="50" y="318" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Lesson: Fine-tuning can help OR hurt depending on method and architecture. Data scarcity makes overfitting a major risk.</text>
 </svg>
 
 #### Implementation
@@ -418,61 +418,61 @@ The implication is clear: for predicting average perturbation effects, the bottl
 
 #### Concept Diagram
 
-<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-5-title">
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-5-title" class="iso-svg">
   <title id="fm-5-title">Same Embedding, Different Prediction Methods</title>
   <defs>
-    <marker id="arrow5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
+    <marker id="arrow5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
   </defs>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Same Embedding, Different Prediction Methods</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Same Embedding, Different Prediction Methods</text>
   <!-- Source embedding -->
-  <rect x="250" y="48" width="200" height="55" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="350" y="72" text-anchor="middle" font-weight="700" fill="#1e40af">Perturbation Embedding</text>
-  <text x="350" y="90" text-anchor="middle" font-size="11" fill="#3b82f6">(e.g. WaveGC)</text>
+  <rect x="250" y="48" width="200" height="55" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="350" y="72" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Perturbation Embedding</text>
+  <text x="350" y="90" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">(e.g. WaveGC)</text>
   <!-- Branch lines -->
-  <line x1="350" y1="103" x2="350" y2="130" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="90" y1="130" x2="610" y2="130" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="350" y1="103" x2="350" y2="130" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="90" y1="130" x2="610" y2="130" stroke="var(--fig-axis)" stroke-width="1.5"/>
   <!-- kNN -->
-  <line x1="90" y1="130" x2="90" y2="155" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <rect x="30" y="163" width="120" height="45" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="90" y="188" text-anchor="middle" font-weight="700" fill="#166534">kNN</text>
+  <line x1="90" y1="130" x2="90" y2="155" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <rect x="30" y="163" width="120" height="45" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="90" y="188" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">kNN</text>
   <!-- Latent Diffusion -->
-  <line x1="260" y1="130" x2="260" y2="155" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <rect x="190" y="163" width="140" height="45" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="260" y="188" text-anchor="middle" fill="#475569">Latent Diffusion</text>
+  <line x1="260" y1="130" x2="260" y2="155" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <rect x="190" y="163" width="140" height="45" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="260" y="188" text-anchor="middle" fill="var(--fig-ink-secondary)">Latent Diffusion</text>
   <!-- Flow Matching -->
-  <line x1="430" y1="130" x2="430" y2="155" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <rect x="360" y="163" width="140" height="45" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="430" y="188" text-anchor="middle" fill="#475569">Flow Matching</text>
+  <line x1="430" y1="130" x2="430" y2="155" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <rect x="360" y="163" width="140" height="45" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="430" y="188" text-anchor="middle" fill="var(--fig-ink-secondary)">Flow Matching</text>
   <!-- Schrödinger Bridge -->
-  <line x1="590" y1="130" x2="590" y2="155" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <rect x="510" y="163" width="160" height="45" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="590" y="188" text-anchor="middle" fill="#475569">Schrödinger Bridge</text>
+  <line x1="590" y1="130" x2="590" y2="155" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <rect x="510" y="163" width="160" height="45" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="590" y="188" text-anchor="middle" fill="var(--fig-ink-secondary)">Schrödinger Bridge</text>
   <!-- Results arrows -->
-  <line x1="90" y1="208" x2="90" y2="245" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow5)"/>
-  <line x1="260" y1="208" x2="260" y2="245" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <line x1="430" y1="208" x2="430" y2="245" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow5)"/>
-  <line x1="590" y1="208" x2="590" y2="245" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <line x1="90" y1="208" x2="90" y2="245" stroke="var(--fig-teal)" stroke-width="2" marker-end="url(#arrow5)"/>
+  <line x1="260" y1="208" x2="260" y2="245" stroke="var(--fig-ink-muted)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <line x1="430" y1="208" x2="430" y2="245" stroke="var(--fig-ink-muted)" stroke-width="1.5" marker-end="url(#arrow5)"/>
+  <line x1="590" y1="208" x2="590" y2="245" stroke="var(--fig-ink-muted)" stroke-width="1.5" marker-end="url(#arrow5)"/>
   <!-- Result boxes -->
-  <rect x="40" y="252" width="100" height="50" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="90" y="273" text-anchor="middle" font-weight="700" fill="#166534">~4.2 L2</text>
-  <text x="90" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">BEST!</text>
-  <rect x="210" y="252" width="100" height="50" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-  <text x="260" y="273" text-anchor="middle" fill="#991b1b">~4.3 L2</text>
-  <text x="260" y="292" text-anchor="middle" font-size="11" fill="#dc2626">Worse</text>
-  <rect x="380" y="252" width="100" height="50" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-  <text x="430" y="273" text-anchor="middle" fill="#991b1b">~4.3 L2</text>
-  <text x="430" y="292" text-anchor="middle" font-size="11" fill="#dc2626">Worse</text>
-  <rect x="540" y="252" width="100" height="50" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-  <text x="590" y="273" text-anchor="middle" fill="#991b1b">~4.3 L2</text>
-  <text x="590" y="292" text-anchor="middle" font-size="11" fill="#dc2626">Worse</text>
+  <rect x="40" y="252" width="100" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="90" y="273" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">~4.2 L2</text>
+  <text x="90" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fig-teal)">BEST!</text>
+  <rect x="210" y="252" width="100" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.5"/>
+  <text x="260" y="273" text-anchor="middle" fill="var(--fig-coral)">~4.3 L2</text>
+  <text x="260" y="292" text-anchor="middle" font-size="11" fill="var(--fig-coral)">Worse</text>
+  <rect x="380" y="252" width="100" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.5"/>
+  <text x="430" y="273" text-anchor="middle" fill="var(--fig-coral)">~4.3 L2</text>
+  <text x="430" y="292" text-anchor="middle" font-size="11" fill="var(--fig-coral)">Worse</text>
+  <rect x="540" y="252" width="100" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.5"/>
+  <text x="590" y="273" text-anchor="middle" fill="var(--fig-coral)">~4.3 L2</text>
+  <text x="590" y="292" text-anchor="middle" font-size="11" fill="var(--fig-coral)">Worse</text>
   <!-- GPU hours row -->
-  <text x="90" y="326" text-anchor="middle" font-size="11" fill="#22c55e" font-weight="600">~0 GPU-hrs</text>
-  <text x="260" y="326" text-anchor="middle" font-size="11" fill="#dc2626">~1000 GPU-hrs</text>
-  <text x="430" y="326" text-anchor="middle" font-size="11" fill="#dc2626">~1000 GPU-hrs</text>
-  <text x="590" y="326" text-anchor="middle" font-size="11" fill="#dc2626">~1000 GPU-hrs</text>
+  <text x="90" y="326" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="600">~0 GPU-hrs</text>
+  <text x="260" y="326" text-anchor="middle" font-size="11" fill="var(--fig-coral)">~1000 GPU-hrs</text>
+  <text x="430" y="326" text-anchor="middle" font-size="11" fill="var(--fig-coral)">~1000 GPU-hrs</text>
+  <text x="590" y="326" text-anchor="middle" font-size="11" fill="var(--fig-coral)">~1000 GPU-hrs</text>
   <!-- Bottom note -->
-  <rect x="80" y="345" width="540" height="26" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="350" y="363" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">The embedding quality is the bottleneck — not the prediction model complexity.</text>
+  <rect x="80" y="345" width="540" height="26" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="350" y="363" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">The embedding quality is the bottleneck — not the prediction model complexity.</text>
 </svg>
 
 #### Key Takeaways
@@ -495,60 +495,60 @@ In the LFC regression formulation, no embedding clearly outperformed baselines �
 
 #### Concept Diagram
 
-<svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-6-title">
+<svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-6-title" class="iso-svg">
   <title id="fm-6-title">Small Molecule Embedding Strategies</title>
   <defs>
-    <marker id="arrow6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
+    <marker id="arrow6" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
   </defs>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Small Molecule Embedding Strategies</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Small Molecule Embedding Strategies</text>
   <!-- Drug pill icon -->
-  <rect x="20" y="55" width="120" height="50" rx="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="80" y="85" text-anchor="middle" font-weight="700" fill="#1e40af">Drug</text>
+  <rect x="20" y="55" width="120" height="50" rx="25" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="80" y="85" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Drug</text>
   <!-- Branch lines -->
-  <line x1="140" y1="80" x2="195" y2="80" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="195" y1="80" x2="195" y2="370" stroke="#64748b" stroke-width="1"/>
+  <line x1="140" y1="80" x2="195" y2="80" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="195" y1="80" x2="195" y2="370" stroke="var(--fig-axis)" stroke-width="1"/>
   <!-- Strategy 1: SMILES -->
-  <line x1="195" y1="80" x2="240" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="250" y="55" width="160" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="330" y="76" text-anchor="middle" font-weight="600" fill="#334155">SMILES String</text>
-  <text x="330" y="94" text-anchor="middle" font-size="10" fill="#64748b">CC(=O)Oc1ccccc1...</text>
-  <line x1="410" y1="80" x2="460" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="470" y="58" width="130" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="535" y="78" text-anchor="middle" font-size="12" fill="#475569">ChemBERTa</text>
-  <text x="535" y="94" text-anchor="middle" font-size="10" fill="#64748b">Uni-Mol, MiniMol</text>
-  <rect x="610" y="62" width="72" height="28" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
-  <text x="646" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">weak</text>
+  <line x1="195" y1="80" x2="240" y2="80" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="250" y="55" width="160" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="330" y="76" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">SMILES String</text>
+  <text x="330" y="94" text-anchor="middle" font-size="10" fill="var(--fig-axis)">CC(=O)Oc1ccccc1...</text>
+  <line x1="410" y1="80" x2="460" y2="80" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="470" y="58" width="130" height="44" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="535" y="78" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">ChemBERTa</text>
+  <text x="535" y="94" text-anchor="middle" font-size="10" fill="var(--fig-axis)">Uni-Mol, MiniMol</text>
+  <rect x="610" y="62" width="72" height="28" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1"/>
+  <text x="646" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-coral)">weak</text>
   <!-- Strategy 2: Fingerprint -->
-  <line x1="195" y1="160" x2="240" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="250" y="135" width="160" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="330" y="156" text-anchor="middle" font-weight="600" fill="#334155">Molecular Structure</text>
-  <text x="330" y="174" text-anchor="middle" font-size="10" fill="#64748b">Morgan Fingerprints</text>
-  <line x1="410" y1="160" x2="460" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="470" y="138" width="130" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="535" y="164" text-anchor="middle" font-size="12" fill="#475569">ECPF:2</text>
-  <rect x="610" y="142" width="72" height="28" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1"/>
-  <text x="646" y="161" text-anchor="middle" font-size="11" font-weight="600" fill="#ca8a04">decent</text>
+  <line x1="195" y1="160" x2="240" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="250" y="135" width="160" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="330" y="156" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Molecular Structure</text>
+  <text x="330" y="174" text-anchor="middle" font-size="10" fill="var(--fig-axis)">Morgan Fingerprints</text>
+  <line x1="410" y1="160" x2="460" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="470" y="138" width="130" height="44" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="535" y="164" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">ECPF:2</text>
+  <rect x="610" y="142" width="72" height="28" rx="6" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1"/>
+  <text x="646" y="161" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-chartreuse)">decent</text>
   <!-- Strategy 3: Target -->
-  <line x1="195" y1="250" x2="240" y2="250" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="250" y="222" width="160" height="56" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="330" y="244" text-anchor="middle" font-weight="700" fill="#166534">Protein Target</text>
-  <text x="330" y="262" text-anchor="middle" font-size="10" fill="#16a34a">COX-1 / COX-2 etc.</text>
-  <line x1="410" y1="250" x2="460" y2="250" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="470" y="228" width="130" height="44" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="535" y="248" text-anchor="middle" font-size="12" fill="#166534">scRNA FM</text>
-  <text x="535" y="264" text-anchor="middle" font-size="10" fill="#16a34a">(AIDO.Cell)</text>
-  <rect x="610" y="232" width="72" height="28" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="646" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">BEST</text>
+  <line x1="195" y1="250" x2="240" y2="250" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="250" y="222" width="160" height="56" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="330" y="244" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Protein Target</text>
+  <text x="330" y="262" text-anchor="middle" font-size="10" fill="var(--fig-teal)">COX-1 / COX-2 etc.</text>
+  <line x1="410" y1="250" x2="460" y2="250" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="470" y="228" width="130" height="44" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="535" y="248" text-anchor="middle" font-size="12" fill="var(--fig-teal)">scRNA FM</text>
+  <text x="535" y="264" text-anchor="middle" font-size="10" fill="var(--fig-teal)">(AIDO.Cell)</text>
+  <rect x="610" y="232" width="72" height="28" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="646" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fig-teal)">BEST</text>
   <!-- Strategy 4: Text -->
-  <line x1="195" y1="340" x2="240" y2="340" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="250" y="315" width="160" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="330" y="336" text-anchor="middle" font-weight="600" fill="#334155">Text Description</text>
-  <text x="330" y="354" text-anchor="middle" font-size="10" fill="#64748b">"NSAID, inhibits..."</text>
-  <line x1="410" y1="340" x2="460" y2="340" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow6)"/>
-  <rect x="470" y="318" width="130" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="535" y="344" text-anchor="middle" font-size="12" fill="#475569">LLM Embed</text>
-  <rect x="610" y="322" width="72" height="28" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1"/>
-  <text x="646" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="#ca8a04">variable</text>
+  <line x1="195" y1="340" x2="240" y2="340" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="250" y="315" width="160" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="330" y="336" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Text Description</text>
+  <text x="330" y="354" text-anchor="middle" font-size="10" fill="var(--fig-axis)">"NSAID, inhibits..."</text>
+  <line x1="410" y1="340" x2="460" y2="340" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow6)"/>
+  <rect x="470" y="318" width="130" height="44" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="535" y="344" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">LLM Embed</text>
+  <rect x="610" y="322" width="72" height="28" rx="6" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1"/>
+  <text x="646" y="341" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-chartreuse)">variable</text>
 </svg>
 
 #### Key Takeaways
@@ -572,64 +572,64 @@ However, fusion did not help for chemical perturbations, likely because individu
 
 #### Concept Diagram
 
-<svg viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-7-title">
+<svg viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-7-title" class="iso-svg">
   <title id="fm-7-title">Attention-Based Embedding Fusion</title>
   <defs>
-    <marker id="arrow7" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
-    <marker id="arrow7p" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#a855f7"/></marker>
+    <marker id="arrow7" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="arrow7p" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-peach)"/></marker>
   </defs>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Attention-Based Embedding Fusion</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Attention-Based Embedding Fusion</text>
   <!-- Source embedding boxes -->
-  <rect x="30" y="48" width="120" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="90" y="70" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">WaveGC</text>
-  <text x="90" y="86" text-anchor="middle" font-size="10" fill="#64748b">(d₁)</text>
-  <rect x="175" y="48" width="120" height="50" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="235" y="70" text-anchor="middle" font-weight="600" fill="#854d0e" font-size="12">scGPT</text>
-  <text x="235" y="86" text-anchor="middle" font-size="10" fill="#64748b">(d₂)</text>
-  <rect x="320" y="48" width="120" height="50" rx="8" fill="#fff1f2" stroke="#f97316" stroke-width="1.5"/>
-  <text x="380" y="70" text-anchor="middle" font-weight="600" fill="#9a3412" font-size="12">ESM2</text>
-  <text x="380" y="86" text-anchor="middle" font-size="10" fill="#64748b">(d₃)</text>
-  <rect x="465" y="48" width="120" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="525" y="70" text-anchor="middle" font-weight="600" fill="#166534" font-size="12">GenePT</text>
-  <text x="525" y="86" text-anchor="middle" font-size="10" fill="#64748b">(d₄)</text>
-  <text x="620" y="76" text-anchor="middle" font-size="16" fill="#94a3b8">...</text>
+  <rect x="30" y="48" width="120" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="90" y="70" text-anchor="middle" font-weight="600" fill="var(--fig-teal)" font-size="12">WaveGC</text>
+  <text x="90" y="86" text-anchor="middle" font-size="10" fill="var(--fig-axis)">(d₁)</text>
+  <rect x="175" y="48" width="120" height="50" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="235" y="70" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)" font-size="12">scGPT</text>
+  <text x="235" y="86" text-anchor="middle" font-size="10" fill="var(--fig-axis)">(d₂)</text>
+  <rect x="320" y="48" width="120" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="380" y="70" text-anchor="middle" font-weight="600" fill="var(--fig-peach)" font-size="12">ESM2</text>
+  <text x="380" y="86" text-anchor="middle" font-size="10" fill="var(--fig-axis)">(d₃)</text>
+  <rect x="465" y="48" width="120" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="525" y="70" text-anchor="middle" font-weight="600" fill="var(--fig-teal)" font-size="12">GenePT</text>
+  <text x="525" y="86" text-anchor="middle" font-size="10" fill="var(--fig-axis)">(d₄)</text>
+  <text x="620" y="76" text-anchor="middle" font-size="16" fill="var(--fig-ink-muted)">...</text>
   <!-- Projection arrows -->
-  <line x1="90" y1="98" x2="90" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow7)"/>
-  <line x1="235" y1="98" x2="235" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow7)"/>
-  <line x1="380" y1="98" x2="380" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow7)"/>
-  <line x1="525" y1="98" x2="525" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow7)"/>
+  <line x1="90" y1="98" x2="90" y2="138" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow7)"/>
+  <line x1="235" y1="98" x2="235" y2="138" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow7)"/>
+  <line x1="380" y1="98" x2="380" y2="138" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow7)"/>
+  <line x1="525" y1="98" x2="525" y2="138" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow7)"/>
   <!-- Projection boxes -->
-  <rect x="40" y="146" width="100" height="35" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-  <text x="90" y="168" text-anchor="middle" font-size="11" fill="#475569">Project → d</text>
-  <rect x="185" y="146" width="100" height="35" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-  <text x="235" y="168" text-anchor="middle" font-size="11" fill="#475569">Project → d</text>
-  <rect x="330" y="146" width="100" height="35" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-  <text x="380" y="168" text-anchor="middle" font-size="11" fill="#475569">Project → d</text>
-  <rect x="475" y="146" width="100" height="35" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
-  <text x="525" y="168" text-anchor="middle" font-size="11" fill="#475569">Project → d</text>
+  <rect x="40" y="146" width="100" height="35" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="90" y="168" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Project → d</text>
+  <rect x="185" y="146" width="100" height="35" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="235" y="168" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Project → d</text>
+  <rect x="330" y="146" width="100" height="35" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="380" y="168" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Project → d</text>
+  <rect x="475" y="146" width="100" height="35" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="525" y="168" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Project → d</text>
   <!-- Merge line -->
-  <line x1="90" y1="181" x2="90" y2="210" stroke="#64748b" stroke-width="1"/>
-  <line x1="235" y1="181" x2="235" y2="210" stroke="#64748b" stroke-width="1"/>
-  <line x1="380" y1="181" x2="380" y2="210" stroke="#64748b" stroke-width="1"/>
-  <line x1="525" y1="181" x2="525" y2="210" stroke="#64748b" stroke-width="1"/>
-  <line x1="90" y1="210" x2="525" y2="210" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="310" y1="210" x2="310" y2="232" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow7)"/>
+  <line x1="90" y1="181" x2="90" y2="210" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="235" y1="181" x2="235" y2="210" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="380" y1="181" x2="380" y2="210" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="525" y1="181" x2="525" y2="210" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="90" y1="210" x2="525" y2="210" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="310" y1="210" x2="310" y2="232" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow7)"/>
   <!-- Cell line token addition -->
-  <rect x="210" y="240" width="200" height="40" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="310" y="264" text-anchor="middle" font-weight="600" fill="#6b21a8">+ Cell Line Token</text>
-  <line x1="310" y1="280" x2="310" y2="310" stroke="#a855f7" stroke-width="2" marker-end="url(#arrow7p)"/>
+  <rect x="210" y="240" width="200" height="40" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="310" y="264" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">+ Cell Line Token</text>
+  <line x1="310" y1="280" x2="310" y2="310" stroke="var(--fig-peach)" stroke-width="2" marker-end="url(#arrow7p)"/>
   <!-- Transformer -->
-  <rect x="170" y="318" width="280" height="55" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="310" y="342" text-anchor="middle" font-weight="700" fill="#1e40af" font-size="14">Transformer Encoder</text>
-  <text x="310" y="362" text-anchor="middle" font-size="11" fill="#3b82f6">Self-attention across embedding sources</text>
-  <line x1="310" y1="373" x2="310" y2="403" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow7)"/>
+  <rect x="170" y="318" width="280" height="55" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="310" y="342" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)" font-size="14">Transformer Encoder</text>
+  <text x="310" y="362" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">Self-attention across embedding sources</text>
+  <line x1="310" y1="373" x2="310" y2="403" stroke="var(--fig-petrol)" stroke-width="2" marker-end="url(#arrow7)"/>
   <!-- CLS output -->
-  <rect x="210" y="410" width="200" height="40" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="310" y="430" text-anchor="middle" font-size="12" fill="#854d0e">[CLS] → Prediction Head</text>
-  <line x1="310" y1="450" x2="310" y2="478" stroke="#eab308" stroke-width="2" marker-end="url(#arrow7)"/>
+  <rect x="210" y="410" width="200" height="40" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="310" y="430" text-anchor="middle" font-size="12" fill="var(--fig-chartreuse)">[CLS] → Prediction Head</text>
+  <line x1="310" y1="450" x2="310" y2="478" stroke="var(--fig-chartreuse)" stroke-width="2" marker-end="url(#arrow7)"/>
   <!-- Output -->
-  <rect x="210" y="484" width="200" height="30" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="310" y="504" text-anchor="middle" font-weight="700" fill="#166534">Predicted LFC (G dims)</text>
+  <rect x="210" y="484" width="200" height="30" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="310" y="504" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Predicted LFC (G dims)</text>
 </svg>
 
 #### Implementation
@@ -741,41 +741,41 @@ The primary evaluation metric is the L2 error between predicted and observed LFC
 
 #### Concept Diagram
 
-<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-8-title">
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-8-title" class="iso-svg">
   <title id="fm-8-title">Computing Log Fold-Change (LFC)</title>
   <defs>
-    <marker id="arrow8" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
+    <marker id="arrow8" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
   </defs>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Computing Log Fold-Change (LFC)</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Computing Log Fold-Change (LFC)</text>
   <!-- Batch 1 -->
-  <rect x="30" y="52" width="260" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="160" y="74" text-anchor="middle" font-weight="700" fill="#1e40af">Batch 1</text>
-  <text x="105" y="98" text-anchor="middle" font-size="12" fill="#334155">Control cells: x̄₁</text>
-  <text x="105" y="118" text-anchor="middle" font-size="12" fill="#334155">Perturbed:     x̄'₁</text>
+  <rect x="30" y="52" width="260" height="90" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="160" y="74" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Batch 1</text>
+  <text x="105" y="98" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Control cells: x̄₁</text>
+  <text x="105" y="118" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Perturbed:     x̄'₁</text>
   <!-- Batch 2 -->
-  <rect x="410" y="52" width="260" height="90" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="540" y="74" text-anchor="middle" font-weight="700" fill="#6b21a8">Batch 2</text>
-  <text x="490" y="98" text-anchor="middle" font-size="12" fill="#334155">Control cells: x̄₂</text>
-  <text x="490" y="118" text-anchor="middle" font-size="12" fill="#334155">Perturbed:     x̄'₂</text>
+  <rect x="410" y="52" width="260" height="90" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="540" y="74" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Batch 2</text>
+  <text x="490" y="98" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Control cells: x̄₂</text>
+  <text x="490" y="118" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Perturbed:     x̄'₂</text>
   <!-- Arrows down -->
-  <line x1="160" y1="142" x2="160" y2="178" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow8)"/>
-  <line x1="540" y1="142" x2="540" y2="178" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrow8)"/>
+  <line x1="160" y1="142" x2="160" y2="178" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#arrow8)"/>
+  <line x1="540" y1="142" x2="540" y2="178" stroke="var(--fig-peach)" stroke-width="1.5" marker-end="url(#arrow8)"/>
   <!-- Per-batch delta -->
-  <rect x="80" y="185" width="160" height="35" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
-  <text x="160" y="207" text-anchor="middle" font-size="12" fill="#1e40af">δ₁ = x̄'₁ − x̄₁</text>
-  <rect x="460" y="185" width="160" height="35" rx="8" fill="#ede9fe" stroke="#a855f7" stroke-width="1"/>
-  <text x="540" y="207" text-anchor="middle" font-size="12" fill="#6b21a8">δ₂ = x̄'₂ − x̄₂</text>
+  <rect x="80" y="185" width="160" height="35" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1"/>
+  <text x="160" y="207" text-anchor="middle" font-size="12" fill="var(--fig-petrol)">δ₁ = x̄'₁ − x̄₁</text>
+  <rect x="460" y="185" width="160" height="35" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1"/>
+  <text x="540" y="207" text-anchor="middle" font-size="12" fill="var(--fig-petrol)">δ₂ = x̄'₂ − x̄₂</text>
   <!-- Merge -->
-  <line x1="160" y1="220" x2="160" y2="245" stroke="#64748b" stroke-width="1"/>
-  <line x1="540" y1="220" x2="540" y2="245" stroke="#64748b" stroke-width="1"/>
-  <line x1="160" y1="245" x2="540" y2="245" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="350" y1="245" x2="350" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow8)"/>
+  <line x1="160" y1="220" x2="160" y2="245" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="540" y1="220" x2="540" y2="245" stroke="var(--fig-axis)" stroke-width="1"/>
+  <line x1="160" y1="245" x2="540" y2="245" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="350" y1="245" x2="350" y2="268" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#arrow8)"/>
   <!-- LFC result -->
-  <rect x="220" y="275" width="260" height="45" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="350" y="296" text-anchor="middle" font-weight="700" fill="#166534">LFC = mean(δ₁, δ₂)</text>
-  <text x="350" y="312" text-anchor="middle" font-size="11" fill="#16a34a">∆ₖ ∈ ℝᴳ  (one value per gene)</text>
+  <rect x="220" y="275" width="260" height="45" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="350" y="296" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">LFC = mean(δ₁, δ₂)</text>
+  <text x="350" y="312" text-anchor="middle" font-size="11" fill="var(--fig-teal)">∆ₖ ∈ ℝᴳ  (one value per gene)</text>
   <!-- Metric -->
-  <text x="350" y="340" text-anchor="middle" font-size="12" fill="#475569">Evaluation:  L2 = (1/K) Σₖ ‖∆ₖ − ∆̂ₖ‖₂</text>
+  <text x="350" y="340" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Evaluation:  L2 = (1/K) Σₖ ‖∆ₖ − ∆̂ₖ‖₂</text>
 </svg>
 
 #### Implementation
@@ -875,45 +875,45 @@ This formulation is particularly useful for chemical perturbations where the con
 
 Four datasets span different perturbation types, cell lines, and scales:
 
-<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-9-title">
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-9-title" class="iso-svg">
   <title id="fm-9-title">Perturbation datasets compared by type, scale, and cell coverage</title>
   <!-- Header row -->
-  <rect x="20" y="10" width="660" height="36" rx="6" fill="#1e293b"/>
+  <rect x="20" y="10" width="660" height="36" rx="6" fill="var(--fig-ink)"/>
   <text x="95" y="33" text-anchor="middle" font-weight="700" fill="white">Dataset</text>
   <text x="230" y="33" text-anchor="middle" font-weight="700" fill="white">Type</text>
   <text x="365" y="33" text-anchor="middle" font-weight="700" fill="white">Cell Lines</text>
   <text x="490" y="33" text-anchor="middle" font-weight="700" fill="white">Perturbations</text>
   <text x="620" y="33" text-anchor="middle" font-weight="700" fill="white">Cells</text>
   <!-- Row 1 -->
-  <rect x="20" y="48" width="660" height="36" rx="0" fill="#f8fafc"/>
-  <text x="95" y="71" text-anchor="middle" fill="#334155" font-weight="600">Norman</text>
-  <text x="230" y="71" text-anchor="middle" fill="#64748b">CRISPRa</text>
-  <text x="365" y="71" text-anchor="middle" fill="#64748b">1 (K562)</text>
-  <text x="490" y="71" text-anchor="middle" fill="#64748b">105 single</text>
-  <text x="620" y="71" text-anchor="middle" fill="#64748b">~100K</text>
+  <rect x="20" y="48" width="660" height="36" rx="0" fill="var(--fig-surface)"/>
+  <text x="95" y="71" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Norman</text>
+  <text x="230" y="71" text-anchor="middle" fill="var(--fig-axis)">CRISPRa</text>
+  <text x="365" y="71" text-anchor="middle" fill="var(--fig-axis)">1 (K562)</text>
+  <text x="490" y="71" text-anchor="middle" fill="var(--fig-axis)">105 single</text>
+  <text x="620" y="71" text-anchor="middle" fill="var(--fig-axis)">~100K</text>
   <!-- Row 2 (highlighted) -->
-  <rect x="20" y="86" width="660" height="36" rx="0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
-  <text x="95" y="109" text-anchor="middle" fill="#1e40af" font-weight="700">Essential</text>
-  <text x="230" y="109" text-anchor="middle" fill="#1e40af">CRISPRkd</text>
-  <text x="365" y="109" text-anchor="middle" fill="#1e40af">4</text>
-  <text x="490" y="109" text-anchor="middle" fill="#1e40af">~2000/line</text>
-  <text x="620" y="109" text-anchor="middle" fill="#1e40af">~964K</text>
+  <rect x="20" y="86" width="660" height="36" rx="0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1"/>
+  <text x="95" y="109" text-anchor="middle" fill="var(--fig-petrol)" font-weight="700">Essential</text>
+  <text x="230" y="109" text-anchor="middle" fill="var(--fig-petrol)">CRISPRkd</text>
+  <text x="365" y="109" text-anchor="middle" fill="var(--fig-petrol)">4</text>
+  <text x="490" y="109" text-anchor="middle" fill="var(--fig-petrol)">~2000/line</text>
+  <text x="620" y="109" text-anchor="middle" fill="var(--fig-petrol)">~964K</text>
   <!-- Row 3 -->
-  <rect x="20" y="124" width="660" height="36" rx="0" fill="#f8fafc"/>
-  <text x="95" y="147" text-anchor="middle" fill="#334155" font-weight="600">Sciplex-3</text>
-  <text x="230" y="147" text-anchor="middle" fill="#64748b">Chemical</text>
-  <text x="365" y="147" text-anchor="middle" fill="#64748b">3</text>
-  <text x="490" y="147" text-anchor="middle" fill="#64748b">188 drugs</text>
-  <text x="620" y="147" text-anchor="middle" fill="#64748b">~800K</text>
+  <rect x="20" y="124" width="660" height="36" rx="0" fill="var(--fig-surface)"/>
+  <text x="95" y="147" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Sciplex-3</text>
+  <text x="230" y="147" text-anchor="middle" fill="var(--fig-axis)">Chemical</text>
+  <text x="365" y="147" text-anchor="middle" fill="var(--fig-axis)">3</text>
+  <text x="490" y="147" text-anchor="middle" fill="var(--fig-axis)">188 drugs</text>
+  <text x="620" y="147" text-anchor="middle" fill="var(--fig-axis)">~800K</text>
   <!-- Row 4 -->
-  <rect x="20" y="162" width="660" height="36" rx="0" fill="#f8fafc"/>
-  <text x="95" y="185" text-anchor="middle" fill="#334155" font-weight="600">Tahoe-100M</text>
-  <text x="230" y="185" text-anchor="middle" fill="#64748b">Chemical</text>
-  <text x="365" y="185" text-anchor="middle" fill="#64748b">50</text>
-  <text x="490" y="185" text-anchor="middle" fill="#64748b">379 drugs</text>
-  <text x="620" y="185" text-anchor="middle" fill="#64748b">~100M</text>
+  <rect x="20" y="162" width="660" height="36" rx="0" fill="var(--fig-surface)"/>
+  <text x="95" y="185" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Tahoe-100M</text>
+  <text x="230" y="185" text-anchor="middle" fill="var(--fig-axis)">Chemical</text>
+  <text x="365" y="185" text-anchor="middle" fill="var(--fig-axis)">50</text>
+  <text x="490" y="185" text-anchor="middle" fill="var(--fig-axis)">379 drugs</text>
+  <text x="620" y="185" text-anchor="middle" fill="var(--fig-axis)">~100M</text>
   <!-- Note -->
-  <text x="350" y="215" text-anchor="middle" font-size="11" fill="#3b82f6" font-style="italic">Essential (highlighted) is the primary benchmark for genetic perturbation evaluation</text>
+  <text x="350" y="215" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">Essential (highlighted) is the primary benchmark for genetic perturbation evaluation</text>
 </svg>
 
 Essential is the primary benchmark for genetic perturbations because it has enough perturbations (~2000 per cell line) to reliably distinguish embedding quality. Norman is included for comparison with prior work, but its small size masks performance differences. Tahoe is the largest chemical perturbation dataset, enabling more robust evaluation of drug embeddings.
@@ -974,55 +974,55 @@ Fine-tuning remains a challenge due to limited perturbation data. The authors su
 
 ### Concept Diagram
 
-<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="fm-10-title">
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="fm-10-title" class="iso-svg">
   <title id="fm-10-title">Summary: What Works and What Doesn't</title>
-  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Summary: What Works and What Doesn't</text>
+  <text x="350" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Summary: What Works and What Doesn't</text>
   <!-- Column headers -->
-  <rect x="30" y="42" width="200" height="30" rx="6" fill="#1e293b"/>
+  <rect x="30" y="42" width="200" height="30" rx="6" fill="var(--fig-ink)"/>
   <text x="130" y="62" text-anchor="middle" font-weight="700" fill="white" font-size="12">Approach</text>
-  <rect x="240" y="42" width="200" height="30" rx="6" fill="#166534"/>
+  <rect x="240" y="42" width="200" height="30" rx="6" fill="var(--fig-teal)"/>
   <text x="340" y="62" text-anchor="middle" font-weight="700" fill="white" font-size="12">Genetic Perturbations</text>
-  <rect x="450" y="42" width="220" height="30" rx="6" fill="#92400e"/>
+  <rect x="450" y="42" width="220" height="30" rx="6" fill="var(--fig-peach)"/>
   <text x="560" y="62" text-anchor="middle" font-weight="700" fill="white" font-size="12">Chemical Perturbations</text>
   <!-- Row 1: Single FM -->
-  <rect x="30" y="78" width="200" height="32" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="130" y="99" text-anchor="middle" fill="#334155" font-weight="600">Single FM</text>
-  <rect x="240" y="78" width="200" height="32" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
-  <text x="340" y="99" text-anchor="middle" fill="#166534">★★★ interactome</text>
-  <rect x="450" y="78" width="220" height="32" rx="4" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
-  <text x="560" y="99" text-anchor="middle" fill="#854d0e">★★ target-based</text>
+  <rect x="30" y="78" width="200" height="32" rx="4" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="130" y="99" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Single FM</text>
+  <rect x="240" y="78" width="200" height="32" rx="4" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1"/>
+  <text x="340" y="99" text-anchor="middle" fill="var(--fig-teal)">★★★ interactome</text>
+  <rect x="450" y="78" width="220" height="32" rx="4" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1"/>
+  <text x="560" y="99" text-anchor="middle" fill="var(--fig-chartreuse)">★★ target-based</text>
   <!-- Row 2: Fusion -->
-  <rect x="30" y="116" width="200" height="32" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="130" y="137" text-anchor="middle" fill="#334155" font-weight="600">FM Fusion</text>
-  <rect x="240" y="116" width="200" height="32" rx="4" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
-  <text x="340" y="137" text-anchor="middle" fill="#166534" font-weight="700">★★★★★</text>
-  <rect x="450" y="116" width="220" height="32" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-  <text x="560" y="137" text-anchor="middle" fill="#991b1b">★ no gain</text>
+  <rect x="30" y="116" width="200" height="32" rx="4" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="130" y="137" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">FM Fusion</text>
+  <rect x="240" y="116" width="200" height="32" rx="4" fill="var(--fig-teal-border)" stroke="var(--fig-teal-border)" stroke-width="1.5"/>
+  <text x="340" y="137" text-anchor="middle" fill="var(--fig-teal)" font-weight="700">★★★★★</text>
+  <rect x="450" y="116" width="220" height="32" rx="4" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1"/>
+  <text x="560" y="137" text-anchor="middle" fill="var(--fig-coral)">★ no gain</text>
   <!-- Row 3: Fine-tuning -->
-  <rect x="30" y="154" width="200" height="32" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="130" y="175" text-anchor="middle" fill="#334155" font-weight="600">Fine-tuning</text>
-  <rect x="240" y="154" width="200" height="32" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
-  <text x="340" y="175" text-anchor="middle" fill="#166534">★★★ risky</text>
-  <rect x="450" y="154" width="220" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="560" y="175" text-anchor="middle" fill="#64748b">Not tested</text>
+  <rect x="30" y="154" width="200" height="32" rx="4" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="130" y="175" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Fine-tuning</text>
+  <rect x="240" y="154" width="200" height="32" rx="4" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1"/>
+  <text x="340" y="175" text-anchor="middle" fill="var(--fig-teal)">★★★ risky</text>
+  <rect x="450" y="154" width="220" height="32" rx="4" fill="var(--fig-surface-alt)" stroke="var(--fig-slate-border)" stroke-width="1"/>
+  <text x="560" y="175" text-anchor="middle" fill="var(--fig-axis)">Not tested</text>
   <!-- Row 4: Complex decoders -->
-  <rect x="30" y="192" width="200" height="32" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="130" y="213" text-anchor="middle" fill="#334155" font-weight="600">Complex decoders</text>
-  <rect x="240" y="192" width="200" height="32" rx="4" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
-  <text x="340" y="213" text-anchor="middle" fill="#854d0e">★★ no gain</text>
-  <rect x="450" y="192" width="220" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="560" y="213" text-anchor="middle" fill="#64748b">Not tested</text>
+  <rect x="30" y="192" width="200" height="32" rx="4" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="130" y="213" text-anchor="middle" fill="var(--fig-ink-secondary)" font-weight="600">Complex decoders</text>
+  <rect x="240" y="192" width="200" height="32" rx="4" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1"/>
+  <text x="340" y="213" text-anchor="middle" fill="var(--fig-chartreuse)">★★ no gain</text>
+  <rect x="450" y="192" width="220" height="32" rx="4" fill="var(--fig-surface-alt)" stroke="var(--fig-slate-border)" stroke-width="1"/>
+  <text x="560" y="213" text-anchor="middle" fill="var(--fig-axis)">Not tested</text>
   <!-- Key bottlenecks -->
-  <text x="350" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Key Bottlenecks</text>
-  <rect x="30" y="274" width="310" height="90" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="185" y="298" text-anchor="middle" font-weight="700" fill="#166534" font-size="13">Genetic</text>
-  <text x="185" y="318" text-anchor="middle" font-size="12" fill="#334155">Nearly solved for some cell lines!</text>
-  <text x="185" y="338" text-anchor="middle" font-size="12" fill="#334155">Need harder benchmarks.</text>
-  <rect x="360" y="274" width="310" height="90" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="515" y="298" text-anchor="middle" font-weight="700" fill="#991b1b" font-size="13">Chemical</text>
-  <text x="515" y="318" text-anchor="middle" font-size="12" fill="#334155">Need biology-aware molecular FMs.</text>
-  <text x="515" y="338" text-anchor="middle" font-size="12" fill="#334155">Multi-target effects are hard.</text>
-  <text x="515" y="355" text-anchor="middle" font-size="12" fill="#334155">Limited network data for drugs.</text>
+  <text x="350" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">Key Bottlenecks</text>
+  <rect x="30" y="274" width="310" height="90" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="185" y="298" text-anchor="middle" font-weight="700" fill="var(--fig-teal)" font-size="13">Genetic</text>
+  <text x="185" y="318" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Nearly solved for some cell lines!</text>
+  <text x="185" y="338" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Need harder benchmarks.</text>
+  <rect x="360" y="274" width="310" height="90" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="515" y="298" text-anchor="middle" font-weight="700" fill="var(--fig-coral)" font-size="13">Chemical</text>
+  <text x="515" y="318" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Need biology-aware molecular FMs.</text>
+  <text x="515" y="338" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Multi-target effects are hard.</text>
+  <text x="515" y="355" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">Limited network data for drugs.</text>
 </svg>
 
 ### Key Takeaways

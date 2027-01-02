@@ -54,66 +54,42 @@ The results are striking: Engram-27B not only excels on knowledge-intensive task
 
 ### Concept Diagram
 
-```
-Traditional LLM Architecture:
-┌─────────────────────────────────────┐
-│  Token Input                        │
-│         ↓                           │
-│  Embedding Layer                    │
-│         ↓                           │
-│  Layer 1-5: Waste depth             │
-│         reconstructing "Alexander   │
-│         the Great" token by token   │
-│         ↓                           │
-│  Layer 6-30: Finally available      │
-│         for reasoning               │
-│         ↓                           │
-│  Output Logits                      │
-└─────────────────────────────────────┘
-
-Engram Architecture:
-┌─────────────────────────────────────┐
-│  Token Input                        │
-│          ↓                          │
-│     Embedding Layer                 │
-│          ↓                          │
-│       Layer 1                       │
-│         ┌┴────┐                     │
-│         │     ↓                     │
-│         │  Engram Memory Injection  │
-│         │  (Static Lookup)          │
-│         │     │                     │
-│         └┬────┘                     │
-│          ▼                          │
-│  Layer 2-30: Full depth             │
-│         available for reasoning     │
-│         (no reconstruction needed)  │
-│         ↓                           │
-│  Output Logits                      │
-└─────────────────────────────────────┘
-
-The U-Shaped Allocation Law:
-        Loss
-         │
-    1.73 ├─┐                     ┐
-         │  ╲                   ╱  
-    1.72 │   ╲                 ╱    Both extremes
-         │    ╲               ╱     are BAD!
-    1.71 │     ╲_____________╱    
-         │         ↑               
-    1.70 │         │ Optimal Mix
-         │         │ (75-80% MoE, 20-25% Memory)
-    1.69 │         └─── Lowest loss!
-         │
-         └─────────────────────────────────────
-          0%   20%  40%  60%  80%  100%
-          Pure      ↑              Pure
-          Memory    Optimal        MoE
-          (ρ=0)     (ρ=0.75-0.8)  (ρ=1.0)
-          
-          HIGH      LOW            HIGH
-          LOSS      LOSS           LOSS
-```
+<svg class="iso-svg" viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f1-title">
+  <title id="b19-f1-title">Traditional LLM versus Engram dual-sparsity architecture</title>
+  <defs>
+    <marker id="b19-f1-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="b19-f1-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Traditional Transformer vs Engram Dual Sparsity</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">DeepSeek Engram (arXiv:2601.07372) · offloading static lookup frees depth for reasoning</text>
+  <rect x="44.0" y="64.0" width="286.0" height="206.0" rx="10.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="187.0" y="86.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-coral)">Standard Dense / MoE LLM</text>
+  <rect x="68.0" y="104.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="187.0" y="120.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Token Input + Embed</text>
+  <text x="187.0" y="134.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">raw subword IDs</text>
+  <line x1="187.0" y1="142.0" x2="187.0" y2="157.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b19-f1-a)"/>
+  <rect x="68.0" y="158.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="187.0" y="174.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Layers 1–5: Compute</text>
+  <text x="187.0" y="188.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">wastes depth on static entities</text>
+  <line x1="187.0" y1="196.0" x2="187.0" y2="211.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b19-f1-a)"/>
+  <rect x="68.0" y="212.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="187.0" y="228.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Layers 6–L: Reasoning</text>
+  <text x="187.0" y="242.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">reduced effective depth</text>
+  <line x1="340.0" y1="168.0" x2="380.0" y2="168.0" stroke="var(--fig-teal)" stroke-width="2.2" marker-end="url(#b19-f1-t)"/>
+  <rect x="390.0" y="64.0" width="286.0" height="206.0" rx="10.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="533.0" y="86.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-teal)">Engram + MoE Dual Sparsity</text>
+  <rect x="414.0" y="104.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="533.0" y="120.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Token Input + N-Gram</text>
+  <text x="533.0" y="134.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">compressed canonical IDs</text>
+  <line x1="533.0" y1="142.0" x2="533.0" y2="157.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f1-t)"/>
+  <rect x="414.0" y="158.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="533.0" y="174.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">O(1) Conditional Memory</text>
+  <text x="533.0" y="188.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">prefetch static patterns</text>
+  <line x1="533.0" y1="196.0" x2="533.0" y2="211.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f1-t)"/>
+  <rect x="414.0" y="212.0" width="238.0" height="38.0" rx="6.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="533.0" y="228.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Deep MoE Reasoning</text>
+  <text x="533.0" y="242.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">attention freed for logic</text>
+</svg>
 
 ### Key Takeaways
 
@@ -148,36 +124,27 @@ The key innovation is treating memory as a first-class modeling primitive with m
 
 ### Concept Diagram
 
-```
-Linguistic Duality in Language Modeling:
-┌──────────────────────┬──────────────────────┐
-│ Compositional        │  Knowledge           │
-│ Reasoning            │  Retrieval           │
-├──────────────────────┼──────────────────────┤
-│ • Dynamic logic      │ • Static patterns    │
-│ • Context-dependent  │ • Local dependencies │
-│ • Deep computation   │ • Stereotyped        │
-│ • Novel composition  │ • Formulaic          │
-│                      │                      │
-│ Example:             │ Example:             │
-│ "What if Alexander   │ "Alexander the Great"│
-│  ruled in modern     │ "Princess of Wales"  │
-│  times?"             │ "Four Great          │
-│                      │  Inventions"         │
-│                      │                      │
-│ Best solved by:      │ Best solved by:      │
-│ ┌────────────────┐   │ ┌────────────────┐   │
-│ │ MoE            │   │ │ Engram         │   │
-│ │ (Conditional   │   │ │ (Conditional   │   │
-│ │  Computation)  │   │ │  Memory)       │   │
-│ └────────────────┘   │ └────────────────┘   │
-│        ↓             │        ↓             │
-│ Activate different   │ O(1) lookup from     │
-│ expert networks      │ massive table        │
-└──────────────────────┴──────────────────────┘
-
-The Problem: Current LLMs use only computation for both!
-```
+<svg class="iso-svg" viewBox="0 0 720 258" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f2-title">
+  <title id="b19-f2-title">Linguistic duality comparing compositional reasoning and static knowledge retrieval</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Linguistic Duality in Language Modeling</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Matching the right sparsity axis to each sub-task</text>
+  <rect x="46.0" y="66.0" width="296.0" height="174.0" rx="10.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="194.0" y="92.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-petrol)">Compositional Reasoning</text>
+  <text x="194.0" y="109.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Sparse Conditional Compute (MoE)</text>
+  <line x1="70" y1="120" x2="318" y2="120" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="74.0" y="142.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Dynamic, context-dependent logic</text>
+  <text x="74.0" y="164.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Multi-hop math, code &amp; synthesis</text>
+  <text x="74.0" y="186.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Cannot be memorized in a table</text>
+  <text x="74.0" y="208.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Best served by routed experts</text>
+  <rect x="378.0" y="66.0" width="296.0" height="174.0" rx="10.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="526.0" y="92.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-teal)">Static Knowledge Retrieval</text>
+  <text x="526.0" y="109.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Sparse Conditional Memory (Engram)</text>
+  <line x1="402" y1="120" x2="650" y2="120" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="406.0" y="142.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Formulaic patterns &amp; named entities</text>
+  <text x="406.0" y="164.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Local, stereotyped dependencies</text>
+  <text x="406.0" y="186.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Deterministic O(1) table lookup</text>
+  <text x="406.0" y="208.0" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--fig-ink-secondary)">• Frees early layers for reasoning</text>
+</svg>
 
 ### Implementation
 
@@ -374,114 +341,49 @@ The critical design decision is that Engram is **not applied to every layer**—
 
 ### Concept Diagram
 
-```
-Engram Module Architecture:
-
-Input: "Only Alexander the Great could tame..."
-         ↓
-    Token IDs: [45, 1001, 42, 2003, 156, ...]
-         ↓
-┌───────────────────────────────────────────────┐
-│ Phase 1: RETRIEVAL (Static, Deterministic)    │
-├───────────────────────────────────────────────┤
-│  Tokenizer Compression                        │
-│  ┌────────────────────┐                       │
-│  │ "Alexander" → 1001 │                       │
-│  │ "alexander" → 1001 │ (Case-folding, NFKC)  │
-│  │ " alexander"→ 1001 │                       │
-│  └────────────────────┘                       │
-│         ↓                                     │
-│  Extract Suffix N-grams at position t:        │
-│  • 2-gram: (the, Great)                       │
-│  • 3-gram: (Alexander, the, Great)            │
-│         ↓                                     │
-│  Multi-Head Hashing (K=8 heads):              │
-│ ┌─────────┬─────────┬─────────┬────┬────────┐ │
-│ │ Head 0  │ Head 1  │ Head 2  │ ...│Head 7  │ │
-│ ├─────────┼─────────┼─────────┼────┼────────┤ │
-│ │ hash()→ │ hash()→ │ hash()→ │ ...│ hash()→│ │
-│ │ idx_0   │ idx_1   │ idx_2   │    │ idx_7  │ │
-│ └────↓────┴────↓────┴────↓────┴────┴────────┘ │
-│      │         │         │                    │
-│      ▼         ▼         ▼                    │
-│   [E_2,0]   [E_2,1]   [E_2,2]   ...  [E_2,7]  │
-│      ↓         ↓         ↓              ↓     │
-│        Concat → e_t (memory vector)           │
-└───────────────────────────────────────────────┘
-         ↓
-┌───────────────────────────────────────────────┐
-│ Phase 2: ENGRAM FUSION MODULE                 │
-│ (Dynamic, Context-Aware)                      │
-│ (at Layer ℓ, Position t)                      │
-├───────────────────────────────────────────────┤
-│  INPUTS:                                      │
-│  ┌──────────────┐    ┌──────────────┐         │
-│  │ h_t          │    │ e_t          │         │
-│  │ Hidden state │    │ Memory vector│         │
-│  │ [768 dims]   │    │ [512 dims]   │         │
-│  └──────┬───────┘    └──────┬───────┘         │
-│         │                   ├────────────┐    │
-│         │                   ↓            ↓    │
-│         │               ┌────────┐ ┌────────┐ │
-│         │               │  W_K   │ │  W_V   │ │
-│         │               │512×768 │ │512×768 │ │
-│         │               └───┬────┘ └─────┬──┘ │
-│         │                   ↓            ↓    │
-│         │             k_t [768]    v_raw [768]│
-│         └─────────────┬─────┘            │    │
-│                       │                  │    │
-│            ┌──────────┴──────────────┐   │    │
-│            │ Attention-like Gate:    │   │    │
-│            │                         │   │    │
-│            │ 1. RMSNorm(h_t, k_t)    │   │    │
-│            │ 2. alignment = h_t·k_t  │   │    │
-│            │              ────────   │   │    │
-│            │                 √d      │   │    │
-│            │ 3. α_t = σ(alignment)   │   │    │
-│            └────────────┬────────────┘   │    │
-│                         ↓                │    │
-│                    α_t [scalar]          │    │
-│                    Gate ∈ (0,1)          │    │
-│                         └─────┬──────────┘    │
-│                ┌──────────────┴────┐          │
-│                │ Apply gate:       │          │
-│                │ v_t = α_t × v_raw │          │
-│                └──────────┬────────┘          │
-│                           ↓                   │
-│                       v_t [768]               │
-│           ┌───────────────┴─────────┐         │
-│           │ Depthwise Convolution:  │         │
-│           │ 1. RMSNorm(v_t)         │         │
-│           │ 2. Conv1D(kernel=4)     │         │
-│           │ 3. conv_out [768]       │         │
-│           └───────────┬─────────────┘         │
-│                       │                       │
-│           ┌───────────┴──────────┐            │
-│           │ Activation:          │            │
-│           │ conv_out ──┐         │            │
-│           │            ├─ SiLU   │            │
-│           │ v_t ───────┘    +    │            │
-│           │             residual │            │
-│           └───────────┬──────────┘            │
-│                       ↓                       │
-│                    Y [768]                    │
-│         h_t [768] ────┤                       │
-│           ┌───────────┴──────────┐            │
-│           │ Main Residual:       │            │
-│           │                      │            │
-│           │ H^(ℓ) ← H^(ℓ) + Y    │            │
-│           └───────────┬──────────┘            │
-│                       ↓                       │
-│           OUTPUT:                             │
-│           ┌──────────────────────┐            │
-│           │ h_t_updated [768]    │            │
-│           │ Enriched hidden state│            │
-│           └──────────────────────┘            │
-│                                               │
-└───────────────────────────────────────────────┘
-         ↓
-   Continue to Attention → MoE → Next Layer
-```
+<svg class="iso-svg" viewBox="0 0 720 272" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f3-title">
+  <title id="b19-f3-title">Engram module two-phase architecture diagram</title>
+  <defs>
+    <marker id="b19-f3-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Engram Module End-to-End Architecture</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Deterministic retrieval (Phase 1) fused via context-aware gating (Phase 2)</text>
+  <rect x="32.0" y="62.0" width="656.0" height="86.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="48.0" y="82.0" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--fig-petrol)" font-family="Geist Mono, monospace">Phase 1 · Static O(1) Retrieval</text>
+  <rect x="48.0" y="92.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="121.0" y="110.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Canonical IDs</text>
+  <text x="121.0" y="125.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">23% smaller vocab</text>
+  <rect x="220.0" y="92.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="293.0" y="110.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Suffix N-Grams</text>
+  <text x="293.0" y="125.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">2-gram &amp; 3-gram</text>
+  <rect x="392.0" y="92.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="465.0" y="110.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Multi-Head Hash</text>
+  <text x="465.0" y="125.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">K prime tables</text>
+  <rect x="564.0" y="92.0" width="108.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="618.0" y="110.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Memory e_t</text>
+  <text x="618.0" y="125.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">concat embed</text>
+  <line x1="194.0" y1="113.0" x2="218.0" y2="113.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <line x1="366.0" y1="113.0" x2="390.0" y2="113.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <line x1="538.0" y1="113.0" x2="562.0" y2="113.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <line x1="618.0" y1="134.0" x2="618.0" y2="178.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <rect x="32.0" y="166.0" width="656.0" height="86.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="48.0" y="186.0" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Phase 2 · Context-Aware Fusion</text>
+  <rect x="48.0" y="196.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="121.0" y="214.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Hidden State h_t</text>
+  <text x="121.0" y="229.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">from prior attention</text>
+  <rect x="220.0" y="196.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="293.0" y="214.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">RMSNorm + Gate</text>
+  <text x="293.0" y="229.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">α_t = σ(q·k / √d)</text>
+  <rect x="392.0" y="196.0" width="146.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="465.0" y="214.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Depthwise Conv</text>
+  <text x="465.0" y="229.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">smooth local fusion</text>
+  <rect x="564.0" y="196.0" width="108.0" height="42.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="618.0" y="214.0" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--fig-ink)">Residual + h_t</text>
+  <text x="618.0" y="229.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-muted)">output to MoE</text>
+  <line x1="194.0" y1="217.0" x2="218.0" y2="217.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <line x1="366.0" y1="217.0" x2="390.0" y2="217.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+  <line x1="538.0" y1="217.0" x2="562.0" y2="217.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f3-t)"/>
+</svg>
 
 ### 2.2 Sparse Retrieval via Hashed N-grams
 
@@ -499,50 +401,43 @@ The final memory vector e_t concatenates embeddings from all (N-gram order × ha
 
 ### Concept Diagram
 
-```
-Hashing Strategy for Collision Mitigation:
-
-Single Hash (Naive Approach):
-Token Sequence → hash() → Index in Table
-     ↓
-Problem: "Alexander the Great" and "Princess of Wales"
-         might hash to same index (collision!)
-
-Multi-Head Hashing (Engram Approach):
-Token Sequence
-     ↓
-┌────┴─────┬─────┬─────┬─────┬─────┬─────┬─────┐
-│          │     │     │     │     │     │     │
-▼          ▼     ▼     ▼     ▼     ▼     ▼     ▼
-hash_0  hash_1 hash_2 hash_3 hash_4 hash_5 hash_6 hash_7
-│          │     │     │     │     │     │     │
-▼          ▼     ▼     ▼     ▼     ▼     ▼     ▼
-Table_0 Table_1 ...                        Table_7
-(1M)    (1M)                               (1M)
-│          │                                 │
-└─────┬────┴──────────────────────┬─────────┘
-      │                           │
-      ▼                           ▼
-    [e_0]     [e_1]  ...        [e_7]
-      └──────────┬────────────────┘
-                 ▼
-            Concatenate
-                 ▼
-             e_t (final memory vector)
-
-Probability of all 8 heads colliding: (1/1M)^8 ≈ 10^-48
-(Essentially impossible!)
-
-Tokenizer Compression Example:
-Raw Tokens:       "Apple"  "apple"  " apple"  "APPLE"
-Token IDs:         42       87       93        51
-                   ↓        ↓        ↓         ↓
-Compression: P(·) → 42      42       42        42
-                   └────────┴────────┴─────────┘
-                   All map to same canonical ID!
-                   
-Result: 23% vocabulary reduction, more semantic density
-```
+<svg class="iso-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f4-title">
+  <title id="b19-f4-title">Single hash collision versus multi-head independent prime hashing</title>
+  <defs>
+    <marker id="b19-f4-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-coral)"/></marker>
+    <marker id="b19-f4-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Hash Collision Mitigation: Single vs Multi-Head</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Independent prime-modulus hash tables isolate unrelated n-grams</text>
+  <rect x="38.0" y="66.0" width="304.0" height="174.0" rx="10.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="190.0" y="88.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-coral)">Naive Single Hash</text>
+  <rect x="64.0" y="108.0" width="120.0" height="34.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="124.0" y="129.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink)">Alexander the Great</text>
+  <rect x="64.0" y="158.0" width="120.0" height="34.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="124.0" y="179.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink)">Princess of Wales</text>
+  <line x1="184.0" y1="125.0" x2="232.0" y2="148.0" stroke="var(--fig-coral)" stroke-width="1.4" marker-end="url(#b19-f4-c)"/>
+  <line x1="184.0" y1="175.0" x2="232.0" y2="154.0" stroke="var(--fig-coral)" stroke-width="1.4" marker-end="url(#b19-f4-c)"/>
+  <rect x="234.0" y="130.0" width="88.0" height="42.0" rx="6.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="278.0" y="148.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">Slot #42</text>
+  <text x="278.0" y="162.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-coral)">collision!</text>
+  <rect x="378.0" y="66.0" width="304.0" height="174.0" rx="10.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="530.0" y="88.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-teal)">Multi-Head Hashing (K tables)</text>
+  <rect x="402.0" y="104.0" width="118.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="461.0" y="123.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink)" font-family="Geist Mono, monospace">h₁ (prime p₁)</text>
+  <line x1="520.0" y1="119.0" x2="558.0" y2="119.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f4-t)"/>
+  <rect x="560.0" y="104.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="608.0" y="123.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Slot #42</text>
+  <rect x="402.0" y="146.0" width="118.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="461.0" y="165.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink)" font-family="Geist Mono, monospace">h₂ (prime p₂)</text>
+  <line x1="520.0" y1="161.0" x2="558.0" y2="161.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f4-t)"/>
+  <rect x="560.0" y="146.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="608.0" y="165.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Slot #187</text>
+  <rect x="402.0" y="188.0" width="118.0" height="30.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="461.0" y="207.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink)" font-family="Geist Mono, monospace">h₃ (prime p₃)</text>
+  <line x1="520.0" y1="203.0" x2="558.0" y2="203.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f4-t)"/>
+  <rect x="560.0" y="188.0" width="96.0" height="30.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="608.0" y="207.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Slot #903</text>
+</svg>
 
 ### Implementation
 
@@ -810,79 +705,30 @@ Finally, a lightweight depthwise causal convolution (kernel size 4, dilation δ 
 
 ### Concept Diagram
 
-```
-Context-Aware Gating Mechanism:
-
-Input:
-┌──────────────┐         ┌──────────────┐
-│ h_t          │         │ e_t          │
-│ (hidden from │         │ (retrieved   │
-│  previous    │         │  memory,     │
-│  attention)  │         │  static)     │
-└──────┬───────┘         └──────┬───────┘
-       │                        │
-       │  Has global context    │  Context-independent
-       │  from preceding        │  (same regardless of
-       │  attention layers      │   sentence context)
-       │                        │
-       ▼                        ▼
-┌──────────────────────────────────────┐
-│      Semantic Alignment Check        │
-│                                      │
-│  Query: RMSNorm(h_t)                │
-│    ↓                                 │
-│  Key: RMSNorm(W_K · e_t)            │
-│    ↓                                 │
-│  Gate: α_t = σ(Query·Key / √d)     │
-│                                      │
-│  α_t ∈ (0, 1)                       │
-└──────────────────────────────────────┘
-       │
-       ▼
-┌──────────────────────────────────────┐
-│     Example Gating Behaviors:        │
-│                                      │
-│ Scenario 1: Correct retrieval       │
-│ h_t: "Alexander" (king context)     │
-│ e_t: "the Great" (royal pattern)    │
-│ → α_t = 0.95 ✓ (strong alignment)   │
-│                                      │
-│ Scenario 2: Hash collision          │
-│ h_t: "weather" (climate context)    │
-│ e_t: "the Great" (royal pattern)    │
-│ → α_t = 0.12 ✗ (suppressed)         │
-│                                      │
-│ Scenario 3: Polysemy resolution     │
-│ h_t: "that was" (evaluation context)│
-│ e_t: "great work" (quality sense)   │
-│ → α_t = 0.88 ✓ (correct sense)      │
-└──────────────────────────────────────┘
-       │
-       ▼
-   v_t = α_t · (W_V · e_t)
-       │
-       ▼
-┌──────────────────────────────────────┐
-│   Depthwise Causal Convolution       │
-│                                      │
-│   Expand receptive field:            │
-│   ┌───┬───┬───┬───┐                 │
-│   │t-3│t-2│t-1│ t │                 │
-│   └─┬─┴─┬─┴─┬─┴─┬─┘                 │
-│     └───┴───┴───┘                    │
-│          ↓                           │
-│   Y = SiLU(Conv1D(v_t)) + v_t       │
-│                                      │
-│   (Residual connection preserves     │
-│    gradient flow)                    │
-└──────────────────────────────────────┘
-       │
-       ▼
-   H^(ℓ) ← H^(ℓ) + Y
-       │
-       ▼
-   Continue to Attention → MoE
-```
+<svg class="iso-svg" viewBox="0 0 720 248" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f5-title">
+  <title id="b19-f5-title">Context-aware gating mechanism filtering retrieved Engram embeddings</title>
+  <defs>
+    <marker id="b19-f5-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Context-Aware Gating Mechanism</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Suppresses noisy or mismatched memory lookups using the current attention state</text>
+  <rect x="48.0" y="72.0" width="160.0" height="50.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="128.0" y="94.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Hidden State h_t</text>
+  <text x="128.0" y="110.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">dynamic context</text>
+  <rect x="48.0" y="152.0" width="160.0" height="50.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="128.0" y="174.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Memory Vector e_t</text>
+  <text x="128.0" y="190.0" text-anchor="middle" font-size="9" font-weight="400" fill="var(--fig-ink-muted)">static n-gram lookup</text>
+  <line x1="208.0" y1="97.0" x2="250.0" y2="126.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f5-t)"/>
+  <line x1="208.0" y1="177.0" x2="250.0" y2="148.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f5-t)"/>
+  <rect x="252.0" y="106.0" width="216.0" height="62.0" rx="8.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="360.0" y="130.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-ink)" font-family="Geist Mono, monospace">RMSNorm(h_t) · RMSNorm(W_K e_t)</text>
+  <text x="360.0" y="149.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">α_t = σ(score / √d) ∈ [0, 1]</text>
+  <line x1="468.0" y1="137.0" x2="504.0" y2="137.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b19-f5-t)"/>
+  <rect x="506.0" y="106.0" width="164.0" height="62.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="588.0" y="131.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-teal)">Gated Value u_t</text>
+  <text x="588.0" y="149.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">u_t = α_t · (W_V e_t)</text>
+  <text x="360.0" y="230.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">When context disagrees with retrieved n-gram → α_t → 0 (lookup silenced cleanly)</text>
+</svg>
 
 ### Implementation
 
@@ -1203,104 +1049,54 @@ Additionally, in the infinite memory regime (where memory budget is unconstraine
 
 ### Concept Diagram
 
-```
-The Sparsity Allocation Trade-off:
-
-Parameter Budget Allocation:
-┌────────────────────────────────────────┐
-│ Total Parameters (P_tot) = 10B         │
-├────────────────────────────────────────┤
-│ Active Parameters (P_act) = 1B         │
-│ (Determines training FLOPs)            │
-├────────────────────────────────────────┤
-│ Inactive Parameters (P_sparse) = 9B    │
-│ ↓                                      │
-│ How to allocate these 9B?              │
-│                                        │
-│ Option 1: ρ = 100% (Pure MoE)         │
-│ ├─ 9B to routed experts (72 experts)  │
-│ └─ 0B to Engram                       │
-│                                        │
-│ Option 2: ρ = 0% (Pure Memory)        │
-│ ├─ 0B to routed experts               │
-│ └─ 9B to Engram embeddings            │
-│                                        │
-│ Option 3: ρ = 75% (Optimal Hybrid)    │
-│ ├─ 6.75B to routed experts            │
-│ └─ 2.25B to Engram embeddings         │
-└────────────────────────────────────────┘
-
-The U-Shaped Law (Why Hybrid Wins):
-
-    Validation Loss
-         │
-    1.73 ├─┐                         ┌─── Pure MoE
-         │  ╲                       ╱    • Forced to simulate
-    1.72 │   ╲                     ╱     memory with compute
-         │    ╲                   ╱      • Wastes depth on
-    1.71 │     ╲─────────────────╱       static patterns
-         │       ↑             ↑         • Suboptimal!
-         │       │             │
-    1.70 │       │   Optimal   │
-         │       │   (75-80%)  │
-         │       │             │
-         │       Hybrid Zone   
-         │       ↓             
-         │                   ╲
-         │                    ╲
-         │                     ╲─── Pure Memory
-         │                         • No conditional compute
-         │                         • Can't handle dynamic
-         │                           reasoning
-         │                         • Suboptimal!
-         └─────────────────────────────────────
-          0%    20%   40%   60%   80%   100%
-              MoE Allocation Ratio (ρ)
-
-Why This Makes Sense:
-
-MoE (Conditional Computation):
-┌─────────────────────────┐
-│ "What if Alexander      │
-│  ruled in modern times?"│  ← Requires dynamic
-│                         │    reasoning, composition,
-│ Route to different      │    counterfactual logic
-│ experts based on        │
-│ context                 │  ✓ MoE excels here
-└─────────────────────────┘
-
-Engram (Conditional Memory):
-┌─────────────────────────┐
-│ "Alexander the Great"   │
-│ "Princess of Wales"     │  ← Static, stereotyped
-│ "Four Great Inventions" │    patterns that appear
-│                         │    verbatim in training
-│ O(1) lookup from        │
-│ pre-stored embeddings   │  ✓ Memory excels here
-└─────────────────────────┘
-
-Infinite Memory Regime (Right Plot):
-
-    Loss │
-         │                     
-    1.80 ├────┐                    Engram
-         │     ╲                    (memory-only)
-    1.78 │      ╲
-         │       ╲                  Pure MoE
-    1.76 │        ╲──────           (baseline)
-         │          ╲     ╲
-    1.74 │           ╲     ╲────
-         │            ╲         ╲
-    1.72 │             ╲         ╲
-         │              ╲─────────╲
-         └──────────────────────────────
-          10^6      10^7        10^8
-              Memory Slots (log scale)
-
-Key Insight: Memory continues to pay off even at 
-massive scale (no saturation observed), with 
-*zero* increase in per-token FLOPs!
-```
+<svg class="iso-svg" viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f6-title">
+  <title id="b19-f6-title">U-shaped sparsity allocation curve showing optimum at 75 to 80 percent MoE</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">U-Shaped Sparsity Allocation Scaling Law</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">arXiv:2601.07372 Fig. 3 · Iso-parameter &amp; iso-FLOPs sweep over MoE share ρ</text>
+  <line x1="68.0" y1="245.1" x2="674.0" y2="245.1" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="248.6" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.708</text>
+  <line x1="68.0" y1="194.5" x2="674.0" y2="194.5" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="198.0" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.714</text>
+  <line x1="68.0" y1="143.9" x2="674.0" y2="143.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="147.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.720</text>
+  <line x1="68.0" y1="93.3" x2="674.0" y2="93.3" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="96.8" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.726</text>
+  <line x1="103.6" y1="262.0" x2="103.6" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="103.6" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">40%</text>
+  <line x1="192.8" y1="262.0" x2="192.8" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="192.8" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">50%</text>
+  <line x1="281.9" y1="262.0" x2="281.9" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="281.9" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">60%</text>
+  <line x1="371.0" y1="262.0" x2="371.0" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="371.0" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">70%</text>
+  <line x1="460.1" y1="262.0" x2="460.1" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="460.1" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">80%</text>
+  <line x1="549.2" y1="262.0" x2="549.2" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="549.2" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">90%</text>
+  <line x1="638.4" y1="262.0" x2="638.4" y2="266.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="638.4" y="278.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">100% (MoE)</text>
+  <line x1="68.0" y1="68.0" x2="68.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="68.0" y1="262.0" x2="674.0" y2="262.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="371.0" y="294.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">MoE expert allocation ratio (ρ = P_MoE / P_sparse)</text>
+  <text x="24.0" y="165.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)" transform="rotate(-90 24.0 165.0)">Validation loss</text>
+  <rect x="388.8" y="68" width="98.0" height="194" fill="var(--fig-teal-soft)"/>
+  <path d="M103.6,103.4 L192.8,148.1 L281.9,203.0 L371.0,215.6 L415.6,220.7 L460.1,219.8 L504.7,213.1 L549.2,203.0 L593.8,190.3 L638.4,103.4" fill="none" stroke="var(--fig-teal)" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="103.6" cy="103.4" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="192.8" cy="148.1" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="281.9" cy="203.0" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="371.0" cy="215.6" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="415.6" cy="220.7" r="5.0" fill="var(--fig-chartreuse)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="460.1" cy="219.8" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="504.7" cy="213.1" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="549.2" cy="203.0" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="593.8" cy="190.3" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <circle cx="638.4" cy="103.4" r="3.2" fill="var(--fig-coral)" stroke="var(--fig-bg)" stroke-width="1.2"/>
+  <text x="437.8" y="88.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Optimal Hybrid</text>
+  <text x="437.8" y="101.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">75–80% MoE</text>
+  <text x="437.8" y="114.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">20–25% Engram</text>
+  <text x="640.0" y="96.0" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">Pure MoE: 1.7248</text>
+  <text x="416.0" y="238.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-chartreuse)" font-family="Geist Mono, monospace">min = 1.7109 (Δ = −0.0139)</text>
+</svg>
 
 ### Implementation
 
@@ -1582,116 +1378,64 @@ Looking forward, the authors envision conditional memory as an indispensable mod
 ### Additional Notes
 
 #### The Complete Normalization Pipeline
-```
-Raw Token → Normalization → Canonical ID
-─────────────────────────────────────────
-
-Step 1: NFKC Unicode Normalization
-┌────────────────────────────────────────┐
-│ "ﬁnance" (ligature)  → "finance"       │
-│ "café" (é as single) → "café" (e+´)    │
-│ "①" (circled 1)      → "1"             │
-│                                        │
-│ Purpose: Standardize Unicode variants  │
-└────────────────────────────────────────┘
-
-Step 2: Case-Folding (Lowercase)
-┌────────────────────────────────────────┐
-│ "Alexander" → "alexander"              │
-│ "ALEXANDER" → "alexander"              │
-│ "AlExAnDeR" → "alexander"              │
-│                                        │
-│ Purpose: Remove case distinctions      │
-└────────────────────────────────────────┘
-
-Step 3: Whitespace Normalization
-┌────────────────────────────────────────┐
-│ " alexander" → "alexander"             │
-│ "alexander " → "alexander"             │
-│ "  alexander" → "alexander"            │
-│                                        │
-│ Purpose: Remove spacing variations     │
-└────────────────────────────────────────┘
-
-Step 4: Map to Canonical Token ID
-┌────────────────────────────────────────┐
-│ "alexander" (normalized) → ID 1001     │
-│                                        │
-│ All these map to SAME ID:              │
-│ • "Alexander"    → 1001                │
-│ • "alexander"    → 1001                │
-│ • "ALEXANDER"    → 1001                │
-│ • " alexander"   → 1001                │
-│ • "AlExAnDeR"    → 1001                │
-│                                        │
-│ Instead of 5 different IDs!            │
-└────────────────────────────────────────┘
-
-Result: 128K vocab → 98K effective vocab
-        (23% reduction)
-```
+<svg class="iso-svg" viewBox="0 0 720 186" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f7-title">
+  <title id="b19-f7-title">Tokenizer compression pipeline reducing vocabulary size by 23 percent</title>
+  <defs>
+    <marker id="b19-f7-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Tokenizer Compression Pipeline</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Normalizing visually distinct tokens collapses vocab size by ~23% for denser lookups</text>
+  <rect x="36.0" y="76.0" width="146.0" height="62.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="109.0" y="102.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">1. NFKC Norm</text>
+  <text x="109.0" y="121.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">&quot;ﬁnance&quot; → &quot;finance&quot;</text>
+  <rect x="210.0" y="76.0" width="146.0" height="62.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="283.0" y="102.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">2. Lowercase</text>
+  <text x="283.0" y="121.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">&quot;Apple&quot; → &quot;apple&quot;</text>
+  <rect x="384.0" y="76.0" width="146.0" height="62.0" rx="8.0" fill="var(--fig-peach-soft)" stroke="var(--fig-peach-border)" stroke-width="1.2"/>
+  <text x="457.0" y="102.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">3. Strip Space</text>
+  <text x="457.0" y="121.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">&quot; the&quot; → &quot;the&quot;</text>
+  <rect x="558.0" y="76.0" width="126.0" height="62.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="621.0" y="102.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">4. Canonical ID</text>
+  <text x="621.0" y="121.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">−23% lookup rows</text>
+  <line x1="182.0" y1="107.0" x2="208.0" y2="107.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b19-f7-t)"/>
+  <line x1="356.0" y1="107.0" x2="382.0" y2="107.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b19-f7-t)"/>
+  <line x1="530.0" y1="107.0" x2="556.0" y2="107.0" stroke="var(--fig-teal)" stroke-width="1.6" marker-end="url(#b19-f7-t)"/>
+  <text x="360.0" y="166.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Homogeneous canonical tokens share one semantic slot in the static Engram table</text>
+</svg>
 
 
 #### Complete N-gram Extraction for Entire Sequence
-```
-Input: "Only Alexander the Great could tame..."
-Token IDs: [45, 1001, 42, 2003, 156, 5678, ...]
-Positions:  0    1    2    3    4     5
-
-For EACH position t, extract suffix n-grams:
-═════════════════════════════════════════════════
-
-Position 0: "Only" (token 45)
-┌────────────────────────────────────┐
-│ 1-gram: (45)                       │
-│ 2-gram: Cannot form (need t-1)     │
-│ 3-gram: Cannot form (need t-2,t-1) │
-└────────────────────────────────────┘
-
-Position 1: "Alexander" (token 1001)
-┌────────────────────────────────────┐
-│ 1-gram: (1001)                     │
-│ 2-gram: (45, 1001)                 │
-│         "Only Alexander"           │
-│ 3-gram: Cannot form                │
-└────────────────────────────────────┘
-
-Position 2: "the" (token 42)
-┌────────────────────────────────────┐
-│ 1-gram: (42)                       │
-│ 2-gram: (1001, 42)                 │
-│         "Alexander the"            │
-│ 3-gram: (45, 1001, 42)             │
-│         "Only Alexander the"       │
-└────────────────────────────────────┘
-
-Position 3: "Great" (token 2003)
-┌────────────────────────────────────┐
-│ 1-gram: (2003)                     │
-│ 2-gram: (42, 2003)                 │
-│         "the Great"                │
-│ 3-gram: (1001, 42, 2003)           │
-│         "Alexander the Great" ⭐  │
-└────────────────────────────────────┘
-
-Position 4: "could" (token 156)
-┌────────────────────────────────────┐
-│ 1-gram: (156)                      │
-│ 2-gram: (2003, 156)                │
-│         "Great could"              │
-│ 3-gram: (42, 2003, 156)            │
-│         "the Great could"          │
-└────────────────────────────────────┘
-
-Position 5: "tame" (token 5678)
-┌────────────────────────────────────┐
-│ 1-gram: (5678)                     │
-│ 2-gram: (156, 5678)                │
-│         "could tame"               │
-│ 3-gram: (2003, 156, 5678)          │
-│         "Great could tame"         │
-└────────────────────────────────────┘
-
-Key Point: EVERY position gets its own n-grams!
-         Not just the "important" ones!
-```
+<svg class="iso-svg" viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b19-f8-title">
+  <title id="b19-f8-title">Sliding window suffix 2-gram and 3-gram lookup extraction</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Suffix N-Gram Extraction Over Token Positions</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Each token position t forms deterministic 2-gram and 3-gram lookup keys</text>
+  <rect x="52.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="99.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 0</text>
+  <text x="99.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Only</text>
+  <text x="99.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 45</text>
+  <rect x="156.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="203.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 1</text>
+  <text x="203.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Alexander</text>
+  <text x="203.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 1001</text>
+  <rect x="260.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="307.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 2</text>
+  <text x="307.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">the</text>
+  <text x="307.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 42</text>
+  <rect x="364.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="411.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 3</text>
+  <text x="411.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Great</text>
+  <text x="411.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 2003</text>
+  <rect x="468.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="515.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 4</text>
+  <text x="515.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">could</text>
+  <text x="515.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 156</text>
+  <rect x="572.0" y="66.0" width="94.0" height="52.0" rx="7.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="619.0" y="82.0" text-anchor="middle" font-size="8.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">pos 5</text>
+  <text x="619.0" y="99.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">tame</text>
+  <text x="619.0" y="112.0" text-anchor="middle" font-size="8.8" font-weight="400" fill="var(--fig-ink-secondary)" font-family="Geist Mono, monospace">id 5678</text>
+  <rect x="216" y="136" width="286" height="30" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="359.0" y="155.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">2-gram @ pos 3:  [42, 2003]  (&quot;the Great&quot;)</text>
+  <rect x="114" y="176" width="386" height="30" rx="6" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="307.0" y="195.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-chartreuse)" font-family="Geist Mono, monospace">3-gram @ pos 3:  [1001, 42, 2003]  (&quot;Alexander the Great&quot;)</text>
+  <text x="360.0" y="232.0" text-anchor="middle" font-size="9.2" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">All lookup keys depend strictly on input token IDs → zero runtime dependency, prefetchable over PCIe</text>
+</svg>

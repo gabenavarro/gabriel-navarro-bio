@@ -65,35 +65,43 @@ But here's the key realization: β₂ controls how many optimizer steps we avera
 
 ### Concept Diagram
 
-```txt
-Traditional Thinking          This Paper's Insight
-===================          ====================
-
-Large Batch Required         Small Batch Works!
-       ↓                            ↓
-  Sophisticated                Simple SGD
-   Optimizer                  (no momentum!)
-       ↓                            ↓
-  Careful Tuning              Robust Training
-       ↓                            ↓
-  Gradient                     No Accumulation
-  Accumulation                   Needed
-       ↓                            ↓
-  High Memory                 Low Memory
-   Footprint                    Footprint
-
-
-The Key Difference:
-┌────────────────────────────────────────────────┐
-│ Fix the TOKEN HALF-LIFE, not the decay rate β₂ │
-│                                                │
-│  Old Way: β₂ = 0.95 for all batch sizes        │
-│  New Way: t₁/₂ = 10M tokens for all batches    │
-│                                                │
-│  This means: β₂ = 0.9999 for batch size 1      │
-│              β₂ = 0.95 for batch size 512      │
-└────────────────────────────────────────────────┘
-```
+<svg class="iso-svg" viewBox="0 0 720 314" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b17-f1-title">
+  <title id="b17-f1-title">Traditional large-batch orthodoxy versus constant token half-life small-batch training</title>
+  <defs>
+    <marker id="b17-f1-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/></marker>
+    <marker id="b17-f1-t" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/></marker>
+  </defs>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Small-Batch Training Paradigm Shift</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Marek et al. (NeurIPS 2025) · fixing token half-life unlocks B = 1 training</text>
+  <rect x="38.0" y="66.0" width="294.0" height="212.0" rx="10.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="185.0" y="88.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-coral)">Traditional Orthodoxy</text>
+  <rect x="64.0" y="108.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="185.0" y="125.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Large Batch Required</text>
+  <text x="185.0" y="140.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">B ≥ 512–4,096 via grad accum</text>
+  <line x1="185.0" y1="150.0" x2="185.0" y2="165.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b17-f1-a)"/>
+  <rect x="64.0" y="166.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="185.0" y="183.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Complex Optimizer</text>
+  <text x="185.0" y="198.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">AdamW + momentum states</text>
+  <line x1="185.0" y1="208.0" x2="185.0" y2="223.0" stroke="var(--fig-axis)" stroke-width="1.4" marker-end="url(#b17-f1-a)"/>
+  <rect x="64.0" y="224.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="185.0" y="241.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">High Memory Overhead</text>
+  <text x="185.0" y="256.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">3× model params in HBM</text>
+  <line x1="342.0" y1="174.0" x2="378.0" y2="174.0" stroke="var(--fig-teal)" stroke-width="2.2" marker-end="url(#b17-f1-t)"/>
+  <rect x="388.0" y="66.0" width="294.0" height="212.0" rx="10.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="535.0" y="88.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-teal)">Constant Token Half-Life</text>
+  <rect x="414.0" y="108.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="535.0" y="125.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Small Batch Works</text>
+  <text x="535.0" y="140.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">Clean training down to B = 1</text>
+  <line x1="535.0" y1="150.0" x2="535.0" y2="165.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b17-f1-t)"/>
+  <rect x="414.0" y="166.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="535.0" y="183.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Simple Vanilla SGD</text>
+  <text x="535.0" y="198.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">No momentum or accumulation</text>
+  <line x1="535.0" y1="208.0" x2="535.0" y2="223.0" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#b17-f1-t)"/>
+  <rect x="414.0" y="224.0" width="242.0" height="42.0" rx="6.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="535.0" y="241.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">Lean Memory Footprint</text>
+  <text x="535.0" y="256.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)">1× optimizer state · robust LR</text>
+  <text x="360.0" y="298.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Key lever: scale β₂ to keep the EMA timescale constant in tokens, not steps</text>
+</svg>
 
 ### Key Takeaways
 
@@ -118,101 +126,53 @@ The "half-life" concept fixes this by measuring timescales in tokens instead of 
 
 ### Concept Diagram
 
-```txt
-Understanding Exponential Decay of Gradient Contributions
-==========================================================
-
-Suppose we're using β₂ = 0.95 for our second moment in Adam.
-
-A gradient computed at step 0 contributes to future moments like this:
-
-Optimizer Step:     0      1      2      3      4      5
-                    ↓      ↓      ↓      ↓      ↓      ↓
-Exponent:           β₂⁰    β₂¹    β₂²    β₂³    β₂⁴    β₂⁵
-
-Contribution:       1.0    0.95   0.90   0.86   0.81   0.77
-                    ████   ███    ███    ██     █▓     ▓▒
-                    │      │      │      │
-                    │      │      │      └─ After 3 steps: 0.86x
-                    │      │      └──────── After 2 steps: 0.90x
-                    │      └─────────────── After 1 step:  0.95x
-                    └────────────────────── Initial:       1.0x
-
-
-Calculating the actual values (when β₂ = 0.95):
-- β₂⁰ = 1.0         (initial)
-- β₂¹ = 0.95        (after 1 step)
-- β₂² = 0.9025      (after 2 steps)
-- β₂³ = 0.8574      (after 3 steps)
-- β₂⁴ = 0.8145      (after 4 steps)
-
-Problem: Steps ≠ Tokens!
-========================
-
-Batch Size 512:                  Batch Size 1:
-Each step = 512 tokens           Each step = 1 token
-     │                                │
-     ├─ Step 1: 512 tokens            ├─ Step 1: 1 token
-     ├─ Step 2: 1024 tokens           ├─ Step 2: 2 tokens
-     ├─ Step 3: 1536 tokens           ├─ Step 3: 3 tokens
-     └─ ...                           └─ ...
-
-
-Solution: Fix Token Half-Life!
-==============================
-
-Instead of fixing β₂, we fix t₁/₂ (number of tokens for 0.5x decay)
-
-Given: β₂^(t₁/₂ / (B·T)) = 0.5
-
-Where: B = batch size
-       T = sequence length
-       t₁/₂ = desired token half-life
-
-Example Calculation 1:
-
-Given:
-    t₁/₂ = 7M tokens (our choice for simple calculation)
-    T = 1024 (sequence length as a typical value)
-    B = 512 (batch size)
-
-What should β₂ be?
-
-    β₂^(t₁/₂ / (B·T)) = 0.5
-    β₂^(7,000,000 / (512 × 1024)) = 0.5
-    β₂^13.35 = 0.5
-    log(β₂^13.35) = log(0.5)
-    13.35 * log(β₂) = log(0.5)
-    log(β₂) = log(0.5) / 13.35
-    β₂ = 10^(log(0.5) / 13.35)
-    β₂ ≈ 0.95
-
-Therefore:
-
-    β₂ ≈ 0.95 for desired token half-life of 7M tokens with batch size 512 and sequence length 1024.
-
-Example Calculation 2:
-
-Given:
-    t₁/₂ = 7M tokens (Same as above)
-    T = 1024 (Same as above)
-    B = 1 (batch size, NEW BATCH SIZE)
-
-What should β₂ be?
-
-    β₂^(t₁/₂ / (B·T)) = 0.5
-    β₂^(7,000,000 / (1 × 1024)) = 0.5
-    β₂^6,835 = 0.5
-    log(β₂^6,835) = log(0.5)
-    6,835 * log(β₂) = log(0.5)
-    log(β₂) = log(0.5) / 6,835
-    β₂ = 10^(log(0.5) / 6,835)
-    β₂ ≈ 0.9999
-
-Therefore:
-
-    β₂ ≈ 0.9999 for desired token half-life of 7M tokens with batch size 1 and sequence length 1024.
-```
+<svg class="iso-svg" viewBox="0 0 720 314" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b17-f2-title">
+  <title id="b17-f2-title">Exponential decay of gradient contributions for beta2 0.95 and 0.9999</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Second-Moment EMA Decay (β₂) Over Optimizer Steps</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Keeping token half-life fixed at 7M tokens requires β₂ = 0.9999 at B = 1 vs β₂ = 0.95 at B = 512</text>
+  <line x1="68.0" y1="266.0" x2="674.0" y2="266.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="269.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.0</text>
+  <line x1="68.0" y1="218.9" x2="674.0" y2="218.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="222.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.25</text>
+  <line x1="68.0" y1="171.7" x2="674.0" y2="171.7" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="175.2" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.50</text>
+  <line x1="68.0" y1="124.6" x2="674.0" y2="124.6" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="128.1" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.75</text>
+  <line x1="68.0" y1="77.4" x2="674.0" y2="77.4" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="61.0" y="80.9" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.0</text>
+  <line x1="68.0" y1="266.0" x2="68.0" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="68.0" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0</text>
+  <line x1="154.6" y1="266.0" x2="154.6" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="154.6" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">2</text>
+  <line x1="241.1" y1="266.0" x2="241.1" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="241.1" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">4</text>
+  <line x1="327.7" y1="266.0" x2="327.7" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="327.7" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">6</text>
+  <line x1="414.3" y1="266.0" x2="414.3" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="414.3" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">8</text>
+  <line x1="500.9" y1="266.0" x2="500.9" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="500.9" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">10</text>
+  <line x1="645.9" y1="266.0" x2="645.9" y2="270.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="645.9" y="282.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">13.35</text>
+  <line x1="68.0" y1="68.0" x2="68.0" y2="266.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="68.0" y1="266.0" x2="674.0" y2="266.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="371.0" y="298.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Optimizer steps elapsed</text>
+  <text x="24.0" y="167.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)" transform="rotate(-90 24.0 167.0)">Weight retained</text>
+  <line x1="68" y1="171.7" x2="674" y2="171.7" stroke="var(--fig-axis)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="645.9" y1="171.7" x2="645.9" y2="266" stroke="var(--fig-chartreuse)" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M68.0,77.4 L76.8,79.4 L85.6,81.3 L94.3,83.2 L103.1,85.1 L111.9,87.0 L120.7,88.8 L129.5,90.7 L138.3,92.5 L147.0,94.3 L155.8,96.1 L164.6,97.8 L173.4,99.6 L182.2,101.3 L191.0,103.0 L199.7,104.7 L208.5,106.4 L217.3,108.0 L226.1,109.6 L234.9,111.3 L243.7,112.9 L252.4,114.4 L261.2,116.0 L270.0,117.6 L278.8,119.1 L287.6,120.6 L296.3,122.1 L305.1,123.6 L313.9,125.1 L322.7,126.6 L331.5,128.0 L340.3,129.4 L349.0,130.8 L357.8,132.2 L366.6,133.6 L375.4,135.0 L384.2,136.4 L393.0,137.7 L401.7,139.0 L410.5,140.3 L419.3,141.6 L428.1,142.9 L436.9,144.2 L445.7,145.5 L454.4,146.7 L463.2,147.9 L472.0,149.2 L480.8,150.4 L489.6,151.6 L498.3,152.8 L507.1,153.9 L515.9,155.1 L524.7,156.2 L533.5,157.4 L542.3,158.5 L551.0,159.6 L559.8,160.7 L568.6,161.8 L577.4,162.9 L586.2,164.0 L595.0,165.0 L603.7,166.1 L612.5,167.1 L621.3,168.1 L630.1,169.1 L638.9,170.1 L647.7,171.1 L656.4,172.1 L665.2,173.1 L674.0,174.0" fill="none" stroke="var(--fig-teal)" stroke-width="2.4"/>
+  <path d="M68.0,77.4 L76.8,77.4 L85.6,77.4 L94.3,77.4 L103.1,77.4 L111.9,77.4 L120.7,77.5 L129.5,77.5 L138.3,77.5 L147.0,77.5 L155.8,77.5 L164.6,77.5 L173.4,77.5 L182.2,77.5 L191.0,77.5 L199.7,77.5 L208.5,77.5 L217.3,77.5 L226.1,77.5 L234.9,77.5 L243.7,77.5 L252.4,77.5 L261.2,77.5 L270.0,77.5 L278.8,77.5 L287.6,77.5 L296.3,77.5 L305.1,77.5 L313.9,77.5 L322.7,77.5 L331.5,77.5 L340.3,77.5 L349.0,77.6 L357.8,77.6 L366.6,77.6 L375.4,77.6 L384.2,77.6 L393.0,77.6 L401.7,77.6 L410.5,77.6 L419.3,77.6 L428.1,77.6 L436.9,77.6 L445.7,77.6 L454.4,77.6 L463.2,77.6 L472.0,77.6 L480.8,77.6 L489.6,77.6 L498.3,77.6 L507.1,77.6 L515.9,77.6 L524.7,77.6 L533.5,77.6 L542.3,77.6 L551.0,77.6 L559.8,77.6 L568.6,77.6 L577.4,77.7 L586.2,77.7 L595.0,77.7 L603.7,77.7 L612.5,77.7 L621.3,77.7 L630.1,77.7 L638.9,77.7 L647.7,77.7 L656.4,77.7 L665.2,77.7 L674.0,77.7" fill="none" stroke="var(--fig-coral)" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <circle cx="645.9" cy="171.7" r="4.5" fill="var(--fig-chartreuse)" stroke="var(--fig-bg)" stroke-width="1.3"/>
+  <circle cx="68.0" cy="77.4" r="3.2" fill="var(--fig-teal)"/>
+  <circle cx="111.3" cy="86.9" r="3.2" fill="var(--fig-teal)"/>
+  <circle cx="154.6" cy="95.8" r="3.2" fill="var(--fig-teal)"/>
+  <circle cx="197.9" cy="104.3" r="3.2" fill="var(--fig-teal)"/>
+  <circle cx="241.1" cy="112.4" r="3.2" fill="var(--fig-teal)"/>
+  <circle cx="284.4" cy="120.1" r="3.2" fill="var(--fig-teal)"/>
+  <text x="430.0" y="96.0" text-anchor="start" font-size="10" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">β₂ = 0.9999 (B = 1 · scaled)</text>
+  <text x="354.0" y="128.0" text-anchor="start" font-size="10" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">β₂ = 0.95 (B = 512 · t₁/₂ = 13.35 steps)</text>
+  <text x="637.9" y="185.7" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--fig-chartreuse)" font-family="Geist Mono, monospace">50% half-life (7M tok)</text>
+</svg>
 
 ### Implementation
 
@@ -381,77 +341,49 @@ Think of it like navigating in fog. If you can only see a few feet ahead (small 
 
 ### Concept Diagram
 
-```txt
-Hyperparameter Sensitivity: Small vs Large Batches
-==================================================
-
-Small Batch (size = 1):
-Learning Rate Sensitivity
-    Loss
-        │                 ╭──────────╮
-   3.5  │               ╭─╯░░░░░░░░░░╰─╮
-        │             ╭─╯░░░░░░░░░░░░░░╰─╮
-   3.4  ├─────────────┤░░░Robust Region░░├──────────
-        │             ╰─╮░░░░░░░░░░░░░░╭─╯
-        │               ╰─╮░░░░░░░░░░╭─╯
-   3.3  │                 ╰──────────╯
-        │
-        └──────────────────────────────────────────────→
-         0.001  0.003  0.01   0.03   0.1  Learning Rate
-
-    Wide "bowl" = forgiving to hyperparameter choice
-
-
-Large Batch (size = 512):
-Learning Rate Sensitivity
-    Loss
-        │░░░░│
-   3.8  │░░░░│
-        │░░░░╰╮
-   3.6  │░░░░░│
-        │░░░░░│← Narrow
-   3.4  │░░░░░│  optimal
-        │░░░░│   region
-   3.2  │░░╭─╯
-        │░╭╯
-   3.0  ├─╯
-        │
-        └──────────────────────────────────────────────→
-         0.001  0.003  0.01   0.03   0.1  Learning Rate
-
-    Narrow "canyon" = precise tuning required
-
-
-Why This Happens:
-=================
-
-  Large Batch Size                  Small Batch Size
-         ↓                                 ↓
-    Large Steps                       Small Steps
-         ↓                                 ↓
-┌──────────────────┐              ┌──────────────────┐
-│ Must predict     │              │ Only predict     │
-│ loss surface     │              │ loss surface     │
-│ FAR from current │              │ NEAR current     │
-│ position         │              │ position         │
-└────────┬─────────┘              └────────┬─────────┘
-         │                                 │
-         ▼                                 ▼
-┌──────────────────┐              ┌──────────────────┐
-│ Hard prediction  │              │ Easy prediction  │
-│ problem          │              │ problem          │
-└────────┬─────────┘              └────────┬─────────┘
-         │                                 │
-         ▼                                 ▼
-┌──────────────────┐              ┌──────────────────┐
-│ Requires:        │              │ Simple methods   │
-│ - Momentum       │              │ work fine:       │
-│ - Adaptive rates │              │ - No momentum    │
-│ - Careful tuning │              │ - Fixed LR       │
-│ - Sophisticated  │              │ - Vanilla SGD    │
-│   optimizer      │              │                  │
-└──────────────────┘              └──────────────────┘
-```
+<svg class="iso-svg" viewBox="0 0 720 304" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b17-f3-title">
+  <title id="b17-f3-title">Hyperparameter learning rate sensitivity basin for small versus large batches</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Learning Rate Sensitivity: Small vs Large Batch</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Small batches exhibit a wide flat optimum basin; large batches sit in a narrow cliff</text>
+  <text x="196" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-teal)">Small Batch (B = 1) — Wide Basin</text>
+  <line x1="58.0" y1="244.4" x2="334.0" y2="244.4" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="51.0" y="247.9" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">2.8</text>
+  <line x1="58.0" y1="167.9" x2="334.0" y2="167.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="51.0" y="171.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">3.2</text>
+  <line x1="58.0" y1="91.3" x2="334.0" y2="91.3" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="51.0" y="94.8" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">3.6</text>
+  <line x1="58.0" y1="254.0" x2="58.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="58.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-4</text>
+  <line x1="196.0" y1="254.0" x2="196.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="196.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-3</text>
+  <line x1="334.0" y1="254.0" x2="334.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="334.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-2</text>
+  <line x1="58.0" y1="76.0" x2="58.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="58.0" y1="254.0" x2="334.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="196.0" y="286.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Learning rate (log)</text>
+  <rect x="135.3" y="76" width="121.4" height="178" fill="var(--fig-teal-soft)"/>
+  <path d="M58.0,116.4 L62.7,128.8 L67.4,140.3 L72.0,151.1 L76.7,161.1 L81.4,170.4 L86.1,178.9 L90.7,186.6 L95.4,193.5 L100.1,199.7 L104.8,205.1 L109.5,209.7 L114.1,213.6 L118.8,216.7 L123.5,219.0 L128.2,220.6 L132.8,221.4 L137.5,221.5 L142.2,221.5 L146.9,221.5 L151.6,221.5 L156.2,221.5 L160.9,221.5 L165.6,221.5 L170.3,221.5 L174.9,221.5 L179.6,221.5 L184.3,221.5 L189.0,221.5 L193.7,221.5 L198.3,221.5 L203.0,221.5 L207.7,221.5 L212.4,221.5 L217.1,221.5 L221.7,221.5 L226.4,221.5 L231.1,221.5 L235.8,221.5 L240.4,221.5 L245.1,221.5 L249.8,221.5 L254.5,221.5 L259.2,221.4 L263.8,220.6 L268.5,219.0 L273.2,216.7 L277.9,213.6 L282.5,209.7 L287.2,205.1 L291.9,199.7 L296.6,193.5 L301.3,186.6 L305.9,178.9 L310.6,170.4 L315.3,161.1 L320.0,151.1 L324.6,140.3 L329.3,128.8 L334.0,116.4" fill="none" stroke="var(--fig-teal)" stroke-width="2.4"/>
+  <text x="196.0" y="200.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fig-teal)" font-family="Geist Mono, monospace">Wide forgiving plateau</text>
+  <text x="524" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fig-coral)">Large Batch (B = 4,096) — Narrow Cliff</text>
+  <line x1="386.0" y1="244.4" x2="662.0" y2="244.4" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="379.0" y="247.9" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">2.8</text>
+  <line x1="386.0" y1="167.9" x2="662.0" y2="167.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="379.0" y="171.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">3.2</text>
+  <line x1="386.0" y1="91.3" x2="662.0" y2="91.3" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="379.0" y="94.8" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">3.6</text>
+  <line x1="386.0" y1="254.0" x2="386.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="386.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-4</text>
+  <line x1="524.0" y1="254.0" x2="524.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="524.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-3</text>
+  <line x1="662.0" y1="254.0" x2="662.0" y2="258.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="662.0" y="270.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1e-2</text>
+  <line x1="386.0" y1="76.0" x2="386.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="386.0" y1="254.0" x2="662.0" y2="254.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <text x="524.0" y="286.0" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--fig-ink-secondary)">Learning rate (log)</text>
+  <rect x="504.7" y="76" width="38.6" height="178" fill="var(--fig-coral-soft)"/>
+  <path d="M386.0,83.7 L390.7,83.7 L395.4,83.7 L400.0,83.7 L404.7,83.7 L409.4,83.7 L414.1,83.7 L418.7,83.7 L423.4,83.7 L428.1,83.7 L432.8,83.7 L437.5,83.7 L442.1,83.7 L446.8,83.7 L451.5,83.7 L456.2,83.7 L460.8,83.7 L465.5,97.4 L470.2,115.8 L474.9,132.8 L479.6,148.2 L484.2,162.0 L488.9,174.3 L493.6,185.1 L498.3,194.3 L502.9,202.0 L507.6,208.2 L512.3,212.8 L517.0,215.9 L521.7,217.4 L526.3,217.4 L531.0,215.9 L535.7,212.8 L540.4,208.2 L545.1,202.0 L549.7,194.3 L554.4,185.1 L559.1,174.3 L563.8,162.0 L568.4,148.2 L573.1,132.8 L577.8,115.8 L582.5,97.4 L587.2,83.7 L591.8,83.7 L596.5,83.7 L601.2,83.7 L605.9,83.7 L610.5,83.7 L615.2,83.7 L619.9,83.7 L624.6,83.7 L629.3,83.7 L633.9,83.7 L638.6,83.7 L643.3,83.7 L648.0,83.7 L652.6,83.7 L657.3,83.7 L662.0,83.7" fill="none" stroke="var(--fig-coral)" stroke-width="2.4"/>
+  <text x="524.0" y="242.0" text-anchor="middle" font-size="9" font-weight="600" fill="var(--fig-coral)" font-family="Geist Mono, monospace">Narrow spot</text>
+</svg>
 
 ### The Toy Example
 
@@ -661,106 +593,66 @@ These rules emerged from exhaustive grid searches over hyperparameters at differ
 
 ### Concept Diagram
 
-```txt
-Hyperparameter Scaling Rules
-=============================
-
-Parameter: β₁ (First Moment Decay)
-────────────────────────────────────
-Rule: KEEP FIXED at 0.9
-
- 1.0 ┐
-     │                              ┌─────────┐
- 0.9 ├──────────────────────────────┤ β₁ = 0.9│
-     │                              └─────────┘
- 0.8 │
-     │
- 0.0 └─────────────────────────────────────────→
-      1    16   64   256  1024 4096  Batch Size
-
-Works well across all batch sizes!
-
-
-Parameter: β₂ (Second Moment Decay)
-────────────────────────────────────
-Rule: SCALE to maintain constant token half-life
-
-1.0000┐
-      │ ╲
-0.9999├  ╲
-      │   ╲
-0.999 ├    ╲           Token Half-Life: t₁/₂ = 10M
-      │     ╲          (constant across batch sizes)
-0.99  ├      ╲
-      │       ╲
-0.95  ├        ╲
-      │         ╲
-0.90  ├          ╲
-      └─────────────────────────────────────────→
-        1    16   64   256  1024 4096  Batch Size
-
-
-Formula: β₂* = β₂^(B*/B)
-
-Examples:
-• B=512, β₂=0.95  →  B=1, β₂=0.9999  (increase β₂)
-• B=1,   β₂=0.9999 → B=512, β₂=0.95   (decrease β₂)
-
-Note: The asterisk (*) is mathematical notation for "new" or "target" value:
-    β₂ = current beta2 value (what you have now)
-    β₂* = new beta2 value (what you want)
-    B = current batch size (what you have now)
-    B* = new batch size (what you want)
-
-Parameter: Learning Rate
-────────────────────────────────────
-Rule: Scale SUB-LINEARLY (not square root!)
-
-Old rule: Square root scaling
-
-lr* = lr X √B
-
-New rule: Sub-linear scaling
-
-lr* = lr X log(B + 1)
-
-Learning Rate Growth
-
-0.006 │                            ..... √512 scaling
-      │                       .....      predicts 22x
-      │                  ....           (22 X 0.0003 = 0.0066)
-      │             ....
-0.001 │        ....                ● ● ● log(512 + 1) scaling
-      │    ...           ● ● ● ● ●       predicts ~3x
-      │  ..      ● ● ● ●                 (3 X 0.0003 = 0.0009)
-      │ .  ● ● ●
-0.0003├● ●
-      │ Starting point
-      │ (batch size 1)
-      └─────────────────────────────────────→
-         1                              512  Batch Size
-
-Note:
-    Exact scaling requires tuning, but it's
-    much slower than √batch_size
-
-Complete Recipe
-═══════════════
-
-Starting config: Batch Size 512, β₁=0.9, β₂=0.95, LR=0.001
-
-Scale to Batch Size 1:
-├─ β₁: Keep at 0.9
-├─ β₂: 0.95^(1/512) = 0.9999
-└─ LR: ÷3 (empirically, not theoretical)
-       → ~0.0003
-
-Scale to Batch Size 4096:
-├─ β₁: Keep at 0.9
-├─ β₂: 0.95^(4096/512) = 0.664
-└─ LR: ×3 (empirically)
-       → ~0.003
-```
+<svg class="iso-svg" viewBox="0 0 720 298" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b17-f4-title">
+  <title id="b17-f4-title">Hyperparameter scaling rules for beta1, beta2, and learning rate across batch sizes</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Hyperparameter Scaling Rules Across Batch Size</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">How Adam parameters scale from B = 1 to B = 4,096</text>
+  <rect x="36.0" y="64.0" width="200.0" height="198.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="136.0" y="84.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-petrol)">β₁ — Keep Fixed</text>
+  <text x="136.0" y="99.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">β₁ = 0.9</text>
+  <line x1="70.0" y1="189.6" x2="220.0" y2="189.6" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="63.0" y="193.1" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.8</text>
+  <line x1="70.0" y1="155.2" x2="220.0" y2="155.2" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="63.0" y="158.8" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.9</text>
+  <line x1="70.0" y1="120.9" x2="220.0" y2="120.9" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="63.0" y="124.4" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.0</text>
+  <line x1="70.0" y1="224.0" x2="70.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="70.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1</text>
+  <line x1="145.0" y1="224.0" x2="145.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="145.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">64</text>
+  <line x1="220.0" y1="224.0" x2="220.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="220.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">4K</text>
+  <line x1="70.0" y1="114.0" x2="70.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="70.0" y1="224.0" x2="220.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <path d="M70.0,155.2 L73.1,155.2 L76.1,155.2 L79.2,155.2 L82.2,155.2 L85.3,155.2 L88.4,155.2 L91.4,155.2 L94.5,155.2 L97.6,155.2 L100.6,155.2 L103.7,155.2 L106.7,155.2 L109.8,155.2 L112.9,155.2 L115.9,155.2 L119.0,155.2 L122.0,155.2 L125.1,155.2 L128.2,155.2 L131.2,155.2 L134.3,155.2 L137.3,155.2 L140.4,155.2 L143.5,155.2 L146.5,155.2 L149.6,155.2 L152.7,155.2 L155.7,155.2 L158.8,155.2 L161.8,155.2 L164.9,155.2 L168.0,155.2 L171.0,155.2 L174.1,155.2 L177.1,155.2 L180.2,155.2 L183.3,155.2 L186.3,155.2 L189.4,155.2 L192.4,155.2 L195.5,155.2 L198.6,155.2 L201.6,155.2 L204.7,155.2 L207.8,155.2 L210.8,155.2 L213.9,155.2 L216.9,155.2 L220.0,155.2" fill="none" stroke="var(--fig-petrol)" stroke-width="2.2"/>
+  <rect x="264.0" y="64.0" width="200.0" height="198.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="364.0" y="84.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-teal)">β₂ — Constant Half-Life</text>
+  <text x="364.0" y="99.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">β₂* = β₂^(B*/B)</text>
+  <line x1="298.0" y1="195.6" x2="448.0" y2="195.6" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="291.0" y="199.1" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.90</text>
+  <line x1="298.0" y1="160.1" x2="448.0" y2="160.1" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="291.0" y="163.6" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.95</text>
+  <line x1="298.0" y1="124.6" x2="448.0" y2="124.6" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="291.0" y="128.1" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1.00</text>
+  <line x1="298.0" y1="224.0" x2="298.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="298.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1</text>
+  <line x1="373.0" y1="224.0" x2="373.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="373.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">64</text>
+  <line x1="448.0" y1="224.0" x2="448.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="448.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">4K</text>
+  <line x1="298.0" y1="114.0" x2="298.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="298.0" y1="224.0" x2="448.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <path d="M298.0,124.7 L301.1,124.7 L304.1,124.7 L307.2,124.8 L310.2,124.8 L313.3,124.8 L316.4,124.8 L319.4,124.9 L322.5,124.9 L325.6,125.0 L328.6,125.0 L331.7,125.1 L334.7,125.2 L337.8,125.3 L340.9,125.4 L343.9,125.6 L347.0,125.7 L350.0,125.9 L353.1,126.2 L356.2,126.4 L359.2,126.8 L362.3,127.2 L365.3,127.6 L368.4,128.2 L371.5,128.8 L374.5,129.6 L377.6,130.5 L380.7,131.6 L383.7,132.8 L386.8,134.3 L389.8,136.1 L392.9,138.2 L396.0,140.7 L399.0,143.6 L402.1,147.1 L405.1,151.2 L408.2,156.0 L411.3,161.6 L414.3,168.3 L417.4,176.0 L420.4,185.1 L423.5,195.7 L426.6,208.1 L429.6,222.4 L432.7,238.9 L435.8,258.0 L438.8,279.7 L441.9,304.5 L444.9,332.4 L448.0,363.5" fill="none" stroke="var(--fig-teal)" stroke-width="2.2"/>
+  <rect x="492.0" y="64.0" width="200.0" height="198.0" rx="8.0" fill="var(--fig-surface)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="592.0" y="84.0" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-coral)">Learning Rate — Sub-linear</text>
+  <text x="592.0" y="99.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">lr* ≈ lr · log(B+1)</text>
+  <line x1="526.0" y1="224.0" x2="676.0" y2="224.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="519.0" y="227.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0</text>
+  <line x1="526.0" y1="174.0" x2="676.0" y2="174.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="519.0" y="177.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">0.5×</text>
+  <line x1="526.0" y1="124.0" x2="676.0" y2="124.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="519.0" y="127.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1×</text>
+  <line x1="526.0" y1="224.0" x2="526.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="526.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">1</text>
+  <line x1="601.0" y1="224.0" x2="601.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="601.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">64</text>
+  <line x1="676.0" y1="224.0" x2="676.0" y2="228.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="676.0" y="240.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">4K</text>
+  <line x1="526.0" y1="114.0" x2="526.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="526.0" y1="224.0" x2="676.0" y2="224.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <path d="M526.0,215.7 L529.1,214.6 L532.1,213.5 L535.2,212.2 L538.2,210.9 L541.3,209.5 L544.4,208.0 L547.4,206.5 L550.5,204.9 L553.6,203.3 L556.6,201.6 L559.7,199.8 L562.7,198.0 L565.8,196.2 L568.9,194.4 L571.9,192.5 L575.0,190.6 L578.0,188.7 L581.1,186.7 L584.2,184.8 L587.2,182.8 L590.3,180.8 L593.3,178.8 L596.4,176.8 L599.5,174.8 L602.5,172.8 L605.6,170.8 L608.7,168.8 L611.7,166.8 L614.8,164.7 L617.8,162.7 L620.9,160.7 L624.0,158.6 L627.0,156.6 L630.1,154.6 L633.1,152.5 L636.2,150.5 L639.3,148.5 L642.3,146.4 L645.4,144.4 L648.4,142.4 L651.5,140.3 L654.6,138.3 L657.6,136.2 L660.7,134.2 L663.8,132.2 L666.8,130.1 L669.9,128.1 L672.9,126.0 L676.0,124.0" fill="none" stroke="var(--fig-coral)" stroke-width="2.2"/>
+  <text x="360.0" y="282.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">Example: B = 512 (β₂ = 0.95) ↔ B = 1 (β₂ = 0.9999) · same 7M-token second-moment half-life</text>
+</svg>
 
 ### Implementation
 
@@ -992,87 +884,26 @@ The intuition connects to our earlier discussion about prediction distance. Larg
 
 ### Concept Diagram
 
-```txt
-The Return of Vanilla SGD
-=========================
-
-Traditional View (Large Batches):
-
-  Simple Optimizers                Sophisticated Optimizers
-        ▼                                   ▼
-   ┌──────────┐                        ┌────────────┐
-   │   SGD    │                        │   Adam     │
-   │          │                        │   Lion     │
-   │          │←─────── Unstable       │   Muon     │
-   │  Loss    │         Training       │   SOAP     │
-   │  Spikes  │                        │            │
-   │  ╳╳╳     │                        │  ✓✓✓      │
-   │  Unstable│                        │  Stable    │
-   └──────────┘                        └────────────┘
-
-
-Paper's Finding (Small Batches):
-
-  Simple Optimizers                Sophisticated Optimizers
-        ▼                                   ▼
-   ┌──────────┐                        ┌────────────┐
-   │   SGD    │                        │   Adam     │
-   │          │←─────── Both Work!     │   Lion     │
-   │  ✓✓✓    │        Comparable      │   Muon     │
-   │  Stable  │        Performance     │   SOAP     │
-   │  Good    │                        │            │
-   │  Results │                        │  ✓✓✓      │
-   └──────────┘                        │  Stable    │
-                                       └────────────┘
-
-
-Performance Convergence by Batch Size
-======================================
-
-Loss at    Large Batch (4096)   Small Batch (1) + β₂ @ t₁/₂
-Convergence    ↓                       ↓
-
-   5.0 ┤   ╱ SGD (diverges)    ┤  All optimizers
-       │  ╱                    │  achieve similar
-   4.5 ┤ ╱                     ┤  final loss:
-       │╱   ╱── Adafactor      │
-   4.0 ├╮  ╱                   ├       ╱── SGD
-       │╰╮╱─── Adam            │       ├── Adam
-   3.8 ├─╰──── Muon            ├       ├── Adafactor
-       │                       │       ╰── Muon
-   3.6 ├───────────────────    ├────────────────
-
-
-Memory Comparison
-=================
-
-Training per-parameter memory storage:
-
-┌───────────────────────────────────────────────┐
-│ Adam / AdamW:                                 │
-│ ┌──────────┬──────────┬──────────┬──────────┐ │
-│ │Parameter │ Gradient │1st Moment│2nd Moment│ │
-│ │ 2-4 bytes│ 4 bytes  │ 4 bytes  │ 4 bytes  │ │
-│ └──────────┴──────────┴──────────┴──────────┘ │
-│ Total: 14-16 bytes per parameter              │
-└───────────────────────────────────────────────┘
-
-┌───────────────────────────────────────────────┐
-│ SGD (no momentum):                            │
-│ ┌──────────┬──────────┐                       │
-│ │Parameter │ Gradient │                       │
-│ │ 2-4 bytes│ 4 bytes  │                       │
-│ └──────────┴──────────┘                       │
-│ Total: 6-8 bytes per parameter                │
-│                                               │
-│ Memory Savings: ~50%! ✓                       │
-└───────────────────────────────────────────────┘
-
-For a 1.3B parameter model:
-- Adam: ~22 GB optimizer state
-- SGD:  0 GB optimizer state
-Savings: 22 GB!
-```
+<svg class="iso-svg" viewBox="0 0 720 284" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b17-f5-title">
+  <title id="b17-f5-title">Optimizer memory overhead comparing vanilla SGD and Adam</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">Optimizer Memory &amp; State Overhead: Adam vs Vanilla SGD</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">Per-parameter state tensors required in GPU HBM during training</text>
+  <rect x="46.0" y="68.0" width="286.0" height="178.0" rx="10.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="189.0" y="92.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-teal)">Vanilla SGD (Small Batch)</text>
+  <text x="189.0" y="109.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">1× state · weights only</text>
+  <rect x="74.0" y="188.0" width="230.0" height="28.0" rx="6.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="189.0" y="206.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Weights (θ)</text>
+  <rect x="388.0" y="68.0" width="286.0" height="178.0" rx="10.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="531.0" y="92.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-coral)">Adam / AdamW (Standard)</text>
+  <text x="531.0" y="109.0" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">3× state · θ + m₁ + m₂</text>
+  <rect x="416.0" y="188.0" width="230.0" height="28.0" rx="6.0" fill="var(--fig-slate-soft)" stroke="var(--fig-slate-border)" stroke-width="1.2"/>
+  <text x="531.0" y="206.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">Weights (θ)</text>
+  <rect x="416.0" y="152.0" width="230.0" height="28.0" rx="6.0" fill="var(--fig-peach-soft)" stroke="var(--fig-peach-border)" stroke-width="1.2"/>
+  <text x="531.0" y="170.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">1st Moment (m₁)</text>
+  <rect x="416.0" y="116.0" width="230.0" height="28.0" rx="6.0" fill="var(--fig-coral-soft)" stroke="var(--fig-coral-border)" stroke-width="1.2"/>
+  <text x="531.0" y="134.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fig-ink)">2nd Moment (m₂)</text>
+  <text x="360.0" y="268.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--fig-ink-muted)" font-family="Geist Mono, monospace">At B = 1 with properly scaled LR, stateless SGD matches Adam with ~3× less optimizer memory</text>
+</svg>
 
 ### Implementation
 

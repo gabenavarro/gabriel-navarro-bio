@@ -130,7 +130,7 @@
 		padding: 1.35rem 1.5rem;
 		border: 1px solid var(--border-subtle);
 		border-radius: var(--radius-xl);
-		background-color: var(--surface-card);
+		background-color: var(--fig-bg);
 		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
 		background-size: 20px 20px;
 	}
@@ -285,7 +285,7 @@
 	.mnemos-graph-wrap {
 		border: 1px solid var(--border-hairline);
 		border-radius: var(--radius-lg);
-		background-color: var(--surface-sunken);
+		background-color: var(--fig-bg);
 		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
 		background-size: 18px 18px;
 		padding: 0.45rem;
@@ -371,11 +371,11 @@
 	}
 
 	.mnemos-node[data-type='model'] .mnemos-node-circle {
-		fill: color-mix(in srgb, var(--status-info) 12%, var(--surface-elevated));
+		fill: var(--fig-petrol-soft);
 	}
 
 	.mnemos-node[data-type='method'] .mnemos-node-circle {
-		fill: color-mix(in srgb, var(--status-success) 10%, var(--surface-elevated));
+		fill: var(--fig-teal-soft);
 	}
 
 	.mnemos-node.connected .mnemos-node-circle {
@@ -546,12 +546,13 @@
 	}
 
 	.mnemos-curve-axis {
-		stroke: var(--border-subtle);
+		stroke: var(--fig-axis);
 		stroke-width: 1;
+		opacity: 0.65;
 	}
 
 	.mnemos-curve-threshold {
-		stroke: var(--ink-muted);
+		stroke: var(--fig-ink-muted);
 		stroke-width: 1;
 		stroke-dasharray: 4 3;
 		opacity: 0.6;
@@ -559,7 +560,7 @@
 
 	.mnemos-curve-line {
 		fill: none;
-		stroke: var(--accent-primary);
+		stroke: var(--fig-teal);
 		stroke-width: 2;
 	}
 
@@ -569,15 +570,15 @@
 	}
 
 	.mnemos-curve-dot {
-		fill: var(--accent-primary);
-		stroke: var(--surface-card);
+		fill: var(--fig-teal);
+		stroke: var(--fig-bg);
 		stroke-width: 1.5;
 	}
 
 	.mnemos-curve-label {
 		font-family: var(--font-geist-mono), monospace;
 		font-size: 9px;
-		fill: var(--ink-muted);
+		fill: var(--fig-ink-muted);
 	}
 
 	.mnemos-kbd-hint {

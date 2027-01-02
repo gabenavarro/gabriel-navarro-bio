@@ -181,8 +181,74 @@ FastP will generate:
 
 ### 📊 Quality Report
 
-<img src="https://storage.googleapis.com/gn-portfolio/images/fastp-summary.svg" style="width:100%;background:white;"
- alt="fastp-summary"/>
+<svg class="iso-svg" viewBox="0 0 720 362" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="12" role="img" aria-labelledby="b01-fastp-title">
+  <title id="b01-fastp-title">FastP SRR3317165 quality control summary dashboard showing 96.57% reads passed, Q20 rising to 98.81%, and Q30 rising to 95.11%</title>
+  <text x="360" y="26" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--fig-ink)">FastP Quality Control Summary — SRR3317165</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10.5" fill="var(--fig-ink-muted)">fastp v0.24.1 · paired-end 2 × 100 bp · duplication 4.07% · insert peak 167 bp</text>
+  <rect x="26.0" y="60.0" width="158.0" height="74.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="38" y="79" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink-muted)">TOTAL READS PASSED</text>
+  <text x="38" y="106" font-size="13.5" font-weight="600" fill="var(--fig-ink)">17.11M / 17.72M</text>
+  <text x="38" y="123" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-teal)">96.57% retained</text>
+  <rect x="196.0" y="60.0" width="158.0" height="74.0" rx="8.0" fill="var(--fig-teal-soft)" stroke="var(--fig-teal-border)" stroke-width="1.2"/>
+  <text x="208" y="79" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink-muted)">Q20 BASES</text>
+  <text x="208" y="106" font-size="13.5" font-weight="600" fill="var(--fig-ink)">98.81%</text>
+  <text x="208" y="123" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-teal)">↑ from 97.80% (+1.01 pp)</text>
+  <rect x="366.0" y="60.0" width="158.0" height="74.0" rx="8.0" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse-border)" stroke-width="1.2"/>
+  <text x="378" y="79" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink-muted)">Q30 BASES</text>
+  <text x="378" y="106" font-size="13.5" font-weight="600" fill="var(--fig-ink)">95.11%</text>
+  <text x="378" y="123" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-chartreuse)">↑ from 93.54% (+1.57 pp)</text>
+  <rect x="536.0" y="60.0" width="158.0" height="74.0" rx="8.0" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol-border)" stroke-width="1.2"/>
+  <text x="548" y="79" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink-muted)">MEAN GC CONTENT</text>
+  <text x="548" y="106" font-size="13.5" font-weight="600" fill="var(--fig-ink)">43.91%</text>
+  <text x="548" y="123" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-petrol)">raw 43.97% · mean 99 bp</text>
+  <text x="36" y="160" font-size="11.5" font-weight="600" fill="var(--fig-ink)">Quality Retention</text>
+  <line x1="64.0" y1="304.0" x2="350.0" y2="304.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="307.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">90%</text>
+  <line x1="64.0" y1="239.0" x2="350.0" y2="239.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="242.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">95%</text>
+  <line x1="64.0" y1="174.0" x2="350.0" y2="174.0" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="57.0" y="177.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">100%</text>
+  <line x1="135.5" y1="304.0" x2="135.5" y2="308.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="135.5" y="320.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">Q20 Bases</text>
+  <line x1="278.5" y1="304.0" x2="278.5" y2="308.0" stroke="var(--fig-axis)" stroke-width="1"/>
+  <text x="278.5" y="320.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--fig-ink-muted)">Q30 Bases</text>
+  <line x1="64.0" y1="174.0" x2="64.0" y2="304.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <line x1="64.0" y1="304.0" x2="350.0" y2="304.0" stroke="var(--fig-axis)" stroke-width="1.2"/>
+  <rect x="82" y="202.6" width="44" height="101.4" rx="4" fill="var(--fig-slate-soft)" stroke="var(--fig-slate-border)" stroke-width="1.4"/>
+  <text x="104" y="196.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--fig-ink)">97.8%</text>
+  <rect x="134" y="189.5" width="44" height="114.5" rx="4" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.4"/>
+  <text x="156" y="183.5" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--fig-ink)">98.8%</text>
+  <rect x="225" y="258.0" width="44" height="46.0" rx="4" fill="var(--fig-slate-soft)" stroke="var(--fig-slate-border)" stroke-width="1.4"/>
+  <text x="247" y="252.0" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--fig-ink)">93.5%</text>
+  <rect x="277" y="237.6" width="44" height="66.4" rx="4" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.4"/>
+  <text x="299" y="231.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--fig-ink)">95.1%</text>
+  <rect x="225" y="151" width="9" height="9" rx="2" fill="var(--fig-slate-soft)" stroke="var(--fig-slate-border)"/>
+  <text x="238" y="159" font-size="9.5" fill="var(--fig-ink-muted)">Raw</text>
+  <rect x="275" y="151" width="9" height="9" rx="2" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+  <text x="288" y="159" font-size="9.5" fill="var(--fig-ink-muted)">Filtered</text>
+  <text x="394" y="160" font-size="11.5" font-weight="600" fill="var(--fig-ink)">Read Filtering Breakdown (17.72M total)</text>
+  <text x="394" y="194" font-size="10.5" fill="var(--fig-ink-secondary)">Passed filters</text>
+  <rect x="488" y="183" width="198" height="16" rx="4" fill="var(--fig-surface)"/>
+  <rect x="488" y="183" width="198.0" height="16" rx="4" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.2"/>
+  <text x="495.0" y="194.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink)">17.11M (96.57%)</text>
+  <text x="394" y="223" font-size="10.5" fill="var(--fig-ink-secondary)">Low quality</text>
+  <rect x="488" y="212" width="198" height="16" rx="4" fill="var(--fig-surface)"/>
+  <rect x="488" y="212" width="67.3" height="16" rx="4" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.2"/>
+  <text x="561.3" y="223.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink)">501.1K (2.83%)</text>
+  <text x="394" y="252" font-size="10.5" fill="var(--fig-ink-secondary)">Too short</text>
+  <rect x="488" y="241" width="198" height="16" rx="4" fill="var(--fig-surface)"/>
+  <rect x="488" y="241" width="27.7" height="16" rx="4" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.2"/>
+  <text x="521.7" y="252.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink)">101.2K (0.57%)</text>
+  <text x="394" y="281" font-size="10.5" fill="var(--fig-ink-secondary)">Corrected</text>
+  <rect x="488" y="270" width="198" height="16" rx="4" fill="var(--fig-surface)"/>
+  <rect x="488" y="270" width="15.8" height="16" rx="4" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.2"/>
+  <text x="509.8" y="281.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink)">23.2K (0.13%)</text>
+  <text x="394" y="310" font-size="10.5" fill="var(--fig-ink-secondary)">Too many N</text>
+  <rect x="488" y="299" width="198" height="16" rx="4" fill="var(--fig-surface)"/>
+  <rect x="488" y="299" width="6.9" height="16" rx="4" fill="var(--fig-slate-soft)" stroke="var(--fig-slate)" stroke-width="1.2"/>
+  <text x="500.9" y="310.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--fig-ink)">5.3K (0.03%)</text>
+  <text x="360" y="346" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--fig-ink-muted)">Detected adapters: CTGTCTCTTATACACATCTCCGAGCCCACGAGAC (R1) · CTGTCTCTTATACACATCTGACGCTGCCGACGA (R2)</text>
+</svg>
 
 ---
 

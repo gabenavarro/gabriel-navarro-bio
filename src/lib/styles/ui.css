@@ -336,7 +336,9 @@
 		overflow: auto;
 		border: 1px solid var(--border-subtle);
 		border-radius: var(--radius-md);
-		background: var(--surface-figure);
+		background-color: var(--fig-bg);
+		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+		background-size: 20px 20px;
 		padding: 1rem;
 	}
 
@@ -354,17 +356,9 @@
 		min-width: 100%;
 	}
 
-	.lightbox-stage:has(.projects-arch-svg, .mnemos-graph-svg) {
-		background: var(--surface-sunken);
-	}
-
 	.lightbox-svg-frame {
 		width: 100%;
-		color: #111616;
-	}
-
-	.lightbox-stage:has(.projects-arch-svg, .mnemos-graph-svg) .lightbox-svg-frame {
-		color: var(--ink-primary);
+		color: var(--fig-ink);
 	}
 
 	.lightbox-svg-frame svg {

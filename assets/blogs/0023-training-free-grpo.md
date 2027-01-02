@@ -54,49 +54,49 @@ What's at stake practically: if this generalizes, the cost calculus of building 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title" class="iso-svg">
   <title id="abs-diag-title">Training-Free GRPO replaces gradient updates with a natural-language experience buffer</title>
   <defs>
     <marker id="abs-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Two routes from a query to a better next answer</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Two routes from a query to a better next answer</text>
   <!-- Vanilla GRPO row -->
-  <text x="40" y="68" font-size="12" font-weight="700" fill="#991b1b">Vanilla GRPO</text>
-  <rect x="40" y="78" width="120" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">Query q</text>
-  <text x="100" y="118" text-anchor="middle" font-size="11" fill="#64748b">+ policy π_θ</text>
-  <line x1="160" y1="103" x2="200" y2="103" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="200" y="78" width="120" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="260" y="100" text-anchor="middle" font-weight="600" fill="#334155">G rollouts</text>
-  <text x="260" y="118" text-anchor="middle" font-size="11" fill="#64748b">scored by R</text>
-  <line x1="320" y1="103" x2="360" y2="103" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="360" y="78" width="140" height="50" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="430" y="100" text-anchor="middle" font-weight="600" fill="#854d0e">Numerical Â_i</text>
-  <text x="430" y="118" text-anchor="middle" font-size="11" fill="#854d0e">(r − μ)/σ</text>
-  <line x1="500" y1="103" x2="540" y2="103" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="540" y="78" width="140" height="50" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-  <text x="610" y="100" text-anchor="middle" font-weight="700" fill="#991b1b">Update θ</text>
-  <text x="610" y="118" text-anchor="middle" font-size="11" fill="#991b1b">~$10K, GPUs</text>
+  <text x="40" y="68" font-size="12" font-weight="700" fill="var(--fig-coral)">Vanilla GRPO</text>
+  <rect x="40" y="78" width="120" height="50" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="100" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Query q</text>
+  <text x="100" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">+ policy π_θ</text>
+  <line x1="160" y1="103" x2="200" y2="103" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="200" y="78" width="120" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="260" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">G rollouts</text>
+  <text x="260" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">scored by R</text>
+  <line x1="320" y1="103" x2="360" y2="103" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="360" y="78" width="140" height="50" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="430" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)">Numerical Â_i</text>
+  <text x="430" y="118" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">(r − μ)/σ</text>
+  <line x1="500" y1="103" x2="540" y2="103" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="540" y="78" width="140" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="2"/>
+  <text x="610" y="100" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">Update θ</text>
+  <text x="610" y="118" text-anchor="middle" font-size="11" fill="var(--fig-coral)">~$10K, GPUs</text>
   <!-- Training-Free GRPO row -->
-  <text x="40" y="208" font-size="12" font-weight="700" fill="#166534">Training-Free GRPO</text>
-  <rect x="40" y="218" width="120" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="100" y="240" text-anchor="middle" font-weight="600" fill="#1e40af">Query q</text>
-  <text x="100" y="258" text-anchor="middle" font-size="11" fill="#64748b">+ frozen π_θ + E</text>
-  <line x1="160" y1="243" x2="200" y2="243" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="200" y="218" width="120" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="260" y="240" text-anchor="middle" font-weight="600" fill="#334155">G rollouts</text>
-  <text x="260" y="258" text-anchor="middle" font-size="11" fill="#64748b">scored by R</text>
-  <line x1="320" y1="243" x2="360" y2="243" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="360" y="218" width="140" height="50" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="430" y="240" text-anchor="middle" font-weight="600" fill="#6b21a8">Semantic A_text</text>
-  <text x="430" y="258" text-anchor="middle" font-size="11" fill="#6b21a8">LLM introspects</text>
-  <line x1="500" y1="243" x2="540" y2="243" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <rect x="540" y="218" width="140" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="610" y="240" text-anchor="middle" font-weight="700" fill="#166534">Update E</text>
-  <text x="610" y="258" text-anchor="middle" font-size="11" fill="#166534">~$18, API calls</text>
-  <text x="360" y="320" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Same multi-epoch loop. The output of "training" is text the next prompt reads, not weights.</text>
+  <text x="40" y="208" font-size="12" font-weight="700" fill="var(--fig-teal)">Training-Free GRPO</text>
+  <rect x="40" y="218" width="120" height="50" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="100" y="240" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Query q</text>
+  <text x="100" y="258" text-anchor="middle" font-size="11" fill="var(--fig-axis)">+ frozen π_θ + E</text>
+  <line x1="160" y1="243" x2="200" y2="243" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="200" y="218" width="120" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="260" y="240" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">G rollouts</text>
+  <text x="260" y="258" text-anchor="middle" font-size="11" fill="var(--fig-axis)">scored by R</text>
+  <line x1="320" y1="243" x2="360" y2="243" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="360" y="218" width="140" height="50" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="430" y="240" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Semantic A_text</text>
+  <text x="430" y="258" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">LLM introspects</text>
+  <line x1="500" y1="243" x2="540" y2="243" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <rect x="540" y="218" width="140" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="610" y="240" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Update E</text>
+  <text x="610" y="258" text-anchor="middle" font-size="11" fill="var(--fig-teal)">~$18, API calls</text>
+  <text x="360" y="320" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Same multi-epoch loop. The output of "training" is text the next prompt reads, not weights.</text>
 </svg>
 
 ### Key Takeaways
@@ -126,50 +126,50 @@ The "why now" is mundane but real. Two recent shifts make this feasible: (1) fro
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title" class="iso-svg">
   <title id="intro-diag-title">Lineage of policy-gradient methods leading to Training-Free GRPO</title>
   <defs>
     <marker id="intro-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Lineage: REINFORCE → PPO → GRPO → Training-Free GRPO</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Lineage: REINFORCE → PPO → GRPO → Training-Free GRPO</text>
   <!-- REINFORCE -->
-  <rect x="30" y="80" width="140" height="80" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="100" y="108" text-anchor="middle" font-weight="700" fill="#334155">REINFORCE</text>
-  <text x="100" y="128" text-anchor="middle" font-size="11" fill="#475569">policy gradient</text>
-  <text x="100" y="144" text-anchor="middle" font-size="11" fill="#64748b">high variance</text>
-  <line x1="170" y1="120" x2="200" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <rect x="30" y="80" width="140" height="80" rx="10" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="100" y="108" text-anchor="middle" font-weight="700" fill="var(--fig-ink-secondary)">REINFORCE</text>
+  <text x="100" y="128" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">policy gradient</text>
+  <text x="100" y="144" text-anchor="middle" font-size="11" fill="var(--fig-axis)">high variance</text>
+  <line x1="170" y1="120" x2="200" y2="120" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- PPO -->
-  <rect x="200" y="80" width="140" height="80" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="270" y="108" text-anchor="middle" font-weight="700" fill="#1e40af">PPO</text>
-  <text x="270" y="128" text-anchor="middle" font-size="11" fill="#475569">+ critic, + clip</text>
-  <text x="270" y="144" text-anchor="middle" font-size="11" fill="#64748b">2017</text>
-  <line x1="340" y1="120" x2="370" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <rect x="200" y="80" width="140" height="80" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="270" y="108" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">PPO</text>
+  <text x="270" y="128" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">+ critic, + clip</text>
+  <text x="270" y="144" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2017</text>
+  <line x1="340" y1="120" x2="370" y2="120" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- GRPO -->
-  <rect x="370" y="80" width="140" height="80" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="440" y="108" text-anchor="middle" font-weight="700" fill="#1e40af">GRPO</text>
-  <text x="440" y="128" text-anchor="middle" font-size="11" fill="#475569">drop critic,</text>
-  <text x="440" y="144" text-anchor="middle" font-size="11" fill="#475569">group-relative Â</text>
-  <line x1="510" y1="120" x2="540" y2="120" stroke="#64748b" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <rect x="370" y="80" width="140" height="80" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="440" y="108" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">GRPO</text>
+  <text x="440" y="128" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">drop critic,</text>
+  <text x="440" y="144" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">group-relative Â</text>
+  <line x1="510" y1="120" x2="540" y2="120" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- Training-Free GRPO -->
-  <rect x="540" y="80" width="150" height="80" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="615" y="108" text-anchor="middle" font-weight="700" fill="#166534">Training-Free</text>
-  <text x="615" y="124" text-anchor="middle" font-weight="700" fill="#166534">GRPO</text>
-  <text x="615" y="144" text-anchor="middle" font-size="11" fill="#166534">drop gradient</text>
+  <rect x="540" y="80" width="150" height="80" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="615" y="108" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Training-Free</text>
+  <text x="615" y="124" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">GRPO</text>
+  <text x="615" y="144" text-anchor="middle" font-size="11" fill="var(--fig-teal)">drop gradient</text>
   <!-- Annotations -->
-  <text x="100" y="190" text-anchor="middle" font-size="11" fill="#64748b">value baseline</text>
-  <text x="270" y="190" text-anchor="middle" font-size="11" fill="#64748b">value network</text>
-  <text x="440" y="190" text-anchor="middle" font-size="11" fill="#64748b">no value net</text>
-  <text x="615" y="190" text-anchor="middle" font-size="11" fill="#166534" font-weight="600">no parameters</text>
+  <text x="100" y="190" text-anchor="middle" font-size="11" fill="var(--fig-axis)">value baseline</text>
+  <text x="270" y="190" text-anchor="middle" font-size="11" fill="var(--fig-axis)">value network</text>
+  <text x="440" y="190" text-anchor="middle" font-size="11" fill="var(--fig-axis)">no value net</text>
+  <text x="615" y="190" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="600">no parameters</text>
   <!-- What gets updated row -->
-  <rect x="30" y="220" width="660" height="50" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="40" y="242" font-size="11" font-weight="600" fill="#6b21a8">Updated by training:</text>
-  <text x="100" y="262" text-anchor="middle" font-size="11" fill="#475569">θ (gradient)</text>
-  <text x="270" y="262" text-anchor="middle" font-size="11" fill="#475569">θ (gradient)</text>
-  <text x="440" y="262" text-anchor="middle" font-size="11" fill="#475569">θ (gradient)</text>
-  <text x="615" y="262" text-anchor="middle" font-size="11" fill="#6b21a8" font-weight="700">E (text buffer)</text>
-  <text x="360" y="310" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Each step keeps the previous structure and replaces one component. Training-Free GRPO replaces θ.</text>
+  <rect x="30" y="220" width="660" height="50" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="40" y="242" font-size="11" font-weight="600" fill="var(--fig-petrol)">Updated by training:</text>
+  <text x="100" y="262" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">θ (gradient)</text>
+  <text x="270" y="262" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">θ (gradient)</text>
+  <text x="440" y="262" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">θ (gradient)</text>
+  <text x="615" y="262" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-weight="700">E (text buffer)</text>
+  <text x="360" y="310" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Each step keeps the previous structure and replaces one component. Training-Free GRPO replaces θ.</text>
 </svg>
 
 ### Key Takeaways
@@ -197,50 +197,50 @@ Two design notes worth pulling out. First, the frozen base model serves the func
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="method-diag-title">
+<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="method-diag-title" class="iso-svg">
   <title id="method-diag-title">One epoch of Training-Free GRPO: rollouts, semantic advantage, buffer update</title>
   <defs>
     <marker id="method-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">One optimization step</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">One optimization step</text>
   <!-- Inputs -->
-  <rect x="30" y="60" width="170" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="115" y="82" text-anchor="middle" font-weight="600" fill="#1e40af">Query q + ground truth</text>
-  <text x="115" y="100" text-anchor="middle" font-size="11" fill="#64748b">from minimal training set</text>
-  <rect x="30" y="130" width="170" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="115" y="152" text-anchor="middle" font-weight="600" fill="#334155">Frozen π_θ + buffer E</text>
-  <text x="115" y="170" text-anchor="middle" font-size="11" fill="#64748b">(E starts empty)</text>
-  <line x1="200" y1="120" x2="240" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#method-arrow)"/>
-  <line x1="200" y1="155" x2="240" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#method-arrow)"/>
+  <rect x="30" y="60" width="170" height="50" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="115" y="82" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Query q + ground truth</text>
+  <text x="115" y="100" text-anchor="middle" font-size="11" fill="var(--fig-axis)">from minimal training set</text>
+  <rect x="30" y="130" width="170" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="115" y="152" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Frozen π_θ + buffer E</text>
+  <text x="115" y="170" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(E starts empty)</text>
+  <line x1="200" y1="120" x2="240" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#method-arrow)"/>
+  <line x1="200" y1="155" x2="240" y2="170" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#method-arrow)"/>
   <!-- G rollouts -->
-  <rect x="240" y="120" width="180" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="330" y="146" text-anchor="middle" font-weight="600" fill="#334155">Sample G rollouts</text>
-  <text x="330" y="166" text-anchor="middle" font-size="11" fill="#64748b">o_1, o_2, …, o_G</text>
-  <text x="330" y="184" text-anchor="middle" font-size="11" fill="#64748b">score each: r_1, …, r_G</text>
-  <line x1="420" y1="160" x2="460" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#method-arrow)"/>
+  <rect x="240" y="120" width="180" height="80" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="330" y="146" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Sample G rollouts</text>
+  <text x="330" y="166" text-anchor="middle" font-size="11" fill="var(--fig-axis)">o_1, o_2, …, o_G</text>
+  <text x="330" y="184" text-anchor="middle" font-size="11" fill="var(--fig-axis)">score each: r_1, …, r_G</text>
+  <line x1="420" y1="160" x2="460" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#method-arrow)"/>
   <!-- Semantic advantage -->
-  <rect x="460" y="120" width="220" height="80" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="570" y="146" text-anchor="middle" font-weight="700" fill="#6b21a8">Semantic advantage A_text</text>
-  <text x="570" y="166" text-anchor="middle" font-size="11" fill="#6b21a8">"the winners did X;</text>
-  <text x="570" y="182" text-anchor="middle" font-size="11" fill="#6b21a8">losers got stuck on Y"</text>
+  <rect x="460" y="120" width="220" height="80" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="570" y="146" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Semantic advantage A_text</text>
+  <text x="570" y="166" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">"the winners did X;</text>
+  <text x="570" y="182" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">losers got stuck on Y"</text>
   <!-- Skip note -->
-  <rect x="240" y="220" width="180" height="36" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="330" y="244" text-anchor="middle" font-size="11" fill="#991b1b" font-style="italic">skip group if all win or all fail</text>
+  <rect x="240" y="220" width="180" height="36" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="330" y="244" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-style="italic">skip group if all win or all fail</text>
   <!-- Buffer update -->
-  <line x1="570" y1="200" x2="570" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#method-arrow)"/>
-  <rect x="430" y="290" width="280" height="100" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="570" y="316" text-anchor="middle" font-weight="700" fill="#166534">Update buffer E</text>
-  <text x="450" y="340" font-size="11" fill="#166534">• Add — new lesson</text>
-  <text x="450" y="356" font-size="11" fill="#166534">• Delete — drop a stale lesson</text>
-  <text x="450" y="372" font-size="11" fill="#166534">• Modify — refine wording</text>
-  <text x="450" y="388" font-size="11" fill="#166534">• Keep — no change</text>
+  <line x1="570" y1="200" x2="570" y2="290" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#method-arrow)"/>
+  <rect x="430" y="290" width="280" height="100" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="570" y="316" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Update buffer E</text>
+  <text x="450" y="340" font-size="11" fill="var(--fig-teal)">• Add — new lesson</text>
+  <text x="450" y="356" font-size="11" fill="var(--fig-teal)">• Delete — drop a stale lesson</text>
+  <text x="450" y="372" font-size="11" fill="var(--fig-teal)">• Modify — refine wording</text>
+  <text x="450" y="388" font-size="11" fill="var(--fig-teal)">• Keep — no change</text>
   <!-- Loop arrow back -->
-  <path d="M 430 340 Q 280 340 200 240 Q 100 230 100 180" stroke="#22c55e" stroke-width="2" fill="none" stroke-dasharray="6,4" marker-end="url(#method-arrow)"/>
-  <text x="160" y="280" font-size="11" fill="#166534" font-style="italic">next batch reads</text>
-  <text x="160" y="296" font-size="11" fill="#166534" font-style="italic">updated E</text>
-  <text x="360" y="430" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Same LLM plays three roles: policy (rollouts), judge (A_text), and optimizer (buffer ops).</text>
+  <path d="M 430 340 Q 280 340 200 240 Q 100 230 100 180" stroke="var(--fig-teal)" stroke-width="2" fill="none" stroke-dasharray="6,4" marker-end="url(#method-arrow)"/>
+  <text x="160" y="280" font-size="11" fill="var(--fig-teal)" font-style="italic">next batch reads</text>
+  <text x="160" y="296" font-size="11" fill="var(--fig-teal)" font-style="italic">updated E</text>
+  <text x="360" y="430" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Same LLM plays three roles: policy (rollouts), judge (A_text), and optimizer (buffer ops).</text>
 </svg>
 
 ### Try It Yourself
@@ -248,23 +248,13 @@ Two design notes worth pulling out. First, the frozen base model serves the func
 Group size G is the parameter that gives Training-Free GRPO its name. The whole point of "group relative" is that comparing rollouts against each other generates a useful contrast — a judgment of why one path worked and another did not. With G = 1 there is nothing to compare to (and the paper's ablation confirms this collapses the gain). The interesting question is how large G needs to be before the contrast saturates. Click through to feel it:
 
 <style>
-  .ptb-step-grpo { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0; background: #f8fafc; }
-  .ptb-step-grpo .ptb-label-grpo { display: block; font-size: 13px; color: #475569; margin-bottom: 8px; font-weight: 600; }
-  .ptb-step-grpo .ptb-buttons-grpo { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .ptb-step-grpo input[type="radio"] { display: none; }
-  .ptb-step-grpo .ptb-btn-grpo {
-    padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 6px;
-    cursor: pointer; font-size: 13px; font-weight: 600; color: #475569;
-    background: #ffffff; user-select: none;
-  }
-  .ptb-step-grpo .ptb-btn-grpo:hover { border-color: #3b82f6; color: #1e40af; }
   .ptb-step-grpo .ptb-state-grpo { display: none; }
-
+  .ptb-step-grpo input[type="radio"] { display: none; }
   .ptb-step-grpo input#g-1:checked ~ .ptb-buttons-grpo label[for="g-1"],
   .ptb-step-grpo input#g-2:checked ~ .ptb-buttons-grpo label[for="g-2"],
   .ptb-step-grpo input#g-5:checked ~ .ptb-buttons-grpo label[for="g-5"],
   .ptb-step-grpo input#g-8:checked ~ .ptb-buttons-grpo label[for="g-8"] {
-    background: #eff6ff; border-color: #3b82f6; color: #1e40af;
+    background: var(--fig-teal-soft); border-color: var(--fig-teal-border); color: var(--fig-teal);
   }
   .ptb-step-grpo input#g-1:checked ~ #g-s1,
   .ptb-step-grpo input#g-2:checked ~ #g-s2,
@@ -288,74 +278,74 @@ Group size G is the parameter that gives Training-Free GRPO its name. The whole 
   </div>
 
   <div class="ptb-state-grpo" id="g-s1">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s1-title">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s1-title" class="iso-svg">
       <title id="g-s1-title">G=1: one rollout, no contrast available</title>
-      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">G = 1 — no group, no contrast</text>
-      <rect x="220" y="50" width="160" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
-      <text x="300" y="74" text-anchor="middle" font-weight="600" fill="#334155">Rollout 1</text>
-      <text x="300" y="92" text-anchor="middle" font-size="11" fill="#64748b">no peer to compare</text>
-      <rect x="160" y="130" width="280" height="50" rx="8" fill="#fef2f2" stroke="#ef4444"/>
-      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="#991b1b">No semantic advantage</text>
-      <text x="300" y="172" text-anchor="middle" font-size="11" fill="#991b1b">Ablation: gains collapse vs G = 5</text>
-      <text x="300" y="206" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Self-reflection on a single trajectory loses the relative signal.</text>
-    </svg>
+      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-coral)">G = 1 — no group, no contrast</text>
+      <rect x="220" y="50" width="160" height="50" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)"/>
+      <text x="300" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Rollout 1</text>
+      <text x="300" y="92" text-anchor="middle" font-size="11" fill="var(--fig-axis)">no peer to compare</text>
+      <rect x="160" y="130" width="280" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">No semantic advantage</text>
+      <text x="300" y="172" text-anchor="middle" font-size="11" fill="var(--fig-coral)">Ablation: gains collapse vs G = 5</text>
+      <text x="300" y="206" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Self-reflection on a single trajectory loses the relative signal.</text>
+</svg>
   </div>
 
   <div class="ptb-state-grpo" id="g-s2">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s2-title">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s2-title" class="iso-svg">
       <title id="g-s2-title">G=2: minimal contrast, often degenerate</title>
-      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">G = 2 — minimal but fragile</text>
-      <rect x="100" y="50" width="160" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
-      <text x="180" y="74" text-anchor="middle" font-weight="600" fill="#166534">Rollout 1 (correct)</text>
-      <rect x="340" y="50" width="160" height="50" rx="8" fill="#fef2f2" stroke="#ef4444"/>
-      <text x="420" y="74" text-anchor="middle" font-weight="600" fill="#991b1b">Rollout 2 (wrong)</text>
-      <rect x="160" y="130" width="280" height="50" rx="8" fill="#fefce8" stroke="#eab308"/>
-      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="#854d0e">Thin signal</text>
-      <text x="300" y="172" text-anchor="middle" font-size="11" fill="#854d0e">often both right or both wrong → skip</text>
-      <text x="300" y="206" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Many groups have std(r) = 0 and yield no lesson.</text>
-    </svg>
+      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-chartreuse)">G = 2 — minimal but fragile</text>
+      <rect x="100" y="50" width="160" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+      <text x="180" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">Rollout 1 (correct)</text>
+      <rect x="340" y="50" width="160" height="50" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+      <text x="420" y="74" text-anchor="middle" font-weight="600" fill="var(--fig-coral)">Rollout 2 (wrong)</text>
+      <rect x="160" y="130" width="280" height="50" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)"/>
+      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="var(--fig-chartreuse)">Thin signal</text>
+      <text x="300" y="172" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">often both right or both wrong → skip</text>
+      <text x="300" y="206" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Many groups have std(r) = 0 and yield no lesson.</text>
+</svg>
   </div>
 
   <div class="ptb-state-grpo" id="g-s5">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s5-title">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s5-title" class="iso-svg">
       <title id="g-s5-title">G=5: enough contrast for a stable lesson</title>
-      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">G = 5 — paper's setting (math)</text>
-      <rect x="40"  y="50" width="100" height="40" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
-      <text x="90"  y="75" text-anchor="middle" font-size="11" fill="#166534">correct</text>
-      <rect x="160" y="50" width="100" height="40" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
-      <text x="210" y="75" text-anchor="middle" font-size="11" fill="#166534">correct</text>
-      <rect x="280" y="50" width="100" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-      <text x="330" y="75" text-anchor="middle" font-size="11" fill="#991b1b">wrong</text>
-      <rect x="400" y="50" width="100" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-      <text x="450" y="75" text-anchor="middle" font-size="11" fill="#991b1b">wrong</text>
-      <rect x="520" y="50" width="60"  height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-      <text x="550" y="75" text-anchor="middle" font-size="11" fill="#991b1b">wrong</text>
-      <rect x="100" y="130" width="400" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="#166534">Rich contrast</text>
-      <text x="300" y="172" text-anchor="middle" font-size="11" fill="#166534">winners and losers in most groups → most groups produce a lesson</text>
-      <text x="300" y="206" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Paper used G = 5 for math, G = 3 for web search.</text>
-    </svg>
+      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-teal)">G = 5 — paper's setting (math)</text>
+      <rect x="40"  y="50" width="100" height="40" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+      <text x="90"  y="75" text-anchor="middle" font-size="11" fill="var(--fig-teal)">correct</text>
+      <rect x="160" y="50" width="100" height="40" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+      <text x="210" y="75" text-anchor="middle" font-size="11" fill="var(--fig-teal)">correct</text>
+      <rect x="280" y="50" width="100" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+      <text x="330" y="75" text-anchor="middle" font-size="11" fill="var(--fig-coral)">wrong</text>
+      <rect x="400" y="50" width="100" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+      <text x="450" y="75" text-anchor="middle" font-size="11" fill="var(--fig-coral)">wrong</text>
+      <rect x="520" y="50" width="60"  height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+      <text x="550" y="75" text-anchor="middle" font-size="11" fill="var(--fig-coral)">wrong</text>
+      <rect x="100" y="130" width="400" height="50" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Rich contrast</text>
+      <text x="300" y="172" text-anchor="middle" font-size="11" fill="var(--fig-teal)">winners and losers in most groups → most groups produce a lesson</text>
+      <text x="300" y="206" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Paper used G = 5 for math, G = 3 for web search.</text>
+</svg>
   </div>
 
   <div class="ptb-state-grpo" id="g-s8">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s8-title">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="g-s8-title" class="iso-svg">
       <title id="g-s8-title">G=8: more contrast, but cost grows linearly</title>
-      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">G = 8 — diminishing returns, higher cost</text>
+      <text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-petrol)">G = 8 — diminishing returns, higher cost</text>
       <g>
-        <rect x="20"  y="50" width="60" height="40" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
-        <rect x="90"  y="50" width="60" height="40" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
-        <rect x="160" y="50" width="60" height="40" rx="6" fill="#f0fdf4" stroke="#22c55e"/>
-        <rect x="230" y="50" width="60" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-        <rect x="300" y="50" width="60" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-        <rect x="370" y="50" width="60" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-        <rect x="440" y="50" width="60" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
-        <rect x="510" y="50" width="60" height="40" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+        <rect x="20"  y="50" width="60" height="40" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+        <rect x="90"  y="50" width="60" height="40" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+        <rect x="160" y="50" width="60" height="40" rx="6" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)"/>
+        <rect x="230" y="50" width="60" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+        <rect x="300" y="50" width="60" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+        <rect x="370" y="50" width="60" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+        <rect x="440" y="50" width="60" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
+        <rect x="510" y="50" width="60" height="40" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)"/>
       </g>
-      <rect x="80" y="130" width="440" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
-      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="#1e40af">Saturating contrast</text>
-      <text x="300" y="172" text-anchor="middle" font-size="11" fill="#1e40af">marginal extra signal · linear extra API cost</text>
-      <text x="300" y="206" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Paper does not directly ablate G beyond 5; budget caps the natural choice.</text>
-    </svg>
+      <rect x="80" y="130" width="440" height="50" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)"/>
+      <text x="300" y="154" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Saturating contrast</text>
+      <text x="300" y="172" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">marginal extra signal · linear extra API cost</text>
+      <text x="300" y="206" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Paper does not directly ablate G beyond 5; budget caps the natural choice.</text>
+</svg>
   </div>
 </div>
 
@@ -469,41 +459,41 @@ A subtler observation from Figure 4 of the paper: across the 3 learning steps, t
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="math-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="math-diag-title" class="iso-svg">
   <title id="math-diag-title">AIME accuracy and learning cost: Training-Free GRPO vs fine-tuned 32B models</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">AIME24 Mean@32 vs learning cost</text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">Higher and further left is better</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">AIME24 Mean@32 vs learning cost</text>
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Higher and further left is better</text>
   <!-- Header -->
-  <text x="240" y="72" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">Method</text>
-  <text x="680" y="72" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">AIME24 (%)</text>
+  <text x="240" y="72" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">Method</text>
+  <text x="680" y="72" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">AIME24 (%)</text>
   <!-- Bar 1: TF-GRPO winner -->
-  <text x="240" y="102" text-anchor="end" fill="#334155" font-size="12">TF-GRPO + DeepSeek-V3.1-T (671B, frozen)</text>
-  <rect x="250" y="90" width="386" height="22" rx="4" fill="#22c55e" opacity="0.8"/>
-  <text x="644" y="106" font-size="11" fill="#166534" font-weight="700">82.7 · ~$18 ✓</text>
+  <text x="240" y="102" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">TF-GRPO + DeepSeek-V3.1-T (671B, frozen)</text>
+  <rect x="250" y="90" width="386" height="22" rx="4" fill="var(--fig-teal)" opacity="0.8"/>
+  <text x="644" y="106" font-size="11" fill="var(--fig-teal)" font-weight="700">82.7 · ~$18 ✓</text>
   <!-- Bar 2: ReAct baseline same model -->
-  <text x="240" y="134" text-anchor="end" fill="#334155" font-size="12">ReAct + DeepSeek-V3.1-T (no learning)</text>
-  <rect x="250" y="122" width="373" height="22" rx="4" fill="#3b82f6" opacity="0.6"/>
-  <text x="630" y="138" font-size="11" fill="#1e40af">80.0 · $0</text>
+  <text x="240" y="134" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ReAct + DeepSeek-V3.1-T (no learning)</text>
+  <rect x="250" y="122" width="373" height="22" rx="4" fill="var(--fig-petrol)" opacity="0.6"/>
+  <text x="630" y="138" font-size="11" fill="var(--fig-petrol)">80.0 · $0</text>
   <!-- Bar 3: ReTool 32B -->
-  <text x="240" y="166" text-anchor="end" fill="#334155" font-size="12">ReTool — fine-tuned Qwen2.5-32B</text>
-  <rect x="250" y="154" width="313" height="22" rx="4" fill="#94a3b8" opacity="0.55"/>
-  <text x="570" y="170" font-size="11" fill="#64748b">67.0 · ~$10K</text>
+  <text x="240" y="166" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ReTool — fine-tuned Qwen2.5-32B</text>
+  <rect x="250" y="154" width="313" height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.55"/>
+  <text x="570" y="170" font-size="11" fill="var(--fig-axis)">67.0 · ~$10K</text>
   <!-- Bar 4: AFM 32B -->
-  <text x="240" y="198" text-anchor="end" fill="#334155" font-size="12">AFM — fine-tuned Qwen2.5-32B</text>
-  <rect x="250" y="186" width="311" height="22" rx="4" fill="#94a3b8" opacity="0.55"/>
-  <text x="570" y="202" font-size="11" fill="#64748b">66.7 · ~$10K</text>
+  <text x="240" y="198" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">AFM — fine-tuned Qwen2.5-32B</text>
+  <rect x="250" y="186" width="311" height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.55"/>
+  <text x="570" y="202" font-size="11" fill="var(--fig-axis)">66.7 · ~$10K</text>
   <!-- Bar 5: SimpleTIR 32B -->
-  <text x="240" y="230" text-anchor="end" fill="#334155" font-size="12">SimpleTIR — fine-tuned Qwen2.5-32B</text>
-  <rect x="250" y="218" width="280" height="22" rx="4" fill="#94a3b8" opacity="0.4"/>
-  <text x="540" y="234" font-size="11" fill="#64748b">59.9 · ~$20K</text>
+  <text x="240" y="230" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">SimpleTIR — fine-tuned Qwen2.5-32B</text>
+  <rect x="250" y="218" width="280" height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.4"/>
+  <text x="540" y="234" font-size="11" fill="var(--fig-axis)">59.9 · ~$20K</text>
   <!-- Bar 6: ZeroTIR -->
-  <text x="240" y="262" text-anchor="end" fill="#334155" font-size="12">ZeroTIR — fine-tuned Qwen2.5-32B</text>
-  <rect x="250" y="250" width="265" height="22" rx="4" fill="#ef4444" opacity="0.4"/>
-  <text x="525" y="266" font-size="11" fill="#dc2626">56.7 · ~$20K</text>
+  <text x="240" y="262" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ZeroTIR — fine-tuned Qwen2.5-32B</text>
+  <rect x="250" y="250" width="265" height="22" rx="4" fill="var(--fig-coral)" opacity="0.4"/>
+  <text x="525" y="266" font-size="11" fill="var(--fig-coral)">56.7 · ~$20K</text>
   <!-- Caption -->
-  <rect x="60" y="290" width="600" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="312" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">A frozen 671B model + a $18 prompt buffer beats every fine-tuned 32B model in this slate.</text>
-  <text x="360" y="328" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Source: Tables 1 and 3 of the paper.</text>
+  <rect x="60" y="290" width="600" height="46" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="360" y="312" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">A frozen 671B model + a $18 prompt buffer beats every fine-tuned 32B model in this slate.</text>
+  <text x="360" y="328" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Source: Tables 1 and 3 of the paper.</text>
 </svg>
 
 ### Key Takeaways
@@ -539,37 +529,37 @@ The discordant note: **applying TF-GRPO to QwQ-32B drops pass@1 from 27.5% to 25
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="web-diag-title">
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="web-diag-title" class="iso-svg">
   <title id="web-diag-title">WebWalkerQA pass@1 by configuration on the 51-instance subset</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">WebWalkerQA — what the buffer adds vs the prompt alone</text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">Stratified 51-instance subset, 2 epochs, DeepSeek-V3.1-Terminus, pass@1 (%)</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">WebWalkerQA — what the buffer adds vs the prompt alone</text>
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Stratified 51-instance subset, 2 epochs, DeepSeek-V3.1-Terminus, pass@1 (%)</text>
   <!-- Header -->
-  <text x="320" y="74" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">Configuration</text>
-  <text x="660" y="74" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">pass@1</text>
+  <text x="320" y="74" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">Configuration</text>
+  <text x="660" y="74" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">pass@1</text>
   <!-- TF-GRPO full -->
-  <text x="320" y="104" text-anchor="end" fill="#334155" font-size="12">TF-GRPO (full, with ground truth)</text>
-  <rect x="330" y="92" width="290" height="22" rx="4" fill="#22c55e" opacity="0.8"/>
-  <text x="630" y="108" font-size="11" fill="#166534" font-weight="700">68.6 ✓</text>
+  <text x="320" y="104" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">TF-GRPO (full, with ground truth)</text>
+  <rect x="330" y="92" width="290" height="22" rx="4" fill="var(--fig-teal)" opacity="0.8"/>
+  <text x="630" y="108" font-size="11" fill="var(--fig-teal)" font-weight="700">68.6 ✓</text>
   <!-- TF-GRPO no GT -->
-  <text x="320" y="136" text-anchor="end" fill="#334155" font-size="12">TF-GRPO (without ground truth)</text>
-  <rect x="330" y="124" width="282" height="22" rx="4" fill="#3b82f6" opacity="0.65"/>
-  <text x="622" y="140" font-size="11" fill="#1e40af">66.7</text>
+  <text x="320" y="136" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">TF-GRPO (without ground truth)</text>
+  <rect x="330" y="124" width="282" height="22" rx="4" fill="var(--fig-petrol)" opacity="0.65"/>
+  <text x="622" y="140" font-size="11" fill="var(--fig-petrol)">66.7</text>
   <!-- ReAct baseline -->
-  <text x="320" y="168" text-anchor="end" fill="#334155" font-size="12">ReAct (no buffer)</text>
-  <rect x="330" y="156" width="282" height="22" rx="4" fill="#94a3b8" opacity="0.55"/>
-  <text x="622" y="172" font-size="11" fill="#64748b">66.7</text>
+  <text x="320" y="168" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ReAct (no buffer)</text>
+  <rect x="330" y="156" width="282" height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.55"/>
+  <text x="622" y="172" font-size="11" fill="var(--fig-axis)">66.7</text>
   <!-- Direct experiences -->
-  <text x="320" y="200" text-anchor="end" fill="#334155" font-size="12">Directly-generated experiences</text>
-  <rect x="330" y="188" width="274" height="22" rx="4" fill="#ef4444" opacity="0.5"/>
-  <text x="614" y="204" font-size="11" fill="#dc2626">64.7 ✗</text>
+  <text x="320" y="200" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Directly-generated experiences</text>
+  <rect x="330" y="188" width="274" height="22" rx="4" fill="var(--fig-coral)" opacity="0.5"/>
+  <text x="614" y="204" font-size="11" fill="var(--fig-coral)">64.7 ✗</text>
   <!-- QwQ regression -->
-  <text x="320" y="232" text-anchor="end" fill="#334155" font-size="12">TF-GRPO on QwQ-32B (weaker base)</text>
-  <rect x="330" y="220" width="108" height="22" rx="4" fill="#ef4444" opacity="0.6"/>
-  <text x="448" y="236" font-size="11" fill="#dc2626" font-weight="600">25.5 (regresses)</text>
+  <text x="320" y="232" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">TF-GRPO on QwQ-32B (weaker base)</text>
+  <rect x="330" y="220" width="108" height="22" rx="4" fill="var(--fig-coral)" opacity="0.6"/>
+  <text x="448" y="236" font-size="11" fill="var(--fig-coral)" font-weight="600">25.5 (regresses)</text>
   <!-- Caption -->
-  <rect x="60" y="262" width="600" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="284" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Direct prompt-injection of tips slightly hurts. The optimization-derived buffer wins by ~2 points.</text>
-  <text x="360" y="300" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">On a weaker base (QwQ-32B) the same recipe regresses below baseline.</text>
+  <rect x="60" y="262" width="600" height="46" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="360" y="284" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Direct prompt-injection of tips slightly hurts. The optimization-derived buffer wins by ~2 points.</text>
+  <text x="360" y="300" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">On a weaker base (QwQ-32B) the same recipe regresses below baseline.</text>
 </svg>
 
 ### Key Takeaways
@@ -596,44 +586,44 @@ Inference cost is the one place fine-tuning has an edge — but only conditional
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="cmp-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="cmp-diag-title" class="iso-svg">
   <title id="cmp-diag-title">Cross-domain capability of fine-tuned specialists vs Training-Free GRPO</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Cross-domain transfer (Pass@1, %)</text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">Each method's score in its trained domain (in-domain) vs the other domain (off-domain)</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Cross-domain transfer (Pass@1, %)</text>
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Each method's score in its trained domain (in-domain) vs the other domain (off-domain)</text>
   <!-- Header -->
-  <text x="220" y="76" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">Method (trained on)</text>
-  <text x="380" y="76" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">AIME24</text>
-  <text x="540" y="76" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">WebWalker</text>
+  <text x="220" y="76" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">Method (trained on)</text>
+  <text x="380" y="76" text-anchor="middle" font-size="11" fill="var(--fig-axis)" font-weight="600">AIME24</text>
+  <text x="540" y="76" text-anchor="middle" font-size="11" fill="var(--fig-axis)" font-weight="600">WebWalker</text>
   <!-- ReTool (Math) -->
-  <text x="220" y="106" text-anchor="end" fill="#334155" font-size="12">ReTool — Math specialist</text>
-  <rect x="320" y="94" width="120" height="22" rx="4" fill="#22c55e" opacity="0.7"/>
-  <text x="385" y="110" text-anchor="middle" font-size="11" fill="#166534" font-weight="700">67.0</text>
-  <rect x="480" y="94" width="33"  height="22" rx="4" fill="#ef4444" opacity="0.55"/>
-  <text x="545" y="110" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">18.3 ✗</text>
+  <text x="220" y="106" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ReTool — Math specialist</text>
+  <rect x="320" y="94" width="120" height="22" rx="4" fill="var(--fig-teal)" opacity="0.7"/>
+  <text x="385" y="110" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="700">67.0</text>
+  <rect x="480" y="94" width="33"  height="22" rx="4" fill="var(--fig-coral)" opacity="0.55"/>
+  <text x="545" y="110" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">18.3 ✗</text>
   <!-- MiroThinker (Web) -->
-  <text x="220" y="138" text-anchor="end" fill="#334155" font-size="12">MiroThinker — Web specialist</text>
-  <rect x="320" y="126" width="78"  height="22" rx="4" fill="#eab308" opacity="0.55"/>
-  <text x="385" y="142" text-anchor="middle" font-size="11" fill="#854d0e">43.5 ◐</text>
-  <rect x="480" y="126" width="96"  height="22" rx="4" fill="#22c55e" opacity="0.65"/>
-  <text x="545" y="142" text-anchor="middle" font-size="11" fill="#166534" font-weight="700">53.6</text>
+  <text x="220" y="138" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">MiroThinker — Web specialist</text>
+  <rect x="320" y="126" width="78"  height="22" rx="4" fill="var(--fig-chartreuse)" opacity="0.55"/>
+  <text x="385" y="142" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">43.5 ◐</text>
+  <rect x="480" y="126" width="96"  height="22" rx="4" fill="var(--fig-teal)" opacity="0.65"/>
+  <text x="545" y="142" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="700">53.6</text>
   <!-- ReAct base 32B for context -->
-  <text x="220" y="170" text-anchor="end" fill="#334155" font-size="12">ReAct (Qwen2.5-32B, no train)</text>
-  <rect x="320" y="158" width="53"  height="22" rx="4" fill="#94a3b8" opacity="0.5"/>
-  <text x="385" y="174" text-anchor="middle" font-size="11" fill="#64748b">29.6</text>
-  <rect x="480" y="158" width="57"  height="22" rx="4" fill="#94a3b8" opacity="0.5"/>
-  <text x="545" y="174" text-anchor="middle" font-size="11" fill="#64748b">31.9</text>
+  <text x="220" y="170" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">ReAct (Qwen2.5-32B, no train)</text>
+  <rect x="320" y="158" width="53"  height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.5"/>
+  <text x="385" y="174" text-anchor="middle" font-size="11" fill="var(--fig-axis)">29.6</text>
+  <rect x="480" y="158" width="57"  height="22" rx="4" fill="var(--fig-ink-muted)" opacity="0.5"/>
+  <text x="545" y="174" text-anchor="middle" font-size="11" fill="var(--fig-axis)">31.9</text>
   <!-- TF-GRPO -->
-  <text x="220" y="202" text-anchor="end" fill="#334155" font-size="12">TF-GRPO + DeepSeek-V3.1-T (Math + Web)</text>
-  <rect x="320" y="190" width="149" height="22" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="385" y="206" text-anchor="middle" font-size="11" fill="#166534" font-weight="700">82.7 ✓</text>
-  <rect x="480" y="190" width="121" height="22" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="545" y="206" text-anchor="middle" font-size="11" fill="#166534" font-weight="700">67.8 ✓</text>
+  <text x="220" y="202" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">TF-GRPO + DeepSeek-V3.1-T (Math + Web)</text>
+  <rect x="320" y="190" width="149" height="22" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="385" y="206" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="700">82.7 ✓</text>
+  <rect x="480" y="190" width="121" height="22" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="545" y="206" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="700">67.8 ✓</text>
   <!-- Caption -->
-  <rect x="60" y="240" width="600" height="100" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="262" text-anchor="middle" font-size="12" fill="#1e293b" font-weight="600">Domain specialization is a trade — context-space optimization avoids it.</text>
-  <text x="80" y="284" font-size="11" fill="#475569">• ReTool (math) collapses to 18.3% on web — worse than the un-tuned base (31.9%).</text>
-  <text x="80" y="302" font-size="11" fill="#475569">• MiroThinker (web) loses ~10 points on AIME relative to a math-trained 32B.</text>
-  <text x="80" y="320" font-size="11" fill="#475569">• TF-GRPO is best in both columns by swapping the buffer, not the model.</text>
+  <rect x="60" y="240" width="600" height="100" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="360" y="262" text-anchor="middle" font-size="12" fill="var(--fig-ink)" font-weight="600">Domain specialization is a trade — context-space optimization avoids it.</text>
+  <text x="80" y="284" font-size="11" fill="var(--fig-ink-secondary)">• ReTool (math) collapses to 18.3% on web — worse than the un-tuned base (31.9%).</text>
+  <text x="80" y="302" font-size="11" fill="var(--fig-ink-secondary)">• MiroThinker (web) loses ~10 points on AIME relative to a math-trained 32B.</text>
+  <text x="80" y="320" font-size="11" fill="var(--fig-ink-secondary)">• TF-GRPO is best in both columns by swapping the buffer, not the model.</text>
 </svg>
 
 ### Key Takeaways
@@ -662,41 +652,41 @@ Training-Free GRPO sits at the intersection. From Line 1 it inherits the multi-e
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="rel-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="rel-diag-title" class="iso-svg">
   <title id="rel-diag-title">Three lines of related work converging at Training-Free GRPO</title>
   <defs>
     <marker id="rel-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Where Training-Free GRPO sits in the landscape</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Where Training-Free GRPO sits in the landscape</text>
   <!-- Line 1: agentic RL -->
-  <rect x="40" y="60" width="180" height="80" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="130" y="84" text-anchor="middle" font-weight="700" fill="#991b1b">Agentic RL</text>
-  <text x="130" y="104" text-anchor="middle" font-size="11" fill="#475569">GRPO, ReTool, AFM</text>
-  <text x="130" y="120" text-anchor="middle" font-size="11" fill="#64748b">multi-epoch · groups</text>
-  <text x="130" y="134" text-anchor="middle" font-size="11" fill="#991b1b" font-style="italic">updates θ</text>
+  <rect x="40" y="60" width="180" height="80" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="130" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">Agentic RL</text>
+  <text x="130" y="104" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">GRPO, ReTool, AFM</text>
+  <text x="130" y="120" text-anchor="middle" font-size="11" fill="var(--fig-axis)">multi-epoch · groups</text>
+  <text x="130" y="134" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-style="italic">updates θ</text>
   <!-- Line 2: training-free -->
-  <rect x="270" y="60" width="180" height="80" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="360" y="84" text-anchor="middle" font-weight="700" fill="#1e40af">Training-Free</text>
-  <text x="360" y="104" text-anchor="middle" font-size="11" fill="#475569">Self-Refine, Reflexion</text>
-  <text x="360" y="120" text-anchor="middle" font-size="11" fill="#475569">ICRL, TextGrad</text>
-  <text x="360" y="134" text-anchor="middle" font-size="11" fill="#1e40af" font-style="italic">within-query refinement</text>
+  <rect x="270" y="60" width="180" height="80" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="360" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Training-Free</text>
+  <text x="360" y="104" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Self-Refine, Reflexion</text>
+  <text x="360" y="120" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">ICRL, TextGrad</text>
+  <text x="360" y="134" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">within-query refinement</text>
   <!-- Line 3: shared-buffer -->
-  <rect x="500" y="60" width="180" height="80" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="590" y="84" text-anchor="middle" font-weight="700" fill="#854d0e">Shared Experience</text>
-  <text x="590" y="104" text-anchor="middle" font-size="11" fill="#475569">Agent KB</text>
-  <text x="590" y="120" text-anchor="middle" font-size="11" fill="#64748b">cross-task buffer</text>
-  <text x="590" y="134" text-anchor="middle" font-size="11" fill="#854d0e" font-style="italic">off-policy collection</text>
+  <rect x="500" y="60" width="180" height="80" rx="10" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="590" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-chartreuse)">Shared Experience</text>
+  <text x="590" y="104" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">Agent KB</text>
+  <text x="590" y="120" text-anchor="middle" font-size="11" fill="var(--fig-axis)">cross-task buffer</text>
+  <text x="590" y="134" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)" font-style="italic">off-policy collection</text>
   <!-- Convergence -->
-  <line x1="130" y1="140" x2="320" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
-  <line x1="360" y1="140" x2="360" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
-  <line x1="590" y1="140" x2="400" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
-  <rect x="220" y="230" width="280" height="80" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.5"/>
-  <text x="360" y="258" text-anchor="middle" font-weight="700" fill="#166534" font-size="14">Training-Free GRPO</text>
-  <text x="360" y="278" text-anchor="middle" font-size="11" fill="#166534">on-policy + multi-epoch + group-relative</text>
-  <text x="360" y="294" text-anchor="middle" font-size="11" fill="#166534">+ no gradients + single shared buffer</text>
-  <text x="360" y="350" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Inherits structure from Line 1, the no-gradient stance from Line 2, and the shared buffer from Line 3.</text>
+  <line x1="130" y1="140" x2="320" y2="220" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
+  <line x1="360" y1="140" x2="360" y2="220" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
+  <line x1="590" y1="140" x2="400" y2="220" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#rel-arrow)"/>
+  <rect x="220" y="230" width="280" height="80" rx="12" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2.5"/>
+  <text x="360" y="258" text-anchor="middle" font-weight="700" fill="var(--fig-teal)" font-size="14">Training-Free GRPO</text>
+  <text x="360" y="278" text-anchor="middle" font-size="11" fill="var(--fig-teal)">on-policy + multi-epoch + group-relative</text>
+  <text x="360" y="294" text-anchor="middle" font-size="11" fill="var(--fig-teal)">+ no gradients + single shared buffer</text>
+  <text x="360" y="350" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Inherits structure from Line 1, the no-gradient stance from Line 2, and the shared buffer from Line 3.</text>
 </svg>
 
 ### Key Takeaways

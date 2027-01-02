@@ -636,22 +636,6 @@
 		margin: 1.5rem auto;
 	}
 
-	/* Warm paper figure stage keeps light-authored inline SVG diagrams & widgets legible in dark mode */
-	.factory-markdown-content > svg,
-	.factory-markdown-content p > svg {
-		background-color: var(--surface-figure);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radius-lg);
-		padding: 1rem;
-		box-sizing: border-box;
-	}
-
-	html[data-theme='dark'] .factory-markdown-content [class*='ptb-'] {
-		background-color: var(--surface-figure);
-		color: #111616;
-		border-color: var(--border-subtle);
-	}
-
 	.factory-markdown-content :not(pre) > code {
 		font-family: var(--font-geist-mono), 'Cascadia Mono', monospace;
 		font-size: 0.85em;

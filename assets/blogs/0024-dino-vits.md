@@ -57,66 +57,66 @@ What is at stake practically: most "voice cloning in the wild" use cases — acc
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title">
+<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title" class="iso-svg">
   <title id="abs-diag-title">DINO-VITS adds a DINO self-supervised sidecar to the speaker encoder of a VITS-based zero-shot TTS system</title>
   <defs>
     <marker id="abs-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">A speaker encoder trained for verification, not cloning — and the DINO patch</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">A speaker encoder trained for verification, not cloning — and the DINO patch</text>
   <!-- Reference audio block -->
-  <rect x="20" y="60" width="130" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="85" y="84" text-anchor="middle" font-weight="600" fill="#1e40af">Reference audio</text>
-  <text x="85" y="102" text-anchor="middle" font-size="11" fill="#64748b">3 sec, possibly noisy</text>
+  <rect x="20" y="60" width="130" height="60" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="85" y="84" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Reference audio</text>
+  <text x="85" y="102" text-anchor="middle" font-size="11" fill="var(--fig-axis)">3 sec, possibly noisy</text>
   <!-- Two crops -->
-  <rect x="180" y="40" width="130" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="245" y="64" text-anchor="middle" font-size="11" fill="#334155">crop x_a1 + noise aug</text>
-  <rect x="180" y="100" width="130" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="245" y="124" text-anchor="middle" font-size="11" fill="#334155">crop x_a2 + noise aug</text>
-  <line x1="150" y1="80" x2="180" y2="60" stroke="#64748b" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
-  <line x1="150" y1="100" x2="180" y2="120" stroke="#64748b" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
+  <rect x="180" y="40" width="130" height="40" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.2"/>
+  <text x="245" y="64" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">crop x_a1 + noise aug</text>
+  <rect x="180" y="100" width="130" height="40" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.2"/>
+  <text x="245" y="124" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">crop x_a2 + noise aug</text>
+  <line x1="150" y1="80" x2="180" y2="60" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
+  <line x1="150" y1="100" x2="180" y2="120" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
   <!-- Teacher EMA + Student -->
-  <rect x="340" y="30" width="140" height="60" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="410" y="54" text-anchor="middle" font-weight="600" fill="#854d0e">Teacher EMA</text>
-  <text x="410" y="72" text-anchor="middle" font-size="11" fill="#854d0e">CAM++ + projection</text>
-  <text x="410" y="86" text-anchor="middle" font-size="11" fill="#854d0e" font-style="italic">stop-grad, EMA(student)</text>
-  <rect x="340" y="100" width="140" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="410" y="124" text-anchor="middle" font-weight="600" fill="#6b21a8">Student</text>
-  <text x="410" y="142" text-anchor="middle" font-size="11" fill="#6b21a8">CAM++ + projection</text>
-  <text x="410" y="156" text-anchor="middle" font-size="11" fill="#6b21a8" font-style="italic">trainable, joint w/ VITS</text>
-  <line x1="310" y1="60" x2="340" y2="60" stroke="#64748b" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
-  <line x1="310" y1="120" x2="340" y2="130" stroke="#64748b" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
+  <rect x="340" y="30" width="140" height="60" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="410" y="54" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)">Teacher EMA</text>
+  <text x="410" y="72" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">CAM++ + projection</text>
+  <text x="410" y="86" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)" font-style="italic">stop-grad, EMA(student)</text>
+  <rect x="340" y="100" width="140" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="410" y="124" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Student</text>
+  <text x="410" y="142" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">CAM++ + projection</text>
+  <text x="410" y="156" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">trainable, joint w/ VITS</text>
+  <line x1="310" y1="60" x2="340" y2="60" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
+  <line x1="310" y1="120" x2="340" y2="130" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#abs-arrow)"/>
   <!-- DINO loss node -->
-  <rect x="510" y="60" width="170" height="70" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="595" y="84" text-anchor="middle" font-weight="700" fill="#166534">DINO loss</text>
-  <text x="595" y="102" text-anchor="middle" font-size="11" fill="#166534">cross-entropy between</text>
-  <text x="595" y="118" text-anchor="middle" font-size="11" fill="#166534">teacher and student</text>
-  <line x1="480" y1="60" x2="510" y2="80" stroke="#16a34a" stroke-width="1.4" marker-end="url(#abs-arrow)"/>
-  <line x1="480" y1="130" x2="510" y2="110" stroke="#16a34a" stroke-width="1.4" marker-end="url(#abs-arrow)"/>
+  <rect x="510" y="60" width="170" height="70" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="595" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">DINO loss</text>
+  <text x="595" y="102" text-anchor="middle" font-size="11" fill="var(--fig-teal)">cross-entropy between</text>
+  <text x="595" y="118" text-anchor="middle" font-size="11" fill="var(--fig-teal)">teacher and student</text>
+  <line x1="480" y1="60" x2="510" y2="80" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#abs-arrow)"/>
+  <line x1="480" y1="130" x2="510" y2="110" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#abs-arrow)"/>
   <!-- Speech synthesis path -->
-  <text x="360" y="225" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">Same student embedding feeds the synthesis path:</text>
-  <rect x="20" y="250" width="130" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="85" y="274" text-anchor="middle" font-weight="600" fill="#1e40af">Text (ARPABET)</text>
-  <text x="85" y="292" text-anchor="middle" font-size="11" fill="#64748b">at inference</text>
-  <rect x="180" y="250" width="130" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="245" y="274" text-anchor="middle" font-weight="600" fill="#334155">mBART (T2U)</text>
-  <text x="245" y="292" text-anchor="middle" font-size="11" fill="#64748b">text → HuBERT units</text>
-  <rect x="340" y="250" width="140" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="410" y="274" text-anchor="middle" font-weight="600" fill="#6b21a8">VITS (U2S)</text>
-  <text x="410" y="292" text-anchor="middle" font-size="11" fill="#6b21a8">flow + VAE + GAN</text>
-  <rect x="510" y="250" width="170" height="60" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-  <text x="595" y="274" text-anchor="middle" font-weight="700" fill="#991b1b">Cloned speech</text>
-  <text x="595" y="292" text-anchor="middle" font-size="11" fill="#991b1b">target voice, target text</text>
-  <line x1="150" y1="280" x2="180" y2="280" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <line x1="310" y1="280" x2="340" y2="280" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <line x1="480" y1="280" x2="510" y2="280" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <text x="360" y="225" text-anchor="middle" font-size="12" font-style="italic" fill="var(--fig-ink-secondary)">Same student embedding feeds the synthesis path:</text>
+  <rect x="20" y="250" width="130" height="60" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="85" y="274" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Text (ARPABET)</text>
+  <text x="85" y="292" text-anchor="middle" font-size="11" fill="var(--fig-axis)">at inference</text>
+  <rect x="180" y="250" width="130" height="60" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="245" y="274" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">mBART (T2U)</text>
+  <text x="245" y="292" text-anchor="middle" font-size="11" fill="var(--fig-axis)">text → HuBERT units</text>
+  <rect x="340" y="250" width="140" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="410" y="274" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">VITS (U2S)</text>
+  <text x="410" y="292" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">flow + VAE + GAN</text>
+  <rect x="510" y="250" width="170" height="60" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="2"/>
+  <text x="595" y="274" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">Cloned speech</text>
+  <text x="595" y="292" text-anchor="middle" font-size="11" fill="var(--fig-coral)">target voice, target text</text>
+  <line x1="150" y1="280" x2="180" y2="280" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <line x1="310" y1="280" x2="340" y2="280" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <line x1="480" y1="280" x2="510" y2="280" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
   <!-- Speaker embedding feeds VITS -->
-  <line x1="410" y1="160" x2="410" y2="250" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#abs-arrow)"/>
-  <text x="430" y="205" font-size="11" fill="#6b21a8" font-style="italic">speaker embedding e</text>
+  <line x1="410" y1="160" x2="410" y2="250" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#abs-arrow)"/>
+  <text x="430" y="205" font-size="11" fill="var(--fig-petrol)" font-style="italic">speaker embedding e</text>
   <!-- Caption -->
-  <text x="360" y="365" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">The DINO loop above runs only at training time; at inference, only the student encoder is used.</text>
-  <text x="360" y="385" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">VITS is jointly fine-tuned with the speaker encoder for 175k iterations after a 95k-iteration warmup with the encoder frozen.</text>
+  <text x="360" y="365" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">The DINO loop above runs only at training time; at inference, only the student encoder is used.</text>
+  <text x="360" y="385" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">VITS is jointly fine-tuned with the speaker encoder for 175k iterations after a 95k-iteration warmup with the encoder frozen.</text>
 </svg>
 
 ### Key Takeaways
@@ -149,57 +149,57 @@ The "why now?" — what enabling shifts make this paper possible — comes from 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title" class="iso-svg">
   <title id="intro-diag-title">A short lineage of zero-shot TTS — speaker-encoder-based recipes vs. flow-matching prompting</title>
   <defs>
     <marker id="intro-arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L7,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L7,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Two branches of the zero-shot TTS lineage</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Two branches of the zero-shot TTS lineage</text>
   <!-- Year axis -->
-  <line x1="60" y1="320" x2="660" y2="320" stroke="#94a3b8" stroke-width="1"/>
-  <text x="80" y="340" font-size="11" fill="#64748b">2017</text>
-  <text x="220" y="340" font-size="11" fill="#64748b">2021</text>
-  <text x="340" y="340" font-size="11" fill="#64748b">2022</text>
-  <text x="460" y="340" font-size="11" fill="#64748b">2023</text>
-  <text x="600" y="340" font-size="11" fill="#64748b">2024</text>
+  <line x1="60" y1="320" x2="660" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="80" y="340" font-size="11" fill="var(--fig-axis)">2017</text>
+  <text x="220" y="340" font-size="11" fill="var(--fig-axis)">2021</text>
+  <text x="340" y="340" font-size="11" fill="var(--fig-axis)">2022</text>
+  <text x="460" y="340" font-size="11" fill="var(--fig-axis)">2023</text>
+  <text x="600" y="340" font-size="11" fill="var(--fig-axis)">2024</text>
   <!-- Speaker-encoder branch (top, blue) -->
-  <text x="60" y="70" font-size="12" font-weight="700" fill="#1e40af">Speaker-encoder-based</text>
-  <rect x="60" y="80" width="100" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="110" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">Tacotron</text>
-  <text x="110" y="116" text-anchor="middle" font-size="10" fill="#1e40af">single-speaker</text>
-  <rect x="200" y="80" width="100" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="250" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">VITS</text>
-  <text x="250" y="116" text-anchor="middle" font-size="10" fill="#1e40af">VAE+flow+GAN</text>
-  <rect x="320" y="80" width="100" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="370" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">YourTTS</text>
-  <text x="370" y="116" text-anchor="middle" font-size="10" fill="#1e40af">verifier + VITS</text>
-  <rect x="440" y="80" width="100" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="490" y="100" text-anchor="middle" font-weight="600" fill="#1e40af">CAM++</text>
-  <text x="490" y="116" text-anchor="middle" font-size="10" fill="#1e40af">faster verifier</text>
-  <rect x="580" y="80" width="100" height="44" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-  <text x="630" y="100" text-anchor="middle" font-weight="700" fill="#854d0e">DINO-VITS</text>
-  <text x="630" y="116" text-anchor="middle" font-size="10" fill="#854d0e">+ DINO sidecar</text>
-  <line x1="160" y1="102" x2="200" y2="102" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
-  <line x1="300" y1="102" x2="320" y2="102" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
-  <line x1="420" y1="102" x2="440" y2="102" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
-  <line x1="540" y1="102" x2="580" y2="102" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <text x="60" y="70" font-size="12" font-weight="700" fill="var(--fig-petrol)">Speaker-encoder-based</text>
+  <rect x="60" y="80" width="100" height="44" rx="6" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="110" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Tacotron</text>
+  <text x="110" y="116" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">single-speaker</text>
+  <rect x="200" y="80" width="100" height="44" rx="6" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="250" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">VITS</text>
+  <text x="250" y="116" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">VAE+flow+GAN</text>
+  <rect x="320" y="80" width="100" height="44" rx="6" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="370" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">YourTTS</text>
+  <text x="370" y="116" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">verifier + VITS</text>
+  <rect x="440" y="80" width="100" height="44" rx="6" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="490" y="100" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">CAM++</text>
+  <text x="490" y="116" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">faster verifier</text>
+  <rect x="580" y="80" width="100" height="44" rx="6" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="2"/>
+  <text x="630" y="100" text-anchor="middle" font-weight="700" fill="var(--fig-chartreuse)">DINO-VITS</text>
+  <text x="630" y="116" text-anchor="middle" font-size="10" fill="var(--fig-chartreuse)">+ DINO sidecar</text>
+  <line x1="160" y1="102" x2="200" y2="102" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <line x1="300" y1="102" x2="320" y2="102" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <line x1="420" y1="102" x2="440" y2="102" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <line x1="540" y1="102" x2="580" y2="102" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- Flow-matching branch (bottom, purple) -->
-  <text x="60" y="190" font-size="12" font-weight="700" fill="#6b21a8">Flow-matching / in-context prompting</text>
-  <rect x="200" y="200" width="100" height="44" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3"/>
-  <text x="250" y="220" text-anchor="middle" font-weight="600" fill="#6b21a8">CFM theory</text>
-  <text x="250" y="236" text-anchor="middle" font-size="10" fill="#6b21a8">conditional flow</text>
-  <rect x="440" y="200" width="100" height="44" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="490" y="220" text-anchor="middle" font-weight="600" fill="#6b21a8">P-Flow</text>
-  <text x="490" y="236" text-anchor="middle" font-size="10" fill="#6b21a8">prompt + flow</text>
-  <rect x="560" y="200" width="100" height="44" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="610" y="220" text-anchor="middle" font-weight="600" fill="#6b21a8">VoiceBox</text>
-  <text x="610" y="236" text-anchor="middle" font-size="10" fill="#6b21a8">flow + 50k h</text>
-  <line x1="300" y1="222" x2="440" y2="222" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3"/>
-  <line x1="540" y1="222" x2="560" y2="222" stroke="#a855f7" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <text x="60" y="190" font-size="12" font-weight="700" fill="var(--fig-petrol)">Flow-matching / in-context prompting</text>
+  <rect x="200" y="200" width="100" height="44" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="250" y="220" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">CFM theory</text>
+  <text x="250" y="236" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">conditional flow</text>
+  <rect x="440" y="200" width="100" height="44" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="490" y="220" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">P-Flow</text>
+  <text x="490" y="236" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">prompt + flow</text>
+  <rect x="560" y="200" width="100" height="44" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="610" y="220" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">VoiceBox</text>
+  <text x="610" y="236" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">flow + 50k h</text>
+  <line x1="300" y1="222" x2="440" y2="222" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="540" y1="222" x2="560" y2="222" stroke="var(--fig-peach)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- Annotation -->
-  <text x="360" y="280" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">DINO-VITS sits on the speaker-encoder branch. The flow-matching branch is the contemporaneous SOTA bracket the paper does not compare against.</text>
+  <text x="360" y="280" text-anchor="middle" font-size="11" font-style="italic" fill="var(--fig-ink-secondary)">DINO-VITS sits on the speaker-encoder branch. The flow-matching branch is the contemporaneous SOTA bracket the paper does not compare against.</text>
 </svg>
 
 ### Key Takeaways
@@ -234,61 +234,61 @@ DINO is borrowed unchanged from self-supervised vision — Caron et al. 2021 is 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="dino-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="dino-diag-title" class="iso-svg">
   <title id="dino-diag-title">DINO loss applied to the speaker encoder — two augmented audio crops, teacher EMA, student gradient, centering and sharpening anti-collapse tricks</title>
   <defs>
     <marker id="dino-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">DINO loss: self-distillation on two crops of the same audio</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">DINO loss: self-distillation on two crops of the same audio</text>
   <!-- Reference audio -->
-  <rect x="20" y="60" width="140" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="90" y="84" text-anchor="middle" font-weight="600" fill="#1e40af">Reference audio x</text>
-  <text x="90" y="102" text-anchor="middle" font-size="11" fill="#64748b">3 sec speech, MUSAN noise</text>
+  <rect x="20" y="60" width="140" height="60" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="90" y="84" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Reference audio x</text>
+  <text x="90" y="102" text-anchor="middle" font-size="11" fill="var(--fig-axis)">3 sec speech, MUSAN noise</text>
   <!-- Two crops -->
-  <rect x="200" y="20" width="140" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="270" y="40" text-anchor="middle" font-weight="600" fill="#334155">crop x_a1</text>
-  <text x="270" y="56" text-anchor="middle" font-size="10" fill="#64748b">random temporal segment + noise</text>
-  <rect x="200" y="116" width="140" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="270" y="136" text-anchor="middle" font-weight="600" fill="#334155">crop x_a2</text>
-  <text x="270" y="152" text-anchor="middle" font-size="10" fill="#64748b">different segment + noise</text>
-  <line x1="160" y1="80" x2="200" y2="42" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
-  <line x1="160" y1="100" x2="200" y2="138" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <rect x="200" y="20" width="140" height="44" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.2"/>
+  <text x="270" y="40" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">crop x_a1</text>
+  <text x="270" y="56" text-anchor="middle" font-size="10" fill="var(--fig-axis)">random temporal segment + noise</text>
+  <rect x="200" y="116" width="140" height="44" rx="6" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.2"/>
+  <text x="270" y="136" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">crop x_a2</text>
+  <text x="270" y="152" text-anchor="middle" font-size="10" fill="var(--fig-axis)">different segment + noise</text>
+  <line x1="160" y1="80" x2="200" y2="42" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <line x1="160" y1="100" x2="200" y2="138" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
   <!-- Teacher and Student -->
-  <rect x="380" y="20" width="120" height="44" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="440" y="40" text-anchor="middle" font-weight="600" fill="#854d0e">Teacher P_T</text>
-  <text x="440" y="56" text-anchor="middle" font-size="10" fill="#854d0e">CAM++ + head, stop-grad</text>
-  <rect x="380" y="116" width="120" height="44" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="440" y="136" text-anchor="middle" font-weight="600" fill="#6b21a8">Student P_S</text>
-  <text x="440" y="152" text-anchor="middle" font-size="10" fill="#6b21a8">CAM++ + head, trainable</text>
-  <line x1="340" y1="42" x2="380" y2="42" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
-  <line x1="340" y1="138" x2="380" y2="138" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <rect x="380" y="20" width="120" height="44" rx="6" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="440" y="40" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)">Teacher P_T</text>
+  <text x="440" y="56" text-anchor="middle" font-size="10" fill="var(--fig-chartreuse)">CAM++ + head, stop-grad</text>
+  <rect x="380" y="116" width="120" height="44" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="440" y="136" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Student P_S</text>
+  <text x="440" y="152" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">CAM++ + head, trainable</text>
+  <line x1="340" y1="42" x2="380" y2="42" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <line x1="340" y1="138" x2="380" y2="138" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
   <!-- EMA arrow -->
-  <path d="M 440 116 Q 360 90 440 64" stroke="#854d0e" stroke-width="1.2" stroke-dasharray="3 3" fill="none" marker-end="url(#dino-arrow)"/>
-  <text x="350" y="92" font-size="10" font-style="italic" fill="#854d0e">EMA</text>
+  <path d="M 440 116 Q 360 90 440 64" stroke="var(--fig-chartreuse)" stroke-width="1.2" stroke-dasharray="3 3" fill="none" marker-end="url(#dino-arrow)"/>
+  <text x="350" y="92" font-size="10" font-style="italic" fill="var(--fig-chartreuse)">EMA</text>
   <!-- Center subtract + softmax -->
-  <rect x="540" y="20" width="160" height="44" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.2"/>
-  <text x="620" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="#9a3412">σ((P_T − C) / τ_T)</text>
-  <text x="620" y="56" text-anchor="middle" font-size="10" fill="#9a3412">center C = EMA mean, sharp τ_T</text>
-  <rect x="540" y="116" width="160" height="44" rx="6" fill="#fdf4ff" stroke="#c084fc" stroke-width="1.2"/>
-  <text x="620" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#86198f">σ(P_S / τ_S)</text>
-  <text x="620" y="152" text-anchor="middle" font-size="10" fill="#86198f">student temperature τ_S &gt; τ_T</text>
-  <line x1="500" y1="42" x2="540" y2="42" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
-  <line x1="500" y1="138" x2="540" y2="138" stroke="#64748b" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <rect x="540" y="20" width="160" height="44" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.2"/>
+  <text x="620" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-peach)">σ((P_T − C) / τ_T)</text>
+  <text x="620" y="56" text-anchor="middle" font-size="10" fill="var(--fig-peach)">center C = EMA mean, sharp τ_T</text>
+  <rect x="540" y="116" width="160" height="44" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-peach-border)" stroke-width="1.2"/>
+  <text x="620" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-coral)">σ(P_S / τ_S)</text>
+  <text x="620" y="152" text-anchor="middle" font-size="10" fill="var(--fig-coral)">student temperature τ_S &gt; τ_T</text>
+  <line x1="500" y1="42" x2="540" y2="42" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
+  <line x1="500" y1="138" x2="540" y2="138" stroke="var(--fig-axis)" stroke-width="1.2" marker-end="url(#dino-arrow)"/>
   <!-- Loss node -->
-  <rect x="280" y="220" width="160" height="60" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="360" y="244" text-anchor="middle" font-weight="700" fill="#166534">L_DINO</text>
-  <text x="360" y="262" text-anchor="middle" font-size="11" fill="#166534">cross-entropy</text>
-  <text x="360" y="276" text-anchor="middle" font-size="11" fill="#166534">teacher → student</text>
-  <line x1="620" y1="64" x2="440" y2="220" stroke="#16a34a" stroke-width="1.4" marker-end="url(#dino-arrow)"/>
-  <line x1="620" y1="160" x2="440" y2="240" stroke="#16a34a" stroke-width="1.4" marker-end="url(#dino-arrow)"/>
+  <rect x="280" y="220" width="160" height="60" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="360" y="244" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">L_DINO</text>
+  <text x="360" y="262" text-anchor="middle" font-size="11" fill="var(--fig-teal)">cross-entropy</text>
+  <text x="360" y="276" text-anchor="middle" font-size="11" fill="var(--fig-teal)">teacher → student</text>
+  <line x1="620" y1="64" x2="440" y2="220" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#dino-arrow)"/>
+  <line x1="620" y1="160" x2="440" y2="240" stroke="var(--fig-teal)" stroke-width="1.4" marker-end="url(#dino-arrow)"/>
   <!-- Backprop arrow -->
-  <line x1="280" y1="260" x2="180" y2="260" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="180" y="252" text-anchor="end" font-size="11" font-style="italic" fill="#991b1b">backprop into student only</text>
-  <text x="360" y="330" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Centering keeps the teacher distribution from collapsing to a single point;</text>
-  <text x="360" y="346" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">the lower teacher temperature sharpens the target so it does not collapse to uniform.</text>
-  <text x="360" y="362" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">In DINO-VITS, the student speaker encoder is the same network whose embedding feeds VITS.</text>
+  <line x1="280" y1="260" x2="180" y2="260" stroke="var(--fig-coral)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="180" y="252" text-anchor="end" font-size="11" font-style="italic" fill="var(--fig-coral)">backprop into student only</text>
+  <text x="360" y="330" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Centering keeps the teacher distribution from collapsing to a single point;</text>
+  <text x="360" y="346" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">the lower teacher temperature sharpens the target so it does not collapse to uniform.</text>
+  <text x="360" y="362" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">In DINO-VITS, the student speaker encoder is the same network whose embedding feeds VITS.</text>
 </svg>
 
 ### Implementation
@@ -383,59 +383,59 @@ The 1200 ratings give tight per-cell CIs, but the bottleneck for generalization 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="results-bars-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="results-bars-title" class="iso-svg">
   <title id="results-bars-title">MOS naturalness and similarity in noisy conditions across baselines, showing DINO-VITS leading on both</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Noisy-condition MOS — DINO-VITS vs. baselines</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Noisy-condition MOS — DINO-VITS vs. baselines</text>
   <!-- Naturalness panel -->
-  <text x="180" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Naturalness (MOS, noisy)</text>
-  <line x1="60" y1="280" x2="320" y2="280" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="60" y1="80" x2="60" y2="280" stroke="#94a3b8" stroke-width="1"/>
-  <text x="55" y="84" text-anchor="end" font-size="10" fill="#64748b">5</text>
-  <text x="55" y="184" text-anchor="end" font-size="10" fill="#64748b">3</text>
-  <text x="55" y="284" text-anchor="end" font-size="10" fill="#64748b">1</text>
+  <text x="180" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-ink-secondary)">Naturalness (MOS, noisy)</text>
+  <line x1="60" y1="280" x2="320" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <line x1="60" y1="80" x2="60" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="55" y="84" text-anchor="end" font-size="10" fill="var(--fig-axis)">5</text>
+  <text x="55" y="184" text-anchor="end" font-size="10" fill="var(--fig-axis)">3</text>
+  <text x="55" y="284" text-anchor="end" font-size="10" fill="var(--fig-axis)">1</text>
   <!-- Bars: scale (MOS-1) * 50 (so 4 → 150, 3 → 100, etc.) -->
   <!-- DINO-VITS 3.55 -->
-  <rect x="80" y="152.5" width="40" height="127.5" fill="#22c55e"/>
-  <text x="100" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">3.55</text>
-  <text x="100" y="294" text-anchor="middle" font-size="10" fill="#475569">Ours</text>
+  <rect x="80" y="152.5" width="40" height="127.5" fill="var(--fig-teal)"/>
+  <text x="100" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-teal)">3.55</text>
+  <text x="100" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Ours</text>
   <!-- YT+DEMUCS 3.28 -->
-  <rect x="140" y="166" width="40" height="114" fill="#3b82f6"/>
-  <text x="160" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">3.28</text>
-  <text x="160" y="294" text-anchor="middle" font-size="10" fill="#475569">YT+D</text>
+  <rect x="140" y="166" width="40" height="114" fill="var(--fig-petrol)"/>
+  <text x="160" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-petrol)">3.28</text>
+  <text x="160" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">YT+D</text>
   <!-- YT 3.11 -->
-  <rect x="200" y="174.5" width="40" height="105.5" fill="#60a5fa"/>
-  <text x="220" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">3.11</text>
-  <text x="220" y="294" text-anchor="middle" font-size="10" fill="#475569">YT</text>
+  <rect x="200" y="174.5" width="40" height="105.5" fill="var(--fig-petrol)"/>
+  <text x="220" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-petrol)">3.11</text>
+  <text x="220" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">YT</text>
   <!-- BYOL-A 1.85 -->
-  <rect x="260" y="237.5" width="40" height="42.5" fill="#cbd5e1"/>
-  <text x="280" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">1.85</text>
-  <text x="280" y="294" text-anchor="middle" font-size="10" fill="#475569">BY</text>
+  <rect x="260" y="237.5" width="40" height="42.5" fill="var(--fig-slate-border)"/>
+  <text x="280" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-ink-secondary)">1.85</text>
+  <text x="280" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">BY</text>
   <!-- Similarity panel -->
-  <text x="540" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Similarity (MOS, noisy)</text>
-  <line x1="420" y1="280" x2="680" y2="280" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="420" y1="80" x2="420" y2="280" stroke="#94a3b8" stroke-width="1"/>
-  <text x="415" y="84" text-anchor="end" font-size="10" fill="#64748b">5</text>
-  <text x="415" y="184" text-anchor="end" font-size="10" fill="#64748b">3</text>
-  <text x="415" y="284" text-anchor="end" font-size="10" fill="#64748b">1</text>
+  <text x="540" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-ink-secondary)">Similarity (MOS, noisy)</text>
+  <line x1="420" y1="280" x2="680" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <line x1="420" y1="80" x2="420" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="415" y="84" text-anchor="end" font-size="10" fill="var(--fig-axis)">5</text>
+  <text x="415" y="184" text-anchor="end" font-size="10" fill="var(--fig-axis)">3</text>
+  <text x="415" y="284" text-anchor="end" font-size="10" fill="var(--fig-axis)">1</text>
   <!-- DINO-VITS 3.52 -->
-  <rect x="440" y="154" width="40" height="126" fill="#22c55e"/>
-  <text x="460" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">3.52</text>
-  <text x="460" y="294" text-anchor="middle" font-size="10" fill="#475569">Ours</text>
+  <rect x="440" y="154" width="40" height="126" fill="var(--fig-teal)"/>
+  <text x="460" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-teal)">3.52</text>
+  <text x="460" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Ours</text>
   <!-- YT+DEMUCS 3.35 -->
-  <rect x="500" y="162.5" width="40" height="117.5" fill="#3b82f6"/>
-  <text x="520" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">3.35</text>
-  <text x="520" y="294" text-anchor="middle" font-size="10" fill="#475569">YT+D</text>
+  <rect x="500" y="162.5" width="40" height="117.5" fill="var(--fig-petrol)"/>
+  <text x="520" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-petrol)">3.35</text>
+  <text x="520" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">YT+D</text>
   <!-- YT 3.20 -->
-  <rect x="560" y="170" width="40" height="110" fill="#60a5fa"/>
-  <text x="580" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">3.20</text>
-  <text x="580" y="294" text-anchor="middle" font-size="10" fill="#475569">YT</text>
+  <rect x="560" y="170" width="40" height="110" fill="var(--fig-petrol)"/>
+  <text x="580" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-petrol)">3.20</text>
+  <text x="580" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">YT</text>
   <!-- BYOL-A 1.89 -->
-  <rect x="620" y="235.5" width="40" height="44.5" fill="#cbd5e1"/>
-  <text x="640" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">1.89</text>
-  <text x="640" y="294" text-anchor="middle" font-size="10" fill="#475569">BY</text>
+  <rect x="620" y="235.5" width="40" height="44.5" fill="var(--fig-slate-border)"/>
+  <text x="640" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-ink-secondary)">1.89</text>
+  <text x="640" y="294" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">BY</text>
   <!-- Caption -->
-  <text x="360" y="335" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">DINO-VITS leads on both metrics. The DEMUCS denoiser helps YourTTS by ~0.15 MOS but does not close the gap.</text>
-  <text x="360" y="352" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">Frozen BYOL-A as a speaker encoder collapses below 2.0 MOS — a generic SSL audio encoder is not a substitute for a jointly-trained one.</text>
+  <text x="360" y="335" text-anchor="middle" font-size="11" font-style="italic" fill="var(--fig-ink-secondary)">DINO-VITS leads on both metrics. The DEMUCS denoiser helps YourTTS by ~0.15 MOS but does not close the gap.</text>
+  <text x="360" y="352" text-anchor="middle" font-size="11" font-style="italic" fill="var(--fig-ink-secondary)">Frozen BYOL-A as a speaker encoder collapses below 2.0 MOS — a generic SSL audio encoder is not a substitute for a jointly-trained one.</text>
 </svg>
 
 ### Key Takeaways
@@ -479,45 +479,45 @@ The paper's title and section 3.3 framing of "data-efficient" can mislead a casu
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="cer-collapse-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="cer-collapse-title" class="iso-svg">
   <title id="cer-collapse-title">CER on noisy target audio — Whisper-N catastrophically collapses to 24% while DINO-VITS-N stays near 5%</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Noisy-data training: ASR-baseline collapse vs. HuBERT stability</text>
-  <text x="360" y="44" text-anchor="middle" font-size="11" fill="#64748b">CER (%) on noisy target audio, lower is better</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Noisy-data training: ASR-baseline collapse vs. HuBERT stability</text>
+  <text x="360" y="44" text-anchor="middle" font-size="11" fill="var(--fig-axis)">CER (%) on noisy target audio, lower is better</text>
   <!-- Axes -->
-  <line x1="80" y1="320" x2="680" y2="320" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="80" y1="80" x2="80" y2="320" stroke="#94a3b8" stroke-width="1"/>
-  <text x="74" y="84" text-anchor="end" font-size="10" fill="#64748b">25</text>
-  <text x="74" y="180" text-anchor="end" font-size="10" fill="#64748b">15</text>
-  <text x="74" y="276" text-anchor="end" font-size="10" fill="#64748b">5</text>
-  <text x="74" y="324" text-anchor="end" font-size="10" fill="#64748b">0</text>
+  <line x1="80" y1="320" x2="680" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <line x1="80" y1="80" x2="80" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <text x="74" y="84" text-anchor="end" font-size="10" fill="var(--fig-axis)">25</text>
+  <text x="74" y="180" text-anchor="end" font-size="10" fill="var(--fig-axis)">15</text>
+  <text x="74" y="276" text-anchor="end" font-size="10" fill="var(--fig-axis)">5</text>
+  <text x="74" y="324" text-anchor="end" font-size="10" fill="var(--fig-axis)">0</text>
   <!-- Bars: scale CER * 9.6 (0 to 25 → 0 to 240, so y = 320 - 9.6*CER) -->
   <!-- GT 3.86 -->
-  <rect x="120" y="282.9" width="50" height="37.1" fill="#a3a3a3"/>
-  <text x="145" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">3.86</text>
-  <text x="145" y="338" text-anchor="middle" font-size="10" fill="#475569">GT</text>
+  <rect x="120" y="282.9" width="50" height="37.1" fill="var(--fig-ink-muted)"/>
+  <text x="145" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-ink-secondary)">3.86</text>
+  <text x="145" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">GT</text>
   <!-- Whisper-C 7.29 -->
-  <rect x="200" y="250.0" width="50" height="70.0" fill="#fb923c"/>
-  <text x="225" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">7.29</text>
-  <text x="225" y="338" text-anchor="middle" font-size="10" fill="#475569">Whisper-C</text>
+  <rect x="200" y="250.0" width="50" height="70.0" fill="var(--fig-peach)"/>
+  <text x="225" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-peach)">7.29</text>
+  <text x="225" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Whisper-C</text>
   <!-- DINO-VITS-C 4.56 -->
-  <rect x="280" y="276.2" width="50" height="43.8" fill="#22c55e"/>
-  <text x="305" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">4.56</text>
-  <text x="305" y="338" text-anchor="middle" font-size="10" fill="#475569">Ours-C</text>
+  <rect x="280" y="276.2" width="50" height="43.8" fill="var(--fig-teal)"/>
+  <text x="305" y="271" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-teal)">4.56</text>
+  <text x="305" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Ours-C</text>
   <!-- Whisper-N 24.05 — the collapse -->
-  <rect x="360" y="89.1" width="50" height="230.9" fill="#dc2626"/>
-  <text x="385" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">24.05</text>
-  <text x="385" y="338" text-anchor="middle" font-size="10" fill="#475569">Whisper-N</text>
+  <rect x="360" y="89.1" width="50" height="230.9" fill="var(--fig-coral)"/>
+  <text x="385" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fig-coral)">24.05</text>
+  <text x="385" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Whisper-N</text>
   <!-- DINO-VITS-N 5.04 -->
-  <rect x="440" y="271.6" width="50" height="48.4" fill="#22c55e"/>
-  <text x="465" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">5.04</text>
-  <text x="465" y="338" text-anchor="middle" font-size="10" fill="#475569">Ours-N</text>
+  <rect x="440" y="271.6" width="50" height="48.4" fill="var(--fig-teal)"/>
+  <text x="465" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="var(--fig-teal)">5.04</text>
+  <text x="465" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">Ours-N</text>
   <!-- Annotation arrow + text -->
-  <line x1="540" y1="120" x2="425" y2="100" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <text x="550" y="120" font-size="11" font-weight="700" fill="#991b1b">5× the CER of Ours-N</text>
-  <text x="550" y="135" font-size="10" fill="#991b1b">when both train on noisy data</text>
-  <line x1="540" y1="290" x2="490" y2="285" stroke="#166534" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <text x="550" y="290" font-size="11" font-weight="700" fill="#166534">~1.1× ground truth CER</text>
-  <text x="550" y="305" font-size="10" fill="#166534">despite noisy training</text>
+  <line x1="540" y1="120" x2="425" y2="100" stroke="var(--fig-coral)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="550" y="120" font-size="11" font-weight="700" fill="var(--fig-coral)">5× the CER of Ours-N</text>
+  <text x="550" y="135" font-size="10" fill="var(--fig-coral)">when both train on noisy data</text>
+  <line x1="540" y1="290" x2="490" y2="285" stroke="var(--fig-teal)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="550" y="290" font-size="11" font-weight="700" fill="var(--fig-teal)">~1.1× ground truth CER</text>
+  <text x="550" y="305" font-size="10" fill="var(--fig-teal)">despite noisy training</text>
 </svg>
 
 ### Key Takeaways
@@ -547,39 +547,39 @@ There is a fourth thread worth noting briefly. The HuBERT noise-encoding probe (
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="defended-not-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="defended-not-title" class="iso-svg">
   <title id="defended-not-title">What the paper defends versus what remains open after the audit</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Scope of the contribution: defended vs. open</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Scope of the contribution: defended vs. open</text>
   <!-- Defended column -->
-  <rect x="40" y="55" width="300" height="270" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="190" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Defended by the data</text>
-  <text x="60" y="110" font-size="12" font-weight="600" fill="#166534">DINO sidecar improves noise robustness</text>
-  <text x="60" y="126" font-size="11" fill="#475569">in the speaker-encoder-based recipe.</text>
-  <text x="60" y="140" font-size="11" fill="#475569">Table 1 + Table 2 ablation, ~10 SEM.</text>
-  <text x="60" y="170" font-size="12" font-weight="600" fill="#166534">DINO and noise aug are additive.</text>
-  <text x="60" y="186" font-size="11" fill="#475569">Each ablation step costs ~0.5 MOS</text>
-  <text x="60" y="200" font-size="11" fill="#475569">in noisy naturalness, independently.</text>
-  <text x="60" y="230" font-size="12" font-weight="600" fill="#166534">HuBERT units beat Whisper-ASR</text>
-  <text x="60" y="246" font-size="11" fill="#475569">when training on noisy data:</text>
-  <text x="60" y="260" font-size="11" fill="#475569">5.04% vs. 24.05% CER on noisy target.</text>
-  <text x="60" y="290" font-size="12" font-weight="600" fill="#166534">Style-encoding improvement</text>
-  <text x="60" y="306" font-size="11" fill="#475569">corroborated by emotion classifier</text>
-  <text x="60" y="320" font-size="11" fill="#475569">probe: +9 pp CREMA-D, +6 pp IEMOCAP.</text>
+  <rect x="40" y="55" width="300" height="270" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="190" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-teal)">Defended by the data</text>
+  <text x="60" y="110" font-size="12" font-weight="600" fill="var(--fig-teal)">DINO sidecar improves noise robustness</text>
+  <text x="60" y="126" font-size="11" fill="var(--fig-ink-secondary)">in the speaker-encoder-based recipe.</text>
+  <text x="60" y="140" font-size="11" fill="var(--fig-ink-secondary)">Table 1 + Table 2 ablation, ~10 SEM.</text>
+  <text x="60" y="170" font-size="12" font-weight="600" fill="var(--fig-teal)">DINO and noise aug are additive.</text>
+  <text x="60" y="186" font-size="11" fill="var(--fig-ink-secondary)">Each ablation step costs ~0.5 MOS</text>
+  <text x="60" y="200" font-size="11" fill="var(--fig-ink-secondary)">in noisy naturalness, independently.</text>
+  <text x="60" y="230" font-size="12" font-weight="600" fill="var(--fig-teal)">HuBERT units beat Whisper-ASR</text>
+  <text x="60" y="246" font-size="11" fill="var(--fig-ink-secondary)">when training on noisy data:</text>
+  <text x="60" y="260" font-size="11" fill="var(--fig-ink-secondary)">5.04% vs. 24.05% CER on noisy target.</text>
+  <text x="60" y="290" font-size="12" font-weight="600" fill="var(--fig-teal)">Style-encoding improvement</text>
+  <text x="60" y="306" font-size="11" fill="var(--fig-ink-secondary)">corroborated by emotion classifier</text>
+  <text x="60" y="320" font-size="11" fill="var(--fig-ink-secondary)">probe: +9 pp CREMA-D, +6 pp IEMOCAP.</text>
   <!-- Open column -->
-  <rect x="380" y="55" width="300" height="270" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="530" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Open after the audit</text>
-  <text x="400" y="110" font-size="12" font-weight="600" fill="#991b1b">Cross-loss ablation</text>
-  <text x="400" y="126" font-size="11" fill="#475569">Is DINO doing the work, or any</text>
-  <text x="400" y="140" font-size="11" fill="#475569">non-discriminative SSL teacher?</text>
-  <text x="400" y="170" font-size="12" font-weight="600" fill="#991b1b">Speaker / noise generality</text>
-  <text x="400" y="186" font-size="11" fill="#475569">8 ChiME3 speakers + 4 environments</text>
-  <text x="400" y="200" font-size="11" fill="#475569">does not test demographic spread.</text>
-  <text x="400" y="230" font-size="12" font-weight="600" fill="#991b1b">Cross-architecture transfer</text>
-  <text x="400" y="246" font-size="11" fill="#475569">Does the DINO sidecar help when</text>
-  <text x="400" y="260" font-size="11" fill="#475569">grafted onto a P-Flow / VoiceBox backbone?</text>
-  <text x="400" y="290" font-size="12" font-weight="600" fill="#991b1b">Mechanism dependency</text>
-  <text x="400" y="306" font-size="11" fill="#475569">HuBERT separability of noise depends</text>
-  <text x="400" y="320" font-size="11" fill="#475569">on joint training to absorb that channel.</text>
+  <rect x="380" y="55" width="300" height="270" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="530" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-coral)">Open after the audit</text>
+  <text x="400" y="110" font-size="12" font-weight="600" fill="var(--fig-coral)">Cross-loss ablation</text>
+  <text x="400" y="126" font-size="11" fill="var(--fig-ink-secondary)">Is DINO doing the work, or any</text>
+  <text x="400" y="140" font-size="11" fill="var(--fig-ink-secondary)">non-discriminative SSL teacher?</text>
+  <text x="400" y="170" font-size="12" font-weight="600" fill="var(--fig-coral)">Speaker / noise generality</text>
+  <text x="400" y="186" font-size="11" fill="var(--fig-ink-secondary)">8 ChiME3 speakers + 4 environments</text>
+  <text x="400" y="200" font-size="11" fill="var(--fig-ink-secondary)">does not test demographic spread.</text>
+  <text x="400" y="230" font-size="12" font-weight="600" fill="var(--fig-coral)">Cross-architecture transfer</text>
+  <text x="400" y="246" font-size="11" fill="var(--fig-ink-secondary)">Does the DINO sidecar help when</text>
+  <text x="400" y="260" font-size="11" fill="var(--fig-ink-secondary)">grafted onto a P-Flow / VoiceBox backbone?</text>
+  <text x="400" y="290" font-size="12" font-weight="600" fill="var(--fig-coral)">Mechanism dependency</text>
+  <text x="400" y="306" font-size="11" fill="var(--fig-ink-secondary)">HuBERT separability of noise depends</text>
+  <text x="400" y="320" font-size="11" fill="var(--fig-ink-secondary)">on joint training to absorb that channel.</text>
 </svg>
 
 ### Key Takeaways
