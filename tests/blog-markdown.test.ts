@@ -148,6 +148,25 @@ Done.`;
 			for (const imgTag of imgTags) {
 				expect(imgTag, `Missing alt on <img> in ${post.filename}: ${imgTag}`).toMatch(/\balt\s*=/i);
 			}
+			const svgTags = post.bodyHtml.match(/<svg\b[^>]*>/gi) ?? [];
+			for (const svgTag of svgTags) {
+				expect(svgTag, `Missing iso-svg class in ${post.filename}: ${svgTag}`).toMatch(
+					/\bclass="[^"]*\biso-svg\b/
+				);
+			}
+			const svgBlocks = post.bodyHtml.match(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi) ?? [];
+			for (const block of svgBlocks) {
+				expect(block, `Legacy rainbow hex in SVG of ${post.filename}`).not.toMatch(
+					/#(?:3b82f6|22c55e|dc2626|ef4444|a855f7|eab308|f0fdf4|fef2f2|eff6ff|faf5ff|64748b|1e293b)\b/i
+				);
+			}
+			const codeBlocks =
+				post.body.match(
+					/```(?!(?:python|py|bash|sh|yaml|json|toml|sql|dockerfile|typescript|ts|javascript|js)\b)[^\n]*\n[\s\S]*?```/gi
+				) ?? [];
+			for (const cb of codeBlocks) {
+				expect(cb, `Legacy ASCII box diagram in ${post.filename}`).not.toMatch(/[┌┐└┘├┤┬┴┼╔╗╚╝]/);
+			}
 		}
 
 		const dino = posts.find((p) => p.filename === '0024-dino-vits.md');

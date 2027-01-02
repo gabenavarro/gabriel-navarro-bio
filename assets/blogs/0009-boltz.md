@@ -204,9 +204,10 @@ Let's demonstrate Boltz-1x's capabilities by predicting the structure of the GSK
 
 The crystal structure of GSK3B bound to FRAT1 (PDB ID: 1GNG) provides valuable insights into their interaction mechanism:
 
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/1GNG.png" alt="Experimental crystal structure of the GSK3B-FRAT1 complex (PDB ID 1GNG)" style="max-width:360px;width:100%" loading="lazy" />
-</p>
+<figure class="iso-figure">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/1GNG.png" alt="Experimental crystal structure of the GSK3B-FRAT1 complex (PDB ID 1GNG)" loading="lazy" decoding="async" style="max-width:460px;" />
+  <figcaption class="iso-figure-caption"><span>EXPERIMENTAL CRYSTAL STRUCTURE · GSK3B-FRAT1</span><span>PDB 1GNG</span></figcaption>
+</figure>
 
 
 This structure reveals how FRAT1 binds to the catalytic domain region of GSK3B, modulating substrate access and signaling interactions.
@@ -253,9 +254,10 @@ boltz predict /workspace/1GNG-boltz1.yaml \
 
 The prediction generates a complete structural model of the GSK3B-FRAT1 complex:
 
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/boltz_1GNG.png" alt="Boltz-1x predicted structure of the GSK3B-FRAT1 complex" style="max-width:360px;width:100%" loading="lazy" />
-</p>
+<figure class="iso-figure">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/boltz_1GNG.png" alt="Boltz-1x predicted structure of the GSK3B-FRAT1 complex" loading="lazy" decoding="async" style="max-width:460px;" />
+  <figcaption class="iso-figure-caption"><span>BOLTZ-1X PREDICTED COMPLEX · GSK3B-FRAT1</span><span>RMSD 0.71 Å</span></figcaption>
+</figure>
 
 In green, we see the predicted structure of GSK3B, while FRAT1 is shown in teal. The model captures the key features of the interaction, including the binding interface and overall complex architecture and demonstrates the ability of Boltz-1x to accurately predict multi-chain protein complexes.
 
@@ -263,9 +265,10 @@ In green, we see the predicted structure of GSK3B, while FRAT1 is shown in teal.
 
 To validate the accuracy of our prediction, we compare the Boltz-1x model against the experimentally determined structure using structural alignment techniques. The predicted structure is aligned with the experimental structure (PDB ID: 1GNG) to assess how closely they match.
 
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/Overlay_Boltz_1GNG.gif" alt="Animated structural alignment overlay comparing Boltz-1x prediction and PDB 1GNG crystal structure" style="max-width:170px;width:100%" loading="lazy" />
-</p>
+<figure class="iso-figure">
+  <img src="https://storage.googleapis.com/gn-portfolio/images/0009-boltz1x/Overlay_Boltz_1GNG.gif" alt="Animated structural alignment overlay comparing Boltz-1x prediction and PDB 1GNG crystal structure" loading="lazy" decoding="async" style="max-width:240px;" />
+  <figcaption class="iso-figure-caption"><span>PYMOL ALIGNMENT OVERLAY · PRED VS CRYSTAL</span><span>0.71 Å RMSD</span></figcaption>
+</figure>
 
 This animated overlay shows the predicted structure (green) aligned with the experimental structure (magenta), demonstrating the high accuracy of the Boltz-1x prediction.
 

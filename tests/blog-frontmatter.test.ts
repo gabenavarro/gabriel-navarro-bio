@@ -197,6 +197,12 @@ Body content.
 		]) {
 			expect(existsSync(path.join(skillDir, rel)), `missing skill file ${rel}`).toBe(true);
 		}
+		const diagSkillDir = path.resolve(process.cwd(), '.agents/skills/scientific-diagram-style');
+		for (const rel of ['SKILL.md', 'scripts/restyle_svg.py', 'scripts/build_svg_chart.py']) {
+			expect(existsSync(path.join(diagSkillDir, rel)), `missing diagram skill file ${rel}`).toBe(
+				true
+			);
+		}
 
 		const related = await getRelatedPosts(active[0].id, 3);
 		expect(related.length).toBe(3);

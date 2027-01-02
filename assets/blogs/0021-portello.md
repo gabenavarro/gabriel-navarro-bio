@@ -55,47 +55,47 @@ The headline number: when DeepVariant is run on portello-remapped HG002 reads in
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="abs-portello-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="abs-portello-title" class="iso-svg">
   <title id="abs-portello-title">Portello composes read-to-contig and contig-to-reference alignments to land reads on GRCh38 via the assembly.</title>
   <defs>
     <marker id="abs-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
     <marker id="abs-arrow-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#22c55e"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-teal)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Portello: read alignment via the assembly</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Portello: read alignment via the assembly</text>
   <!-- Reads -->
-  <rect x="30" y="60" width="160" height="70" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="110" y="90" text-anchor="middle" font-weight="600" fill="#92400e">HiFi reads</text>
-  <text x="110" y="110" text-anchor="middle" font-size="11" fill="#64748b">~15–25 kb each</text>
+  <rect x="30" y="60" width="160" height="70" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="110" y="90" text-anchor="middle" font-weight="600" fill="var(--fig-peach)">HiFi reads</text>
+  <text x="110" y="110" text-anchor="middle" font-size="11" fill="var(--fig-axis)">~15–25 kb each</text>
   <!-- Contigs -->
-  <rect x="270" y="60" width="180" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="360" y="90" text-anchor="middle" font-weight="600" fill="#1e40af">de novo contigs</text>
-  <text x="360" y="110" text-anchor="middle" font-size="11" fill="#64748b">hifiasm dual-assembly</text>
+  <rect x="270" y="60" width="180" height="70" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="360" y="90" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">de novo contigs</text>
+  <text x="360" y="110" text-anchor="middle" font-size="11" fill="var(--fig-axis)">hifiasm dual-assembly</text>
   <!-- Reference -->
-  <rect x="530" y="60" width="160" height="70" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="610" y="90" text-anchor="middle" font-weight="600" fill="#166534">GRCh38 reference</text>
-  <text x="610" y="110" text-anchor="middle" font-size="11" fill="#64748b">standard target</text>
+  <rect x="530" y="60" width="160" height="70" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="610" y="90" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">GRCh38 reference</text>
+  <text x="610" y="110" text-anchor="middle" font-size="11" fill="var(--fig-axis)">standard target</text>
   <!-- Read-to-contig arrow -->
-  <line x1="190" y1="95" x2="270" y2="95" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <text x="230" y="84" text-anchor="middle" font-size="10" fill="#475569">pbmm2</text>
+  <line x1="190" y1="95" x2="270" y2="95" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <text x="230" y="84" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">pbmm2</text>
   <!-- Contig-to-ref arrow -->
-  <line x1="450" y1="95" x2="530" y2="95" stroke="#64748b" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
-  <text x="490" y="84" text-anchor="middle" font-size="10" fill="#475569">minimap2</text>
+  <line x1="450" y1="95" x2="530" y2="95" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#abs-arrow)"/>
+  <text x="490" y="84" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">minimap2</text>
   <!-- Composition (the trick) -->
-  <rect x="180" y="180" width="360" height="70" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="360" y="208" text-anchor="middle" font-weight="700" fill="#6b21a8">portello: compose mappings</text>
-  <text x="360" y="228" text-anchor="middle" font-size="11" fill="#64748b">(read → contig) ° (contig → reference)</text>
+  <rect x="180" y="180" width="360" height="70" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="360" y="208" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">portello: compose mappings</text>
+  <text x="360" y="228" text-anchor="middle" font-size="11" fill="var(--fig-axis)">(read → contig) ° (contig → reference)</text>
   <!-- Inputs flowing in -->
-  <line x1="230" y1="130" x2="280" y2="180" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <line x1="490" y1="130" x2="440" y2="180" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="230" y1="130" x2="280" y2="180" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="490" y1="130" x2="440" y2="180" stroke="var(--fig-peach)" stroke-width="1.5" stroke-dasharray="4,3"/>
   <!-- Output -->
-  <line x1="360" y1="250" x2="360" y2="285" stroke="#22c55e" stroke-width="2" marker-end="url(#abs-arrow-g)"/>
-  <rect x="190" y="290" width="340" height="55" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="360" y="313" text-anchor="middle" font-weight="700" fill="#166534">read → reference BAM</text>
-  <text x="360" y="332" text-anchor="middle" font-size="11" fill="#64748b">consumable by DeepVariant, IGV, … unchanged</text>
+  <line x1="360" y1="250" x2="360" y2="285" stroke="var(--fig-teal)" stroke-width="2" marker-end="url(#abs-arrow-g)"/>
+  <rect x="190" y="290" width="340" height="55" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="360" y="313" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">read → reference BAM</text>
+  <text x="360" y="332" text-anchor="middle" font-size="11" fill="var(--fig-axis)">consumable by DeepVariant, IGV, … unchanged</text>
 </svg>
 
 ### Key Takeaways
@@ -139,39 +139,39 @@ Portello's framing is that you don't have to pick. The reference-based pipeline 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="intro-evolution-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="intro-evolution-title" class="iso-svg">
   <title id="intro-evolution-title">Evolution from short-read reference mapping to assembly-based read mapping.</title>
   <defs>
     <marker id="intro-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">From reference mapping to assembly mapping</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">From reference mapping to assembly mapping</text>
   <!-- Era 1 -->
-  <rect x="20" y="60" width="200" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="120" y="86" text-anchor="middle" font-weight="600" fill="#334155">Short-read mapping</text>
-  <text x="120" y="106" text-anchor="middle" font-size="11" fill="#64748b">BWA + GATK</text>
-  <text x="120" y="124" text-anchor="middle" font-size="11" fill="#dc2626">hard regions: blind</text>
-  <line x1="220" y1="100" x2="260" y2="100" stroke="#64748b" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <rect x="20" y="60" width="200" height="80" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="120" y="86" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)">Short-read mapping</text>
+  <text x="120" y="106" text-anchor="middle" font-size="11" fill="var(--fig-axis)">BWA + GATK</text>
+  <text x="120" y="124" text-anchor="middle" font-size="11" fill="var(--fig-coral)">hard regions: blind</text>
+  <line x1="220" y1="100" x2="260" y2="100" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- Era 2 -->
-  <rect x="260" y="60" width="200" height="80" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="360" y="86" text-anchor="middle" font-weight="600" fill="#854d0e">Long-read mapping</text>
-  <text x="360" y="106" text-anchor="middle" font-size="11" fill="#64748b">pbmm2 / minimap2</text>
-  <text x="360" y="124" text-anchor="middle" font-size="11" fill="#ca8a04">spans repeats; SVs ok</text>
-  <line x1="460" y1="100" x2="500" y2="100" stroke="#64748b" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
+  <rect x="260" y="60" width="200" height="80" rx="8" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="360" y="86" text-anchor="middle" font-weight="600" fill="var(--fig-chartreuse)">Long-read mapping</text>
+  <text x="360" y="106" text-anchor="middle" font-size="11" fill="var(--fig-axis)">pbmm2 / minimap2</text>
+  <text x="360" y="124" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">spans repeats; SVs ok</text>
+  <line x1="460" y1="100" x2="500" y2="100" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#intro-arrow)"/>
   <!-- Era 3 -->
-  <rect x="500" y="60" width="200" height="80" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="600" y="86" text-anchor="middle" font-weight="600" fill="#1e40af">Assembly only</text>
-  <text x="600" y="106" text-anchor="middle" font-size="11" fill="#64748b">hifiasm / Verkko</text>
-  <text x="600" y="124" text-anchor="middle" font-size="11" fill="#3b82f6">finds rare variants;</text>
-  <text x="600" y="138" text-anchor="middle" font-size="11" fill="#3b82f6">awkward to integrate</text>
+  <rect x="500" y="60" width="200" height="80" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="600" y="86" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">Assembly only</text>
+  <text x="600" y="106" text-anchor="middle" font-size="11" fill="var(--fig-axis)">hifiasm / Verkko</text>
+  <text x="600" y="124" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">finds rare variants;</text>
+  <text x="600" y="138" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">awkward to integrate</text>
   <!-- Era 4 -->
-  <line x1="360" y1="180" x2="360" y2="210" stroke="#a855f7" stroke-width="2" marker-end="url(#intro-arrow)"/>
-  <rect x="200" y="220" width="320" height="100" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="360" y="248" text-anchor="middle" font-weight="700" fill="#6b21a8">Assembly-based read mapping</text>
-  <text x="360" y="270" text-anchor="middle" font-size="12" fill="#6b21a8">portello (this paper)</text>
-  <text x="360" y="292" text-anchor="middle" font-size="11" fill="#64748b">read-level evidence kept;</text>
-  <text x="360" y="308" text-anchor="middle" font-size="11" fill="#64748b">unifies assembly + reference views</text>
+  <line x1="360" y1="180" x2="360" y2="210" stroke="var(--fig-peach)" stroke-width="2" marker-end="url(#intro-arrow)"/>
+  <rect x="200" y="220" width="320" height="100" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="360" y="248" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Assembly-based read mapping</text>
+  <text x="360" y="270" text-anchor="middle" font-size="12" fill="var(--fig-petrol)">portello (this paper)</text>
+  <text x="360" y="292" text-anchor="middle" font-size="11" fill="var(--fig-axis)">read-level evidence kept;</text>
+  <text x="360" y="308" text-anchor="middle" font-size="11" fill="var(--fig-axis)">unifies assembly + reference views</text>
 </svg>
 
 ### Key Takeaways
@@ -199,67 +199,67 @@ There is also a more subtle gain: the patient's contigs act as a *sample-specifi
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="rep-vntr-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="rep-vntr-title" class="iso-svg">
   <title id="rep-vntr-title">Schematic of read alignment in a VNTR: pbmm2 vs portello pileups.</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">VNTR pileup: noisy vs consistent</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">VNTR pileup: noisy vs consistent</text>
   <!-- pbmm2 panel -->
-  <rect x="20" y="60" width="320" height="280" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="180" y="86" text-anchor="middle" font-weight="700" fill="#991b1b">conventional (pbmm2)</text>
+  <rect x="20" y="60" width="320" height="280" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="180" y="86" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">conventional (pbmm2)</text>
   <!-- Reference bar -->
-  <rect x="40" y="110" width="280" height="10" fill="#cbd5e1"/>
-  <text x="40" y="106" font-size="10" fill="#64748b">GRCh38</text>
+  <rect x="40" y="110" width="280" height="10" fill="var(--fig-slate-border)"/>
+  <text x="40" y="106" font-size="10" fill="var(--fig-axis)">GRCh38</text>
   <!-- Reads (varying offsets, many indel marks) -->
-  <rect x="40" y="135" width="120" height="6" fill="#3b82f6"/>
-  <rect x="166" y="135" width="100" height="6" fill="#3b82f6"/>
-  <circle cx="162" cy="138" r="3" fill="#dc2626"/>
-  <rect x="50" y="150" width="110" height="6" fill="#3b82f6"/>
-  <rect x="170" y="150" width="120" height="6" fill="#3b82f6"/>
-  <circle cx="165" cy="153" r="3" fill="#dc2626"/>
-  <rect x="40" y="165" width="100" height="6" fill="#3b82f6"/>
-  <rect x="148" y="165" width="130" height="6" fill="#3b82f6"/>
-  <circle cx="144" cy="168" r="3" fill="#dc2626"/>
-  <rect x="55" y="180" width="90" height="6" fill="#3b82f6"/>
-  <rect x="155" y="180" width="120" height="6" fill="#3b82f6"/>
-  <circle cx="150" cy="183" r="3" fill="#dc2626"/>
-  <rect x="40" y="195" width="100" height="6" fill="#3b82f6"/>
-  <rect x="148" y="195" width="130" height="6" fill="#3b82f6"/>
-  <circle cx="144" cy="198" r="3" fill="#dc2626"/>
-  <rect x="50" y="210" width="115" height="6" fill="#3b82f6"/>
-  <rect x="173" y="210" width="100" height="6" fill="#3b82f6"/>
-  <circle cx="169" cy="213" r="3" fill="#dc2626"/>
-  <text x="180" y="248" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">indels at slightly different positions</text>
-  <text x="180" y="268" text-anchor="middle" font-size="11" fill="#dc2626">soft-clips disagree</text>
-  <text x="180" y="288" text-anchor="middle" font-size="11" fill="#dc2626">caller sees noise</text>
-  <text x="180" y="320" text-anchor="middle" font-size="11" fill="#991b1b" font-style="italic">each read negotiates the VNTR alone</text>
+  <rect x="40" y="135" width="120" height="6" fill="var(--fig-petrol)"/>
+  <rect x="166" y="135" width="100" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="162" cy="138" r="3" fill="var(--fig-coral)"/>
+  <rect x="50" y="150" width="110" height="6" fill="var(--fig-petrol)"/>
+  <rect x="170" y="150" width="120" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="165" cy="153" r="3" fill="var(--fig-coral)"/>
+  <rect x="40" y="165" width="100" height="6" fill="var(--fig-petrol)"/>
+  <rect x="148" y="165" width="130" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="144" cy="168" r="3" fill="var(--fig-coral)"/>
+  <rect x="55" y="180" width="90" height="6" fill="var(--fig-petrol)"/>
+  <rect x="155" y="180" width="120" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="150" cy="183" r="3" fill="var(--fig-coral)"/>
+  <rect x="40" y="195" width="100" height="6" fill="var(--fig-petrol)"/>
+  <rect x="148" y="195" width="130" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="144" cy="198" r="3" fill="var(--fig-coral)"/>
+  <rect x="50" y="210" width="115" height="6" fill="var(--fig-petrol)"/>
+  <rect x="173" y="210" width="100" height="6" fill="var(--fig-petrol)"/>
+  <circle cx="169" cy="213" r="3" fill="var(--fig-coral)"/>
+  <text x="180" y="248" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">indels at slightly different positions</text>
+  <text x="180" y="268" text-anchor="middle" font-size="11" fill="var(--fig-coral)">soft-clips disagree</text>
+  <text x="180" y="288" text-anchor="middle" font-size="11" fill="var(--fig-coral)">caller sees noise</text>
+  <text x="180" y="320" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-style="italic">each read negotiates the VNTR alone</text>
   <!-- portello panel -->
-  <rect x="380" y="60" width="320" height="280" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="540" y="86" text-anchor="middle" font-weight="700" fill="#166534">portello (assembly-based)</text>
-  <rect x="400" y="110" width="280" height="10" fill="#cbd5e1"/>
-  <text x="400" y="106" font-size="10" fill="#64748b">GRCh38</text>
+  <rect x="380" y="60" width="320" height="280" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="540" y="86" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">portello (assembly-based)</text>
+  <rect x="400" y="110" width="280" height="10" fill="var(--fig-slate-border)"/>
+  <text x="400" y="106" font-size="10" fill="var(--fig-axis)">GRCh38</text>
   <!-- Reads aligned uniformly -->
-  <rect x="400" y="135" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="135" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="138" r="3" fill="#16a34a"/>
-  <rect x="400" y="150" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="150" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="153" r="3" fill="#16a34a"/>
-  <rect x="400" y="165" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="165" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="168" r="3" fill="#16a34a"/>
-  <rect x="400" y="180" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="180" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="183" r="3" fill="#16a34a"/>
-  <rect x="400" y="195" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="195" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="198" r="3" fill="#16a34a"/>
-  <rect x="400" y="210" width="120" height="6" fill="#22c55e"/>
-  <rect x="525" y="210" width="100" height="6" fill="#22c55e"/>
-  <circle cx="522" cy="213" r="3" fill="#16a34a"/>
-  <text x="540" y="248" text-anchor="middle" font-size="11" fill="#166534" font-weight="600">indels at the same position</text>
-  <text x="540" y="268" text-anchor="middle" font-size="11" fill="#166534">consistent alignments</text>
-  <text x="540" y="288" text-anchor="middle" font-size="11" fill="#166534">caller sees a clean variant</text>
-  <text x="540" y="320" text-anchor="middle" font-size="11" fill="#166534" font-style="italic">the contig negotiates the VNTR once</text>
-  <text x="360" y="362" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Schematic adapted from the paper's Figures 1B/1C; positions are illustrative, not literal.</text>
+  <rect x="400" y="135" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="135" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="138" r="3" fill="var(--fig-teal)"/>
+  <rect x="400" y="150" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="150" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="153" r="3" fill="var(--fig-teal)"/>
+  <rect x="400" y="165" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="165" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="168" r="3" fill="var(--fig-teal)"/>
+  <rect x="400" y="180" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="180" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="183" r="3" fill="var(--fig-teal)"/>
+  <rect x="400" y="195" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="195" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="198" r="3" fill="var(--fig-teal)"/>
+  <rect x="400" y="210" width="120" height="6" fill="var(--fig-teal)"/>
+  <rect x="525" y="210" width="100" height="6" fill="var(--fig-teal)"/>
+  <circle cx="522" cy="213" r="3" fill="var(--fig-teal)"/>
+  <text x="540" y="248" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="600">indels at the same position</text>
+  <text x="540" y="268" text-anchor="middle" font-size="11" fill="var(--fig-teal)">consistent alignments</text>
+  <text x="540" y="288" text-anchor="middle" font-size="11" fill="var(--fig-teal)">caller sees a clean variant</text>
+  <text x="540" y="320" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-style="italic">the contig negotiates the VNTR once</text>
+  <text x="360" y="362" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Schematic adapted from the paper's Figures 1B/1C; positions are illustrative, not literal.</text>
 </svg>
 
 ### Key Takeaways
@@ -284,30 +284,30 @@ The asymmetry between samples is notable. HG002 sees a bigger total-error reduct
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="var-bar-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="var-bar-title" class="iso-svg">
   <title id="var-bar-title">DeepVariant basecall errors: pbmm2 vs portello on HG002 and NA12878.</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">DeepVariant basecall errors (BASEPAIR)</text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">Lower is better — reduction comes almost entirely from fewer false negatives.</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">DeepVariant basecall errors (BASEPAIR)</text>
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Lower is better — reduction comes almost entirely from fewer false negatives.</text>
   <!-- HG002 group -->
-  <text x="40" y="80" font-weight="700" fill="#1e293b">HG002</text>
-  <text x="180" y="108" text-anchor="end" fill="#334155" font-size="12">pbmm2</text>
-  <rect x="190" y="96" width="380" height="20" rx="4" fill="#ef4444" opacity="0.65"/>
-  <text x="580" y="111" font-size="11" fill="#dc2626">FN 326,253 + FP 49,381 = 375,634</text>
-  <text x="180" y="138" text-anchor="end" fill="#334155" font-size="12">portello</text>
-  <rect x="190" y="126" width="201" height="20" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="400" y="141" font-size="11" fill="#166534" font-weight="700">FN 156,775 + FP 42,593 = 199,368  −47%</text>
+  <text x="40" y="80" font-weight="700" fill="var(--fig-ink)">HG002</text>
+  <text x="180" y="108" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">pbmm2</text>
+  <rect x="190" y="96" width="380" height="20" rx="4" fill="var(--fig-coral)" opacity="0.65"/>
+  <text x="580" y="111" font-size="11" fill="var(--fig-coral)">FN 326,253 + FP 49,381 = 375,634</text>
+  <text x="180" y="138" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">portello</text>
+  <rect x="190" y="126" width="201" height="20" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="400" y="141" font-size="11" fill="var(--fig-teal)" font-weight="700">FN 156,775 + FP 42,593 = 199,368  −47%</text>
   <!-- NA12878 group -->
-  <text x="40" y="190" font-weight="700" fill="#1e293b">NA12878</text>
-  <text x="180" y="218" text-anchor="end" fill="#334155" font-size="12">pbmm2</text>
-  <rect x="190" y="206" width="287" height="20" rx="4" fill="#ef4444" opacity="0.65"/>
-  <text x="488" y="221" font-size="11" fill="#dc2626">FN 163,016 + FP 119,992 = 283,008</text>
-  <text x="180" y="248" text-anchor="end" fill="#334155" font-size="12">portello</text>
-  <rect x="190" y="236" width="204" height="20" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="403" y="251" font-size="11" fill="#166534" font-weight="700">FN 73,114 + FP 128,362 = 201,476  −29%</text>
+  <text x="40" y="190" font-weight="700" fill="var(--fig-ink)">NA12878</text>
+  <text x="180" y="218" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">pbmm2</text>
+  <rect x="190" y="206" width="287" height="20" rx="4" fill="var(--fig-coral)" opacity="0.65"/>
+  <text x="488" y="221" font-size="11" fill="var(--fig-coral)">FN 163,016 + FP 119,992 = 283,008</text>
+  <text x="180" y="248" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">portello</text>
+  <rect x="190" y="236" width="204" height="20" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="403" y="251" font-size="11" fill="var(--fig-teal)" font-weight="700">FN 73,114 + FP 128,362 = 201,476  −29%</text>
   <!-- Caption box -->
-  <rect x="60" y="290" width="600" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="310" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Same reads, same DeepVariant model, no retraining; only the mapper changed.</text>
-  <text x="360" y="328" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">FN drop ≈ 52–55% in both samples; FP changes are small.</text>
+  <rect x="60" y="290" width="600" height="50" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)" stroke-width="1"/>
+  <text x="360" y="310" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Same reads, same DeepVariant model, no retraining; only the mapper changed.</text>
+  <text x="360" y="328" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">FN drop ≈ 52–55% in both samples; FP changes are small.</text>
 </svg>
 
 #### Try It Yourself
@@ -315,26 +315,13 @@ The asymmetry between samples is notable. HG002 sees a bigger total-error reduct
 The two key knobs that decide how big the portello win is on a given sample are (1) the *fraction of reads from hard regions* (VNTRs, segmental duplications, divergent haplotypes) and (2) the *quality of the assembly* the reads were aligned to first. Click through to feel how those interact. The numbers below are illustrative, anchored on the paper's HG002 vs NA12878 contrast.
 
 <style>
-  .ptb-portello-step {
-    border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0;
-  }
-  .ptb-portello-step .ptb-label {
-    display: block; font-size: 13px; color: #475569; margin-bottom: 8px; font-weight: 600;
-  }
-  .ptb-portello-step .ptb-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .ptb-portello-step input[type="radio"] { display: none; }
-  .ptb-portello-step .ptb-btn {
-    padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 6px;
-    cursor: pointer; font-size: 13px; font-weight: 600; color: #475569;
-    background: #f8fafc; user-select: none;
-  }
-  .ptb-portello-step .ptb-btn:hover { border-color: #3b82f6; color: #1e40af; }
   .ptb-portello-step .ptb-state { display: none; }
+  .ptb-portello-step input[type="radio"] { display: none; }
   .ptb-portello-step input#prt-easy:checked ~ .ptb-buttons label[for="prt-easy"],
   .ptb-portello-step input#prt-mid:checked  ~ .ptb-buttons label[for="prt-mid"],
   .ptb-portello-step input#prt-hard:checked ~ .ptb-buttons label[for="prt-hard"],
   .ptb-portello-step input#prt-bad:checked  ~ .ptb-buttons label[for="prt-bad"] {
-    background: #eff6ff; border-color: #3b82f6; color: #1e40af;
+    background: var(--fig-teal-soft); border-color: var(--fig-teal-border); color: var(--fig-teal);
   }
   .ptb-portello-step input#prt-easy:checked ~ #prt-s-easy,
   .ptb-portello-step input#prt-mid:checked  ~ #prt-s-mid,
@@ -357,47 +344,47 @@ The two key knobs that decide how big the portello win is on a given sample are 
   </div>
 
   <div class="ptb-state" id="prt-s-easy">
-    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-easy-t">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-easy-t" class="iso-svg">
       <title id="prt-s-easy-t">Easy genome, fresh assembly: small absolute gain.</title>
-      <text x="20" y="22" font-size="12" fill="#64748b" font-weight="600">pbmm2 errors</text>
-      <rect x="120" y="12" width="120" height="18" rx="3" fill="#ef4444" opacity="0.6"/>
-      <text x="20" y="50" font-size="12" fill="#64748b" font-weight="600">portello errors</text>
-      <rect x="120" y="40" width="100" height="18" rx="3" fill="#22c55e" opacity="0.7"/>
-      <text x="240" y="92" font-size="12" fill="#475569">~17% reduction. Easy genomes have few hard regions, so the headroom is small.</text>
-    </svg>
+      <text x="20" y="22" font-size="12" fill="var(--fig-axis)" font-weight="600">pbmm2 errors</text>
+      <rect x="120" y="12" width="120" height="18" rx="3" fill="var(--fig-coral)" opacity="0.6"/>
+      <text x="20" y="50" font-size="12" fill="var(--fig-axis)" font-weight="600">portello errors</text>
+      <rect x="120" y="40" width="100" height="18" rx="3" fill="var(--fig-teal)" opacity="0.7"/>
+      <text x="240" y="92" font-size="12" fill="var(--fig-ink-secondary)">~17% reduction. Easy genomes have few hard regions, so the headroom is small.</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="prt-s-mid">
-    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-mid-t">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-mid-t" class="iso-svg">
       <title id="prt-s-mid-t">HG002-like sample: 47% total error reduction.</title>
-      <text x="20" y="22" font-size="12" fill="#64748b" font-weight="600">pbmm2 errors</text>
-      <rect x="120" y="12" width="320" height="18" rx="3" fill="#ef4444" opacity="0.65"/>
-      <text x="20" y="50" font-size="12" fill="#64748b" font-weight="600">portello errors</text>
-      <rect x="120" y="40" width="170" height="18" rx="3" fill="#22c55e" opacity="0.85"/>
-      <text x="240" y="92" font-size="12" fill="#475569">47% reduction (paper's HG002 result). FN drops 52%; FP barely moves.</text>
-    </svg>
+      <text x="20" y="22" font-size="12" fill="var(--fig-axis)" font-weight="600">pbmm2 errors</text>
+      <rect x="120" y="12" width="320" height="18" rx="3" fill="var(--fig-coral)" opacity="0.65"/>
+      <text x="20" y="50" font-size="12" fill="var(--fig-axis)" font-weight="600">portello errors</text>
+      <rect x="120" y="40" width="170" height="18" rx="3" fill="var(--fig-teal)" opacity="0.85"/>
+      <text x="240" y="92" font-size="12" fill="var(--fig-ink-secondary)">47% reduction (paper's HG002 result). FN drops 52%; FP barely moves.</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="prt-s-hard">
-    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-hard-t">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-hard-t" class="iso-svg">
       <title id="prt-s-hard-t">SV-rich rare-disease sample: bigger gain, qualitative.</title>
-      <text x="20" y="22" font-size="12" fill="#64748b" font-weight="600">pbmm2 errors</text>
-      <rect x="120" y="12" width="360" height="18" rx="3" fill="#ef4444" opacity="0.7"/>
-      <text x="20" y="50" font-size="12" fill="#64748b" font-weight="600">portello errors</text>
-      <rect x="120" y="40" width="160" height="18" rx="3" fill="#22c55e" opacity="0.9"/>
-      <text x="240" y="92" font-size="12" fill="#475569">Plausibly larger reduction (extrapolation from the paper's CNV example, not benchmarked).</text>
-    </svg>
+      <text x="20" y="22" font-size="12" fill="var(--fig-axis)" font-weight="600">pbmm2 errors</text>
+      <rect x="120" y="12" width="360" height="18" rx="3" fill="var(--fig-coral)" opacity="0.7"/>
+      <text x="20" y="50" font-size="12" fill="var(--fig-axis)" font-weight="600">portello errors</text>
+      <rect x="120" y="40" width="160" height="18" rx="3" fill="var(--fig-teal)" opacity="0.9"/>
+      <text x="240" y="92" font-size="12" fill="var(--fig-ink-secondary)">Plausibly larger reduction (extrapolation from the paper's CNV example, not benchmarked).</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="prt-s-bad">
-    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-bad-t">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prt-s-bad-t" class="iso-svg">
       <title id="prt-s-bad-t">Externally-built assembly: gain still large but FP-heavy baseline.</title>
-      <text x="20" y="22" font-size="12" fill="#64748b" font-weight="600">pbmm2 errors</text>
-      <rect x="120" y="12" width="240" height="18" rx="3" fill="#ef4444" opacity="0.65"/>
-      <text x="20" y="50" font-size="12" fill="#64748b" font-weight="600">portello errors</text>
-      <rect x="120" y="40" width="170" height="18" rx="3" fill="#22c55e" opacity="0.85"/>
-      <text x="240" y="92" font-size="12" fill="#475569">29% reduction (paper's NA12878 result, externally produced Verkko assembly).</text>
-    </svg>
+      <text x="20" y="22" font-size="12" fill="var(--fig-axis)" font-weight="600">pbmm2 errors</text>
+      <rect x="120" y="12" width="240" height="18" rx="3" fill="var(--fig-coral)" opacity="0.65"/>
+      <text x="20" y="50" font-size="12" fill="var(--fig-axis)" font-weight="600">portello errors</text>
+      <rect x="120" y="40" width="170" height="18" rx="3" fill="var(--fig-teal)" opacity="0.85"/>
+      <text x="240" y="92" font-size="12" fill="var(--fig-ink-secondary)">29% reduction (paper's NA12878 result, externally produced Verkko assembly).</text>
+</svg>
   </div>
 </div>
 
@@ -476,38 +463,38 @@ The authors are also frank that "with further development, there is significant 
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="phase-tree-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="phase-tree-title" class="iso-svg">
   <title id="phase-tree-title">Two phasing modes in portello: fully-phased contigs vs partially-phased dual assembly.</title>
   <defs>
     <marker id="phase-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Portello phasing modes</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Portello phasing modes</text>
   <!-- Root -->
-  <rect x="270" y="50" width="180" height="50" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="360" y="80" text-anchor="middle" font-weight="700" fill="#1e40af">input contigs</text>
-  <line x1="360" y1="100" x2="360" y2="125" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="180" y1="125" x2="540" y2="125" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="270" y="50" width="180" height="50" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="360" y="80" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">input contigs</text>
+  <line x1="360" y1="100" x2="360" y2="125" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="180" y1="125" x2="540" y2="125" stroke="var(--fig-axis)" stroke-width="1.5"/>
   <!-- Fully-phased branch -->
-  <line x1="180" y1="125" x2="180" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#phase-arrow)"/>
-  <rect x="60" y="170" width="240" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="180" y="194" text-anchor="middle" font-weight="700" fill="#166534">fully-phased</text>
-  <text x="180" y="214" text-anchor="middle" font-size="11" fill="#16a34a">parental seq, optical map</text>
-  <text x="180" y="240" text-anchor="middle" font-size="11" fill="#475569">phase = which contig</text>
-  <text x="180" y="258" text-anchor="middle" font-size="11" fill="#475569">the read aligned to</text>
-  <text x="180" y="288" text-anchor="middle" font-size="11" fill="#16a34a" font-weight="600">no phasing alg needed</text>
+  <line x1="180" y1="125" x2="180" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#phase-arrow)"/>
+  <rect x="60" y="170" width="240" height="160" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="180" y="194" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">fully-phased</text>
+  <text x="180" y="214" text-anchor="middle" font-size="11" fill="var(--fig-teal)">parental seq, optical map</text>
+  <text x="180" y="240" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">phase = which contig</text>
+  <text x="180" y="258" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">the read aligned to</text>
+  <text x="180" y="288" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-weight="600">no phasing alg needed</text>
   <text x="180" y="308" text-anchor="middle" font-size="14">&#10003;</text>
   <!-- Partially-phased branch -->
-  <line x1="540" y1="125" x2="540" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#phase-arrow)"/>
-  <rect x="420" y="170" width="240" height="160" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="540" y="194" text-anchor="middle" font-weight="700" fill="#854d0e">partially-phased</text>
-  <text x="540" y="214" text-anchor="middle" font-size="11" fill="#ca8a04">hifiasm dual assembly</text>
-  <text x="540" y="240" text-anchor="middle" font-size="11" fill="#475569">walk adjacent het pairs;</text>
-  <text x="540" y="258" text-anchor="middle" font-size="11" fill="#475569">extend block when one read</text>
-  <text x="540" y="276" text-anchor="middle" font-size="11" fill="#475569">spans both</text>
-  <text x="540" y="305" text-anchor="middle" font-size="11" fill="#854d0e" font-weight="600">block NG50 = 334 kb</text>
-  <text x="360" y="362" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">HG002 partially-phased mode: 274 switch errors + 67 flips, GIAB T2T benchmark.</text>
+  <line x1="540" y1="125" x2="540" y2="160" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#phase-arrow)"/>
+  <rect x="420" y="170" width="240" height="160" rx="10" fill="var(--fig-chartreuse-soft)" stroke="var(--fig-chartreuse)" stroke-width="1.5"/>
+  <text x="540" y="194" text-anchor="middle" font-weight="700" fill="var(--fig-chartreuse)">partially-phased</text>
+  <text x="540" y="214" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)">hifiasm dual assembly</text>
+  <text x="540" y="240" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">walk adjacent het pairs;</text>
+  <text x="540" y="258" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">extend block when one read</text>
+  <text x="540" y="276" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">spans both</text>
+  <text x="540" y="305" text-anchor="middle" font-size="11" fill="var(--fig-chartreuse)" font-weight="600">block NG50 = 334 kb</text>
+  <text x="360" y="362" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">HG002 partially-phased mode: 274 switch errors + 67 flips, GIAB T2T benchmark.</text>
 </svg>
 
 ### Key Takeaways
@@ -532,37 +519,37 @@ The portello view shows a *3-fold* coverage region tracking the array segment. T
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="cnv-coverage-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="cnv-coverage-title" class="iso-svg">
   <title id="cnv-coverage-title">Coverage profile across the chr22 225 kb duplication: pbmm2 spike vs portello clean 3-fold.</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Coverage at the chr22 225 kb segdup CNV</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Coverage at the chr22 225 kb segdup CNV</text>
   <!-- pbmm2 panel -->
-  <rect x="20" y="50" width="320" height="300" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="180" y="76" text-anchor="middle" font-weight="700" fill="#991b1b">pbmm2 (conventional)</text>
+  <rect x="20" y="50" width="320" height="300" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="180" y="76" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">pbmm2 (conventional)</text>
   <!-- y-axis labels -->
-  <text x="34" y="240" font-size="10" fill="#64748b">30×</text>
-  <text x="34" y="200" font-size="10" fill="#64748b">90×</text>
-  <text x="34" y="120" font-size="10" fill="#64748b">12,000×</text>
-  <line x1="55" y1="100" x2="55" y2="320" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="55" y1="320" x2="320" y2="320" stroke="#94a3b8" stroke-width="1"/>
+  <text x="34" y="240" font-size="10" fill="var(--fig-axis)">30×</text>
+  <text x="34" y="200" font-size="10" fill="var(--fig-axis)">90×</text>
+  <text x="34" y="120" font-size="10" fill="var(--fig-axis)">12,000×</text>
+  <line x1="55" y1="100" x2="55" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <line x1="55" y1="320" x2="320" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
   <!-- Coverage trace: spike then dropout -->
   <polyline points="60,240 110,240 130,238 150,232 170,108 190,108 200,232 220,316 240,316 260,316 280,232 320,240"
-            fill="none" stroke="#dc2626" stroke-width="2"/>
+            fill="none" stroke="var(--fig-coral)" stroke-width="2"/>
   <!-- Annotation -->
-  <text x="180" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">12,000× spike</text>
-  <text x="240" y="338" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">dropout: DGCR6 / PRODH</text>
+  <text x="180" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-coral)">12,000× spike</text>
+  <text x="240" y="338" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-coral)">dropout: DGCR6 / PRODH</text>
   <!-- portello panel -->
-  <rect x="380" y="50" width="320" height="300" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="540" y="76" text-anchor="middle" font-weight="700" fill="#166534">portello (assembly-based)</text>
-  <text x="394" y="240" font-size="10" fill="#64748b">30×</text>
-  <text x="394" y="200" font-size="10" fill="#64748b">90×</text>
-  <line x1="415" y1="100" x2="415" y2="320" stroke="#94a3b8" stroke-width="1"/>
-  <line x1="415" y1="320" x2="680" y2="320" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="380" y="50" width="320" height="300" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="540" y="76" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">portello (assembly-based)</text>
+  <text x="394" y="240" font-size="10" fill="var(--fig-axis)">30×</text>
+  <text x="394" y="200" font-size="10" fill="var(--fig-axis)">90×</text>
+  <line x1="415" y1="100" x2="415" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
+  <line x1="415" y1="320" x2="680" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1"/>
   <!-- Coverage trace: clean ~3x bump -->
   <polyline points="420,240 460,240 480,240 500,200 520,200 540,200 560,200 580,200 600,200 620,200 640,240 680,240"
-            fill="none" stroke="#16a34a" stroke-width="2"/>
-  <text x="540" y="190" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">3× coverage = +1 copy</text>
-  <text x="540" y="338" text-anchor="middle" font-size="10" fill="#475569">tracks the 225 kb array segment</text>
-  <text x="360" y="368" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Schematic adapted from the paper's Figure 3; coverage shapes are representative, not pixel-exact.</text>
+            fill="none" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="540" y="190" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fig-teal)">3× coverage = +1 copy</text>
+  <text x="540" y="338" text-anchor="middle" font-size="10" fill="var(--fig-ink-secondary)">tracks the 225 kb array segment</text>
+  <text x="360" y="368" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Schematic adapted from the paper's Figure 3; coverage shapes are representative, not pixel-exact.</text>
 </svg>
 
 ### Key Takeaways
@@ -594,39 +581,39 @@ The careful indel handling (step 3) is the kind of detail that doesn't show up u
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="meth-pipe-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="meth-pipe-title" class="iso-svg">
   <title id="meth-pipe-title">Portello read-mapping transfer pipeline.</title>
   <defs>
     <marker id="meth-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Read-mapping transfer pipeline</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Read-mapping transfer pipeline</text>
   <!-- Inputs -->
-  <rect x="20" y="60" width="200" height="60" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="120" y="86" text-anchor="middle" font-weight="600" fill="#92400e">read → contig BAM</text>
-  <text x="120" y="106" text-anchor="middle" font-size="11" fill="#64748b">pbmm2, --eqx</text>
-  <rect x="20" y="140" width="200" height="60" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="120" y="166" text-anchor="middle" font-weight="600" fill="#92400e">contig → reference BAM</text>
-  <text x="120" y="186" text-anchor="middle" font-size="11" fill="#64748b">minimap2 -x asm5 --eqx</text>
+  <rect x="20" y="60" width="200" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="120" y="86" text-anchor="middle" font-weight="600" fill="var(--fig-peach)">read → contig BAM</text>
+  <text x="120" y="106" text-anchor="middle" font-size="11" fill="var(--fig-axis)">pbmm2, --eqx</text>
+  <rect x="20" y="140" width="200" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="120" y="166" text-anchor="middle" font-weight="600" fill="var(--fig-peach)">contig → reference BAM</text>
+  <text x="120" y="186" text-anchor="middle" font-size="11" fill="var(--fig-axis)">minimap2 -x asm5 --eqx</text>
   <!-- Step 1 -->
-  <line x1="220" y1="170" x2="270" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#meth-arrow)"/>
-  <rect x="280" y="135" width="160" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="360" y="160" text-anchor="middle" font-weight="600" fill="#1e40af">pre-process</text>
-  <text x="360" y="178" text-anchor="middle" font-size="11" fill="#475569">trim repeated matches</text>
-  <text x="360" y="194" text-anchor="middle" font-size="11" fill="#475569">join co-linear segments</text>
+  <line x1="220" y1="170" x2="270" y2="170" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#meth-arrow)"/>
+  <rect x="280" y="135" width="160" height="70" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="360" y="160" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">pre-process</text>
+  <text x="360" y="178" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">trim repeated matches</text>
+  <text x="360" y="194" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">join co-linear segments</text>
   <!-- Step 2 -->
-  <line x1="120" y1="120" x2="120" y2="240" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
-  <line x1="360" y1="205" x2="360" y2="240" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
-  <rect x="220" y="240" width="280" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="360" y="266" text-anchor="middle" font-weight="700" fill="#6b21a8">compose: (C ° R) per read</text>
-  <text x="360" y="284" text-anchor="middle" font-size="11" fill="#475569">handles split alignments; left-shifts indels</text>
+  <line x1="120" y1="120" x2="120" y2="240" stroke="var(--fig-axis)" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="360" y1="205" x2="360" y2="240" stroke="var(--fig-axis)" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="220" y="240" width="280" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="360" y="266" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">compose: (C ° R) per read</text>
+  <text x="360" y="284" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">handles split alignments; left-shifts indels</text>
   <!-- Output -->
-  <line x1="500" y1="270" x2="540" y2="270" stroke="#64748b" stroke-width="1.5" marker-end="url(#meth-arrow)"/>
-  <rect x="540" y="240" width="160" height="60" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="620" y="266" text-anchor="middle" font-weight="700" fill="#166534">read → reference BAM</text>
-  <text x="620" y="284" text-anchor="middle" font-size="11" fill="#64748b">+ HP / PS tags</text>
-  <text x="360" y="338" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">--eqx CIGAR (= / X) is required; no model retraining downstream.</text>
+  <line x1="500" y1="270" x2="540" y2="270" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#meth-arrow)"/>
+  <rect x="540" y="240" width="160" height="60" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="620" y="266" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">read → reference BAM</text>
+  <text x="620" y="284" text-anchor="middle" font-size="11" fill="var(--fig-axis)">+ HP / PS tags</text>
+  <text x="360" y="338" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">--eqx CIGAR (= / X) is required; no model retraining downstream.</text>
 </svg>
 
 #### Implementation
@@ -707,41 +694,41 @@ There are also dependencies worth naming. Portello inherits the assembly's quali
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="disc-roadmap-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="disc-roadmap-title" class="iso-svg">
   <title id="disc-roadmap-title">What portello unlocks: from current results to anticipated future capabilities.</title>
   <defs>
     <marker id="disc-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Portello: shown in this paper vs anticipated</text>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">Portello: shown in this paper vs anticipated</text>
   <!-- Now -->
-  <text x="80" y="64" font-weight="700" fill="#1e293b">Shown</text>
-  <rect x="20" y="80" width="280" height="60" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="160" y="104" text-anchor="middle" font-weight="600" fill="#166534">DeepVariant: -47% small-var errors (HG002)</text>
-  <text x="160" y="124" text-anchor="middle" font-size="11" fill="#475569">no model retraining</text>
-  <rect x="20" y="160" width="280" height="60" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="160" y="184" text-anchor="middle" font-weight="600" fill="#166534">phasing as a side effect</text>
-  <text x="160" y="204" text-anchor="middle" font-size="11" fill="#475569">block NG50 = 334 kb</text>
-  <rect x="20" y="240" width="280" height="60" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="160" y="264" text-anchor="middle" font-weight="600" fill="#166534">CNV interpretability: 1 locus</text>
-  <text x="160" y="284" text-anchor="middle" font-size="11" fill="#475569">illustrative, chr22 segdup</text>
+  <text x="80" y="64" font-weight="700" fill="var(--fig-ink)">Shown</text>
+  <rect x="20" y="80" width="280" height="60" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="160" y="104" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">DeepVariant: -47% small-var errors (HG002)</text>
+  <text x="160" y="124" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">no model retraining</text>
+  <rect x="20" y="160" width="280" height="60" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="160" y="184" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">phasing as a side effect</text>
+  <text x="160" y="204" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">block NG50 = 334 kb</text>
+  <rect x="20" y="240" width="280" height="60" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="160" y="264" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">CNV interpretability: 1 locus</text>
+  <text x="160" y="284" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">illustrative, chr22 segdup</text>
   <!-- Arrows -->
-  <line x1="300" y1="110" x2="380" y2="110" stroke="#64748b" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
-  <line x1="300" y1="190" x2="380" y2="190" stroke="#64748b" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
-  <line x1="300" y1="270" x2="380" y2="270" stroke="#64748b" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
+  <line x1="300" y1="110" x2="380" y2="110" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
+  <line x1="300" y1="190" x2="380" y2="190" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
+  <line x1="300" y1="270" x2="380" y2="270" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#disc-arrow)"/>
   <!-- Anticipated -->
-  <text x="540" y="64" font-weight="700" fill="#1e293b">Anticipated</text>
-  <rect x="380" y="80" width="320" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="540" y="104" text-anchor="middle" font-weight="600" fill="#6b21a8">portello-aware small-variant caller</text>
-  <text x="540" y="124" text-anchor="middle" font-size="11" fill="#475569">jointly modeling read-to-contig + contig-to-ref</text>
-  <rect x="380" y="160" width="320" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="540" y="184" text-anchor="middle" font-weight="600" fill="#6b21a8">unified SV + small-var calling</text>
-  <text x="540" y="204" text-anchor="middle" font-size="11" fill="#475569">PAV (contigs) + DeepVariant (reads), one BAM</text>
-  <rect x="380" y="240" width="320" height="60" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="540" y="264" text-anchor="middle" font-weight="600" fill="#6b21a8">genome-wide CNV F1</text>
-  <text x="540" y="284" text-anchor="middle" font-size="11" fill="#475569">contig-grouped pileups as training signal</text>
-  <text x="360" y="340" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">Right column: the authors flag these as natural directions; not benchmarked in this paper.</text>
+  <text x="540" y="64" font-weight="700" fill="var(--fig-ink)">Anticipated</text>
+  <rect x="380" y="80" width="320" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="540" y="104" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">portello-aware small-variant caller</text>
+  <text x="540" y="124" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">jointly modeling read-to-contig + contig-to-ref</text>
+  <rect x="380" y="160" width="320" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="540" y="184" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">unified SV + small-var calling</text>
+  <text x="540" y="204" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">PAV (contigs) + DeepVariant (reads), one BAM</text>
+  <rect x="380" y="240" width="320" height="60" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="540" y="264" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">genome-wide CNV F1</text>
+  <text x="540" y="284" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">contig-grouped pileups as training signal</text>
+  <text x="360" y="340" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">Right column: the authors flag these as natural directions; not benchmarked in this paper.</text>
 </svg>
 
 ### Key Takeaways

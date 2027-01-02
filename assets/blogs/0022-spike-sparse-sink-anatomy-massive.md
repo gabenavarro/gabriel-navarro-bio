@@ -56,41 +56,41 @@ That decoupling matters because both phenomena have caused real engineering pain
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title">
+<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="abs-diag-title" class="iso-svg">
   <title id="abs-diag-title">Massive activations and attention sinks: same tokens, different functions</title>
   <defs>
     <marker id="abs-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Two phenomena, one token
   </text>
   <!-- Center token -->
-  <rect x="290" y="170" width="140" height="60" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
-  <text x="360" y="195" text-anchor="middle" font-weight="700" fill="#92400e">first token</text>
-  <text x="360" y="215" text-anchor="middle" font-size="11" fill="#92400e">(or a delimiter)</text>
+  <rect x="290" y="170" width="140" height="60" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="360" y="195" text-anchor="middle" font-weight="700" fill="var(--fig-peach)">first token</text>
+  <text x="360" y="215" text-anchor="middle" font-size="11" fill="var(--fig-peach)">(or a delimiter)</text>
   <!-- Spike (global) on left -->
-  <rect x="30" y="80" width="220" height="70" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-  <text x="140" y="106" text-anchor="middle" font-weight="700" fill="#991b1b">Massive activation</text>
-  <text x="140" y="126" text-anchor="middle" font-size="11" fill="#991b1b">few channels, magnitudes 1000+</text>
-  <text x="140" y="142" text-anchor="middle" font-size="11" fill="#991b1b" font-style="italic">role: global, implicit parameter</text>
-  <line x1="220" y1="150" x2="290" y2="190" stroke="#ef4444" stroke-width="1.5" marker-end="url(#abs-arr)"/>
+  <rect x="30" y="80" width="220" height="70" rx="10" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="2"/>
+  <text x="140" y="106" text-anchor="middle" font-weight="700" fill="var(--fig-coral)">Massive activation</text>
+  <text x="140" y="126" text-anchor="middle" font-size="11" fill="var(--fig-coral)">few channels, magnitudes 1000+</text>
+  <text x="140" y="142" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-style="italic">role: global, implicit parameter</text>
+  <line x1="220" y1="150" x2="290" y2="190" stroke="var(--fig-coral)" stroke-width="1.5" marker-end="url(#abs-arr)"/>
   <!-- Sink (local) on right -->
-  <rect x="470" y="80" width="220" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="580" y="106" text-anchor="middle" font-weight="700" fill="#1e40af">Attention sink</text>
-  <text x="580" y="126" text-anchor="middle" font-size="11" fill="#1e40af">most attention mass routed here</text>
-  <text x="580" y="142" text-anchor="middle" font-size="11" fill="#1e40af" font-style="italic">role: local, per-head router</text>
-  <line x1="500" y1="150" x2="430" y2="190" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#abs-arr)"/>
+  <rect x="470" y="80" width="220" height="70" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="580" y="106" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Attention sink</text>
+  <text x="580" y="126" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">most attention mass routed here</text>
+  <text x="580" y="142" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">role: local, per-head router</text>
+  <line x1="500" y1="150" x2="430" y2="190" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#abs-arr)"/>
   <!-- Bridge: normalization -->
-  <rect x="200" y="270" width="320" height="60" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="360" y="296" text-anchor="middle" font-weight="700" fill="#6b21a8">Pre-norm RMSNorm bridges them</text>
-  <text x="360" y="315" text-anchor="middle" font-size="11" fill="#6b21a8">collapses spike tokens to a sparse near-constant vector</text>
-  <line x1="360" y1="230" x2="360" y2="270" stroke="#a855f7" stroke-width="1.5" marker-end="url(#abs-arr)"/>
-  <text x="360" y="365" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">
+  <rect x="200" y="270" width="320" height="60" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="360" y="296" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Pre-norm RMSNorm bridges them</text>
+  <text x="360" y="315" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">collapses spike tokens to a sparse near-constant vector</text>
+  <line x1="360" y1="230" x2="360" y2="270" stroke="var(--fig-peach)" stroke-width="1.5" marker-end="url(#abs-arr)"/>
+  <text x="360" y="365" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)" font-style="italic">
     Swap the normalizer and the two phenomena decouple.
   </text>
-  <text x="360" y="385" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="385" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     They look like one thing because they share a token, but they are two.
   </text>
 </svg>
@@ -123,57 +123,57 @@ A note on terminology used throughout: a **spike token** is a token where massiv
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="intro-diag-title" class="iso-svg">
   <title id="intro-diag-title">A short history of outliers and sinks in Transformer LLMs</title>
   <defs>
     <marker id="int-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Where this paper sits
   </text>
   <!-- Timeline axis -->
-  <line x1="60" y1="320" x2="660" y2="320" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="60" y="345" text-anchor="middle" font-size="11" fill="#64748b">2017</text>
-  <text x="200" y="345" text-anchor="middle" font-size="11" fill="#64748b">2021–22</text>
-  <text x="370" y="345" text-anchor="middle" font-size="11" fill="#64748b">2024</text>
-  <text x="540" y="345" text-anchor="middle" font-size="11" fill="#64748b">2024–25</text>
-  <text x="660" y="345" text-anchor="middle" font-size="11" fill="#64748b">2026</text>
+  <line x1="60" y1="320" x2="660" y2="320" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="60" y="345" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2017</text>
+  <text x="200" y="345" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2021–22</text>
+  <text x="370" y="345" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2024</text>
+  <text x="540" y="345" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2024–25</text>
+  <text x="660" y="345" text-anchor="middle" font-size="11" fill="var(--fig-axis)">2026</text>
   <!-- Marker dots -->
-  <circle cx="60" cy="320" r="5" fill="#94a3b8"/>
-  <circle cx="200" cy="320" r="5" fill="#3b82f6"/>
-  <circle cx="370" cy="320" r="5" fill="#ef4444"/>
-  <circle cx="540" cy="320" r="5" fill="#a855f7"/>
-  <circle cx="660" cy="320" r="6" fill="#22c55e"/>
+  <circle cx="60" cy="320" r="5" fill="var(--fig-ink-muted)"/>
+  <circle cx="200" cy="320" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="370" cy="320" r="5" fill="var(--fig-coral)"/>
+  <circle cx="540" cy="320" r="5" fill="var(--fig-peach)"/>
+  <circle cx="660" cy="320" r="6" fill="var(--fig-teal)"/>
   <!-- Boxes above markers -->
-  <rect x="20" y="60" width="120" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="80" y="82" text-anchor="middle" font-weight="600" fill="#334155" font-size="12">Transformer</text>
-  <text x="80" y="100" text-anchor="middle" font-size="11" fill="#64748b">Vaswani et al.</text>
-  <text x="80" y="118" text-anchor="middle" font-size="11" fill="#64748b">post-norm origin</text>
-  <rect x="150" y="60" width="120" height="80" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="210" y="82" text-anchor="middle" font-weight="600" fill="#1e40af" font-size="12">Outliers</text>
-  <text x="210" y="100" text-anchor="middle" font-size="11" fill="#1e40af">Kovaleva, Dettmers</text>
-  <text x="210" y="118" text-anchor="middle" font-size="11" fill="#64748b">quantization breaks</text>
-  <rect x="305" y="60" width="130" height="80" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="370" y="82" text-anchor="middle" font-weight="600" fill="#991b1b" font-size="12">Sinks named</text>
-  <text x="370" y="100" text-anchor="middle" font-size="11" fill="#991b1b">Xiao et al.</text>
-  <text x="370" y="118" text-anchor="middle" font-size="11" fill="#64748b">streaming LLMs</text>
-  <rect x="475" y="60" width="130" height="80" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="540" y="82" text-anchor="middle" font-weight="600" fill="#6b21a8" font-size="12">Co-occurrence</text>
-  <text x="540" y="100" text-anchor="middle" font-size="11" fill="#6b21a8">Sun et al. 2024</text>
-  <text x="540" y="118" text-anchor="middle" font-size="11" fill="#64748b">same tokens (descriptive)</text>
-  <rect x="600" y="160" width="100" height="100" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="650" y="184" text-anchor="middle" font-weight="700" fill="#166534" font-size="12">This paper</text>
-  <text x="650" y="204" text-anchor="middle" font-size="11" fill="#166534">mechanism +</text>
-  <text x="650" y="220" text-anchor="middle" font-size="11" fill="#166534">causal ablation</text>
-  <text x="650" y="240" text-anchor="middle" font-size="11" fill="#166534" font-style="italic">decouples them</text>
+  <rect x="20" y="60" width="120" height="80" rx="8" fill="var(--fig-surface-alt)" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="80" y="82" text-anchor="middle" font-weight="600" fill="var(--fig-ink-secondary)" font-size="12">Transformer</text>
+  <text x="80" y="100" text-anchor="middle" font-size="11" fill="var(--fig-axis)">Vaswani et al.</text>
+  <text x="80" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">post-norm origin</text>
+  <rect x="150" y="60" width="120" height="80" rx="8" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="210" y="82" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)" font-size="12">Outliers</text>
+  <text x="210" y="100" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">Kovaleva, Dettmers</text>
+  <text x="210" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">quantization breaks</text>
+  <rect x="305" y="60" width="130" height="80" rx="8" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1.5"/>
+  <text x="370" y="82" text-anchor="middle" font-weight="600" fill="var(--fig-coral)" font-size="12">Sinks named</text>
+  <text x="370" y="100" text-anchor="middle" font-size="11" fill="var(--fig-coral)">Xiao et al.</text>
+  <text x="370" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">streaming LLMs</text>
+  <rect x="475" y="60" width="130" height="80" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="540" y="82" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)" font-size="12">Co-occurrence</text>
+  <text x="540" y="100" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">Sun et al. 2024</text>
+  <text x="540" y="118" text-anchor="middle" font-size="11" fill="var(--fig-axis)">same tokens (descriptive)</text>
+  <rect x="600" y="160" width="100" height="100" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="650" y="184" text-anchor="middle" font-weight="700" fill="var(--fig-teal)" font-size="12">This paper</text>
+  <text x="650" y="204" text-anchor="middle" font-size="11" fill="var(--fig-teal)">mechanism +</text>
+  <text x="650" y="220" text-anchor="middle" font-size="11" fill="var(--fig-teal)">causal ablation</text>
+  <text x="650" y="240" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-style="italic">decouples them</text>
   <!-- Connectors -->
-  <line x1="80" y1="140" x2="80" y2="315" stroke="#94a3b8" stroke-dasharray="3,3"/>
-  <line x1="210" y1="140" x2="210" y2="315" stroke="#3b82f6" stroke-dasharray="3,3"/>
-  <line x1="370" y1="140" x2="370" y2="315" stroke="#ef4444" stroke-dasharray="3,3"/>
-  <line x1="540" y1="140" x2="540" y2="315" stroke="#a855f7" stroke-dasharray="3,3"/>
-  <line x1="650" y1="260" x2="650" y2="315" stroke="#22c55e" stroke-dasharray="3,3"/>
+  <line x1="80" y1="140" x2="80" y2="315" stroke="var(--fig-ink-muted)" stroke-dasharray="3,3"/>
+  <line x1="210" y1="140" x2="210" y2="315" stroke="var(--fig-petrol)" stroke-dasharray="3,3"/>
+  <line x1="370" y1="140" x2="370" y2="315" stroke="var(--fig-coral)" stroke-dasharray="3,3"/>
+  <line x1="540" y1="140" x2="540" y2="315" stroke="var(--fig-peach)" stroke-dasharray="3,3"/>
+  <line x1="650" y1="260" x2="650" y2="315" stroke="var(--fig-teal)" stroke-dasharray="3,3"/>
 </svg>
 
 ### Key Takeaways
@@ -205,44 +205,44 @@ The paper focuses on Llama 2 7B / 13B, Llama 3 8B, and Qwen 2.5 / 3 (7B/8B/14B) 
 
 ### Concept Diagram
 
-<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="prelim-diag-title">
+<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="prelim-diag-title" class="iso-svg">
   <title id="prelim-diag-title">Pre-norm Transformer block: normalization happens before, residual adds the un-normalized input</title>
   <defs>
     <marker id="prearr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="300" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="300" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     A single pre-norm block
   </text>
   <!-- Input H_i -->
-  <rect x="220" y="50" width="160" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="300" y="76" text-anchor="middle" font-weight="600" fill="#92400e">H_i (un-normalized)</text>
-  <line x1="300" y1="90" x2="300" y2="115" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="220" y="50" width="160" height="40" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="300" y="76" text-anchor="middle" font-weight="600" fill="var(--fig-peach)">H_i (un-normalized)</text>
+  <line x1="300" y1="90" x2="300" y2="115" stroke="var(--fig-axis)" stroke-width="1.5"/>
   <!-- Branch: residual passes through -->
-  <line x1="300" y1="115" x2="500" y2="115" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="500" y1="115" x2="500" y2="370" stroke="#64748b" stroke-width="1.5"/>
-  <text x="510" y="240" font-size="11" fill="#64748b" font-style="italic">residual</text>
-  <text x="510" y="256" font-size="11" fill="#64748b" font-style="italic">(carries spikes)</text>
+  <line x1="300" y1="115" x2="500" y2="115" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <line x1="500" y1="115" x2="500" y2="370" stroke="var(--fig-axis)" stroke-width="1.5"/>
+  <text x="510" y="240" font-size="11" fill="var(--fig-axis)" font-style="italic">residual</text>
+  <text x="510" y="256" font-size="11" fill="var(--fig-axis)" font-style="italic">(carries spikes)</text>
   <!-- Norm -->
-  <rect x="220" y="120" width="160" height="40" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="300" y="146" text-anchor="middle" font-weight="600" fill="#6b21a8">RMSNorm</text>
-  <line x1="300" y1="160" x2="300" y2="195" stroke="#64748b" stroke-width="1.5" marker-end="url(#prearr)"/>
+  <rect x="220" y="120" width="160" height="40" rx="8" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="300" y="146" text-anchor="middle" font-weight="600" fill="var(--fig-petrol)">RMSNorm</text>
+  <line x1="300" y1="160" x2="300" y2="195" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#prearr)"/>
   <!-- Block -->
-  <rect x="180" y="200" width="240" height="120" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="300" y="226" text-anchor="middle" font-weight="700" fill="#1e40af">F_i: Attention OR SwiGLU FFN</text>
-  <text x="300" y="252" text-anchor="middle" font-size="11" fill="#64748b">attention: softmax(QK&#8868;/√d_head)V</text>
-  <text x="300" y="270" text-anchor="middle" font-size="11" fill="#64748b">FFN: W_down(SiLU(W_gate h)&#8857;(W_up h))</text>
-  <text x="300" y="298" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">2L of these in total</text>
-  <line x1="300" y1="320" x2="300" y2="350" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="180" y="200" width="240" height="120" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="1.5"/>
+  <text x="300" y="226" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">F_i: Attention OR SwiGLU FFN</text>
+  <text x="300" y="252" text-anchor="middle" font-size="11" fill="var(--fig-axis)">attention: softmax(QK&#8868;/√d_head)V</text>
+  <text x="300" y="270" text-anchor="middle" font-size="11" fill="var(--fig-axis)">FFN: W_down(SiLU(W_gate h)&#8857;(W_up h))</text>
+  <text x="300" y="298" text-anchor="middle" font-size="11" fill="var(--fig-axis)" font-style="italic">2L of these in total</text>
+  <line x1="300" y1="320" x2="300" y2="350" stroke="var(--fig-axis)" stroke-width="1.5"/>
   <!-- Sum -->
-  <circle cx="300" cy="370" r="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="300" y="375" text-anchor="middle" font-weight="700" fill="#166534" font-size="14">+</text>
-  <line x1="300" y1="384" x2="300" y2="410" stroke="#64748b" stroke-width="1.5" marker-end="url(#prearr)"/>
+  <circle cx="300" cy="370" r="14" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="300" y="375" text-anchor="middle" font-weight="700" fill="var(--fig-teal)" font-size="14">+</text>
+  <line x1="300" y1="384" x2="300" y2="410" stroke="var(--fig-axis)" stroke-width="1.5" marker-end="url(#prearr)"/>
   <!-- Output -->
-  <rect x="220" y="410" width="160" height="40" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="300" y="436" text-anchor="middle" font-weight="600" fill="#166534">H_{i+1}</text>
-  <text x="500" y="386" text-anchor="end" font-size="11" fill="#64748b">H_i comes here un-normalized</text>
+  <rect x="220" y="410" width="160" height="40" rx="8" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="1.5"/>
+  <text x="300" y="436" text-anchor="middle" font-weight="600" fill="var(--fig-teal)">H_{i+1}</text>
+  <text x="500" y="386" text-anchor="end" font-size="11" fill="var(--fig-axis)">H_i comes here un-normalized</text>
 </svg>
 
 ### Key Takeaways
@@ -267,47 +267,47 @@ Five concrete properties characterize massive activations, and they all fall out
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="spike-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="spike-diag-title" class="iso-svg">
   <title id="spike-diag-title">Rise-plateau-fall lifecycle of a spike channel across Transformer blocks</title>
   <defs>
     <marker id="sp-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Rise – plateau – fall: a spike channel across 64 blocks
   </text>
   <!-- Axes -->
-  <line x1="80" y1="280" x2="660" y2="280" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="80" y1="60" x2="80" y2="280" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="80" y="300" text-anchor="middle" font-size="11" fill="#64748b">block 1</text>
-  <text x="160" y="300" text-anchor="middle" font-size="11" fill="#64748b">4</text>
-  <text x="370" y="300" text-anchor="middle" font-size="11" fill="#64748b">32</text>
-  <text x="600" y="300" text-anchor="middle" font-size="11" fill="#64748b">62</text>
-  <text x="660" y="300" text-anchor="middle" font-size="11" fill="#64748b">64</text>
-  <text x="370" y="320" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">block index</text>
-  <text x="55" y="170" text-anchor="end" font-size="11" fill="#475569" font-style="italic" transform="rotate(-90 55 170)">|hidden|</text>
+  <line x1="80" y1="280" x2="660" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <line x1="80" y1="60" x2="80" y2="280" stroke="var(--fig-ink-muted)" stroke-width="1.5"/>
+  <text x="80" y="300" text-anchor="middle" font-size="11" fill="var(--fig-axis)">block 1</text>
+  <text x="160" y="300" text-anchor="middle" font-size="11" fill="var(--fig-axis)">4</text>
+  <text x="370" y="300" text-anchor="middle" font-size="11" fill="var(--fig-axis)">32</text>
+  <text x="600" y="300" text-anchor="middle" font-size="11" fill="var(--fig-axis)">62</text>
+  <text x="660" y="300" text-anchor="middle" font-size="11" fill="var(--fig-axis)">64</text>
+  <text x="370" y="320" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">block index</text>
+  <text x="55" y="170" text-anchor="end" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic" transform="rotate(-90 55 170)">|hidden|</text>
   <!-- Typical channel: flat low -->
-  <path d="M 80 270 L 660 270" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
-  <text x="660" y="265" text-anchor="end" font-size="10" fill="#94a3b8">typical channel ~ 10</text>
+  <path d="M 80 270 L 660 270" stroke="var(--fig-ink-muted)" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="660" y="265" text-anchor="end" font-size="10" fill="var(--fig-ink-muted)">typical channel ~ 10</text>
   <!-- Spike channel trajectory -->
   <path d="M 80 270 L 140 268 L 160 100 L 200 80 L 600 80 L 620 270 L 660 270"
-        stroke="#dc2626" stroke-width="3" fill="none"/>
-  <circle cx="160" cy="100" r="5" fill="#dc2626"/>
-  <circle cx="600" cy="270" r="5" fill="#dc2626"/>
+        stroke="var(--fig-coral)" stroke-width="3" fill="none"/>
+  <circle cx="160" cy="100" r="5" fill="var(--fig-coral)"/>
+  <circle cx="600" cy="270" r="5" fill="var(--fig-coral)"/>
   <!-- Annotations -->
-  <rect x="120" y="120" width="120" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
-  <text x="180" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">step-up block</text>
-  <text x="180" y="158" text-anchor="middle" font-size="11" fill="#991b1b">SwiGLU amplifier</text>
-  <line x1="180" y1="120" x2="170" y2="100" stroke="#ef4444" stroke-width="1"/>
-  <rect x="310" y="100" width="160" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-  <text x="390" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">plateau (residual carry)</text>
-  <text x="390" y="138" text-anchor="middle" font-size="11" fill="#92400e">later blocks contribute &lt;&lt; spike</text>
-  <rect x="540" y="180" width="120" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
-  <text x="600" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">step-down block</text>
-  <text x="600" y="218" text-anchor="middle" font-size="11" fill="#991b1b">opposite-sign cancel</text>
-  <line x1="600" y1="230" x2="610" y2="265" stroke="#ef4444" stroke-width="1"/>
-  <text x="370" y="345" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">
+  <rect x="120" y="120" width="120" height="50" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1"/>
+  <text x="180" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fig-coral)">step-up block</text>
+  <text x="180" y="158" text-anchor="middle" font-size="11" fill="var(--fig-coral)">SwiGLU amplifier</text>
+  <line x1="180" y1="120" x2="170" y2="100" stroke="var(--fig-coral)" stroke-width="1"/>
+  <rect x="310" y="100" width="160" height="50" rx="6" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1"/>
+  <text x="390" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fig-peach)">plateau (residual carry)</text>
+  <text x="390" y="138" text-anchor="middle" font-size="11" fill="var(--fig-peach)">later blocks contribute &lt;&lt; spike</text>
+  <rect x="540" y="180" width="120" height="50" rx="6" fill="var(--fig-coral-soft)" stroke="var(--fig-coral)" stroke-width="1"/>
+  <text x="600" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fig-coral)">step-down block</text>
+  <text x="600" y="218" text-anchor="middle" font-size="11" fill="var(--fig-coral)">opposite-sign cancel</text>
+  <line x1="600" y1="230" x2="610" y2="265" stroke="var(--fig-coral)" stroke-width="1"/>
+  <text x="370" y="345" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">
     Llama 2 7B: spike at block 4, cancel at block 62, of 64 total
   </text>
 </svg>
@@ -317,18 +317,13 @@ Five concrete properties characterize massive activations, and they all fall out
 The model spends most of its life in the plateau. The exact step-up and step-down indices vary across families, but the shape stays the same. Click through the model presets to see the architecture summary and where the spike rises and falls.
 
 <style>
-  .ptb-step-mds { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
-  .ptb-step-mds .ptb-label { display: block; font-size: 13px; color: #475569; margin-bottom: 8px; font-weight: 600; }
-  .ptb-step-mds .ptb-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .ptb-step-mds input[type="radio"] { display: none; }
-  .ptb-step-mds .ptb-btn { padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #475569; background: #f8fafc; user-select: none; }
-  .ptb-step-mds .ptb-btn:hover { border-color: #3b82f6; color: #1e40af; }
   .ptb-step-mds .ptb-state { display: none; }
+  .ptb-step-mds input[type="radio"] { display: none; }
   .ptb-step-mds input#mds-l27:checked ~ .ptb-buttons label[for="mds-l27"],
   .ptb-step-mds input#mds-l213:checked ~ .ptb-buttons label[for="mds-l213"],
   .ptb-step-mds input#mds-q3:checked ~ .ptb-buttons label[for="mds-q3"],
   .ptb-step-mds input#mds-q3l:checked ~ .ptb-buttons label[for="mds-q3l"] {
-    background: #eff6ff; border-color: #3b82f6; color: #1e40af;
+    background: var(--fig-teal-soft); border-color: var(--fig-teal-border); color: var(--fig-teal);
   }
   .ptb-step-mds input#mds-l27:checked ~ #mds-s-l27,
   .ptb-step-mds input#mds-l213:checked ~ #mds-s-l213,
@@ -352,63 +347,63 @@ The model spends most of its life in the plateau. The exact step-up and step-dow
   </div>
 
   <div class="ptb-state" id="mds-s-l27">
-    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-l27-t">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-l27-t" class="iso-svg">
       <title id="mds-l27-t">Llama 2 7B: 64 blocks, step-up at 4, step-down at 62</title>
-      <line x1="40" y1="160" x2="600" y2="160" stroke="#94a3b8"/>
-      <text x="40" y="180" font-size="11" fill="#64748b">block 1</text>
-      <text x="600" y="180" font-size="11" fill="#64748b" text-anchor="end">block 64</text>
-      <path d="M 40 155 L 75 153 L 90 50 L 120 40 L 555 40 L 575 155 L 600 155" stroke="#dc2626" stroke-width="3" fill="none"/>
-      <circle cx="90" cy="50" r="5" fill="#dc2626"/>
-      <circle cx="575" cy="155" r="5" fill="#dc2626"/>
-      <text x="90" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 4</text>
-      <text x="575" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 62</text>
-      <text x="320" y="35" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">peak ~ 3000</text>
-    </svg>
+      <line x1="40" y1="160" x2="600" y2="160" stroke="var(--fig-ink-muted)"/>
+      <text x="40" y="180" font-size="11" fill="var(--fig-axis)">block 1</text>
+      <text x="600" y="180" font-size="11" fill="var(--fig-axis)" text-anchor="end">block 64</text>
+      <path d="M 40 155 L 75 153 L 90 50 L 120 40 L 555 40 L 575 155 L 600 155" stroke="var(--fig-coral)" stroke-width="3" fill="none"/>
+      <circle cx="90" cy="50" r="5" fill="var(--fig-coral)"/>
+      <circle cx="575" cy="155" r="5" fill="var(--fig-coral)"/>
+      <text x="90" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 4</text>
+      <text x="575" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 62</text>
+      <text x="320" y="35" text-anchor="middle" font-size="12" fill="var(--fig-peach)" font-weight="700">peak ~ 3000</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="mds-s-l213">
-    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-l213-t">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-l213-t" class="iso-svg">
       <title id="mds-l213-t">Llama 2 13B: 80 blocks, step-up at 8, step-down at 78-79</title>
-      <line x1="40" y1="160" x2="600" y2="160" stroke="#94a3b8"/>
-      <text x="40" y="180" font-size="11" fill="#64748b">block 1</text>
-      <text x="600" y="180" font-size="11" fill="#64748b" text-anchor="end">block 80</text>
-      <path d="M 40 155 L 105 153 L 120 50 L 150 40 L 540 40 L 560 155 L 600 155" stroke="#dc2626" stroke-width="3" fill="none"/>
-      <circle cx="120" cy="50" r="5" fill="#dc2626"/>
-      <circle cx="560" cy="155" r="5" fill="#dc2626"/>
-      <text x="120" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 8</text>
-      <text x="560" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">blocks 78–79</text>
-      <text x="320" y="35" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">step-down spread over two blocks</text>
-    </svg>
+      <line x1="40" y1="160" x2="600" y2="160" stroke="var(--fig-ink-muted)"/>
+      <text x="40" y="180" font-size="11" fill="var(--fig-axis)">block 1</text>
+      <text x="600" y="180" font-size="11" fill="var(--fig-axis)" text-anchor="end">block 80</text>
+      <path d="M 40 155 L 105 153 L 120 50 L 150 40 L 540 40 L 560 155 L 600 155" stroke="var(--fig-coral)" stroke-width="3" fill="none"/>
+      <circle cx="120" cy="50" r="5" fill="var(--fig-coral)"/>
+      <circle cx="560" cy="155" r="5" fill="var(--fig-coral)"/>
+      <text x="120" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 8</text>
+      <text x="560" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">blocks 78–79</text>
+      <text x="320" y="35" text-anchor="middle" font-size="12" fill="var(--fig-peach)" font-weight="700">step-down spread over two blocks</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="mds-s-q3">
-    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-q3-t">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-q3-t" class="iso-svg">
       <title id="mds-q3-t">Qwen3 8B: 72 blocks, step-up at 14, step-down at 70 / 72</title>
-      <line x1="40" y1="160" x2="600" y2="160" stroke="#94a3b8"/>
-      <text x="40" y="180" font-size="11" fill="#64748b">block 1</text>
-      <text x="600" y="180" font-size="11" fill="#64748b" text-anchor="end">block 72</text>
-      <path d="M 40 155 L 140 153 L 160 50 L 200 40 L 530 40 L 555 155 L 600 155" stroke="#dc2626" stroke-width="3" fill="none"/>
-      <circle cx="160" cy="50" r="5" fill="#dc2626"/>
-      <circle cx="555" cy="155" r="5" fill="#dc2626"/>
-      <text x="160" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 14</text>
-      <text x="555" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">blocks 70, 72</text>
-      <text x="320" y="35" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">peak ~ 8000 (higher than Llama)</text>
-    </svg>
+      <line x1="40" y1="160" x2="600" y2="160" stroke="var(--fig-ink-muted)"/>
+      <text x="40" y="180" font-size="11" fill="var(--fig-axis)">block 1</text>
+      <text x="600" y="180" font-size="11" fill="var(--fig-axis)" text-anchor="end">block 72</text>
+      <path d="M 40 155 L 140 153 L 160 50 L 200 40 L 530 40 L 555 155 L 600 155" stroke="var(--fig-coral)" stroke-width="3" fill="none"/>
+      <circle cx="160" cy="50" r="5" fill="var(--fig-coral)"/>
+      <circle cx="555" cy="155" r="5" fill="var(--fig-coral)"/>
+      <text x="160" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 14</text>
+      <text x="555" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">blocks 70, 72</text>
+      <text x="320" y="35" text-anchor="middle" font-size="12" fill="var(--fig-peach)" font-weight="700">peak ~ 8000 (higher than Llama)</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="mds-s-q3l">
-    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-q3l-t">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mds-q3l-t" class="iso-svg">
       <title id="mds-q3l-t">Qwen3 14B: 80 blocks, step-up at 14, step-down at 79</title>
-      <line x1="40" y1="160" x2="600" y2="160" stroke="#94a3b8"/>
-      <text x="40" y="180" font-size="11" fill="#64748b">block 1</text>
-      <text x="600" y="180" font-size="11" fill="#64748b" text-anchor="end">block 80</text>
-      <path d="M 40 155 L 130 153 L 150 50 L 195 40 L 555 40 L 575 155 L 600 155" stroke="#dc2626" stroke-width="3" fill="none"/>
-      <circle cx="150" cy="50" r="5" fill="#dc2626"/>
-      <circle cx="575" cy="155" r="5" fill="#dc2626"/>
-      <text x="150" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 14</text>
-      <text x="575" y="32" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">block 79</text>
-      <text x="320" y="35" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">single step-down at the end</text>
-    </svg>
+      <line x1="40" y1="160" x2="600" y2="160" stroke="var(--fig-ink-muted)"/>
+      <text x="40" y="180" font-size="11" fill="var(--fig-axis)">block 1</text>
+      <text x="600" y="180" font-size="11" fill="var(--fig-axis)" text-anchor="end">block 80</text>
+      <path d="M 40 155 L 130 153 L 150 50 L 195 40 L 555 40 L 575 155 L 600 155" stroke="var(--fig-coral)" stroke-width="3" fill="none"/>
+      <circle cx="150" cy="50" r="5" fill="var(--fig-coral)"/>
+      <circle cx="575" cy="155" r="5" fill="var(--fig-coral)"/>
+      <text x="150" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 14</text>
+      <text x="575" y="32" text-anchor="middle" font-size="11" fill="var(--fig-coral)" font-weight="600">block 79</text>
+      <text x="320" y="35" text-anchor="middle" font-size="12" fill="var(--fig-peach)" font-weight="700">single step-down at the end</text>
+</svg>
   </div>
 </div>
 
@@ -482,59 +477,59 @@ This is the key mechanistic insight: sinks emerge because (i) sparsification fro
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="sink-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="sink-diag-title" class="iso-svg">
   <title id="sink-diag-title">RMSNorm collapses spike tokens to a near-constant sparse vector, which gives sink keys a stable 1-2 dim subspace</title>
   <defs>
     <marker id="sk-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+      <path d="M0,0 L8,3 L0,6" fill="var(--fig-axis)"/>
     </marker>
   </defs>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     From spike token to sink key, in three steps
   </text>
   <!-- Stage 1: Spike vector (variable across prompts) -->
-  <rect x="30" y="60" width="180" height="220" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="120" y="84" text-anchor="middle" font-weight="700" fill="#92400e">Pre-norm spike token</text>
+  <rect x="30" y="60" width="180" height="220" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="1.5"/>
+  <text x="120" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-peach)">Pre-norm spike token</text>
   <!-- 5 stylized "channels" with spikes -->
-  <rect x="50" y="100" width="20" height="120" fill="#dc2626"/>
-  <rect x="80" y="190" width="20" height="30" fill="#94a3b8"/>
-  <rect x="110" y="195" width="20" height="25" fill="#94a3b8"/>
-  <rect x="140" y="110" width="20" height="110" fill="#dc2626" opacity="0.85"/>
-  <rect x="170" y="200" width="20" height="20" fill="#94a3b8"/>
-  <text x="120" y="248" text-anchor="middle" font-size="11" fill="#92400e">few channels &gt;&gt; rest</text>
-  <text x="120" y="264" text-anchor="middle" font-size="11" fill="#92400e">|h| &gt; 1000</text>
-  <line x1="210" y1="170" x2="245" y2="170" stroke="#a855f7" stroke-width="1.5" marker-end="url(#sk-arr)"/>
+  <rect x="50" y="100" width="20" height="120" fill="var(--fig-coral)"/>
+  <rect x="80" y="190" width="20" height="30" fill="var(--fig-ink-muted)"/>
+  <rect x="110" y="195" width="20" height="25" fill="var(--fig-ink-muted)"/>
+  <rect x="140" y="110" width="20" height="110" fill="var(--fig-coral)" opacity="0.85"/>
+  <rect x="170" y="200" width="20" height="20" fill="var(--fig-ink-muted)"/>
+  <text x="120" y="248" text-anchor="middle" font-size="11" fill="var(--fig-peach)">few channels &gt;&gt; rest</text>
+  <text x="120" y="264" text-anchor="middle" font-size="11" fill="var(--fig-peach)">|h| &gt; 1000</text>
+  <line x1="210" y1="170" x2="245" y2="170" stroke="var(--fig-peach)" stroke-width="1.5" marker-end="url(#sk-arr)"/>
   <!-- Stage 2: post-RMSNorm: sparse + near-constant -->
-  <rect x="250" y="60" width="180" height="220" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
-  <text x="340" y="84" text-anchor="middle" font-weight="700" fill="#6b21a8">Post-RMSNorm</text>
-  <text x="340" y="100" text-anchor="middle" font-size="11" fill="#6b21a8">bounded by √d_model</text>
+  <rect x="250" y="60" width="180" height="220" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="340" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Post-RMSNorm</text>
+  <text x="340" y="100" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">bounded by √d_model</text>
   <!-- Sparse with two dominant channels (same ratio) -->
-  <rect x="270" y="120" width="20" height="100" fill="#a855f7"/>
-  <rect x="300" y="210" width="20" height="6" fill="#94a3b8"/>
-  <rect x="330" y="210" width="20" height="6" fill="#94a3b8"/>
-  <rect x="360" y="130" width="20" height="90" fill="#a855f7" opacity="0.85"/>
-  <rect x="390" y="210" width="20" height="6" fill="#94a3b8"/>
-  <text x="340" y="248" text-anchor="middle" font-size="11" fill="#6b21a8">sparse multi-hot</text>
-  <text x="340" y="264" text-anchor="middle" font-size="11" fill="#6b21a8" font-style="italic">same vector for all spike tokens</text>
-  <line x1="430" y1="170" x2="465" y2="170" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#sk-arr)"/>
+  <rect x="270" y="120" width="20" height="100" fill="var(--fig-peach)"/>
+  <rect x="300" y="210" width="20" height="6" fill="var(--fig-ink-muted)"/>
+  <rect x="330" y="210" width="20" height="6" fill="var(--fig-ink-muted)"/>
+  <rect x="360" y="130" width="20" height="90" fill="var(--fig-peach)" opacity="0.85"/>
+  <rect x="390" y="210" width="20" height="6" fill="var(--fig-ink-muted)"/>
+  <text x="340" y="248" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">sparse multi-hot</text>
+  <text x="340" y="264" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">same vector for all spike tokens</text>
+  <line x1="430" y1="170" x2="465" y2="170" stroke="var(--fig-petrol)" stroke-width="1.5" marker-end="url(#sk-arr)"/>
   <!-- Stage 3: sink key in 1-2 dim subspace of W_K -->
-  <rect x="470" y="60" width="220" height="220" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text x="580" y="84" text-anchor="middle" font-weight="700" fill="#1e40af">Sink key k^(s)</text>
-  <text x="580" y="100" text-anchor="middle" font-size="11" fill="#1e40af">= W_K^T · (post-norm)</text>
+  <rect x="470" y="60" width="220" height="220" rx="10" fill="var(--fig-petrol-soft)" stroke="var(--fig-petrol)" stroke-width="2"/>
+  <text x="580" y="84" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)">Sink key k^(s)</text>
+  <text x="580" y="100" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">= W_K^T · (post-norm)</text>
   <!-- Schematic: a small star vs a wide cloud -->
-  <circle cx="540" cy="180" r="4" fill="#1e40af"/>
-  <circle cx="544" cy="178" r="4" fill="#1e40af"/>
-  <circle cx="538" cy="184" r="4" fill="#1e40af"/>
-  <ellipse cx="630" cy="180" rx="40" ry="28" fill="none" stroke="#94a3b8" stroke-dasharray="3,3"/>
-  <text x="540" y="220" text-anchor="middle" font-size="11" fill="#1e40af" font-weight="600">sink keys</text>
-  <text x="540" y="234" text-anchor="middle" font-size="10" fill="#1e40af">1-2 dim, stable</text>
-  <text x="630" y="220" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">non-sink keys</text>
-  <text x="630" y="234" text-anchor="middle" font-size="10" fill="#64748b">spread, varied</text>
-  <text x="580" y="264" text-anchor="middle" font-size="11" fill="#1e40af" font-style="italic">W_K cleanly separates them</text>
-  <text x="360" y="320" text-anchor="middle" font-size="12" fill="#475569">
+  <circle cx="540" cy="180" r="4" fill="var(--fig-petrol)"/>
+  <circle cx="544" cy="178" r="4" fill="var(--fig-petrol)"/>
+  <circle cx="538" cy="184" r="4" fill="var(--fig-petrol)"/>
+  <ellipse cx="630" cy="180" rx="40" ry="28" fill="none" stroke="var(--fig-ink-muted)" stroke-dasharray="3,3"/>
+  <text x="540" y="220" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-weight="600">sink keys</text>
+  <text x="540" y="234" text-anchor="middle" font-size="10" fill="var(--fig-petrol)">1-2 dim, stable</text>
+  <text x="630" y="220" text-anchor="middle" font-size="11" fill="var(--fig-axis)" font-weight="600">non-sink keys</text>
+  <text x="630" y="234" text-anchor="middle" font-size="10" fill="var(--fig-axis)">spread, varied</text>
+  <text x="580" y="264" text-anchor="middle" font-size="11" fill="var(--fig-petrol)" font-style="italic">W_K cleanly separates them</text>
+  <text x="360" y="320" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">
     Sink heads' query subspace aligns with the small sink-key subspace; non-sink heads' query subspace aligns with the cloud.
   </text>
-  <text x="360" y="340" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">
+  <text x="360" y="340" text-anchor="middle" font-size="11" fill="var(--fig-axis)" font-style="italic">
     The geometry, not the semantics, decides who sinks.
   </text>
 </svg>
@@ -569,36 +564,36 @@ That is a useful refinement of the earlier story. SwiGLU is not *necessary* for 
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="ffn-diag-title">
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="ffn-diag-title" class="iso-svg">
   <title id="ffn-diag-title">Feed-forward block design vs spike magnitude and sink ratio</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     FFN design changes spike size, not sink emergence
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">All configurations produce sinks. SwiGLU/GeLU are the best amplifiers.</text>
-  <text x="220" y="74" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">FFN design</text>
-  <text x="660" y="74" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">Spike magnitude</text>
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">All configurations produce sinks. SwiGLU/GeLU are the best amplifiers.</text>
+  <text x="220" y="74" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">FFN design</text>
+  <text x="660" y="74" text-anchor="end" font-size="11" fill="var(--fig-axis)" font-weight="600">Spike magnitude</text>
   <!-- SwiGLU (baseline) -->
-  <text x="220" y="104" text-anchor="end" fill="#334155" font-size="12">SwiGLU (baseline)</text>
-  <rect x="230" y="92" width="380" height="20" rx="4" fill="#dc2626" opacity="0.85"/>
-  <text x="618" y="107" font-size="11" fill="#991b1b" font-weight="700">3818  · sink 46%</text>
+  <text x="220" y="104" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">SwiGLU (baseline)</text>
+  <rect x="230" y="92" width="380" height="20" rx="4" fill="var(--fig-coral)" opacity="0.85"/>
+  <text x="618" y="107" font-size="11" fill="var(--fig-coral)" font-weight="700">3818  · sink 46%</text>
   <!-- GeLU -->
-  <text x="220" y="134" text-anchor="end" fill="#334155" font-size="12">GeLU</text>
-  <rect x="230" y="122" width="335" height="20" rx="4" fill="#ef4444" opacity="0.7"/>
-  <text x="573" y="137" font-size="11" fill="#991b1b" font-weight="700">3369  · sink 69%</text>
+  <text x="220" y="134" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">GeLU</text>
+  <rect x="230" y="122" width="335" height="20" rx="4" fill="var(--fig-coral)" opacity="0.7"/>
+  <text x="573" y="137" font-size="11" fill="var(--fig-coral)" font-weight="700">3369  · sink 69%</text>
   <!-- Linear -->
-  <text x="220" y="164" text-anchor="end" fill="#334155" font-size="12">Single linear</text>
-  <rect x="230" y="152" width="68" height="20" rx="4" fill="#94a3b8" opacity="0.55"/>
-  <text x="306" y="167" font-size="11" fill="#475569" font-weight="700">688  · sink 59%</text>
+  <text x="220" y="164" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Single linear</text>
+  <rect x="230" y="152" width="68" height="20" rx="4" fill="var(--fig-ink-muted)" opacity="0.55"/>
+  <text x="306" y="167" font-size="11" fill="var(--fig-ink-secondary)" font-weight="700">688  · sink 59%</text>
   <!-- Attention-only -->
-  <text x="220" y="194" text-anchor="end" fill="#334155" font-size="12">Attention-only</text>
-  <rect x="230" y="182" width="63" height="20" rx="4" fill="#94a3b8" opacity="0.55"/>
-  <text x="301" y="197" font-size="11" fill="#475569" font-weight="700">637  · sink 74%</text>
-  <line x1="230" y1="84" x2="230" y2="208" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-  <rect x="60" y="246" width="600" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="360" y="266" text-anchor="middle" font-size="12" fill="#475569">
+  <text x="220" y="194" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Attention-only</text>
+  <rect x="230" y="182" width="63" height="20" rx="4" fill="var(--fig-ink-muted)" opacity="0.55"/>
+  <text x="301" y="197" font-size="11" fill="var(--fig-ink-secondary)" font-weight="700">637  · sink 74%</text>
+  <line x1="230" y1="84" x2="230" y2="208" stroke="var(--fig-slate-border)" stroke-dasharray="3,3"/>
+  <rect x="60" y="246" width="600" height="50" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)"/>
+  <text x="360" y="266" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">
     Lesson: SwiGLU/GeLU concentrate amplification in one block (big spikes);
   </text>
-  <text x="360" y="284" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">
+  <text x="360" y="284" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)" font-style="italic">
     linear/attention-only spread it across many (small spikes). Sinks always show up.
   </text>
 </svg>
@@ -627,46 +622,46 @@ That is a striking decoupling. The standard story — "spikes cause sinks" — i
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="norm-diag-title">
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="norm-diag-title" class="iso-svg">
   <title id="norm-diag-title">Normalization variants vs spike magnitude and sink ratio</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Normalization is the lever to decouple spikes from sinks
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     Same model, four normalization variants. Spike falls; sinks mostly survive.
   </text>
-  <text x="220" y="76" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Variant</text>
-  <text x="465" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Spike magnitude</text>
-  <text x="650" y="76" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Sink ratio</text>
+  <text x="220" y="76" text-anchor="end" font-size="11" font-weight="600" fill="var(--fig-axis)">Variant</text>
+  <text x="465" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-axis)">Spike magnitude</text>
+  <text x="650" y="76" text-anchor="end" font-size="11" font-weight="600" fill="var(--fig-axis)">Sink ratio</text>
   <!-- Pre-norm (baseline) -->
-  <text x="220" y="104" text-anchor="end" fill="#334155" font-size="12">Pre-norm RMSNorm (baseline)</text>
-  <rect x="230" y="92" width="380" height="20" rx="4" fill="#dc2626" opacity="0.85"/>
-  <text x="618" y="107" font-size="11" fill="#991b1b" font-weight="700">3818</text>
-  <text x="650" y="107" text-anchor="end" font-size="11" fill="#1e40af" font-weight="700">46.0%</text>
+  <text x="220" y="104" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Pre-norm RMSNorm (baseline)</text>
+  <rect x="230" y="92" width="380" height="20" rx="4" fill="var(--fig-coral)" opacity="0.85"/>
+  <text x="618" y="107" font-size="11" fill="var(--fig-coral)" font-weight="700">3818</text>
+  <text x="650" y="107" text-anchor="end" font-size="11" fill="var(--fig-petrol)" font-weight="700">46.0%</text>
   <!-- Sandwich -->
-  <text x="220" y="144" text-anchor="end" fill="#334155" font-size="12">Sandwich norm</text>
-  <rect x="230" y="132" width="55" height="20" rx="4" fill="#22c55e" opacity="0.75"/>
-  <text x="293" y="147" font-size="11" fill="#166534" font-weight="700">520</text>
-  <text x="650" y="147" text-anchor="end" font-size="11" fill="#1e40af" font-weight="700">44.7%</text>
+  <text x="220" y="144" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Sandwich norm</text>
+  <rect x="230" y="132" width="55" height="20" rx="4" fill="var(--fig-teal)" opacity="0.75"/>
+  <text x="293" y="147" font-size="11" fill="var(--fig-teal)" font-weight="700">520</text>
+  <text x="650" y="147" text-anchor="end" font-size="11" fill="var(--fig-petrol)" font-weight="700">44.7%</text>
   <!-- Sandwich-QK -->
-  <text x="220" y="184" text-anchor="end" fill="#334155" font-size="12">Sandwich-QK norm</text>
-  <rect x="230" y="172" width="12" height="20" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="250" y="187" font-size="11" fill="#166534" font-weight="700">92</text>
-  <text x="650" y="187" text-anchor="end" font-size="11" fill="#1e40af" font-weight="700">42.0%</text>
+  <text x="220" y="184" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">Sandwich-QK norm</text>
+  <rect x="230" y="172" width="12" height="20" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="250" y="187" font-size="11" fill="var(--fig-teal)" font-weight="700">92</text>
+  <text x="650" y="187" text-anchor="end" font-size="11" fill="var(--fig-petrol)" font-weight="700">42.0%</text>
   <!-- DynamicTanh -->
-  <text x="220" y="224" text-anchor="end" fill="#334155" font-size="12">DynamicTanh</text>
-  <rect x="230" y="212" width="18" height="20" rx="4" fill="#22c55e" opacity="0.85"/>
-  <text x="256" y="227" font-size="11" fill="#166534" font-weight="700">153</text>
-  <text x="650" y="227" text-anchor="end" font-size="11" fill="#a855f7" font-weight="700">61.0%</text>
-  <line x1="230" y1="84" x2="230" y2="244" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-  <rect x="60" y="280" width="600" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="360" y="302" text-anchor="middle" font-size="12" fill="#475569">
+  <text x="220" y="224" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">DynamicTanh</text>
+  <rect x="230" y="212" width="18" height="20" rx="4" fill="var(--fig-teal)" opacity="0.85"/>
+  <text x="256" y="227" font-size="11" fill="var(--fig-teal)" font-weight="700">153</text>
+  <text x="650" y="227" text-anchor="end" font-size="11" fill="var(--fig-peach)" font-weight="700">61.0%</text>
+  <line x1="230" y1="84" x2="230" y2="244" stroke="var(--fig-slate-border)" stroke-dasharray="3,3"/>
+  <rect x="60" y="280" width="600" height="80" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)"/>
+  <text x="360" y="302" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">
     Sandwich norm and QKNorm bound the residual; spikes collapse, sinks are barely touched.
   </text>
-  <text x="360" y="320" text-anchor="middle" font-size="12" fill="#475569">
+  <text x="360" y="320" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)">
     DynamicTanh is even more emphatic: spikes go away and the sink ratio *rises* —
   </text>
-  <text x="360" y="338" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">
+  <text x="360" y="338" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)" font-style="italic">
     the model finds a different way to designate the first token as a sink.
   </text>
 </svg>
@@ -695,46 +690,46 @@ This is a strong piece of evidence for the geometric mechanism. Sink formation i
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="head-diag-title">
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="head-diag-title" class="iso-svg">
   <title id="head-diag-title">Sink ratio rises with d_head, even at fixed total capacity</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Sinks need head-dimension room to form
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     Total attention capacity (d_head x N_head) held at 4096 across all rows
   </text>
   <!-- Axes -->
-  <line x1="100" y1="260" x2="660" y2="260" stroke="#94a3b8"/>
-  <line x1="100" y1="80" x2="100" y2="260" stroke="#94a3b8"/>
-  <text x="100" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=8</text>
-  <text x="200" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=16</text>
-  <text x="320" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=32</text>
-  <text x="440" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=64</text>
-  <text x="560" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=128</text>
-  <text x="660" y="280" text-anchor="middle" font-size="11" fill="#64748b">d=256</text>
-  <text x="380" y="305" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">d_head (with N_head adjusted to keep capacity fixed)</text>
-  <text x="78" y="170" text-anchor="end" font-size="11" fill="#475569">sink ratio</text>
+  <line x1="100" y1="260" x2="660" y2="260" stroke="var(--fig-ink-muted)"/>
+  <line x1="100" y1="80" x2="100" y2="260" stroke="var(--fig-ink-muted)"/>
+  <text x="100" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=8</text>
+  <text x="200" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=16</text>
+  <text x="320" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=32</text>
+  <text x="440" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=64</text>
+  <text x="560" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=128</text>
+  <text x="660" y="280" text-anchor="middle" font-size="11" fill="var(--fig-axis)">d=256</text>
+  <text x="380" y="305" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">d_head (with N_head adjusted to keep capacity fixed)</text>
+  <text x="78" y="170" text-anchor="end" font-size="11" fill="var(--fig-ink-secondary)">sink ratio</text>
   <!-- Y-axis ticks -->
-  <text x="92" y="265" text-anchor="end" font-size="10" fill="#64748b">0%</text>
-  <text x="92" y="220" text-anchor="end" font-size="10" fill="#64748b">25%</text>
-  <text x="92" y="170" text-anchor="end" font-size="10" fill="#64748b">50%</text>
+  <text x="92" y="265" text-anchor="end" font-size="10" fill="var(--fig-axis)">0%</text>
+  <text x="92" y="220" text-anchor="end" font-size="10" fill="var(--fig-axis)">25%</text>
+  <text x="92" y="170" text-anchor="end" font-size="10" fill="var(--fig-axis)">50%</text>
   <!-- Curve -->
-  <path d="M 100 240 L 200 196 L 320 178 L 440 175 L 560 158 L 660 145" stroke="#3b82f6" stroke-width="3" fill="none"/>
-  <circle cx="100" cy="240" r="5" fill="#3b82f6"/>
-  <circle cx="200" cy="196" r="5" fill="#3b82f6"/>
-  <circle cx="320" cy="178" r="5" fill="#3b82f6"/>
-  <circle cx="440" cy="175" r="5" fill="#3b82f6"/>
-  <circle cx="560" cy="158" r="5" fill="#3b82f6"/>
-  <circle cx="660" cy="145" r="5" fill="#3b82f6"/>
+  <path d="M 100 240 L 200 196 L 320 178 L 440 175 L 560 158 L 660 145" stroke="var(--fig-petrol)" stroke-width="3" fill="none"/>
+  <circle cx="100" cy="240" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="200" cy="196" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="320" cy="178" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="440" cy="175" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="560" cy="158" r="5" fill="var(--fig-petrol)"/>
+  <circle cx="660" cy="145" r="5" fill="var(--fig-petrol)"/>
   <!-- Annotations -->
-  <text x="100" y="234" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">11%</text>
-  <text x="320" y="172" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">41%</text>
-  <text x="560" y="152" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">46%</text>
-  <text x="660" y="139" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">52%</text>
-  <text x="180" y="100" font-size="11" fill="#475569" font-style="italic">tiny heads cannot</text>
-  <text x="180" y="116" font-size="11" fill="#475569" font-style="italic">separate sink keys</text>
-  <text x="540" y="100" font-size="11" fill="#475569" font-style="italic">fewer-larger heads</text>
-  <text x="540" y="116" font-size="11" fill="#475569" font-style="italic">give cleaner partition</text>
+  <text x="100" y="234" text-anchor="middle" font-size="10" fill="var(--fig-petrol)" font-weight="600">11%</text>
+  <text x="320" y="172" text-anchor="middle" font-size="10" fill="var(--fig-petrol)" font-weight="600">41%</text>
+  <text x="560" y="152" text-anchor="middle" font-size="10" fill="var(--fig-petrol)" font-weight="600">46%</text>
+  <text x="660" y="139" text-anchor="middle" font-size="10" fill="var(--fig-petrol)" font-weight="600">52%</text>
+  <text x="180" y="100" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">tiny heads cannot</text>
+  <text x="180" y="116" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">separate sink keys</text>
+  <text x="540" y="100" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">fewer-larger heads</text>
+  <text x="540" y="116" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">give cleaner partition</text>
 </svg>
 
 ### Try It Yourself
@@ -742,18 +737,13 @@ This is a strong piece of evidence for the geometric mechanism. Sink formation i
 How much does the per-head dimension change sink behavior at a fixed total capacity? Pick a configuration to see the layout and the resulting sink ratio.
 
 <style>
-  .ptb-step-hd { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
-  .ptb-step-hd .ptb-label { display: block; font-size: 13px; color: #475569; margin-bottom: 8px; font-weight: 600; }
-  .ptb-step-hd .ptb-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .ptb-step-hd input[type="radio"] { display: none; }
-  .ptb-step-hd .ptb-btn { padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #475569; background: #f8fafc; user-select: none; }
-  .ptb-step-hd .ptb-btn:hover { border-color: #3b82f6; color: #1e40af; }
   .ptb-step-hd .ptb-state { display: none; }
+  .ptb-step-hd input[type="radio"] { display: none; }
   .ptb-step-hd input#hd-8:checked ~ .ptb-buttons label[for="hd-8"],
   .ptb-step-hd input#hd-32:checked ~ .ptb-buttons label[for="hd-32"],
   .ptb-step-hd input#hd-128:checked ~ .ptb-buttons label[for="hd-128"],
   .ptb-step-hd input#hd-256:checked ~ .ptb-buttons label[for="hd-256"] {
-    background: #eff6ff; border-color: #3b82f6; color: #1e40af;
+    background: var(--fig-teal-soft); border-color: var(--fig-teal-border); color: var(--fig-teal);
   }
   .ptb-step-hd input#hd-8:checked ~ #hd-s-8,
   .ptb-step-hd input#hd-32:checked ~ #hd-s-32,
@@ -777,11 +767,11 @@ How much does the per-head dimension change sink behavior at a fixed total capac
   </div>
 
   <div class="ptb-state" id="hd-s-8">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-8-t">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-8-t" class="iso-svg">
       <title id="hd-s-8-t">d_head = 8, N_head = 512: tiny heads, sink ratio 11%</title>
-      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="#1e293b" font-size="14">d_head = 8, N_head = 512</text>
+      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="var(--fig-ink)" font-size="14">d_head = 8, N_head = 512</text>
       <!-- A long row of tiny heads -->
-      <g fill="#bfdbfe" stroke="#3b82f6">
+      <g fill="var(--fig-petrol-border)" stroke="var(--fig-petrol)">
         <rect x="50"  y="80" width="20" height="40"/>
         <rect x="74"  y="80" width="20" height="40"/>
         <rect x="98"  y="80" width="20" height="40"/>
@@ -791,65 +781,65 @@ How much does the per-head dimension change sink behavior at a fixed total capac
         <rect x="194" y="80" width="20" height="40"/>
         <rect x="218" y="80" width="20" height="40"/>
       </g>
-      <text x="380" y="105" font-size="12" fill="#64748b">… (504 more tiny heads)</text>
-      <text x="300" y="170" text-anchor="middle" font-size="13" fill="#475569" font-style="italic">
+      <text x="380" y="105" font-size="12" fill="var(--fig-axis)">… (504 more tiny heads)</text>
+      <text x="300" y="170" text-anchor="middle" font-size="13" fill="var(--fig-ink-secondary)" font-style="italic">
         too few dimensions per head to separate sink/non-sink keys
       </text>
-      <text x="300" y="195" text-anchor="middle" font-size="14" fill="#1e40af" font-weight="700">sink ratio: 11.0%</text>
-    </svg>
+      <text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--fig-petrol)" font-weight="700">sink ratio: 11.0%</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="hd-s-32">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-32-t">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-32-t" class="iso-svg">
       <title id="hd-s-32-t">d_head = 32, N_head = 128: small heads, sink ratio 41%</title>
-      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="#1e293b" font-size="14">d_head = 32, N_head = 128</text>
-      <g fill="#bfdbfe" stroke="#3b82f6">
+      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="var(--fig-ink)" font-size="14">d_head = 32, N_head = 128</text>
+      <g fill="var(--fig-petrol-border)" stroke="var(--fig-petrol)">
         <rect x="60" y="70" width="40" height="60"/>
         <rect x="104" y="70" width="40" height="60"/>
         <rect x="148" y="70" width="40" height="60"/>
         <rect x="192" y="70" width="40" height="60"/>
         <rect x="236" y="70" width="40" height="60"/>
       </g>
-      <text x="380" y="105" font-size="12" fill="#64748b">… (123 more)</text>
-      <text x="300" y="170" text-anchor="middle" font-size="13" fill="#475569" font-style="italic">
+      <text x="380" y="105" font-size="12" fill="var(--fig-axis)">… (123 more)</text>
+      <text x="300" y="170" text-anchor="middle" font-size="13" fill="var(--fig-ink-secondary)" font-style="italic">
         partial separation; sink behavior emerges in some heads
       </text>
-      <text x="300" y="195" text-anchor="middle" font-size="14" fill="#1e40af" font-weight="700">sink ratio: 41.1%</text>
-    </svg>
+      <text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--fig-petrol)" font-weight="700">sink ratio: 41.1%</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="hd-s-128">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-128-t">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-128-t" class="iso-svg">
       <title id="hd-s-128-t">d_head = 128, N_head = 32: Llama config, sink ratio 46%</title>
-      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="#1e293b" font-size="14">d_head = 128, N_head = 32 (Llama-style)</text>
-      <g fill="#bfdbfe" stroke="#3b82f6">
+      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="var(--fig-ink)" font-size="14">d_head = 128, N_head = 32 (Llama-style)</text>
+      <g fill="var(--fig-petrol-border)" stroke="var(--fig-petrol)">
         <rect x="80" y="60" width="80" height="80"/>
         <rect x="170" y="60" width="80" height="80"/>
         <rect x="260" y="60" width="80" height="80"/>
         <rect x="350" y="60" width="80" height="80"/>
       </g>
-      <text x="500" y="105" font-size="12" fill="#64748b">… (28 more)</text>
-      <text x="300" y="170" text-anchor="middle" font-size="13" fill="#475569" font-style="italic">
+      <text x="500" y="105" font-size="12" fill="var(--fig-axis)">… (28 more)</text>
+      <text x="300" y="170" text-anchor="middle" font-size="13" fill="var(--fig-ink-secondary)" font-style="italic">
         clean partition between sink and non-sink keys
       </text>
-      <text x="300" y="195" text-anchor="middle" font-size="14" fill="#1e40af" font-weight="700">sink ratio: 46.0%</text>
-    </svg>
+      <text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--fig-petrol)" font-weight="700">sink ratio: 46.0%</text>
+</svg>
   </div>
 
   <div class="ptb-state" id="hd-s-256">
-    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-256-t">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hd-s-256-t" class="iso-svg">
       <title id="hd-s-256-t">d_head = 256, N_head = 16: giant heads, sink ratio 52%</title>
-      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="#1e293b" font-size="14">d_head = 256, N_head = 16</text>
-      <g fill="#bfdbfe" stroke="#3b82f6">
+      <text x="300" y="30" text-anchor="middle" font-weight="700" fill="var(--fig-ink)" font-size="14">d_head = 256, N_head = 16</text>
+      <g fill="var(--fig-petrol-border)" stroke="var(--fig-petrol)">
         <rect x="80" y="50" width="160" height="100"/>
         <rect x="250" y="50" width="160" height="100"/>
       </g>
-      <text x="450" y="105" font-size="12" fill="#64748b">… (14 more)</text>
-      <text x="300" y="170" text-anchor="middle" font-size="13" fill="#475569" font-style="italic">
+      <text x="450" y="105" font-size="12" fill="var(--fig-axis)">… (14 more)</text>
+      <text x="300" y="170" text-anchor="middle" font-size="13" fill="var(--fig-ink-secondary)" font-style="italic">
         ample geometry to separate keys; sinks strengthen further
       </text>
-      <text x="300" y="195" text-anchor="middle" font-size="14" fill="#a855f7" font-weight="700">sink ratio: 52.1%</text>
-    </svg>
+      <text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--fig-peach)" font-weight="700">sink ratio: 52.1%</text>
+</svg>
   </div>
 </div>
 
@@ -877,57 +867,57 @@ This connects sinks to a larger architectural conversation. Multiple recent desi
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="gate-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="gate-diag-title" class="iso-svg">
   <title id="gate-diag-title">Gating type vs sink ratio: conditional gating eliminates sinks; static gating does not</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Sinks act as an implicit, input-conditioned gate
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     Replace the implicit gate with an explicit one and sinks vanish — only when the gate is conditional.
   </text>
   <!-- Conditional gating panel -->
-  <rect x="40" y="70" width="320" height="260" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
-  <text x="200" y="94" text-anchor="middle" font-weight="700" fill="#166534">Conditional gating (gate = f(h))</text>
-  <text x="60" y="124" font-size="12" fill="#334155">per-channel gate</text>
-  <rect x="180" y="114" width="14" height="14" rx="3" fill="#22c55e"/>
-  <text x="220" y="125" font-size="12" fill="#166534" font-weight="700">sink 4.5%</text>
-  <text x="60" y="154" font-size="12" fill="#334155">per-head gate</text>
-  <rect x="180" y="144" width="20" height="14" rx="3" fill="#22c55e"/>
-  <text x="220" y="155" font-size="12" fill="#166534" font-weight="700">sink 6.4%</text>
-  <text x="60" y="184" font-size="12" fill="#334155">single-token gate</text>
-  <rect x="180" y="174" width="100" height="14" rx="3" fill="#94a3b8" opacity="0.7"/>
-  <text x="290" y="185" font-size="12" fill="#475569" font-weight="700">sink 31.2%</text>
-  <text x="200" y="240" text-anchor="middle" font-size="11" fill="#166534" font-style="italic">
+  <rect x="40" y="70" width="320" height="260" rx="10" fill="var(--fig-teal-soft)" stroke="var(--fig-teal)" stroke-width="2"/>
+  <text x="200" y="94" text-anchor="middle" font-weight="700" fill="var(--fig-teal)">Conditional gating (gate = f(h))</text>
+  <text x="60" y="124" font-size="12" fill="var(--fig-ink-secondary)">per-channel gate</text>
+  <rect x="180" y="114" width="14" height="14" rx="3" fill="var(--fig-teal)"/>
+  <text x="220" y="125" font-size="12" fill="var(--fig-teal)" font-weight="700">sink 4.5%</text>
+  <text x="60" y="154" font-size="12" fill="var(--fig-ink-secondary)">per-head gate</text>
+  <rect x="180" y="144" width="20" height="14" rx="3" fill="var(--fig-teal)"/>
+  <text x="220" y="155" font-size="12" fill="var(--fig-teal)" font-weight="700">sink 6.4%</text>
+  <text x="60" y="184" font-size="12" fill="var(--fig-ink-secondary)">single-token gate</text>
+  <rect x="180" y="174" width="100" height="14" rx="3" fill="var(--fig-ink-muted)" opacity="0.7"/>
+  <text x="290" y="185" font-size="12" fill="var(--fig-ink-secondary)" font-weight="700">sink 31.2%</text>
+  <text x="200" y="240" text-anchor="middle" font-size="11" fill="var(--fig-teal)" font-style="italic">
     finer-grained conditional gates kill sinks
   </text>
-  <text x="200" y="258" text-anchor="middle" font-size="11" fill="#166534">
+  <text x="200" y="258" text-anchor="middle" font-size="11" fill="var(--fig-teal)">
     (per-channel and per-head gates do best)
   </text>
-  <text x="200" y="294" text-anchor="middle" font-size="11" fill="#475569">
+  <text x="200" y="294" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">
     perplexity barely changes vs baseline 10.1
   </text>
   <!-- Unconditional / static gating panel -->
-  <rect x="380" y="70" width="320" height="260" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-  <text x="540" y="94" text-anchor="middle" font-weight="700" fill="#92400e">Unconditional / static gating</text>
-  <text x="400" y="124" font-size="12" fill="#334155">unconditional channel</text>
-  <rect x="540" y="114" width="135" height="14" rx="3" fill="#f59e0b" opacity="0.8"/>
-  <text x="685" y="125" text-anchor="end" font-size="12" fill="#92400e" font-weight="700">42.2%</text>
-  <text x="400" y="154" font-size="12" fill="#334155">unconditional head</text>
-  <rect x="540" y="144" width="132" height="14" rx="3" fill="#f59e0b" opacity="0.8"/>
-  <text x="685" y="155" text-anchor="end" font-size="12" fill="#92400e" font-weight="700">41.3%</text>
-  <text x="400" y="184" font-size="12" fill="#334155">positional</text>
-  <rect x="540" y="174" width="131" height="14" rx="3" fill="#f59e0b" opacity="0.8"/>
-  <text x="685" y="185" text-anchor="end" font-size="12" fill="#92400e" font-weight="700">41.1%</text>
-  <text x="400" y="214" font-size="12" fill="#334155">token-embedding</text>
-  <rect x="540" y="204" width="100" height="14" rx="3" fill="#f59e0b" opacity="0.8"/>
-  <text x="685" y="215" text-anchor="end" font-size="12" fill="#92400e" font-weight="700">31.1%</text>
-  <text x="540" y="270" text-anchor="middle" font-size="11" fill="#92400e" font-style="italic">
+  <rect x="380" y="70" width="320" height="260" rx="10" fill="var(--fig-peach-soft)" stroke="var(--fig-peach)" stroke-width="2"/>
+  <text x="540" y="94" text-anchor="middle" font-weight="700" fill="var(--fig-peach)">Unconditional / static gating</text>
+  <text x="400" y="124" font-size="12" fill="var(--fig-ink-secondary)">unconditional channel</text>
+  <rect x="540" y="114" width="135" height="14" rx="3" fill="var(--fig-peach)" opacity="0.8"/>
+  <text x="685" y="125" text-anchor="end" font-size="12" fill="var(--fig-peach)" font-weight="700">42.2%</text>
+  <text x="400" y="154" font-size="12" fill="var(--fig-ink-secondary)">unconditional head</text>
+  <rect x="540" y="144" width="132" height="14" rx="3" fill="var(--fig-peach)" opacity="0.8"/>
+  <text x="685" y="155" text-anchor="end" font-size="12" fill="var(--fig-peach)" font-weight="700">41.3%</text>
+  <text x="400" y="184" font-size="12" fill="var(--fig-ink-secondary)">positional</text>
+  <rect x="540" y="174" width="131" height="14" rx="3" fill="var(--fig-peach)" opacity="0.8"/>
+  <text x="685" y="185" text-anchor="end" font-size="12" fill="var(--fig-peach)" font-weight="700">41.1%</text>
+  <text x="400" y="214" font-size="12" fill="var(--fig-ink-secondary)">token-embedding</text>
+  <rect x="540" y="204" width="100" height="14" rx="3" fill="var(--fig-peach)" opacity="0.8"/>
+  <text x="685" y="215" text-anchor="end" font-size="12" fill="var(--fig-peach)" font-weight="700">31.1%</text>
+  <text x="540" y="270" text-anchor="middle" font-size="11" fill="var(--fig-peach)" font-style="italic">
     gates that do not depend on the current state
   </text>
-  <text x="540" y="288" text-anchor="middle" font-size="11" fill="#92400e">
+  <text x="540" y="288" text-anchor="middle" font-size="11" fill="var(--fig-peach)">
     cannot replace the role of sinks
   </text>
-  <text x="540" y="312" text-anchor="middle" font-size="11" fill="#475569">
+  <text x="540" y="312" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)">
     sinks survive at near-baseline levels
   </text>
 </svg>
@@ -952,39 +942,39 @@ The interpretation: sinks exist to support short-range prediction. In a mixed-le
 
 #### Concept Diagram
 
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="ctx-diag-title">
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="ctx-diag-title" class="iso-svg">
   <title id="ctx-diag-title">Sinks collapse when training distribution excludes short contexts</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     Sinks are a byproduct of short-context training
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     Train on positions in (min/max). Remove short positions, sinks collapse.
   </text>
-  <text x="220" y="74" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Train positions</text>
-  <text x="660" y="74" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Sink ratio</text>
+  <text x="220" y="74" text-anchor="end" font-size="11" font-weight="600" fill="var(--fig-axis)">Train positions</text>
+  <text x="660" y="74" text-anchor="end" font-size="11" font-weight="600" fill="var(--fig-axis)">Sink ratio</text>
   <!-- 1/256 -->
-  <text x="220" y="104" text-anchor="end" fill="#334155" font-size="12">1 / 256 (short only)</text>
-  <rect x="230" y="92" width="335" height="20" rx="4" fill="#3b82f6" opacity="0.7"/>
-  <text x="660" y="107" text-anchor="end" font-size="11" fill="#1e40af" font-weight="700">42.1%</text>
+  <text x="220" y="104" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">1 / 256 (short only)</text>
+  <rect x="230" y="92" width="335" height="20" rx="4" fill="var(--fig-petrol)" opacity="0.7"/>
+  <text x="660" y="107" text-anchor="end" font-size="11" fill="var(--fig-petrol)" font-weight="700">42.1%</text>
   <!-- 1/4096 baseline -->
-  <text x="220" y="134" text-anchor="end" fill="#334155" font-size="12">1 / 4096 (mixed, baseline)</text>
-  <rect x="230" y="122" width="370" height="20" rx="4" fill="#3b82f6" opacity="0.85"/>
-  <text x="660" y="137" text-anchor="end" font-size="11" fill="#1e40af" font-weight="700">46.0%</text>
+  <text x="220" y="134" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">1 / 4096 (mixed, baseline)</text>
+  <rect x="230" y="122" width="370" height="20" rx="4" fill="var(--fig-petrol)" opacity="0.85"/>
+  <text x="660" y="137" text-anchor="end" font-size="11" fill="var(--fig-petrol)" font-weight="700">46.0%</text>
   <!-- 1024/4096 -->
-  <text x="220" y="164" text-anchor="end" fill="#334155" font-size="12">1024 / 4096 (no short)</text>
-  <rect x="230" y="152" width="105" height="20" rx="4" fill="#ef4444" opacity="0.6"/>
-  <text x="660" y="167" text-anchor="end" font-size="11" fill="#dc2626" font-weight="700">13.0%</text>
+  <text x="220" y="164" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">1024 / 4096 (no short)</text>
+  <rect x="230" y="152" width="105" height="20" rx="4" fill="var(--fig-coral)" opacity="0.6"/>
+  <text x="660" y="167" text-anchor="end" font-size="11" fill="var(--fig-coral)" font-weight="700">13.0%</text>
   <!-- 1024/5120 -->
-  <text x="220" y="194" text-anchor="end" fill="#334155" font-size="12">1024 / 5120 (no short)</text>
-  <rect x="230" y="182" width="65" height="20" rx="4" fill="#ef4444" opacity="0.6"/>
-  <text x="660" y="197" text-anchor="end" font-size="11" fill="#dc2626" font-weight="700">8.0%</text>
+  <text x="220" y="194" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">1024 / 5120 (no short)</text>
+  <rect x="230" y="182" width="65" height="20" rx="4" fill="var(--fig-coral)" opacity="0.6"/>
+  <text x="660" y="197" text-anchor="end" font-size="11" fill="var(--fig-coral)" font-weight="700">8.0%</text>
   <!-- 2048/4096 -->
-  <text x="220" y="224" text-anchor="end" fill="#334155" font-size="12">2048 / 4096 (long only)</text>
-  <rect x="230" y="212" width="10" height="20" rx="4" fill="#ef4444" opacity="0.85"/>
-  <text x="660" y="227" text-anchor="end" font-size="11" fill="#dc2626" font-weight="700">1.2%</text>
-  <line x1="230" y1="84" x2="230" y2="244" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-  <rect x="60" y="262" width="600" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="360" y="285" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">
+  <text x="220" y="224" text-anchor="end" fill="var(--fig-ink-secondary)" font-size="12">2048 / 4096 (long only)</text>
+  <rect x="230" y="212" width="10" height="20" rx="4" fill="var(--fig-coral)" opacity="0.85"/>
+  <text x="660" y="227" text-anchor="end" font-size="11" fill="var(--fig-coral)" font-weight="700">1.2%</text>
+  <line x1="230" y1="84" x2="230" y2="244" stroke="var(--fig-slate-border)" stroke-dasharray="3,3"/>
+  <rect x="60" y="262" width="600" height="40" rx="6" fill="var(--fig-surface)" stroke="var(--fig-grid)"/>
+  <text x="360" y="285" text-anchor="middle" font-size="12" fill="var(--fig-ink-secondary)" font-style="italic">
     Short-context training is what makes the first-token sink useful. Remove it, and the model never learns to dump.
   </text>
 </svg>
@@ -1022,48 +1012,48 @@ The bigger picture: this paper continues a useful trend of treating "weird LLM b
 
 ### Concept Diagram
 
-<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="disc-diag-title">
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="Geist Sans, system-ui, sans-serif" font-size="13" role="img" aria-labelledby="disc-diag-title" class="iso-svg">
   <title id="disc-diag-title">Levers for suppressing spikes and sinks independently</title>
-  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fig-ink)">
     A 2x2 of architectural levers
   </text>
-  <text x="360" y="42" text-anchor="middle" font-size="11" fill="#64748b">
+  <text x="360" y="42" text-anchor="middle" font-size="11" fill="var(--fig-axis)">
     Each axis: which phenomenon does the intervention suppress?
   </text>
   <!-- Quadrants -->
-  <line x1="80" y1="80" x2="80" y2="320" stroke="#94a3b8"/>
-  <line x1="640" y1="80" x2="640" y2="320" stroke="#94a3b8"/>
-  <line x1="80" y1="200" x2="640" y2="200" stroke="#94a3b8"/>
-  <line x1="80" y1="80" x2="640" y2="80" stroke="#94a3b8"/>
-  <line x1="80" y1="320" x2="640" y2="320" stroke="#94a3b8"/>
-  <line x1="360" y1="80" x2="360" y2="320" stroke="#94a3b8"/>
+  <line x1="80" y1="80" x2="80" y2="320" stroke="var(--fig-ink-muted)"/>
+  <line x1="640" y1="80" x2="640" y2="320" stroke="var(--fig-ink-muted)"/>
+  <line x1="80" y1="200" x2="640" y2="200" stroke="var(--fig-ink-muted)"/>
+  <line x1="80" y1="80" x2="640" y2="80" stroke="var(--fig-ink-muted)"/>
+  <line x1="80" y1="320" x2="640" y2="320" stroke="var(--fig-ink-muted)"/>
+  <line x1="360" y1="80" x2="360" y2="320" stroke="var(--fig-ink-muted)"/>
   <!-- Axis labels -->
-  <text x="360" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Affects spikes?</text>
-  <text x="60" y="200" text-anchor="end" font-size="12" font-weight="600" fill="#475569" transform="rotate(-90 60 200)">Affects sinks?</text>
-  <text x="220" y="98" text-anchor="middle" font-size="11" fill="#64748b">no</text>
-  <text x="500" y="98" text-anchor="middle" font-size="11" fill="#64748b">yes</text>
-  <text x="74" y="140" text-anchor="end" font-size="11" fill="#64748b">yes</text>
-  <text x="74" y="260" text-anchor="end" font-size="11" fill="#64748b">no</text>
+  <text x="360" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fig-ink-secondary)">Affects spikes?</text>
+  <text x="60" y="200" text-anchor="end" font-size="12" font-weight="600" fill="var(--fig-ink-secondary)" transform="rotate(-90 60 200)">Affects sinks?</text>
+  <text x="220" y="98" text-anchor="middle" font-size="11" fill="var(--fig-axis)">no</text>
+  <text x="500" y="98" text-anchor="middle" font-size="11" fill="var(--fig-axis)">yes</text>
+  <text x="74" y="140" text-anchor="end" font-size="11" fill="var(--fig-axis)">yes</text>
+  <text x="74" y="260" text-anchor="end" font-size="11" fill="var(--fig-axis)">no</text>
   <!-- Quadrant 1: top-left, kills sinks but not spikes -->
-  <text x="220" y="130" text-anchor="middle" font-weight="700" fill="#1e40af" font-size="12">Conditional gating</text>
-  <text x="220" y="148" text-anchor="middle" font-size="11" fill="#1e40af">per-channel / per-head</text>
-  <text x="220" y="166" text-anchor="middle" font-size="11" fill="#1e40af">long-only training</text>
-  <text x="220" y="184" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">sinks ↓, spikes ~ same</text>
+  <text x="220" y="130" text-anchor="middle" font-weight="700" fill="var(--fig-petrol)" font-size="12">Conditional gating</text>
+  <text x="220" y="148" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">per-channel / per-head</text>
+  <text x="220" y="166" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">long-only training</text>
+  <text x="220" y="184" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">sinks ↓, spikes ~ same</text>
   <!-- Quadrant 2: top-right, kills both -->
-  <text x="500" y="130" text-anchor="middle" font-weight="700" fill="#a855f7" font-size="12">Combined</text>
-  <text x="500" y="148" text-anchor="middle" font-size="11" fill="#6b21a8">DynamicTanh + gated attn</text>
-  <text x="500" y="166" text-anchor="middle" font-size="11" fill="#6b21a8">QKNorm + gated attn</text>
-  <text x="500" y="184" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">both phenomena suppressed</text>
+  <text x="500" y="130" text-anchor="middle" font-weight="700" fill="var(--fig-peach)" font-size="12">Combined</text>
+  <text x="500" y="148" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">DynamicTanh + gated attn</text>
+  <text x="500" y="166" text-anchor="middle" font-size="11" fill="var(--fig-petrol)">QKNorm + gated attn</text>
+  <text x="500" y="184" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">both phenomena suppressed</text>
   <!-- Quadrant 3: bottom-left, baseline (no intervention) -->
-  <text x="220" y="240" text-anchor="middle" font-weight="700" fill="#94a3b8" font-size="12">Baseline (do nothing)</text>
-  <text x="220" y="258" text-anchor="middle" font-size="11" fill="#64748b">pre-norm + SwiGLU</text>
-  <text x="220" y="276" text-anchor="middle" font-size="11" fill="#64748b">mixed-length training</text>
-  <text x="220" y="294" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">spikes + sinks (the puzzle)</text>
+  <text x="220" y="240" text-anchor="middle" font-weight="700" fill="var(--fig-ink-muted)" font-size="12">Baseline (do nothing)</text>
+  <text x="220" y="258" text-anchor="middle" font-size="11" fill="var(--fig-axis)">pre-norm + SwiGLU</text>
+  <text x="220" y="276" text-anchor="middle" font-size="11" fill="var(--fig-axis)">mixed-length training</text>
+  <text x="220" y="294" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">spikes + sinks (the puzzle)</text>
   <!-- Quadrant 4: bottom-right, kills spikes but not sinks -->
-  <text x="500" y="240" text-anchor="middle" font-weight="700" fill="#16a34a" font-size="12">Sandwich / QKNorm / DyT</text>
-  <text x="500" y="258" text-anchor="middle" font-size="11" fill="#166534">linear / attention-only FFN</text>
-  <text x="500" y="276" text-anchor="middle" font-size="11" fill="#166534">(quantization-friendly)</text>
-  <text x="500" y="294" text-anchor="middle" font-size="11" fill="#475569" font-style="italic">spikes ↓, sinks ~ same</text>
+  <text x="500" y="240" text-anchor="middle" font-weight="700" fill="var(--fig-teal)" font-size="12">Sandwich / QKNorm / DyT</text>
+  <text x="500" y="258" text-anchor="middle" font-size="11" fill="var(--fig-teal)">linear / attention-only FFN</text>
+  <text x="500" y="276" text-anchor="middle" font-size="11" fill="var(--fig-teal)">(quantization-friendly)</text>
+  <text x="500" y="294" text-anchor="middle" font-size="11" fill="var(--fig-ink-secondary)" font-style="italic">spikes ↓, sinks ~ same</text>
 </svg>
 
 ### Key Takeaways

@@ -1,0 +1,221 @@
+@layer components {
+	/* Standardized Isomorphic Mineral figure, plot, and diagram system */
+	.factory-markdown-content > svg,
+	.factory-markdown-content p > svg,
+	.factory-markdown-content .iso-svg,
+	.iso-figure svg {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		display: block;
+		margin: 1.75rem auto;
+		padding: 1.1rem;
+		box-sizing: border-box;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg);
+		background-color: var(--fig-bg);
+		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+		background-size: 20px 20px;
+		box-shadow: var(--shadow-xs);
+		color: var(--fig-ink);
+		font-family: var(--font-geist-sans), system-ui, sans-serif;
+		font-variant-numeric: tabular-nums;
+		cursor: zoom-in;
+		transition:
+			border-color 0.18s var(--ease-snappy),
+			box-shadow 0.18s var(--ease-snappy);
+	}
+
+	.factory-markdown-content > svg:hover,
+	.factory-markdown-content p > svg:hover,
+	.factory-markdown-content .iso-svg:hover,
+	.iso-figure svg:hover {
+		border-color: var(--border-strong);
+		box-shadow: var(--shadow-sm);
+	}
+
+	/* Semantic SVG text & geometry helpers */
+	.iso-svg text {
+		font-family: var(--font-geist-sans), system-ui, sans-serif;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.iso-svg .fig-title {
+		fill: var(--fig-ink);
+		font-size: 14.5px;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+
+	.iso-svg .fig-subtitle {
+		fill: var(--fig-ink-muted);
+		font-size: 11px;
+		font-weight: 500;
+	}
+
+	.iso-svg .fig-label {
+		fill: var(--fig-ink);
+		font-size: 11.5px;
+		font-weight: 600;
+	}
+
+	.iso-svg .fig-body {
+		fill: var(--fig-ink-secondary);
+		font-size: 10.5px;
+		font-weight: 400;
+	}
+
+	.iso-svg .fig-mono {
+		font-family: var(--font-geist-mono), monospace;
+		font-size: 10px;
+		font-weight: 500;
+		fill: var(--fig-ink-muted);
+		letter-spacing: 0.02em;
+	}
+
+	.iso-svg .fig-grid {
+		stroke: var(--fig-grid);
+		stroke-width: 1;
+	}
+
+	.iso-svg .fig-axis {
+		stroke: var(--fig-axis);
+		stroke-width: 1.2;
+	}
+
+	.iso-svg .fig-connector {
+		stroke: var(--fig-axis);
+		stroke-width: 1.4;
+		fill: none;
+	}
+
+	/* Framed raster figures (PyMOL structural captures, animated overlays) */
+	.iso-figure {
+		margin: 1.75rem 0;
+		padding: 0.85rem;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg);
+		background-color: var(--fig-bg);
+		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+		background-size: 20px 20px;
+		box-shadow: var(--shadow-xs);
+		transition:
+			border-color 0.18s var(--ease-snappy),
+			box-shadow 0.18s var(--ease-snappy);
+	}
+
+	.iso-figure:hover {
+		border-color: var(--border-strong);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.iso-figure img {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		margin: 0 auto;
+		border-radius: var(--radius-md);
+		cursor: zoom-in;
+	}
+
+	.iso-figure-caption {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.35rem 1rem;
+		margin-top: 0.7rem;
+		padding-top: 0.55rem;
+		border-top: 1px solid var(--border-hairline);
+		font-family: var(--font-geist-mono), monospace;
+		font-size: 0.6875rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		color: var(--fig-ink-muted);
+	}
+
+	/* Unified native light/dark styling for interactive blog steppers (.ptb-*) */
+	.factory-markdown-content :is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo) {
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg);
+		padding: 1.15rem 1.25rem;
+		margin: 1.75rem 0;
+		background-color: var(--fig-bg);
+		background-image: radial-gradient(var(--dot-grid-color) 1px, transparent 1px);
+		background-size: 20px 20px;
+		color: var(--fig-ink);
+		box-shadow: var(--shadow-xs);
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		svg {
+		margin: 0.5rem auto 0;
+		padding: 0.75rem;
+		border: 1px solid var(--border-hairline);
+		border-radius: var(--radius-md);
+		background-color: var(--fig-bg);
+		background-image: none;
+		box-shadow: none;
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		:is(.ptb-label, .ptb-label-grpo) {
+		display: block;
+		font-family: var(--font-geist-mono), monospace;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--fig-ink-muted);
+		margin-bottom: 0.65rem;
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		:is(.ptb-buttons, .ptb-buttons-grpo) {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin-bottom: 0.9rem;
+		padding: 3px;
+		border: 1px solid var(--border-hairline);
+		border-radius: var(--radius-md);
+		background: var(--fig-surface);
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		:is(.ptb-btn, .ptb-btn-grpo) {
+		padding: 0.32rem 0.78rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--fig-ink-secondary);
+		font-family: var(--font-geist-sans), sans-serif;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition:
+			background-color 0.15s var(--ease-snappy),
+			border-color 0.15s var(--ease-snappy),
+			color 0.15s var(--ease-snappy);
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		:is(.ptb-btn, .ptb-btn-grpo):hover {
+		color: var(--fig-ink);
+		background: color-mix(in srgb, var(--fig-surface-alt) 75%, transparent);
+	}
+
+	.factory-markdown-content
+		:is(.ptb-portello-step, .ptb-step-mds, .ptb-step-hd, .ptb-step-grpo)
+		:is(.ptb-note, .ptb-note-grpo) {
+		margin-top: 0.75rem;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--fig-ink-secondary);
+	}
+}
