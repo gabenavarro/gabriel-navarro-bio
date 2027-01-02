@@ -156,8 +156,7 @@ jobs:
         if: needs.deploy-staging.result == 'skipped'
         uses: docker/setup-buildx-action@v4
 
-      - name: Configure Docker for Artifact Registry (when staging was skipped)
-        if: needs.deploy-staging.result == 'skipped'
+      - name: Configure Docker for Artifact Registry
         run: gcloud auth configure-docker "${{ env.AR_HOST }}" --quiet
 
       - name: Build and push image (when staging was skipped)
@@ -178,10 +177,9 @@ jobs:
       - name: Tag promoted image as prod
         if: needs.deploy-staging.result == 'success'
         run: |
-          gcloud artifacts docker tags add \
-            "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}" \
-            "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:prod" \
-            --quiet
+          docker buildx imagetools create \
+            -t "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:prod" \
+            "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}"
 
       - name: Deploy spotlight-web
         run: |
