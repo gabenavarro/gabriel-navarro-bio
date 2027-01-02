@@ -5,12 +5,14 @@
 @import '@fontsource/geist-sans/700.css';
 @import '@fontsource/geist-sans/800.css';
 @import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
 @import '@fontsource/geist-mono/600.css';
 @import '@fontsource/geist-mono/700.css';
 @import '@fontsource/newsreader/400.css';
 @import '@fontsource/newsreader/500.css';
 @import '@fontsource/newsreader/600.css';
 @import '@fontsource/newsreader/400-italic.css';
+@import '@fontsource/newsreader/500-italic.css';
 @import '../lib/styles/base.css';
 @import '../lib/styles/layout.css';
 @import '../lib/styles/components.css';
@@ -24,9 +26,11 @@
 
 @theme inline {
 	--color-canvas: var(--surface-canvas);
+	--color-sunken: var(--surface-sunken);
 	--color-card: var(--surface-card);
 	--color-elevated: var(--surface-elevated);
 	--color-subtle: var(--surface-subtle);
+	--color-border-hairline: var(--border-hairline);
 	--color-border-subtle: var(--border-subtle);
 	--color-border-strong: var(--border-strong);
 	--color-border-control: var(--border-control);
@@ -37,6 +41,9 @@
 	--color-accent-hover: var(--accent-hover);
 	--color-accent-soft: var(--accent-soft);
 	--color-danger: var(--status-danger);
+	--color-success: var(--status-success);
+	--color-info: var(--status-info);
+	--font-serif: var(--font-editorial);
 	--font-editorial: var(--font-editorial);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);

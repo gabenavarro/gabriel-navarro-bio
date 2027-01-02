@@ -53,6 +53,18 @@
 	.cv-kpi-card {
 		padding: 0.45rem 0.6rem;
 		box-shadow: none;
+		border: 1px solid var(--border-subtle);
+	}
+
+	.cv-ledger-row {
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		padding: 0.5rem 0;
+		break-inside: avoid;
+	}
+
+	.cv-ledger-actions,
+	.cv-cite-btn {
+		display: none !important;
 	}
 
 	.cv-kpi-value {

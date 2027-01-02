@@ -31,16 +31,15 @@ export const SOCIAL_LINKS: NavLink[] = [
 
 export const HERO_CONTENT = {
 	eyebrow: 'COMPUTATIONAL BIOLOGY · AI SYSTEMS',
-	greeting: "Hi, I'm Gabriel Navarro, PhD",
+	greeting: 'Foundation models for biology, and air-gapped systems for R&D.',
 	imageUrl: '/images/hero/hero-centerpiece.webp',
 	imageAlt:
-		'Editorial studio still life of an anodized black compute heatsink, an etched quartz microfluidic sequencing wafer, and a borosilicate pipette with a warm amber droplet on travertine limestone',
-	imageCaption: 'FIG. 01 · COMPUTE · MICROFLUIDICS · BIOACTIVE DISCOVERY',
+		'Minimalist editorial studio still life of a matte bead-blasted titanium compute manifold interlocked with a sculpted frosted optical fused-silica protein ribbon and an etched quartz grating on honed neutral mineral slate',
+	imageCaption: 'FIG. 01 · STRUCTURAL BIOLOGY · FOUNDATION MODELS · SYSTEMS',
 	paragraphs: [
-		'I lead bioinformatics and machine learning teams in biotech R&D, trained first as a natural products chemist before moving into large-scale modeling.',
-		'Over the past decade, my teams have pre-trained 2B–8B genomic language models, adapted Boltz and RFDiffusion for antibody triage, and built cloud multi-omics and LC-MS/MS platforms behind validated molecules and three granted US patents.',
-		'Outside production strain and biologics programs, I build air-gapped scientific software: local Qwen models over vLLM, Memgraph literature graphs, and GPU genomics pipelines that keep sensitive R&D reading off third-party clouds.'
+		'Gabriel Navarro, PhD leads bioinformatics and machine learning teams in biotech R&D, combining roots in natural products chemistry with production 2B–8B genomic language models, Boltz and RFDiffusion antibody triage, and cloud multi-omics behind validated molecules and three granted US patents.',
+		'Outside biologics and strain programs, I build air-gapped scientific software: local Qwen models over vLLM, Memgraph literature graphs, and GPU genomics pipelines that keep sensitive R&D reading off third-party clouds.'
 	],
 	primaryCta: { label: 'View CV', href: '/cv' },
-	secondaryCta: { label: 'Read Writing', href: '/blogs' }
+	secondaryCta: { label: 'Read writing', href: '/blogs' }
 } as const;

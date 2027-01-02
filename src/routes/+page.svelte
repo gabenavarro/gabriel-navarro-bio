@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { PageProps } from './$types';
-	import BlogCard from '#lib/components/BlogCard.svelte';
 	import Card from '#lib/components/Card.svelte';
 	import EditorialSpread from '#lib/components/editorial/EditorialSpread.svelte';
 	import PlateFrame from '#lib/components/editorial/PlateFrame.svelte';
@@ -11,6 +10,7 @@
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
 	import { ADVISORY_ENGAGEMENT } from '#lib/data/cv.js';
 	import {
+		GOOGLE_SCHOLAR_URL,
 		HERO_CONTENT,
 		PERSON_SAME_AS,
 		SITE_DESCRIPTION,
@@ -18,6 +18,24 @@
 		SITE_URL
 	} from '#lib/data/site.js';
 	import type { PostStats } from '#lib/types/engagement.js';
+
+	const PROOF_RAIL = [
+		{ value: '10+ yrs', label: 'Biotech & AI R&D', href: '/cv#experience' },
+		{ value: '2B–8B', label: 'Foundation Models', href: '/projects' },
+		{ value: '3 Granted', label: 'US Patents', href: '/cv#patents' },
+		{ value: '600+', label: 'Citations ↗', href: GOOGLE_SCHOLAR_URL, external: true }
+	];
+
+	function formatLedgerDate(iso: string): string {
+		return new Date(iso)
+			.toLocaleDateString('en-US', {
+				year: 'numeric',
+				month: 'short',
+				day: 'numeric',
+				timeZone: 'UTC'
+			})
+			.toUpperCase();
+	}
 
 	let { data }: PageProps = $props();
 	let statsById: Record<string, PostStats> = $state({});
@@ -124,11 +142,18 @@
 	jsonLd={homeJsonLd}
 />
 
-<section class="hero-surface py-12 md:py-20">
-	<div class="page-spacer-md"></div>
-	<div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+<section class="hero-surface py-12 md:py-16">
+	<div class="page-spacer-sm"></div>
+	<div class="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-14">
 		<div>
-			<div class="factory-label">{HERO_CONTENT.eyebrow}</div>
+			<div class="hero-eyebrow-row">
+				<div class="factory-label mb-0">{HERO_CONTENT.eyebrow}</div>
+				<span class="status-pill-inline">
+					<span class="status-dot" aria-hidden="true"></span>
+					Bay Area · Open to advisory
+				</span>
+			</div>
+			<p class="hero-lockup">Gabriel Navarro, PhD · Head of Bioinformatics &amp; ML</p>
 			<h1 class="factory-title">{HERO_CONTENT.greeting}</h1>
 			<div class="factory-sub">
 				{#each HERO_CONTENT.paragraphs as paragraph, i (i)}
@@ -142,6 +167,19 @@
 				<a href={HERO_CONTENT.secondaryCta.href} class="factory-btn factory-btn-outline">
 					{HERO_CONTENT.secondaryCta.label}
 				</a>
+			</div>
+			<div class="home-proof-rail" aria-label="Career proof points">
+				{#each PROOF_RAIL as item (item.label)}
+					<a
+						href={item.href}
+						target={item.external ? '_blank' : undefined}
+						rel={item.external ? 'noopener noreferrer' : undefined}
+						class="home-proof-cell"
+					>
+						<span class="home-proof-value">{item.value}</span>
+						<span class="home-proof-label">{item.label}</span>
+					</a>
+				{/each}
 			</div>
 		</div>
 
@@ -160,47 +198,64 @@
 			<figcaption class="hero-visual-caption">{HERO_CONTENT.imageCaption}</figcaption>
 		</figure>
 	</div>
-	<div class="page-spacer-md"></div>
+	<div class="page-spacer-sm"></div>
 </section>
 
-<!-- Living Hub Band 1: Selected Writing -->
+<!-- Living Hub Band 1: Selected Writing (Hairline Research Ledger) -->
 <section class="home-band" aria-label="Selected writing">
 	<div class="home-band-header">
 		<div>
-			<div class="factory-label">SELECTED WRITING</div>
+			<div class="factory-label">01 / SELECTED WRITING</div>
 			<h2 class="home-band-title">Research notes &amp; technical essays</h2>
 		</div>
 		<a href="/blogs" class="home-band-link">All {data.totalPosts} posts →</a>
 	</div>
 
-	<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+	<div class="research-ledger">
 		{#each data.recentPosts as post, i (post.id)}
-			<BlogCard index={data.totalPosts - i - 1} {post} stats={statsById[post.id]} />
+			<a href={`/blogs/slug/${post.slug}`} class="research-row">
+				<span class="research-row-index">{String(i + 1).padStart(2, '0')}</span>
+				<div class="research-row-body">
+					<h3 class="research-row-title">{post.title}</h3>
+					<p class="research-row-desc">{post.description}</p>
+				</div>
+				<div class="research-row-meta">
+					<span>{formatLedgerDate(post.date)}</span>
+					<span>·</span>
+					<span>{post.readingTimeMinutes} min</span>
+					{#if statsById[post.id]?.likes}
+						<span>· ♥ {statsById[post.id].likes}</span>
+					{/if}
+					<span aria-hidden="true">↗</span>
+				</div>
+			</a>
 		{/each}
 	</div>
 </section>
 
-<!-- Living Hub Band 1.5: From Bench to Model Scrollytelling -->
+<!-- Living Hub Band 1.5: From Bench to Model Scrollytelling (Contrast Plate) -->
 <section class="home-band" aria-label="From bench to model">
-	<ScrollySection
-		eyebrow="CAREER ARC"
-		title="From bench to model"
-		ratio="40-60"
-		steps={BENCH_TO_MODEL_STEPS}
-		bind:activeIndex={arcStepIndex}
-		trackProgress={true}
-	>
-		{#snippet visual(activeIdx: number)}
-			<PlateFrame
-				src={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).image}
-				alt={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).alt}
-				caption={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).caption}
-				plateLabel={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).plate}
-				aspect="4 / 3"
-				zoomable={true}
-			/>
-		{/snippet}
-	</ScrollySection>
+	<div class="contrast-plate">
+		<ScrollySection
+			eyebrow="02 / CAREER ARC"
+			title="From bench to model"
+			ratio="40-60"
+			steps={BENCH_TO_MODEL_STEPS}
+			bind:activeIndex={arcStepIndex}
+			trackProgress={true}
+		>
+			{#snippet visual(activeIdx: number)}
+				<PlateFrame
+					src={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).image}
+					alt={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).alt}
+					caption={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).caption}
+					plateLabel={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).plate}
+					aspect="4 / 3"
+					zoomable={true}
+				/>
+			{/snippet}
+		</ScrollySection>
+	</div>
 </section>
 
 <!-- Living Hub Band 2: Focus & Craft -->
@@ -254,9 +309,9 @@
 			<div class="flex h-full flex-col justify-center gap-3 md:items-end">
 				<div class="home-advisory-actions">
 					<a href={ADVISORY_ENGAGEMENT.emailHref} class="factory-btn factory-btn-primary">
-						GET IN TOUCH →
+						Get in touch →
 					</a>
-					<a href="/cv" class="factory-btn factory-btn-outline">EXECUTIVE CV</a>
+					<a href="/cv" class="factory-btn factory-btn-outline">Executive CV</a>
 				</div>
 				<p class="font-mono text-xs text-[var(--ink-muted)] md:text-right">
 					San Francisco Bay Area · Global advisory &amp; invited talks

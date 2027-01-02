@@ -170,110 +170,128 @@
 		</div>
 	</section>
 
-	<!-- Inline Theme-Aware Pipeline Architecture SVG -->
-	<section class="projects-arch-panel" aria-label="Mnemos architecture diagram">
-		<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-			<div class="factory-label mb-0">SYSTEM ARCHITECTURE · AIR-GAPPED PIPELINE</div>
-			<button type="button" class="share-btn min-h-9" onclick={inspectArchSvg}>
-				INSPECT DIAGRAM ⤢
-			</button>
-		</div>
-		<svg
-			bind:this={archSvgEl}
-			viewBox="0 0 900 200"
-			class="projects-arch-svg"
-			role="img"
-			aria-label="Mnemos air-gapped pipeline processing confidential PDFs via Hermes Agent, Docling, Parakeet ASR, local Qwen3.6 vLLM extraction, Memgraph, and SQLite FSRS-6 into SvelteKit"
-		>
-			<title>Mnemos Air-Gapped Pipeline Architecture</title>
-			<defs>
-				<marker
-					id="proj-arrow"
-					viewBox="0 0 10 10"
-					refX="8"
-					refY="5"
-					markerWidth="6"
-					markerHeight="6"
-					orient="auto"
-				>
-					<path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-head" />
-				</marker>
-			</defs>
-
-			<rect x="12" y="34" width="154" height="118" rx="8" class="arch-box" />
-			<text x="89" y="66" text-anchor="middle" class="arch-title">Hermes Agent</text>
-			<text x="89" y="88" text-anchor="middle" class="arch-meta">PDFs · Audio · URLs</text>
-			<text x="89" y="108" text-anchor="middle" class="arch-accent">kb-ingest · kb-audit</text>
-			<text x="89" y="128" text-anchor="middle" class="arch-meta">MCP Tool Server</text>
-
-			<line x1="166" y1="93" x2="196" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
-
-			<rect x="202" y="34" width="194" height="118" rx="8" class="arch-box arch-box-accent" />
-			<text x="299" y="66" text-anchor="middle" class="arch-title">Docling + Local vLLM</text>
-			<text x="299" y="88" text-anchor="middle" class="arch-accent">Qwen3.6-35B-A3B-FP8</text>
-			<text x="299" y="108" text-anchor="middle" class="arch-meta">Parakeet ASR · 131K Ctx</text>
-			<text x="299" y="128" text-anchor="middle" class="arch-meta">Entities + Edge Rationale</text>
-
-			<line x1="396" y1="93" x2="426" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
-
-			<rect x="432" y="34" width="212" height="118" rx="8" class="arch-box" />
-			<text x="538" y="66" text-anchor="middle" class="arch-title">Memgraph + SQLite</text>
-			<text x="538" y="88" text-anchor="middle" class="arch-meta">
-				6 Node Types · Hybrid Ontology
-			</text>
-			<text x="538" y="108" text-anchor="middle" class="arch-accent">WAL Sidecar + FTS5</text>
-			<text x="538" y="128" text-anchor="middle" class="arch-meta">5-Type Card Compiler</text>
-
-			<line x1="644" y1="93" x2="674" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
-
-			<rect x="680" y="34" width="208" height="118" rx="8" class="arch-box" />
-			<text x="784" y="66" text-anchor="middle" class="arch-title">SvelteKit Review UI</text>
-			<text x="784" y="88" text-anchor="middle" class="arch-accent">FSRS-6 · 4-Grade Loop</text>
-			<text x="784" y="108" text-anchor="middle" class="arch-meta">Cytoscape 1-Hop Subgraph</text>
-			<text x="784" y="128" text-anchor="middle" class="arch-meta">
-				/decks · /audit · Overrides
-			</text>
-		</svg>
-	</section>
-
-	<!-- Guided Walkthrough -->
-	<section class="cv-section mb-12" aria-label="Guided tour of Mnemos">
-		<ScrollySection
-			eyebrow="GUIDED TOUR"
-			title="How an air-gapped claim flows"
-			ratio="40-60"
-			steps={MNEMOS_GUIDE_STEPS}
-			bind:activeIndex={guideStepIndex}
-		>
-			{#snippet visual(idx: number)}
-				<div class="p-4">
-					<div class="factory-label">
-						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).eyebrow}
-					</div>
-					<h3 class="mt-1 font-serif text-xl font-semibold text-[var(--ink-primary)]">
-						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).title}
-					</h3>
-					<p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-						{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).summary}
-					</p>
-					<div
-						class="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3"
+	<!-- Instrument Bay: Contrast Plate wrapping Architecture, Guided Tour & Live Explorer -->
+	<section class="contrast-plate my-8" aria-label="Mnemos instrument bay">
+		<div class="projects-arch-panel mt-0" aria-label="Mnemos architecture diagram">
+			<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+				<div class="factory-label mb-0">SYSTEM ARCHITECTURE · AIR-GAPPED PIPELINE</div>
+				<button type="button" class="share-btn min-h-9" onclick={inspectArchSvg}>
+					Inspect diagram ⤢
+				</button>
+			</div>
+			<svg
+				bind:this={archSvgEl}
+				viewBox="0 0 900 200"
+				class="projects-arch-svg"
+				role="img"
+				aria-label="Mnemos air-gapped pipeline processing confidential PDFs via Hermes Agent, Docling, Parakeet ASR, local Qwen3.6 vLLM extraction, Memgraph, and SQLite FSRS-6 into SvelteKit"
+			>
+				<title>Mnemos Air-Gapped Pipeline Architecture</title>
+				<defs>
+					<marker
+						id="proj-arrow"
+						viewBox="0 0 10 10"
+						refX="8"
+						refY="5"
+						markerWidth="6"
+						markerHeight="6"
+						orient="auto"
 					>
-						<span class="cv-status-badge">STEP {String(idx + 1).padStart(2, '0')} / 04</span>
-						<a href="#explorer" class="home-band-link">Inspect in live graph ↓</a>
-					</div>
-				</div>
-			{/snippet}
-		</ScrollySection>
-	</section>
+						<path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-head" />
+					</marker>
+				</defs>
 
-	<!-- Interactive Explorer -->
-	<section id="explorer" class="cv-section">
-		<MnemosExplorer
-			guidedNodeId={activeGuideStep.nodeId}
-			guidedEdgeId={activeGuideStep.edgeId}
-			guidedCardType={activeGuideStep.cardType}
-		/>
+				<rect x="12" y="34" width="154" height="118" rx="8" class="arch-box" />
+				<text x="89" y="66" text-anchor="middle" class="arch-title">Hermes Agent</text>
+				<text x="89" y="88" text-anchor="middle" class="arch-meta">PDFs · Audio · URLs</text>
+				<text x="89" y="108" text-anchor="middle" class="arch-accent">kb-ingest · kb-audit</text>
+				<text x="89" y="128" text-anchor="middle" class="arch-meta">MCP Tool Server</text>
+
+				<line x1="166" y1="93" x2="196" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+				<rect x="202" y="34" width="194" height="118" rx="8" class="arch-box arch-box-accent" />
+				<text x="299" y="66" text-anchor="middle" class="arch-title">Docling + Local vLLM</text>
+				<text x="299" y="88" text-anchor="middle" class="arch-accent">Qwen3.6-35B-A3B-FP8</text>
+				<text x="299" y="108" text-anchor="middle" class="arch-meta">Parakeet ASR · 131K Ctx</text>
+				<text x="299" y="128" text-anchor="middle" class="arch-meta">
+					Entities + Edge Rationale
+				</text>
+
+				<line x1="396" y1="93" x2="426" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+				<rect x="432" y="34" width="212" height="118" rx="8" class="arch-box" />
+				<text x="538" y="66" text-anchor="middle" class="arch-title">Memgraph + SQLite</text>
+				<text x="538" y="88" text-anchor="middle" class="arch-meta">
+					6 Node Types · Hybrid Ontology
+				</text>
+				<text x="538" y="108" text-anchor="middle" class="arch-accent">WAL Sidecar + FTS5</text>
+				<text x="538" y="128" text-anchor="middle" class="arch-meta">5-Type Card Compiler</text>
+
+				<line x1="644" y1="93" x2="674" y2="93" class="arch-line" marker-end="url(#proj-arrow)" />
+
+				<rect x="680" y="34" width="208" height="118" rx="8" class="arch-box" />
+				<text x="784" y="66" text-anchor="middle" class="arch-title">SvelteKit Review UI</text>
+				<text x="784" y="88" text-anchor="middle" class="arch-accent">FSRS-6 · 4-Grade Loop</text>
+				<text x="784" y="108" text-anchor="middle" class="arch-meta">Cytoscape 1-Hop Subgraph</text>
+				<text x="784" y="128" text-anchor="middle" class="arch-meta">
+					/decks · /audit · Overrides
+				</text>
+			</svg>
+		</div>
+
+		<!-- Guided Walkthrough -->
+		<div class="cv-section my-10" aria-label="Guided tour of Mnemos">
+			<ScrollySection
+				eyebrow="GUIDED TOUR"
+				title="How an air-gapped claim flows"
+				ratio="40-60"
+				steps={MNEMOS_GUIDE_STEPS}
+				bind:activeIndex={guideStepIndex}
+			>
+				{#snippet visual(idx: number)}
+					<div class="p-4">
+						<div class="factory-label">
+							{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).eyebrow}
+						</div>
+						<div class="my-3 grid grid-cols-4 gap-2" aria-hidden="true">
+							{#each MNEMOS_GUIDE_STEPS as stage, sIdx (stage.id)}
+								<div
+									class={[
+										'rounded border px-2 py-2.5 text-center font-mono text-[10px] font-medium transition-colors',
+										sIdx === idx
+											? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+											: 'border-[var(--border-hairline)] bg-[var(--surface-sunken)] text-[var(--ink-muted)]'
+									]}
+								>
+									0{sIdx + 1}
+								</div>
+							{/each}
+						</div>
+						<h3 class="mt-2 font-serif text-xl font-medium text-[var(--ink-primary)]">
+							{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).title}
+						</h3>
+						<p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+							{(MNEMOS_GUIDE_STEPS[idx] ?? MNEMOS_GUIDE_STEPS[0]).summary}
+						</p>
+						<div
+							class="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3"
+						>
+							<span class="cv-status-badge">STEP {String(idx + 1).padStart(2, '0')} / 04</span>
+							<a href="#explorer" class="home-band-link">Inspect in live graph ↓</a>
+						</div>
+					</div>
+				{/snippet}
+			</ScrollySection>
+		</div>
+
+		<!-- Interactive Explorer -->
+		<div id="explorer" class="cv-section">
+			<MnemosExplorer
+				guidedNodeId={activeGuideStep.nodeId}
+				guidedEdgeId={activeGuideStep.edgeId}
+				guidedCardType={activeGuideStep.cardType}
+			/>
+		</div>
 	</section>
 
 	<!-- Architectural Pillars -->
