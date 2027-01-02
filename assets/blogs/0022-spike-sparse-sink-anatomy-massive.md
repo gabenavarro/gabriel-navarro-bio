@@ -15,14 +15,9 @@ tags:
 description: Sun, Canziani, LeCun, and Zhu trace massive activations in pre-norm LLMs to SwiGLU quadratic amplification and sinks to RMSNorm key-subspace collapse, showing in 7B ablations that QKNorm or DynamicTanh suppresses spikes while conditional gating removes sinks without hurting perplexity.
 image: /images/blogs/the-spike-the-sparse-and-the-sink-anatomy-of-massive-activations-and-attention-sinks.webp
 coverAspect: portrait
+coverCaption: 'SUN ET AL. (NYU 2026) · RISE-PLATEAU-FALL SPIKE CHANNEL & ATTENTION SINK'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/spike-sparse-sink-anatomy-massive-thumb.svg" alt="Anatomy of massive activations and attention sinks diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks
 
 *Analysis of Sun, Canziani, LeCun, Zhu (2026), New York University — arXiv preprint*

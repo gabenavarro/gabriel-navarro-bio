@@ -14,6 +14,7 @@ tags:
 description: Inside the architecture of Mnemos, a local-first R&D literature engine pairing Qwen3.6-35B-A3B-FP8 over vLLM, Docling, Memgraph, SQLite WAL with FTS5, Hermes Agent MCP, and 21-parameter FSRS-6 spaced repetition.
 image: /images/blogs/building-mnemos-air-gapped-literature-intelligence-on-local-qwen3-6-memgraph-and-fsrs-6.webp
 coverAspect: wide
+coverCaption: 'MNEMOS CORPUS GRAPH (12 NODES, 15 EDGES) & FSRS-6 POWER-LAW DECAY'
 type: article
 ---
 # Building Mnemos: Air-Gapped Literature Intelligence on Local Qwen3.6, Memgraph, and FSRS-6

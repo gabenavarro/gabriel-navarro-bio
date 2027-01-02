@@ -12,6 +12,7 @@ tags:
 description: Cargo and Docker workflows for FastQC-RS (fqc v0.3.4). Scans 8.86M Bacillus subtilis reads for Phred scores, GC distribution, and HTML QC reports.
 image: /images/blogs/fastqc-rs-quality-control-for-omics-data.webp
 coverAspect: wide
+coverCaption: 'FASTQC-RS SRR3317165 · 8.86M-READ GC DISTRIBUTION (44% PEAK) & PHRED RIBBON'
 type: note
 ---
 # Mastering Quality Control in Omics with FastQC-RS

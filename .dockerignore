@@ -4,6 +4,7 @@ build
 dist
 .git
 .github
+.agents
 .claude
 .devcontainer
 .playwright-mcp

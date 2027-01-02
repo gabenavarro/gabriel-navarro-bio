@@ -14,14 +14,9 @@ tags:
 description: Pankov et al. attach a two-crop DINO sidecar loss to CAM++ inside VITS and swap transcripts for HuBERT discrete units. Noisy zero-shot voice cloning beats YourTTS+DEMUCS (3.55 vs 3.28 MOS) and avoids Whisper-N's 24% CER collapse.
 image: /images/blogs/dino-vits-a-self-supervised-sidecar-for-noise-robust-zero-shot-voice-cloning.webp
 coverAspect: portrait
+coverCaption: 'ARXIV:2311.09770V3 TABLE 1 · NOISY-REFERENCE MOS (95% CI) & MEL HARMONICS'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/dino-vits-thumb.svg" alt="DINO-VITS self-supervised speaker sidecar architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # DINO-VITS: A Self-Supervised Sidecar for Noise-Robust Zero-Shot Voice Cloning
 
 *Analysis of Pankov, Pronina, Kuzmin, Borisov, Usoltsev, Zeng, Golubkov, Ermolenko, Shirshova, Matveeva (Huawei + ITMO + HSE + SPbU), arXiv:2311.09770v3, June 2024*

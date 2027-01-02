@@ -12,6 +12,7 @@ tags:
 description: 'Containerizing FastP v0.24.1 with Micromamba for single-pass FASTQ preprocessing: adapter detection, Phred and low-complexity filtering, paired-end overlap correction, and HTML/JSON QC reports on Bacillus subtilis reads.'
 image: /images/blogs/speeding-up-fastq-preprocessing-with-fastp.webp
 coverAspect: square
+coverCaption: 'FASTP SRR3317165 · PHRED Q-PROFILE & Q20/Q30 FILTERING GAIN (96.6% PASS)'
 type: note
 ---
 # Speeding Up FASTQ Preprocessing with FastP

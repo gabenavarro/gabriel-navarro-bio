@@ -11,6 +11,7 @@ export interface BlogPostMeta {
 	description: string;
 	image: string;
 	coverAspect?: BlogCoverAspect;
+	coverCaption?: string;
 	layout?: 'standard' | 'editorial';
 	type: 'note' | 'article';
 	category: BlogCategory;
@@ -264,6 +265,10 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			);
 		}
 	}
+	const coverCaption =
+		typeof rawData.coverCaption === 'string' && rawData.coverCaption.trim()
+			? rawData.coverCaption.trim()
+			: undefined;
 	let layout: 'standard' | 'editorial' | undefined;
 	if (typeof rawData.layout === 'string' && rawData.layout.trim()) {
 		const norm = rawData.layout.trim().toLowerCase();
@@ -289,6 +294,7 @@ export function parseBlogMarkdown(rawText: string, source = '<memory>'): ParsedB
 			description,
 			image,
 			coverAspect,
+			coverCaption,
 			layout,
 			type: rawType,
 			category,

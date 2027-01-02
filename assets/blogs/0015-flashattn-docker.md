@@ -11,6 +11,7 @@ tags:
 description: GPU Dockerfile layering, NCCL tuning, and dependency pinning, demonstrated by compiling flash-attention v2.7.4.post1 from source for Vertex AI.
 image: /images/blogs/reproducibility-in-ml-with-docker.webp
 coverAspect: landscape
+coverCaption: 'DOCKER ML · MULTI-STAGE CUDA & FLASHATTENTION BUILD-TO-RUNTIME LAYERING'
 type: note
 ---
 

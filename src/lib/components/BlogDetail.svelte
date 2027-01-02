@@ -3,6 +3,7 @@
 	import BlogRecallDeck from '#lib/components/BlogRecallDeck.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import CommentSection from '#lib/components/CommentSection.svelte';
+	import PlateFrame from '#lib/components/editorial/PlateFrame.svelte';
 	import PostEngagementBar from '#lib/components/PostEngagementBar.svelte';
 	import SeoHead from '#lib/components/SeoHead.svelte';
 	import SubscribeCard from '#lib/components/SubscribeCard.svelte';
@@ -393,6 +394,23 @@
 			</div>
 		</div>
 	</div>
+
+	{#if post.image}
+		<div class="blog-detail-hero">
+			<PlateFrame
+				src={post.image}
+				alt={post.coverCaption ? `${post.title}: ${post.coverCaption}` : post.title}
+				caption={post.coverCaption}
+				plateLabel="LEAD FIGURE"
+				aspect="16 / 10"
+				width={880}
+				height={550}
+				loading="eager"
+				fetchpriority="high"
+				zoomable={true}
+			/>
+		</div>
+	{/if}
 
 	<div class={[{ 'blog-detail-layout': hasToc }]}>
 		{#if hasToc}

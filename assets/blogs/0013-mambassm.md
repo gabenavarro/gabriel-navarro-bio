@@ -12,14 +12,9 @@ tags:
 description: Autoregressive Mamba2 state-space forecasting on 1-minute Bitcoin OHLCV bars in PyTorch Lightning, streaming litdata windows and cutting price MAPE nearly in half against a FlashAttention Transformer baseline.
 image: /images/blogs/forecasting-bitcoin-with-mamba-state-space-models.webp
 coverAspect: wide
+coverCaption: 'MAMBA SSM · BTC-USD FORECAST TRACE & MAPE VS FLASHATTENTION (1.45% VS 2.42%)'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/mamba-statespace-thumb.svg" alt="Mamba state-space forecasting overview illustration" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
-
 # Forecasting Bitcoin with Mamba State Space Models
 
 *By Gabriel Navarro*<br/>

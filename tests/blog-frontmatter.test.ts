@@ -177,10 +177,26 @@ Body content.
 			expect(post.image).toBe(`/images/blogs/${post.slug}.webp`);
 			expect(existsSync(path.join(staticDir, post.image.replace(/^\/+/, '')))).toBe(true);
 			expect(post.coverAspect).toMatch(/^(portrait|square|landscape|wide)$/);
+			expect(post.coverCaption, `missing coverCaption in ${post.filename}`).toBeTruthy();
+			expect(post.coverCaption, `em-dash in coverCaption of ${post.filename}`).not.toContain('—');
+			expect(post.body, `legacy top thumb.svg in ${post.filename}`).not.toMatch(
+				/<img[^>]+(-thumb\.svg|engram-deepseek-cover\.svg|cover_art_0020\.svg|zhang-kraska-khattab-rlm\.svg)[^>]*>/i
+			);
 			aspectCounts.add(post.coverAspect ?? '');
 			expect(post.description).not.toContain('—');
 		}
 		expect(aspectCounts).toEqual(new Set(['portrait', 'square', 'landscape', 'wide']));
+
+		const skillDir = path.resolve(process.cwd(), '.agents/skills/scientific-isomorphic-art');
+		for (const rel of [
+			'SKILL.md',
+			'references/prompt-templates.md',
+			'scripts/render_pdb.py',
+			'scripts/render_plot_base.py',
+			'scripts/encode_plates.py'
+		]) {
+			expect(existsSync(path.join(skillDir, rel)), `missing skill file ${rel}`).toBe(true);
+		}
 
 		const related = await getRelatedPosts(active[0].id, 3);
 		expect(related.length).toBe(3);

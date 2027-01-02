@@ -12,13 +12,9 @@ tags:
 description: Deploying a FlashAttention container to GCP Artifact Registry, staging configs and datasets in Cloud Storage, and submitting 8x H100 (a3-megagpu-8g) Vertex AI Custom Jobs with optional GPU reservation pinning.
 image: /images/blogs/scaling-your-ml-training-with-vertex-ai-custom-jobs-on-gcp.webp
 coverAspect: portrait
+coverCaption: 'VERTEX AI · 8X H100 NCCL ALL-REDUCE RING & MULTI-GPU SCALING'
 type: note
 ---
-
-<p align="center">
-  <img src="https://storage.googleapis.com/gn-portfolio/images/vertex-ai-thumb.svg" alt="Scaling ML training with Vertex AI Custom Jobs architecture diagram" style="max-width:700px;width:100%" loading="lazy" />
-</p>
-
 # Scaling Your ML Training with Vertex AI Custom Jobs on GCP
 
 *By Gabriel Navarro* <br/>
