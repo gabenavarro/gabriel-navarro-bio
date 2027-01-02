@@ -304,6 +304,28 @@
 		};
 	});
 
+	function buildArticleBibtex(): string {
+		const year = new Date(post.date).getUTCFullYear();
+		const key = post.slug.replace(/[^a-z0-9]+/gi, '').slice(0, 20) || post.id;
+		return [
+			`@misc{navarro${year}${key},`,
+			`  author = {Navarro, Gabriel},`,
+			`  title = {${post.title}},`,
+			`  year = {${year}},`,
+			`  howpublished = {\\url{${canonicalUrl}}}`,
+			`}`
+		].join('\n');
+	}
+
+	async function copyArticleBibtex() {
+		try {
+			await navigator.clipboard.writeText(buildArticleBibtex());
+			toastStore.success('Copied BibTeX citation');
+		} catch {
+			toastStore.error('Clipboard unavailable');
+		}
+	}
+
 	// Activate progressive :::scrolly blocks inside rendered markdown articles.
 	$effect(() => {
 		if (!articleEl) return;
@@ -355,12 +377,19 @@
 				{formattedDate} · {post.readingTimeMinutes} MIN READ{#if views > 0}
 					· {views.toLocaleString('en-US')} VIEWS{/if}
 			</span>
-			<div class="blog-detail-tags">
+			<div class="blog-detail-tags items-center">
 				{#each post.tags as tag (tag)}
 					<a href="/blogs?tag={encodeURIComponent(tag)}" class="blog-meta-tag">
 						{tag.toUpperCase()}
 					</a>
 				{/each}
+				<button
+					type="button"
+					class="cv-cite-btn print:hidden"
+					onclick={() => void copyArticleBibtex()}
+				>
+					BibTeX
+				</button>
 			</div>
 		</div>
 	</div>

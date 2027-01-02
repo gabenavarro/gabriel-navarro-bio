@@ -69,7 +69,8 @@
 			projectItems.filter((p) => p.effectiveVisibility === 'public').length +
 			blogItems.filter((b) => b.effectiveVisibility === 'public').length,
 		projects: projectItems.length,
-		blogs: blogItems.length
+		blogs: blogItems.length,
+		issues: blogItems.reduce((sum, b) => sum + b.validationIssues.length, 0)
 	});
 
 	async function openPromoteModal(
@@ -223,6 +224,29 @@
 		</span>
 	</div>
 
+	<div class="projects-kpi-grid mb-10" aria-label="Studio inventory metrics">
+		<div class="projects-kpi-card">
+			<div class="projects-kpi-label">PUBLIC</div>
+			<div class="projects-kpi-value">{counts.public}</div>
+			<div class="projects-kpi-note">Live on gabriel.navarro.bio</div>
+		</div>
+		<div class="projects-kpi-card">
+			<div class="projects-kpi-label">PRIVATE / DRAFTS</div>
+			<div class="projects-kpi-value">{counts.private}</div>
+			<div class="projects-kpi-note">Owner-only preview</div>
+		</div>
+		<div class="projects-kpi-card">
+			<div class="projects-kpi-label">PROJECTS</div>
+			<div class="projects-kpi-value">{counts.projects}</div>
+			<div class="projects-kpi-note">GCS manifest hubs</div>
+		</div>
+		<div class="projects-kpi-card">
+			<div class="projects-kpi-label">VALIDATION ISSUES</div>
+			<div class="projects-kpi-value">{counts.issues}</div>
+			<div class="projects-kpi-note">{counts.issues === 0 ? 'All clean' : 'Review posts'}</div>
+		</div>
+	</div>
+
 	<div class="studio-layout">
 		<aside class="studio-rail" aria-label="Filter studio items">
 			<nav class="chip-scroll-row flex lg:flex-col lg:gap-1">
@@ -256,9 +280,18 @@
 						class="mb-12 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]"
 					>
 						{#each visibleProjects as project (project.slug)}
-							<div class="flex flex-wrap items-center justify-between gap-4 py-4">
+							<div
+								class="flex flex-wrap items-center justify-between gap-4 rounded px-2 py-4 transition-colors hover:bg-[var(--surface-elevated)]"
+							>
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center gap-2">
+										<span
+											class={[
+												'status-dot',
+												project.effectiveVisibility === 'public' ? '' : 'status-dot-muted'
+											]}
+											aria-hidden="true"
+										></span>
 										<a
 											href={`/studio/projects/${project.slug}`}
 											class="font-medium text-[var(--ink-primary)] hover:underline"
@@ -323,9 +356,22 @@
 					class="mb-12 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]"
 				>
 					{#each visibleBlogs as post (post.slug)}
-						<div class="flex flex-wrap items-center justify-between gap-4 py-3">
+						<div
+							class="flex flex-wrap items-center justify-between gap-4 rounded px-2 py-3 transition-colors hover:bg-[var(--surface-elevated)]"
+						>
 							<div class="min-w-0 flex-1">
 								<div class="flex flex-wrap items-center gap-2">
+									<span
+										class={[
+											'status-dot',
+											post.validationIssues.length > 0
+												? 'status-dot-danger'
+												: post.effectiveVisibility === 'public'
+													? ''
+													: 'status-dot-muted'
+										]}
+										aria-hidden="true"
+									></span>
 									<a
 										href={`/studio/blogs/${post.slug}`}
 										class="font-medium text-[var(--ink-primary)] hover:underline"
@@ -391,13 +437,28 @@
 			{#if data.auditLog.length === 0}
 				<p class="text-sm text-[var(--ink-muted)]">No visibility changes recorded yet.</p>
 			{:else}
-				<ul class="space-y-2 font-mono text-xs text-[var(--ink-secondary)]">
-					{#each data.auditLog as event (event.id)}
-						<li>
-							{event.timestamp} · {event.kind}:{event.slug} · {event.fromMode} → {event.toMode} · {event.actorEmail}
-						</li>
-					{/each}
-				</ul>
+				<div class="metric-table-wrap">
+					<table class="metric-table font-mono text-xs">
+						<thead>
+							<tr>
+								<th>Timestamp</th>
+								<th>Resource</th>
+								<th>Transition</th>
+								<th>Actor</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each data.auditLog as event (event.id)}
+								<tr>
+									<td class="text-[var(--ink-muted)]">{event.timestamp}</td>
+									<td>{event.kind}:{event.slug}</td>
+									<td>{event.fromMode} → {event.toMode}</td>
+									<td class="text-[var(--ink-muted)]">{event.actorEmail}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
 			{/if}
 		</div>
 	</div>

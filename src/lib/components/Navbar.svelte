@@ -52,7 +52,7 @@
 
 <header class={['factory-nav print:hidden', { scrolled }]}>
 	<nav class="factory-container factory-nav-inner" aria-label="Primary navigation">
-		<a href="/" class="factory-brand" onclick={closeMenu}>GABRIEL</a>
+		<a href="/" class="factory-brand" onclick={closeMenu}>Gabriel Navarro</a>
 
 		{#if readingContext.showHeaderContext && readingContext.articleTitle}
 			<button

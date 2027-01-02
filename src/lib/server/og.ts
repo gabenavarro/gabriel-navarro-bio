@@ -71,7 +71,7 @@ function el(
 }
 
 /**
- * Render an editorial 1200x630 Warm Obsidian PNG card for Open Graph sharing.
+ * Render an editorial 1200x630 Isomorphic Mineral Basalt PNG card for Open Graph sharing.
  */
 export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 	await ensureResvgWasm();
@@ -91,8 +91,8 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 			display: 'flex',
 			flexDirection: 'column',
 			padding: '44px',
-			backgroundColor: '#121110',
-			color: '#efece7',
+			backgroundColor: '#0c0f10',
+			color: '#edf1f1',
 			fontFamily: 'Geist Sans'
 		},
 		[
@@ -105,8 +105,8 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 					width: '100%',
 					height: '100%',
 					padding: '52px 56px',
-					backgroundColor: '#1b1917',
-					border: '1.5px solid #413c37',
+					backgroundColor: '#131718',
+					border: '1.5px solid #3b4649',
 					borderRadius: '16px'
 				},
 				[
@@ -131,7 +131,7 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 										width: '10px',
 										height: '10px',
 										borderRadius: '999px',
-										backgroundColor: '#ef6f2e'
+										backgroundColor: '#34bdb6'
 									}),
 									el(
 										'div',
@@ -141,7 +141,7 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 											fontSize: '18px',
 											fontWeight: 600,
 											letterSpacing: '2px',
-											color: '#ef6f2e'
+											color: '#34bdb6'
 										},
 										eyebrow
 									)
@@ -156,7 +156,7 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 									fontWeight: 600,
 									lineHeight: 1.12,
 									letterSpacing: '-1.2px',
-									color: '#efece7'
+									color: '#edf1f1'
 								},
 								title
 							),
@@ -167,7 +167,7 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 									fontSize: '25px',
 									fontWeight: 400,
 									lineHeight: 1.45,
-									color: '#beb8b0'
+									color: '#b7c1c2'
 								},
 								subtitle
 							)
@@ -181,12 +181,12 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 							alignItems: 'center',
 							justifyContent: 'space-between',
 							paddingTop: '24px',
-							borderTop: '1px solid #2a2724',
+							borderTop: '1px solid #262e30',
 							fontFamily: 'Geist Mono',
 							fontSize: '18px',
 							fontWeight: 600,
 							letterSpacing: '0.8px',
-							color: '#9f988e'
+							color: '#8e9a9c'
 						},
 						[
 							el('div', { display: 'flex' }, meta),
@@ -194,7 +194,7 @@ export async function renderOgCardPng(input: OgCardInput): Promise<Uint8Array> {
 								'div',
 								{
 									display: 'flex',
-									color: '#efece7'
+									color: '#edf1f1'
 								},
 								'gabriel.navarro.bio'
 							)

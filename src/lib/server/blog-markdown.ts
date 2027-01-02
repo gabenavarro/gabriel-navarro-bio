@@ -16,8 +16,8 @@ import sqlLang from 'shiki/langs/sql.mjs';
 import tomlLang from 'shiki/langs/toml.mjs';
 import typescriptLang from 'shiki/langs/typescript.mjs';
 import yamlLang from 'shiki/langs/yaml.mjs';
-import githubDarkDefault from 'shiki/themes/github-dark-default.mjs';
-import githubLightDefault from 'shiki/themes/github-light-default.mjs';
+import githubLightHighContrast from 'shiki/themes/github-light-high-contrast.mjs';
+import vitesseDark from 'shiki/themes/vitesse-dark.mjs';
 
 export interface LintFix {
 	kind: 'named-entity' | 'multi-line-svg-open' | 'blank-line-in-svg';
@@ -222,7 +222,7 @@ let highlighterPromise: Promise<HighlighterCore> | null = null;
 async function getHighlighter(): Promise<HighlighterCore> {
 	if (!highlighterPromise) {
 		highlighterPromise = createHighlighterCore({
-			themes: [githubLightDefault, githubDarkDefault],
+			themes: [githubLightHighContrast, vitesseDark],
 			langs: PRELOADED_LANG_MODULES,
 			engine: createJavaScriptRegexEngine()
 		});
@@ -427,8 +427,13 @@ export async function renderBlogDocument(
 				codeHtml = highlighter.codeToHtml(text, {
 					lang: resolved,
 					themes: {
-						light: 'github-light-default',
-						dark: 'github-dark-default'
+						light: 'github-light-high-contrast',
+						dark: 'vitesse-dark'
+					},
+					colorReplacements: {
+						'vitesse-dark': {
+							'#758575dd': '#869986'
+						}
 					},
 					defaultColor: false
 				});

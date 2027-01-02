@@ -56,6 +56,7 @@
 	let selectedTrack: ReadingTrack = $state('all');
 	let selectedTag: string | null = $state(null);
 	let sortMode: SortMode = $state('newest');
+	let viewMode: 'ledger' | 'cards' = $state('ledger');
 	let showAllTags = $state(false);
 	let searchInputEl: HTMLInputElement | undefined = $state();
 	let statsById: Record<string, PostStats> = $state({});
@@ -333,19 +334,19 @@
 	<div class="blog-controls">
 		<div class="blog-sticky-toolbar blog-search-row">
 			<div class="blog-search-wrap">
-				<span class="blog-search-prompt" aria-hidden="true">&gt;</span>
+				<span class="blog-search-prompt" aria-hidden="true">/</span>
 				<input
 					bind:this={searchInputEl}
 					bind:value={searchQuery}
 					type="search"
-					class="blog-search-input min-h-11"
-					placeholder="SEARCH POSTS... (PRESS /)"
+					class="blog-search-input min-h-10"
+					placeholder="Search posts… (press /)"
 					aria-label="Search blog posts"
 				/>
 				{#if searchQuery}
 					<button
 						type="button"
-						class="blog-search-clear min-h-10 min-w-10"
+						class="blog-search-clear min-h-9 min-w-9"
 						aria-label="Clear search"
 						onclick={() => {
 							searchQuery = '';
@@ -359,11 +360,31 @@
 				{/if}
 			</div>
 
-			<div
-				class={['blog-count-readout', { 'opacity-60': debouncedSearch.isPending }]}
-				aria-live="polite"
-			>
-				SHOWING {filteredPosts.length} OF {data.posts.length}
+			<div class="flex flex-wrap items-center gap-3">
+				<div
+					class={['blog-count-readout', { 'opacity-60': debouncedSearch.isPending }]}
+					aria-live="polite"
+				>
+					{filteredPosts.length} of {data.posts.length} posts
+				</div>
+				<div class="blog-sort-group" role="group" aria-label="View layout">
+					<button
+						type="button"
+						class={['tag-chip shrink-0', { active: viewMode === 'ledger' }]}
+						aria-pressed={viewMode === 'ledger'}
+						onclick={() => (viewMode = 'ledger')}
+					>
+						Ledger
+					</button>
+					<button
+						type="button"
+						class={['tag-chip shrink-0', { active: viewMode === 'cards' }]}
+						aria-pressed={viewMode === 'cards'}
+						onclick={() => (viewMode = 'cards')}
+					>
+						Cards
+					</button>
+				</div>
 			</div>
 		</div>
 
@@ -371,55 +392,55 @@
 			<div class="blog-category-tabs chip-scroll-row" role="group" aria-label="Filter by format">
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'all' }]}
+					class={['tag-chip shrink-0', { active: selectedCategory === 'all' }]}
 					aria-pressed={selectedCategory === 'all'}
 					onclick={() => selectCategory('all')}
 				>
-					ALL POSTS
+					All posts
 				</button>
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'paper-note' }]}
+					class={['tag-chip shrink-0', { active: selectedCategory === 'paper-note' }]}
 					aria-pressed={selectedCategory === 'paper-note'}
 					onclick={() => selectCategory('paper-note')}
 				>
-					PAPER NOTES
+					Paper notes
 				</button>
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: selectedCategory === 'guides-essays' }]}
+					class={['tag-chip shrink-0', { active: selectedCategory === 'guides-essays' }]}
 					aria-pressed={selectedCategory === 'guides-essays'}
 					onclick={() => selectCategory('guides-essays')}
 				>
-					GUIDES &amp; ESSAYS
+					Guides &amp; essays
 				</button>
 			</div>
 
 			<div class="blog-sort-group chip-scroll-row" role="group" aria-label="Sort posts">
-				<span class="blog-sort-label shrink-0">SORT:</span>
+				<span class="blog-sort-label shrink-0">Sort</span>
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'newest' }]}
+					class={['tag-chip shrink-0', { active: sortMode === 'newest' }]}
 					aria-pressed={sortMode === 'newest'}
 					onclick={() => selectSort('newest')}
 				>
-					NEWEST
+					Newest
 				</button>
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'most-liked' }]}
+					class={['tag-chip shrink-0', { active: sortMode === 'most-liked' }]}
 					aria-pressed={sortMode === 'most-liked'}
 					onclick={() => selectSort('most-liked')}
 				>
-					MOST LIKED
+					Most liked
 				</button>
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: sortMode === 'most-viewed' }]}
+					class={['tag-chip shrink-0', { active: sortMode === 'most-viewed' }]}
 					aria-pressed={sortMode === 'most-viewed'}
 					onclick={() => selectSort('most-viewed')}
 				>
-					MOST VIEWED
+					Most viewed
 				</button>
 			</div>
 		</div>
@@ -427,61 +448,61 @@
 		<div class="tag-chip-row chip-scroll-row" role="group" aria-label="Filter posts by tag">
 			<button
 				type="button"
-				class={['tag-chip min-h-10 shrink-0', { active: selectedTag === null }]}
+				class={['tag-chip shrink-0', { active: selectedTag === null }]}
 				aria-pressed={selectedTag === null}
 				onclick={() => selectTag(null)}
 			>
-				ALL TAGS ({data.posts.length})
+				All tags ({data.posts.length})
 			</button>
 
 			{#each visibleTagRows as item (item.tag)}
 				<button
 					type="button"
-					class={['tag-chip min-h-10 shrink-0', { active: item.active }]}
+					class={['tag-chip shrink-0', { active: item.active }]}
 					aria-pressed={item.active}
 					onclick={() => selectTag(item.tag)}
 				>
-					{item.tag.toUpperCase()} ({item.count})
+					{item.tag} ({item.count})
 				</button>
 			{/each}
 
 			{#if hiddenTagCount > 0}
 				<button
 					type="button"
-					class="tag-chip tag-chip-more min-h-10 shrink-0"
+					class="tag-chip tag-chip-more shrink-0"
 					aria-expanded={showAllTags}
 					onclick={() => (showAllTags = !showAllTags)}
 				>
-					{showAllTags ? 'LESS' : `+${hiddenTagCount} MORE`}
+					{showAllTags ? 'Less' : `+${hiddenTagCount} more`}
 				</button>
 			{/if}
 		</div>
 
 		<div class="blog-tracks-row chip-scroll-row" role="group" aria-label="Curated reading tracks">
-			<span class="blog-sort-label shrink-0">TRACKS:</span>
+			<span class="blog-sort-label shrink-0">Tracks</span>
 			<button
 				type="button"
-				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'protein-structural' }]}
+				class={['tag-chip shrink-0', { active: selectedTrack === 'protein-structural' }]}
 				aria-pressed={selectedTrack === 'protein-structural'}
 				onclick={() => selectTrack('protein-structural')}
 			>
-				PROTEIN &amp; STRUCTURAL BIO
+				Protein &amp; structural bio
 			</button>
 			<button
 				type="button"
-				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'genomics-gpu' }]}
+				class={['tag-chip shrink-0', { active: selectedTrack === 'genomics-gpu' }]}
 				aria-pressed={selectedTrack === 'genomics-gpu'}
 				onclick={() => selectTrack('genomics-gpu')}
 			>
-				GENOMICS &amp; GPU PIPELINES
+				Genomics &amp; GPU pipelines
 			</button>
 			<button
 				type="button"
-				class={['tag-chip min-h-10 shrink-0', { active: selectedTrack === 'llm-systems' }]}
+				class={['tag-chip shrink-0', { active: selectedTrack === 'llm-systems' }]}
 				aria-pressed={selectedTrack === 'llm-systems'}
 				onclick={() => selectTrack('llm-systems')}
 			>
-				LLM ARCHITECTURES &amp; MEMORY
+				LLM architectures &amp; memory
 			</button>
 		</div>
 	</div>
@@ -554,11 +575,44 @@
 		{#if !showFeaturedSpotlight}
 			<h2 class="sr-only">Articles</h2>
 		{/if}
-		<div class="blog-grid">
-			{#each pager.visibleItems as post, i (post.id)}
-				<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />
-			{/each}
-		</div>
+		{#if viewMode === 'ledger'}
+			<div class="research-ledger">
+				{#each pager.visibleItems as post, i (post.id)}
+					<a href={`/blogs/slug/${post.slug}`} class="research-row">
+						<span class="research-row-index">
+							{String(gridPosts.length - i).padStart(2, '0')}
+						</span>
+						<div class="research-row-body">
+							<h3 class="research-row-title">{post.title}</h3>
+							<p class="research-row-desc">{post.description}</p>
+						</div>
+						<div class="research-row-meta">
+							<span>
+								{new Date(post.date)
+									.toLocaleDateString('en-US', {
+										year: 'numeric',
+										month: 'short',
+										day: 'numeric',
+										timeZone: 'UTC'
+									})
+									.toUpperCase()}
+							</span>
+							<span>· {post.readingTimeMinutes} min</span>
+							{#if statsById[post.id]?.likes}
+								<span>· ♥ {statsById[post.id].likes}</span>
+							{/if}
+							<span aria-hidden="true">↗</span>
+						</div>
+					</a>
+				{/each}
+			</div>
+		{:else}
+			<div class="blog-grid">
+				{#each pager.visibleItems as post, i (post.id)}
+					<BlogCard index={gridPosts.length - i - 1} {post} stats={statsById[post.id]} />
+				{/each}
+			</div>
+		{/if}
 
 		<InfiniteSentinel
 			hasMore={pager.hasMore}
