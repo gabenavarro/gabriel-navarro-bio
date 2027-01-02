@@ -49,8 +49,8 @@
 			eyebrow: 'PHASE 01 · BRIGHTSEED',
 			title: 'Grounding discovery in wet-lab chemistry',
 			body: 'Starting from LC-MS/MS metabolomics and natural-products chemistry to build Forager AI — linking molecular spectra directly to validated bioactives.',
-			image: '/images/cv/brightseed.webp',
-			alt: 'Editorial plate representing natural-products metabolomics and AI discovery at Brightseed',
+			image: '/images/home/arc-01-metabolomics.webp',
+			alt: 'Minimalist studio still life on neutral mineral slate of a bead-blasted titanium ring cradling a beveled silica block with a mineralized botanical seed-pod beside a quartz chromatographic peak slide',
 			caption: 'Brightseed · Forager AI & LC-MS/MS Metabolomics',
 			plate: 'PLATE 01 / 04'
 		},
@@ -59,8 +59,8 @@
 			eyebrow: 'PHASE 02 · HEXAGON BIO',
 			title: 'Mining fungal genomes at cloud scale',
 			body: 'Operating production multi-omics pipelines and biosynthetic gene cluster discovery systems turning raw sequencing reads into therapeutic leads.',
-			image: '/images/cv/hexagon-bio.webp',
-			alt: 'Editorial plate representing fungal genomics and biosynthetic gene clusters at Hexagon Bio',
+			image: '/images/home/arc-02-genomics.webp',
+			alt: 'Minimalist studio still life on neutral mineral slate of a laminated silicon and titanium monolith encapsulating a silver-white mineralized fungal mycelial filament with etched genomic tick bands',
 			caption: 'Hexagon Bio · Cloud Multi-Omics & BGC Discovery',
 			plate: 'PLATE 02 / 04'
 		},
@@ -69,8 +69,8 @@
 			eyebrow: 'PHASE 03 · TRIPLEBAR',
 			title: 'Closing the wet-lab loop with 2B–8B models',
 			body: 'Training fungal genomic language models and pairing Boltz, ESM, and RFDiffusion protein design with directed-evolution screening cycles.',
-			image: '/images/cv/triplebar.webp',
-			alt: 'Editorial plate representing genomic foundation models and antibody design at Triplebar',
+			image: '/images/home/arc-03-foundation-models.webp',
+			alt: 'Minimalist studio still life on neutral mineral slate of a milled charcoal titanium micro-well screening wafer supporting a sculpted frosted fused-silica Y-shaped antibody binding-loop arch',
 			caption: 'Triplebar · 2B–8B Genome LMs & Antibody Triage',
 			plate: 'PLATE 03 / 04'
 		},
@@ -79,8 +79,8 @@
 			eyebrow: 'PHASE 04 · SYSTEMS & WRITING',
 			title: 'Local-first scientific intelligence',
 			body: 'Building air-gapped R&D tooling, GPU bioinformatics workflows, and reproducible benchmarks documented openly across essays and paper audits.',
-			image: '/images/hero/hero-centerpiece.webp',
-			alt: 'Editorial still-life centerpiece representing computational biology and local AI systems',
+			image: '/images/home/arc-04-local-systems.webp',
+			alt: 'Minimalist studio still life on neutral mineral slate of a finned charcoal titanium compute cube interlocked with a faceted fused-silica polyhedral lattice crystal and etched quartz reference plate',
 			caption: 'Spotlight · Air-Gapped Systems & Field Notes',
 			plate: 'PLATE 04 / 04'
 		}
@@ -251,6 +251,8 @@
 					caption={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).caption}
 					plateLabel={(BENCH_TO_MODEL_STEPS[activeIdx] ?? BENCH_TO_MODEL_STEPS[0]).plate}
 					aspect="4 / 3"
+					width={960}
+					height={720}
 					zoomable={true}
 				/>
 			{/snippet}
