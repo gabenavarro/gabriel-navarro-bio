@@ -2,6 +2,12 @@
 
 Target GCP project: **`gabriel-spotlight`** (`us-central1`, billing account `01D881-EC81FE-41D185`), replacing legacy `noble-office-299208/gnbio` with strict IAM isolation and zero shared `(default)` Firestore with unrelated services.
 
+## Cutover Status (Completed 2027-01-02)
+
+All three custom domains are live on `gabriel-spotlight` (`us-central1`) with active `Google Trust Services WR3` TLS certificates, Firestore `posts` + `subscribers` migrated, legacy `noble-office-299208/gnbio` + `github-actions-deployer` retired, and `--no-default-url` lockdown applied (`*.run.app` URLs return `404`).
+
+- **Optional later:** If testing GitHub comment login on staging, create a dedicated staging GitHub OAuth App with callback `https://gabriel-staging.navarro.bio/auth/github/callback`.
+
 ## Environment Matrix
 
 | Service | Domain | Runtime SA | `APP_MODE` | `APP_ENV` | `SITE_REQUIRE_OWNER_AUTH` | `ENGAGEMENT_BACKEND` | Bucket IAM |
@@ -37,8 +43,9 @@ Save the printed `SPOTLIGHT_WIF_PROVIDER`, `SPOTLIGHT_PROD_DEPLOYER_SA`, and `SP
   - Prod app (`gabriel.navarro.bio/auth/github/callback`) for public blog comments.
   - Separate staging app (`gabriel-staging.navarro.bio/auth/github/callback`) if testing GitHub comment login on staging.
 - **Secret Manager secrets** in `gabriel-spotlight`:
-  - Prod: `spotlight-session-secret`, `spotlight-google-client-secret`, `spotlight-github-client-secret`, `spotlight-smtp-pass`
-  - Staging: `spotlight-staging-session-secret`, `spotlight-staging-google-client-secret`, `spotlight-staging-github-client-secret`
+  - Prod (`spotlight-web`): `spotlight-session-secret`, `spotlight-google-client-secret`, `spotlight-github-client-secret`, `spotlight-smtp-pass`
+  - Prod Studio (`spotlight-studio`): `spotlight-studio-session-secret` (isolated from `spotlight-web`), `spotlight-google-client-secret`
+  - Staging (`spotlight-web-staging`): `spotlight-staging-session-secret`, `spotlight-staging-google-client-secret` (optional: `spotlight-staging-github-client-secret` if testing GitHub comment login on staging via callback `https://gabriel-staging.navarro.bio/auth/github/callback`)
   - Grant `roles/secretmanager.secretAccessor` per secret strictly to its matching runtime SA.
   - Attach secrets + explicit per-service `ORIGIN` (never empty string!), `OWNER_EMAIL=gchinonavarro@gmail.com`, and `OWNER_GOOGLE_SUB=<your Google sub>` via `gcloud run services update --set-secrets=... --update-env-vars=...`.
 

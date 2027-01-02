@@ -27,8 +27,16 @@ gc storage buckets add-iam-policy-binding "${EXPORT_BUCKET}" \
   --role="roles/storage.objectAdmin" \
   --quiet >/dev/null
 gc storage buckets add-iam-policy-binding "${EXPORT_BUCKET}" \
+  --member="serviceAccount:${SRC_FS_SA}" \
+  --role="roles/storage.legacyBucketReader" \
+  --quiet >/dev/null
+gc storage buckets add-iam-policy-binding "${EXPORT_BUCKET}" \
   --member="serviceAccount:${DST_FS_SA}" \
   --role="roles/storage.objectViewer" \
+  --quiet >/dev/null
+gc storage buckets add-iam-policy-binding "${EXPORT_BUCKET}" \
+  --member="serviceAccount:${DST_FS_SA}" \
+  --role="roles/storage.legacyBucketReader" \
   --quiet >/dev/null
 
 echo "==> Exporting collections (posts, subscribers) from ${SRC_PROJECT} to ${EXPORT_PREFIX}"
@@ -40,10 +48,22 @@ echo "==> Importing into ${DST_PROJECT} (default) database"
 gc firestore import "${EXPORT_PREFIX}" \
   --project="${DST_PROJECT}"
 
-echo "==> Removing temporary cross-project bucket access"
+echo "==> Removing temporary cross-project and import bucket access"
 gc storage buckets remove-iam-policy-binding "${EXPORT_BUCKET}" \
   --member="serviceAccount:${SRC_FS_SA}" \
   --role="roles/storage.objectAdmin" \
+  --quiet >/dev/null
+gc storage buckets remove-iam-policy-binding "${EXPORT_BUCKET}" \
+  --member="serviceAccount:${SRC_FS_SA}" \
+  --role="roles/storage.legacyBucketReader" \
+  --quiet >/dev/null
+gc storage buckets remove-iam-policy-binding "${EXPORT_BUCKET}" \
+  --member="serviceAccount:${DST_FS_SA}" \
+  --role="roles/storage.objectViewer" \
+  --quiet >/dev/null
+gc storage buckets remove-iam-policy-binding "${EXPORT_BUCKET}" \
+  --member="serviceAccount:${DST_FS_SA}" \
+  --role="roles/storage.legacyBucketReader" \
   --quiet >/dev/null
 
 echo "Migration complete. Verify document counts in ${DST_PROJECT} Firestore console before removing legacy resources."
