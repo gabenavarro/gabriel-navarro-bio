@@ -11,16 +11,18 @@ describe('site configuration', () => {
 		expect(PERSON_SAME_AS).toContain(GOOGLE_SCHOLAR_URL);
 	});
 
-	it('bundles all 4 career-arc mineral-slate WebP plates under static/images/home/', () => {
-		const homeDir = path.resolve(process.cwd(), 'static/images/home');
+	it('bundles dual-mode hero and all 4 career-arc scientific WebP plates under static/images/', () => {
+		const imagesDir = path.resolve(process.cwd(), 'static/images');
 		const expected = [
-			'arc-01-metabolomics.webp',
-			'arc-02-genomics.webp',
-			'arc-03-foundation-models.webp',
-			'arc-04-local-systems.webp'
+			'hero/hero-centerpiece.webp',
+			'hero/hero-centerpiece-dark.webp',
+			'home/arc-01-metabolomics.webp',
+			'home/arc-02-genomics.webp',
+			'home/arc-03-foundation-models.webp',
+			'home/arc-04-local-systems.webp'
 		];
 		for (const file of expected) {
-			expect(existsSync(path.join(homeDir, file)), `missing ${file}`).toBe(true);
+			expect(existsSync(path.join(imagesDir, file)), `missing ${file}`).toBe(true);
 		}
 	});
 });
