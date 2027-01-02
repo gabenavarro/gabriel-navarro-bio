@@ -2,21 +2,31 @@ name: Deploy to Cloud Run
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
+    # Do NOT ignore '**/*.md': blog posts live under assets/blogs/*.md and are compiled at build time.
+    paths-ignore: ['docs/**', 'README.md', 'CLAUDE.md']
   workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment to deploy
+        required: false
+        default: staging
+        type: choice
+        options: [staging, prod]
 
-# Required for Workload Identity Federation
 permissions:
   contents: read
-  id-token: write
+
+concurrency:
+  group: deploy-${{ github.ref == 'refs/heads/main' && 'main' || 'staging' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  GCP_PROJECT_ID: noble-office-299208
+  GCP_PROJECT_ID: gabriel-spotlight
   GCP_REGION: us-central1
   AR_HOST: us-central1-docker.pkg.dev
-  AR_REPO: us-central1-docker.pkg.dev/noble-office-299208/mercy-of-toren
-  IMAGE_NAME: gnbio
-  CLOUD_RUN_SERVICE: gnbio
+  AR_REPO: us-central1-docker.pkg.dev/gabriel-spotlight/spotlight
+  IMAGE_NAME: web
 
 jobs:
   test:
@@ -44,9 +54,15 @@ jobs:
       - name: Production build
         run: npm run build
 
-  deploy:
+  deploy-staging:
     needs: test
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.environment || 'staging') == 'staging')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -54,53 +70,160 @@ jobs:
         id: sha
         run: echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Authenticate to GCP via Workload Identity Federation
-        id: auth
+      - name: Authenticate to GCP via WIF (staging deployer)
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          workload_identity_provider: ${{ secrets.SPOTLIGHT_WIF_PROVIDER }}
+          service_account: ${{ secrets.SPOTLIGHT_STAGING_DEPLOYER_SA }}
 
       - name: Set up gcloud
         uses: google-github-actions/setup-gcloud@v2
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Configure Docker for Artifact Registry
-        run: gcloud auth configure-docker ${{ env.AR_HOST }} --quiet
+        run: gcloud auth configure-docker "${{ env.AR_HOST }}" --quiet
 
-      - name: Build image
-        run: |
-          docker build \
-            --provenance=false \
-            -f assets/build/Dockerfile.prod \
-            -t "${AR_REPO}/${IMAGE_NAME}:prod" \
-            -t "${AR_REPO}/${IMAGE_NAME}:sha-${{ steps.sha.outputs.short }}" \
-            .
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./assets/build/Dockerfile.prod
+          platforms: linux/amd64
+          provenance: false
+          push: true
+          tags: |
+            ${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}
+            ${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-      - name: Push image (both tags)
+      - name: Deploy spotlight-web-staging
         run: |
-          docker push "${AR_REPO}/${IMAGE_NAME}:prod"
-          docker push "${AR_REPO}/${IMAGE_NAME}:sha-${{ steps.sha.outputs.short }}"
-
-      - name: Deploy to Cloud Run
-        run: |
-          gcloud run deploy "${CLOUD_RUN_SERVICE}" \
-            --image "${AR_REPO}/${IMAGE_NAME}:sha-${{ steps.sha.outputs.short }}" \
-            --region "${GCP_REGION}" \
+          gcloud run deploy spotlight-web-staging \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
             --platform managed \
-            --execution-environment gen1 \
-            --memory 256Mi \
+            --image "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}" \
+            --service-account "spotlight-staging-runtime@${{ env.GCP_PROJECT_ID }}.iam.gserviceaccount.com" \
+            --cpu-boost \
             --cpu 1 \
-            --min 0 \
+            --memory 512Mi \
             --min-instances 0 \
-            --max 10 \
+            --max-instances 10 \
             --concurrency 80 \
-            --cpu-throttling \
             --port 8080 \
-            --update-env-vars "ORIGIN=https://gabriel.navarro.bio" \
             --quiet
 
-      - name: Print deployed revision URL
+      - name: Print staging URL
         run: |
-          gcloud run services describe "${CLOUD_RUN_SERVICE}" \
-            --region "${GCP_REGION}" \
+          gcloud run services describe spotlight-web-staging \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
+            --format='value(status.url)'
+
+  deploy-prod:
+    needs: [test, deploy-staging]
+    if: >-
+      always() &&
+      needs.test.result == 'success' &&
+      (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped') &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.environment == 'prod'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute short SHA
+        id: sha
+        run: echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Authenticate to GCP via WIF (prod deployer)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.SPOTLIGHT_WIF_PROVIDER }}
+          service_account: ${{ secrets.SPOTLIGHT_PROD_DEPLOYER_SA }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Set up Docker Buildx (when staging was skipped)
+        if: needs.deploy-staging.result == 'skipped'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Configure Docker for Artifact Registry (when staging was skipped)
+        if: needs.deploy-staging.result == 'skipped'
+        run: gcloud auth configure-docker "${{ env.AR_HOST }}" --quiet
+
+      - name: Build and push image (when staging was skipped)
+        if: needs.deploy-staging.result == 'skipped'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./assets/build/Dockerfile.prod
+          platforms: linux/amd64
+          provenance: false
+          push: true
+          tags: |
+            ${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}
+            ${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:prod
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Tag promoted image as prod
+        if: needs.deploy-staging.result == 'success'
+        run: |
+          gcloud artifacts docker tags add \
+            "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}" \
+            "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:prod" \
+            --quiet
+
+      - name: Deploy spotlight-web
+        run: |
+          gcloud run deploy spotlight-web \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
+            --platform managed \
+            --image "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}" \
+            --service-account "spotlight-web-runtime@${{ env.GCP_PROJECT_ID }}.iam.gserviceaccount.com" \
+            --cpu-boost \
+            --cpu 1 \
+            --memory 512Mi \
+            --min-instances 0 \
+            --max-instances 10 \
+            --concurrency 80 \
+            --port 8080 \
+            --quiet
+
+      - name: Deploy spotlight-studio
+        run: |
+          gcloud run deploy spotlight-studio \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
+            --platform managed \
+            --image "${{ env.AR_REPO }}/${{ env.IMAGE_NAME }}:sha-${{ steps.sha.outputs.short }}" \
+            --service-account "spotlight-studio-runtime@${{ env.GCP_PROJECT_ID }}.iam.gserviceaccount.com" \
+            --cpu-boost \
+            --cpu 1 \
+            --memory 512Mi \
+            --min-instances 0 \
+            --max-instances 10 \
+            --concurrency 80 \
+            --port 8080 \
+            --quiet
+
+      - name: Print production URLs
+        run: |
+          gcloud run services describe spotlight-web \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
+            --format='value(status.url)'
+          gcloud run services describe spotlight-studio \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
             --format='value(status.url)'
