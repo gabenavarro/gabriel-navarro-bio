@@ -50,8 +50,8 @@
 			title: 'Grounding discovery in wet-lab chemistry',
 			body: 'Starting from LC-MS/MS metabolomics and natural-products chemistry to build Forager AI — linking molecular spectra directly to validated bioactives.',
 			image: '/images/home/arc-01-metabolomics.webp',
-			alt: 'Minimalist studio still life on neutral mineral slate of a bead-blasted titanium ring cradling a beveled silica block with a mineralized botanical seed-pod beside a quartz chromatographic peak slide',
-			caption: 'Brightseed · Forager AI & LC-MS/MS Metabolomics',
+			alt: 'Scientific art rendering of the PDB 4IQR HNF4α nuclear receptor dimer in frosted alabaster and translucent sea-glass bio-teal bound to coral-rose DNA helices and chartreuse myristate ligands, layered with cyan square-pixel halftone and subtle LC-MS/MS peak bars on mineral basalt',
+			caption: 'Brightseed · PDB 4IQR HNF4α Complex & LC-MS/MS',
 			plate: 'PLATE 01 / 04'
 		},
 		{
@@ -60,8 +60,8 @@
 			title: 'Mining fungal genomes at cloud scale',
 			body: 'Operating production multi-omics pipelines and biosynthetic gene cluster discovery systems turning raw sequencing reads into therapeutic leads.',
 			image: '/images/home/arc-02-genomics.webp',
-			alt: 'Minimalist studio still life on neutral mineral slate of a laminated silicon and titanium monolith encapsulating a silver-white mineralized fungal mycelial filament with etched genomic tick bands',
-			caption: 'Hexagon Bio · Cloud Multi-Omics & BGC Discovery',
+			alt: 'Scientific art rendering of the PDB 7CPX LovB fungal polyketide synthase cryo-EM dimer in translucent bio-teal and frosted alabaster with coral-rose active-site ribbons and chartreuse NADPH cofactors, layered with cyan square-pixel halftone and subtle BGC track bars on mineral basalt',
+			caption: 'Hexagon Bio · PDB 7CPX Fungal PKS & BGC Discovery',
 			plate: 'PLATE 02 / 04'
 		},
 		{
@@ -70,8 +70,8 @@
 			title: 'Closing the wet-lab loop with 2B–8B models',
 			body: 'Training fungal genomic language models and pairing Boltz, ESM, and RFDiffusion protein design with directed-evolution screening cycles.',
 			image: '/images/home/arc-03-foundation-models.webp',
-			alt: 'Minimalist studio still life on neutral mineral slate of a milled charcoal titanium micro-well screening wafer supporting a sculpted frosted fused-silica Y-shaped antibody binding-loop arch',
-			caption: 'Triplebar · 2B–8B Genome LMs & Antibody Triage',
+			alt: 'Scientific art rendering of the PDB 6W41 SARS-CoV-2 RBD and CR3022 antibody Fab complex in frosted alabaster and translucent sea-glass bio-teal with coral and peach binding-interface side chains, layered with cyan square-pixel halftone on mineral basalt',
+			caption: 'Triplebar · PDB 6W41 Antibody Interface & Foundation Models',
 			plate: 'PLATE 03 / 04'
 		},
 		{
@@ -80,8 +80,8 @@
 			title: 'Local-first scientific intelligence',
 			body: 'Building air-gapped R&D tooling, GPU bioinformatics workflows, and reproducible benchmarks documented openly across essays and paper audits.',
 			image: '/images/home/arc-04-local-systems.webp',
-			alt: 'Minimalist studio still life on neutral mineral slate of a finned charcoal titanium compute cube interlocked with a faceted fused-silica polyhedral lattice crystal and etched quartz reference plate',
-			caption: 'Spotlight · Air-Gapped Systems & Field Notes',
+			alt: 'Scientific art rendering of the 12-node Mnemos knowledge graph as frosted sea-glass, coral, and alabaster volumetric clusters linked by glass filaments, paired with translucent FSRS-6 memory retention curves and cyan square-pixel halftone on mineral basalt',
+			caption: 'Spotlight · Mnemos Knowledge Graph & FSRS-6',
 			plate: 'PLATE 04 / 04'
 		}
 	];
@@ -192,7 +192,15 @@
 					height="1200"
 					fetchpriority="high"
 					decoding="async"
-					class="hero-visual-img"
+					class="hero-visual-img hero-visual-img-light"
+				/>
+				<img
+					src={HERO_CONTENT.imageDarkUrl}
+					alt={HERO_CONTENT.imageAlt}
+					width="896"
+					height="1200"
+					decoding="async"
+					class="hero-visual-img hero-visual-img-dark"
 				/>
 			</div>
 			<figcaption class="hero-visual-caption">{HERO_CONTENT.imageCaption}</figcaption>

@@ -33,9 +33,10 @@ export const HERO_CONTENT = {
 	eyebrow: 'COMPUTATIONAL BIOLOGY · AI SYSTEMS',
 	greeting: 'Foundation models for biology, and air-gapped systems for R&D.',
 	imageUrl: '/images/hero/hero-centerpiece.webp',
+	imageDarkUrl: '/images/hero/hero-centerpiece-dark.webp',
 	imageAlt:
-		'Minimalist editorial studio still life of a matte bead-blasted titanium compute manifold interlocked with a sculpted frosted optical fused-silica protein ribbon and an etched quartz grating on honed neutral mineral slate',
-	imageCaption: 'FIG. 01 · STRUCTURAL BIOLOGY · FOUNDATION MODELS · SYSTEMS',
+		'Scientific art rendering of the PDB 1N8Z HER2 and Herceptin Fab complex in translucent frosted alabaster and sea-glass bio-teal with coral and peach binding-interface CDR loops, layered over a graduated cyan square-pixel halftone field',
+	imageCaption: 'FIG. 01 · PDB 1N8Z · HER2–FAB COMPLEX · COMPUTATIONAL BIOLOGY',
 	paragraphs: [
 		'Gabriel Navarro, PhD leads bioinformatics and machine learning teams in biotech R&D, combining roots in natural products chemistry with production 2B–8B genomic language models, Boltz and RFDiffusion antibody triage, and cloud multi-omics behind validated molecules and three granted US patents.',
 		'Outside biologics and strain programs, I build air-gapped scientific software: local Qwen models over vLLM, Memgraph literature graphs, and GPU genomics pipelines that keep sensitive R&D reading off third-party clouds.'
